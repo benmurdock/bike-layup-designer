@@ -6,4 +6,8 @@ branch: run/V-005-verifier
 worktree: /home/claude/worktrees/V-005
 model: sonnet
 launched: 2026-12-03T11:25-05:00
-status: running
+completed: 2026-12-03T11:50-05:00
+status: complete
+result: PASS WITH NOTES
+result_commit: 3e823f3
+follow_up: R-004 rework-1 (h_in input, scenario temperatures)
