@@ -55,11 +55,13 @@ def main(old_path, new_path):
         o, n = old.get(k), new[k]
         if o is None:
             print(f"| {k[0]} | {k[1]} | {k[2]} | — | {n:.0f} | new |")
+        elif o == 0 and n != 0:
+            print(f"| {k[0]} | {k[1]} | {k[2]} | 0 | {n:.0f} | from zero |")
         elif abs(n - o) > 0.005 * max(abs(o), 1.0):
             print(f"| {k[0]} | {k[1]} | {k[2]} | {o:.0f} | {n:.0f} | {(n - o) / max(abs(o), 1e-9):+.1%} |")
     for label, rng in (("peak loads", False), ("fatigue ranges", True)):
         go, gn = governing(old, rng), governing(new, rng)
-        print(f"\n## Governing {label}: max over all cases, old (b86a30a) vs new\n")
+        print(f"\n## Governing {label}: max over all cases, old vs new (old = first file argument)\n")
         print("| tube | quantity | old | old case | new | new case | change |\n|---|---|---|---|---|---|---|")
         for key in sorted(gn):
             o = go.get(key, (0.0, "—"))

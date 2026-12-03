@@ -1,12 +1,12 @@
 # gravel-01 — Loads method: from frame load cases to tube loads
 
-Run R-003 (loads-analyst), gate G1, 2026-12-02. Updated by R-003 rework-1 (D-018, after VER-003): see §6.
+Run R-003 (loads-analyst), gate G1, 2026-12-02. Updated by R-003 rework-1 (D-018, after VER-003) and rework-2 (after VER-004): see §6.
 Inputs:
 - `builds/gravel-01/build.yaml` (rider mass)
 - `builds/gravel-01/requirements/placeholder-geometry.yaml` (working geometry, sections, mapping assumptions)
 - `library/standards/load-cases.yaml` (magnitudes, by ID)
 
-Code: `calcs/frame/` (frame-agnostic, 37 pytest tests). Standards choice:
+Code: `calcs/frame/` (frame-agnostic, 42 pytest tests). Standards choice:
 `library/standards/README.md`.
 
 > **Status:** the tube loads in the appendix are **preliminary**. They depend on
@@ -84,13 +84,13 @@ Code: `calcs/frame/` (frame-agnostic, 37 pytest tests). Standards choice:
 | Case | Supports (fixture) | Loads | Sub-cases enveloped |
 |---|---|---|---|
 | **DB-PEDAL** (ISO §4.3 rig) | Front axle: ux, uy, uz, rx, rz fixed (hub free to rotate). Rear axle: **two readings, both run and enveloped** (rework-1): `link` = uz only (stiff vertical link with ball joint); `pinned` = ux, uy, uz fixed, rotations free (`setups.REAR_RESTRAINTS`). | Pedal force at a crank of `LC-ISO-RACE-PEDAL-CRANK` length, inclined `LC-ISO-RACE-PEDAL-ANGLE` forward-down, offset `LC-ISO-RACE-PEDAL-Q` from the centreline and tilted `LC-ISO-RACE-PEDAL-TILT`. The BB receives the force and its moments except the moment about the spindle axis. That torque goes into a tie rod running from height `LC-ISO-RACE-PEDAL-RC` above the BB to the rear axle at drive-side offset `LC-ISO-RACE-PEDAL-TIE`. | Left and right pedal; tilt outward and inward (the sense of the tilt is unconfirmed); both rear readings |
-| **DB-PEDAL-OVERLOAD** (static; EFBe, adopted under D-014) | As DB-PEDAL, both rear readings | `LC-EFBE-GRAVITY-PEDAL-MAX` on the ISO pedalling rig. The "26°" in the source is undefined, so it is run both as a crank angle (`LC-EFBE-GRAVITY-PEDAL-MAX-ANGLE`) and at the ISO crank angle. | 2 angles × L/R × tilt in/out × 2 rear readings |
+| **DB-PEDAL-OVERLOAD** (static; EFBe, adopted under D-014) | As DB-PEDAL, both rear readings | `LC-EFBE-GRAVITY-PEDAL-MAX` on **one pedal**, crank **straight down** (6 o'clock, `LC-EFBE-GRAVITY-PEDAL-MAX-CRANK`). The force is tilted **laterally** by `LC-EFBE-GRAVITY-PEDAL-MAX-ANGLE`. The source gives neither the dummy crank length nor the pedal offset, so the ISO rig values are used: `LC-ISO-RACE-PEDAL-CRANK` and `LC-ISO-RACE-PEDAL-Q` (150 mm from the centreline). With the crank vertical there is no drive torque, so the tie rod carries nothing. | L/R × tilt in/out × 2 rear readings (8) |
 | **DB-REAR-TRI** (TBIS Annex H, fatigue) | Rear axle pinned (ry free) + front roller (uz), per the Annex H text | `LC-TBIS-REAR-TRI-FAT-F` vertically down at the BB node. Minimum 0 N assumed. Applicability uncertain (Annex H is written for suspension frames and a "composite sample"; see the record). | — |
 | **DB-FORK-REACTION** (fatigue) | Rear pin + front roller | ± the design-basis fork fatigue amplitude (`LC-TBIS-MTB-FORK-FAT-S2`) at the front axle, in the wheel plane, perpendicular to the steering axis. The roller takes the vertical component, as a ground contact would. | forward / rearward |
 | **DB-HFAT** (§4.4) | Rear axle pinned (free about the axle, ry); front axle on a roller (uz) | ±F horizontal at the front axle | Forward and rearward |
 | **DB-VFAT** (§4.5) | As HFAT | Downward F at `LC-ISO-RACE-VFAT-H3` up the seat axis from the seat-tube top, then `LC-ISO-RACE-VFAT-OFFSET` rearward. The post is rigid. | — |
-| **DB-FMASS** (screening only) | Rear axle fully clamped | Energy m·g·h (360 mm drop) is converted to a peak force F = √(2Ek), where k is the model stiffness at the front axle (rearward direction). F is applied rearward at the front axle. | — |
-| **DB-IMPACT-ENERGY** (screening, governing) | As DB-FMASS | Same method with the design-basis energy `impact_energy_Nmm`: the maximum of the drop energies and the TBIS static energy-absorption requirements (`LC-TBIS-MTB-FMASS-S2-E` governs). The TBIS requirement is applied quasi-statically at the same point and in the same direction as the drop. | — |
+| **DB-FMASS** (screening only) | Two rear-dropout readings, enveloped (rework-2): `clamped` (rear axle fully fixed) and `pinned` (rear axle pinned, free about the axle, + front-axle roller) | Energy m·g·h (360 mm drop) is converted to a peak force F = √(2Ek), where k is the model stiffness at the front axle (rearward direction). F is applied rearward at the front axle. | — |
+| **DB-IMPACT-ENERGY** (screening, governing) | As DB-FMASS (both readings) | Same method with the design-basis energy `impact_energy_Nmm`: the maximum of the drop energies and the TBIS static energy-absorption requirements (`LC-TBIS-MTB-FMASS-S2-E` governs). The TBIS requirement is applied quasi-statically at the same point and in the same direction as the drop. | — |
 | **Falling frame** | **Not mapped.** It is a dynamic test in which the frame rotates about the rear axle; a static equivalent would mostly reflect assumptions. The physical test (G4/G5) is the criterion. Its D-014 masses and drop height are in README §3a. | | |
 | **R-SPRINT** | Rear pin + front roller | Pedal at the horizontal crank, pushed straight down. The force is the larger of `LC-RIDE-SPRINT-PEDAL-F` and (`LC-RIDE-SPRINT-TORQUE` + SD) ÷ crank length (`GEO-G01-CRANK`). The drive-side chain runs from the chainring top (`GEO-G01-CHAINRING`) to the cog top (`GEO-G01-COG`). The same-side hand pulls up with (pedal force − rider weight). | Left and right |
 | **R-SADDLE** | As above | `LC-RIDE-SEAT-SERVICE` downward at the saddle point | — |
@@ -142,11 +142,20 @@ load in the appendix scales by 1.3.
 | 7 | ISO cycle-count records lowered to medium confidence. De Lorenzo & Hull pages corrected: p.402 for the >500 N handlebar and >1500 N front-wheel items, which are **load ranges** from rainflow counting, not peaks; p.403 for the 1900/4000 N peaks; p.399 for rider mass. |
 | 8 | Appendix A regenerated. Changes against b86a30a were listed with `runs/R-003/scripts/compare_envelopes.py`. |
 
+**Rework-2 (after VER-004):**
+
+| # | Change |
+|---|---|
+| R2-1 | DB-PEDAL-OVERLOAD redefined from the source text. One pedal, crank at 6 o'clock, 2500 N tilted 26° **laterally** (inward and outward), left and right, both rear readings. The crank-angle variants in fb7e6e1 were a misreading and are removed. |
+| R2-2 | The impact screening cases (DB-FMASS, DB-IMPACT-ENERGY) are enveloped over a clamped and a pinned+roller rear fixture. |
+| R2-3 | De Lorenzo & Hull pages recorded as unconfirmed ranges (p.403–404 for the peaks, p.402–403 for the range items). Peak-to-weight wording corrected to ≈2.2× / ≈4.7× of the paper's 850 N normalising load (`runs/R-003/scripts/delorenzo_ratios.py`). The abstract says "approaching 3 and 5 times". |
+| R2-4 | Appendix A regenerated. A hand-checkable lateral-tilt overload test was added (`test_overload_lateral_tilt_6oclock_hand_values`). |
+
 ## 5. How to reproduce
 
 ```
 cd <repo root>
-python -m pytest calcs/frame                    # 37 tests
+python -m pytest calcs/frame                    # 42 tests
 python calcs/frame/run_build.py builds/gravel-01/build.yaml \
     builds/gravel-01/requirements/placeholder-geometry.yaml library/standards/load-cases.yaml
 ```
@@ -241,12 +250,12 @@ N+ = max tension, N- = max compression, |T| = max torque, M = max resultant bend
 
 | tube | N+ (N) | N- (N) | abs T (N·mm) | M (N·mm) | M driver |
 |---|---|---|---|---|---|
-| HT | 0 | 417 | 195372 | 275082 | 26deg/L/in/link|DTx0.5 |
-| TT | 0 | 1624 | 126269 | 221422 | 45deg/L/in/pinned|DTx0.5 |
-| DT | 2257 | 0 | 276433 | 488107 | 45deg/L/in/link|TTx0.5 |
-| ST | 1792 | 0 | 102715 | 271934 | 45deg/R/in/pinned|DTx0.5 |
-| SS | 0 | 2031 | 4517 | 44580 | 26deg/L/in/link|SSx2 |
-| CS | 658 | 4856 | 43997 | 90911 | 26deg/R/in/pinned|DTx0.5 |
+| HT | 0 | 281 | 255927 | 319285 | L/in/pinned|DTx0.5 |
+| TT | 0 | 1076 | 230897 | 296882 | R/in/pinned|DTx0.5 |
+| DT | 1496 | 0 | 394386 | 1038719 | L/in/link|TTx0.5 |
+| ST | 1195 | 0 | 163193 | 365097 | R/in/pinned|DTx0.5 |
+| SS | 456 | 1877 | 5292 | 56701 | L/in/link|SSx2 |
+| CS | 1605 | 960 | 57688 | 109958 | R/in/pinned|DTx0.5 |
 
 **DB-REAR-TRI (fatigue peak)**
 
@@ -285,23 +294,23 @@ N+ = max tension, N- = max compression, |T| = max torque, M = max resultant bend
 
 | tube | N+ (N) | N- (N) | abs T (N·mm) | M (N·mm) | M driver |
 |---|---|---|---|---|---|
-| HT | 0 | 1736 | 0 | 745902 | energy-equivalent|TTx2 |
-| TT | 269 | 104 | 0 | 704697 | energy-equivalent|TTx2 |
-| DT | 0 | 4351 | 0 | 1433414 | energy-equivalent|DTx2 |
-| ST | 2367 | 0 | 0 | 408891 | energy-equivalent|STx2 |
-| SS | 0 | 542 | 1748 | 28671 | energy-equivalent|SSx2 |
-| CS | 0 | 2354 | 4196 | 75804 | energy-equivalent|CSx2 |
+| HT | 0 | 1736 | 0 | 773063 | drop-energy/pinned|TTx2 |
+| TT | 430 | 104 | 0 | 709136 | drop-energy/pinned|TTx2 |
+| DT | 0 | 4653 | 0 | 1466311 | drop-energy/pinned|DTx2 |
+| ST | 2367 | 0 | 0 | 408891 | drop-energy/clamped|STx2 |
+| SS | 0 | 542 | 1748 | 28671 | drop-energy/clamped|SSx2 |
+| CS | 0 | 2491 | 4196 | 94220 | drop-energy/pinned|CSx2 |
 
 **DB-IMPACT-ENERGY (impact screening, governing)**
 
 | tube | N+ (N) | N- (N) | abs T (N·mm) | M (N·mm) | M driver |
 |---|---|---|---|---|---|
-| HT | 0 | 1871 | 0 | 804044 | design-basis-energy|TTx2 |
-| TT | 290 | 112 | 0 | 759627 | design-basis-energy|TTx2 |
-| DT | 0 | 4690 | 0 | 1545146 | design-basis-energy|DTx2 |
-| ST | 2552 | 0 | 0 | 440763 | design-basis-energy|STx2 |
-| SS | 0 | 584 | 1885 | 30906 | design-basis-energy|SSx2 |
-| CS | 0 | 2537 | 4523 | 81712 | design-basis-energy|CSx2 |
+| HT | 0 | 1871 | 0 | 833322 | design-basis-energy/pinned|TTx2 |
+| TT | 464 | 112 | 0 | 764412 | design-basis-energy/pinned|TTx2 |
+| DT | 0 | 5015 | 0 | 1580608 | design-basis-energy/pinned|DTx2 |
+| ST | 2552 | 0 | 0 | 440763 | design-basis-energy/clamped|STx2 |
+| SS | 0 | 584 | 1885 | 30906 | design-basis-energy/clamped|SSx2 |
+| CS | 0 | 2685 | 4523 | 101564 | design-basis-energy/pinned|CSx2 |
 
 **DB-FORK-REACTION (fatigue peak)**
 
@@ -459,28 +468,22 @@ N+ = max tension, N- = max compression, |T| = max torque, M = max resultant bend
 - DB-PEDAL (fatigue peak) [L/in/pinned]: tie_rod_tension=2126.5 reactions={'FA': [-67.0, 21.5, 686.0], 'RA': [67.0, 148.2, 602.9]}
 - DB-PEDAL (fatigue peak) [R/out/pinned]: tie_rod_tension=2126.5 reactions={'FA': [-67.0, 170.1, 686.0], 'RA': [67.0, -0.4, 602.9]}
 - DB-PEDAL (fatigue peak) [R/in/pinned]: tie_rod_tension=2126.5 reactions={'FA': [-67.0, -65.9, 686.0], 'RA': [67.0, -103.8, 602.9]}
-- DB-PEDAL-OVERLOAD (static) [26deg/L/out/link]: tie_rod_tension=5198.1 reactions={'FA': [0.0, -326.3, 1402.9], 'RA': [-0.0, 0.0, 1075.7]}
-- DB-PEDAL-OVERLOAD (static) [26deg/L/in/link]: tie_rod_tension=5198.1 reactions={'FA': [0.0, 326.3, 1402.9], 'RA': [-0.0, 0.0, 1075.7]}
-- DB-PEDAL-OVERLOAD (static) [26deg/R/out/link]: tie_rod_tension=5198.1 reactions={'FA': [0.0, 326.3, 1402.9], 'RA': [-0.0, 0.0, 1075.7]}
-- DB-PEDAL-OVERLOAD (static) [26deg/R/in/link]: tie_rod_tension=5198.1 reactions={'FA': [-0.0, -326.3, 1402.9], 'RA': [0.0, 0.0, 1075.7]}
-- DB-PEDAL-OVERLOAD (static) [26deg/L/out/pinned]: tie_rod_tension=5198.1 reactions={'FA': [-132.3, -442.8, 1399.4], 'RA': [132.3, 116.5, 1079.2]}
-- DB-PEDAL-OVERLOAD (static) [26deg/L/in/pinned]: tie_rod_tension=5198.1 reactions={'FA': [-132.3, 48.5, 1399.4], 'RA': [132.3, 277.8, 1079.2]}
-- DB-PEDAL-OVERLOAD (static) [26deg/R/out/pinned]: tie_rod_tension=5198.1 reactions={'FA': [-132.3, 334.3, 1399.4], 'RA': [132.3, -8.0, 1079.2]}
-- DB-PEDAL-OVERLOAD (static) [26deg/R/in/pinned]: tie_rod_tension=5198.1 reactions={'FA': [-132.3, -157.0, 1399.4], 'RA': [132.3, -169.3, 1079.2]}
-- DB-PEDAL-OVERLOAD (static) [45deg/L/out/link]: tie_rod_tension=4089.5 reactions={'FA': [-0.0, -326.3, 1322.5], 'RA': [0.0, 0.0, 1156.1]}
-- DB-PEDAL-OVERLOAD (static) [45deg/L/in/link]: tie_rod_tension=4089.5 reactions={'FA': [0.0, 326.3, 1322.5], 'RA': [-0.0, -0.0, 1156.1]}
-- DB-PEDAL-OVERLOAD (static) [45deg/R/out/link]: tie_rod_tension=4089.5 reactions={'FA': [0.0, 326.3, 1322.5], 'RA': [-0.0, 0.0, 1156.1]}
-- DB-PEDAL-OVERLOAD (static) [45deg/R/in/link]: tie_rod_tension=4089.5 reactions={'FA': [-0.0, -326.3, 1322.5], 'RA': [0.0, 0.0, 1156.1]}
-- DB-PEDAL-OVERLOAD (static) [45deg/L/out/pinned]: tie_rod_tension=4089.5 reactions={'FA': [-128.8, -412.5, 1319.2], 'RA': [128.8, 86.2, 1159.5]}
-- DB-PEDAL-OVERLOAD (static) [45deg/L/in/pinned]: tie_rod_tension=4089.5 reactions={'FA': [-128.8, 41.4, 1319.2], 'RA': [128.8, 284.9, 1159.5]}
-- DB-PEDAL-OVERLOAD (static) [45deg/R/out/pinned]: tie_rod_tension=4089.5 reactions={'FA': [-128.8, 327.2, 1319.2], 'RA': [128.8, -0.8, 1159.5]}
-- DB-PEDAL-OVERLOAD (static) [45deg/R/in/pinned]: tie_rod_tension=4089.5 reactions={'FA': [-128.8, -126.7, 1319.2], 'RA': [128.8, -199.6, 1159.5]}
+- DB-PEDAL-OVERLOAD (static) [L/out/link]: tie_rod_tension=0.0 reactions={'FA': [-0.0, -1095.9, 930.2], 'RA': [0.0, 0.0, 1316.8]}
+- DB-PEDAL-OVERLOAD (static) [L/in/link]: tie_rod_tension=0.0 reactions={'FA': [0.0, 1095.9, 930.2], 'RA': [0.0, 0.0, 1316.8]}
+- DB-PEDAL-OVERLOAD (static) [R/out/link]: tie_rod_tension=0.0 reactions={'FA': [0.0, 1095.9, 930.2], 'RA': [0.0, -0.0, 1316.8]}
+- DB-PEDAL-OVERLOAD (static) [R/in/link]: tie_rod_tension=0.0 reactions={'FA': [-0.0, -1095.9, 930.2], 'RA': [0.0, 0.0, 1316.8]}
+- DB-PEDAL-OVERLOAD (static) [L/out/pinned]: tie_rod_tension=0.0 reactions={'FA': [-105.2, -711.3, 927.4], 'RA': [105.2, -384.6, 1319.5]}
+- DB-PEDAL-OVERLOAD (static) [L/in/pinned]: tie_rod_tension=0.0 reactions={'FA': [-105.2, 452.3, 927.4], 'RA': [105.2, 643.7, 1319.5]}
+- DB-PEDAL-OVERLOAD (static) [R/out/pinned]: tie_rod_tension=0.0 reactions={'FA': [-105.2, 711.3, 927.4], 'RA': [105.2, 384.6, 1319.5]}
+- DB-PEDAL-OVERLOAD (static) [R/in/pinned]: tie_rod_tension=0.0 reactions={'FA': [-105.2, -452.3, 927.4], 'RA': [105.2, -643.7, 1319.5]}
 - DB-REAR-TRI (fatigue peak) [down]:  reactions={'RA': [0.0, -0.0, 2168.3], 'FA': [0.0, -0.0, 1531.7]}
 - DB-HFAT (fatigue peak) [forward]:  reactions={'RA': [-1250.0, -0.0, -32.7], 'FA': [0.0, 0.0, 32.7]}
 - DB-HFAT (fatigue peak) [rearward]:  reactions={'RA': [650.0, 0.0, 17.0], 'FA': [-0.0, 0.0, -17.0]}
 - DB-VFAT (fatigue peak) [down]:  reactions={'RA': [-0.0, 0.0, 1136.7], 'FA': [-0.0, -0.0, 163.3]}
-- DB-FMASS (impact screening) [energy-equivalent]: energy_Nmm=79433.9, stiffness=114.6, force=4266.3 reactions={'RA': [4266.3, 0.0, -0.0]}
-- DB-IMPACT-ENERGY (impact screening, governing) [design-basis-energy]: energy_Nmm=92300.0, stiffness=114.6, force=4598.8 reactions={'RA': [4598.8, 0.0, -0.0]}
+- DB-FMASS (impact screening) [drop-energy/clamped]: energy_Nmm=79433.9, stiffness=114.6, force=4266.3 reactions={'RA': [4266.3, 0.0, -0.0]}
+- DB-FMASS (impact screening) [drop-energy/pinned]: energy_Nmm=79433.9, stiffness=118.0, force=4329.2 reactions={'RA': [4329.2, 0.0, 113.4], 'FA': [-0.0, -0.0, -113.4]}
+- DB-IMPACT-ENERGY (impact screening, governing) [design-basis-energy/clamped]: energy_Nmm=92300.0, stiffness=114.6, force=4598.8 reactions={'RA': [4598.8, 0.0, -0.0]}
+- DB-IMPACT-ENERGY (impact screening, governing) [design-basis-energy/pinned]: energy_Nmm=92300.0, stiffness=118.0, force=4666.7 reactions={'RA': [4666.7, 0.0, 122.2], 'FA': [-0.0, 0.0, -122.2]}
 - DB-FORK-REACTION (fatigue peak) [forward]:  reactions={'RA': [-665.0, -0.0, -17.4], 'FA': [0.0, -0.0, -201.2]}
 - DB-FORK-REACTION (fatigue peak) [rearward]:  reactions={'RA': [665.0, 0.0, 17.4], 'FA': [-0.0, 0.0, 201.2]}
 - R-SPRINT (static) [L]: chain_tension=4276.2, bar_pull=834.8 reactions={'RA': [-0.0, 0.0, 570.0], 'FA': [-0.0, 0.0, 163.6]}

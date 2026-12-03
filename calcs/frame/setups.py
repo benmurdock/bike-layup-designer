@@ -288,17 +288,28 @@ def energy_equivalent_force(energy_Nmm: float, stiffness_N_per_mm: float) -> flo
     return math.sqrt(2.0 * energy_Nmm * stiffness_N_per_mm)
 
 
-def falling_mass_screening(fr: Frame, fp: FramePoints, mass_kg, drop_mm) -> dict:
-    """Quasi-static screening of the falling-mass impact: rear axle clamped, energy
-    m*g*h delivered rearward at the front axle; force from energy_equivalent_force."""
-    return impact_energy_screening(fr, fp, kg_to_N(mass_kg) * drop_mm)
+IMPACT_RESTRAINTS = ("clamped", "pinned")
 
 
-def impact_energy_screening(fr: Frame, fp: FramePoints, energy_Nmm) -> dict:
-    """Rearward load at the front axle (rear axle clamped) that stores `energy_Nmm`
-    elastically in the model: F = sqrt(2 E k). Used for the falling-mass drop energy and
-    for a static energy-absorption requirement (applied at the same point/direction)."""
-    supports_rear_clamped(fr)
+def falling_mass_screening(fr: Frame, fp: FramePoints, mass_kg, drop_mm, rear="clamped") -> dict:
+    """Quasi-static screening of the falling-mass impact: energy m*g*h delivered
+    rearward at the front axle; force from energy_equivalent_force."""
+    return impact_energy_screening(fr, fp, kg_to_N(mass_kg) * drop_mm, rear)
+
+
+def impact_energy_screening(fr: Frame, fp: FramePoints, energy_Nmm, rear="clamped") -> dict:
+    """Rearward load at the front axle that stores `energy_Nmm` elastically in the model:
+    F = sqrt(2 E k). Used for the falling-mass drop energy and for a static
+    energy-absorption requirement (applied at the same point/direction).
+    Two readings of the rear-dropout fixture, to be enveloped:
+    - "clamped": rear axle fully fixed (all 6 DOF);
+    - "pinned":  rear axle pinned (free about the axle, ry) + front-axle roller (uz)."""
+    if rear == "clamped":
+        supports_rear_clamped(fr)
+    elif rear == "pinned":
+        supports_rear_pin_front_roller(fr)
+    else:
+        raise ValueError(rear)
     fr.clear_loads()
     k = stiffness_at(fr, _node(fr, "FA"), (-1.0, 0.0, 0.0))
     E = float(energy_Nmm)

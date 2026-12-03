@@ -83,6 +83,12 @@ def test_run_build_end_to_end(path):
     # pedalling envelope covers both rear-restraint readings
     tags = {t for (c, t) in out["infos"] if c == "DB-PEDAL (fatigue peak)"}
     assert any(t.endswith("/link") for t in tags) and any(t.endswith("/pinned") for t in tags)
+    # rework-2: impact cases run both rear readings; overload has no crank-angle variants
+    for c in ("DB-FMASS (impact screening)", "DB-IMPACT-ENERGY (impact screening, governing)"):
+        tags = {t for (cc, t) in out["infos"] if cc == c}
+        assert any(t.endswith("/clamped") for t in tags) and any(t.endswith("/pinned") for t in tags)
+    ov = [t for (cc, t) in out["infos"] if cc == "DB-PEDAL-OVERLOAD (static)"]
+    assert len(ov) == 8 and not any("deg" in t for t in ov)
     # every tube group sees load in the pedalling case
     env = out["envelopes"]["DB-PEDAL (fatigue peak)"]
     assert all(e.moment > 0 for e in env.values())

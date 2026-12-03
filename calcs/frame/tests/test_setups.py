@@ -212,3 +212,45 @@ def test_fork_reaction_horizontal_component_hand_value(model):
     assert res.reactions["RA"][0] == pytest.approx(665.74, abs=0.05)
     rz = res.reactions["RA"][2] + res.reactions["FA"][2]
     assert rz == pytest.approx(216.31, abs=0.05)
+
+
+# ------------------------------------------------------------- R-003 rework-2 cases
+def test_overload_lateral_tilt_6oclock_hand_values(model):
+    """EFBe-style overload: crank straight down (90 deg below horizontal), left pedal at
+    q = 150 mm, crank L = 175 mm, F = 2500 N tilted 26 deg outward (toward +Y on the left).
+    Hand values: Fy = 2500 sin26 = 1095.93 N, Fz = -2500 cos26 = -2246.99 N.
+    Pedal point r = (0, 150, -175). Moment at the BB: Mx = ry*Fz - rz*Fy
+      = 150*(-2246.99) + 175*1095.93 = -337048 + 191788 = -145261 N*mm; My = 0 (no drive
+    torque with the crank vertical, so the tie rod carries nothing); Mz = rx*Fy - ry*Fx = 0."""
+    fr, fp = model
+    T = setups.iso_pedalling(fr, fp, 2500.0, 175.0, 90.0, 150.0, 26.0, 75.0, 50.0,
+                             side="L", tilt_outward=True)
+    assert abs(T) < 1e-6
+    bb = fr.loads[fr.alias["BB"]]
+    assert bb[1] == pytest.approx(1095.93, abs=0.01)
+    assert bb[2] == pytest.approx(-2246.99, abs=0.01)
+    assert bb[3] == pytest.approx(-145261.0, abs=2.0)
+    assert abs(bb[4]) < 1e-6 and abs(bb[5]) < 1e-6
+    res = fr.solve()
+    # supports carry the full lateral component
+    assert sum(r[1] for r in res.reactions.values()) == pytest.approx(-1095.93, abs=0.01)
+    assert np.allclose(equilibrium_residual(fr, res), 0, atol=1e-2)
+
+
+def test_overload_inward_tilt_reverses_lateral(model):
+    fr, fp = model
+    setups.iso_pedalling(fr, fp, 2500.0, 175.0, 90.0, 150.0, 26.0, 75.0, 50.0,
+                         side="L", tilt_outward=False)
+    assert fr.loads[fr.alias["BB"]][1] == pytest.approx(-1095.93, abs=0.01)
+
+
+@pytest.mark.parametrize("rear", ["clamped", "pinned"])
+def test_impact_screening_both_rear_readings(model, rear):
+    fr, fp = model
+    info = setups.impact_energy_screening(fr, fp, 92300.0, rear)
+    res = fr.solve()
+    delta = -res.displacements[fr.alias["FA"]][0]
+    assert 0.5 * info["force"] * delta == pytest.approx(92300.0, rel=1e-9)
+    assert res.reactions[fr.alias["RA"]][0] == pytest.approx(info["force"], rel=1e-9)
+    with pytest.raises(ValueError):
+        setups.impact_energy_screening(fr, fp, 1.0, "bogus")

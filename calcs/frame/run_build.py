@@ -240,11 +240,18 @@ def run(build_path, geometry_path, library_path):
     cases["DB-PEDAL (fatigue peak)"] = [
         (f"{side}/{'out' if out else 'in'}/{rear}", pedal_rig(v["pedal_force"], iso_angle, side, out, rear))
         for rear in setups.REAR_RESTRAINTS for side in ("L", "R") for out in (True, False)]
+    def overload_rig(side, out, rear):
+        # EFBe: single pedal, crank at 6 o'clock, force tilted laterally; dummy crank length
+        # and pedal offset are not in the source -> ISO rig values (LC-ISO-RACE-PEDAL-CRANK/Q)
+        return lambda fr, fp: setups.iso_pedalling(
+            fr, fp, v["pedal_overload"], lib.value("LC-ISO-RACE-PEDAL-CRANK"),
+            lib.value("LC-EFBE-GRAVITY-PEDAL-MAX-CRANK"), lib.value("LC-ISO-RACE-PEDAL-Q"),
+            lib.value("LC-EFBE-GRAVITY-PEDAL-MAX-ANGLE"), lib.value("LC-ISO-RACE-PEDAL-RC"),
+            lib.value("LC-ISO-RACE-PEDAL-TIE"), side=side, tilt_outward=out, rear_restraint=rear)
+
     cases["DB-PEDAL-OVERLOAD (static)"] = [
-        (f"{ang:g}deg/{side}/{'out' if out else 'in'}/{rear}",
-         pedal_rig(v["pedal_overload"], ang, side, out, rear))
-        for ang in (lib.value("LC-EFBE-GRAVITY-PEDAL-MAX-ANGLE"), iso_angle) for rear in setups.REAR_RESTRAINTS
-        for side in ("L", "R") for out in (True, False)]
+        (f"{side}/{'out' if out else 'in'}/{rear}", overload_rig(side, out, rear))
+        for rear in setups.REAR_RESTRAINTS for side in ("L", "R") for out in (True, False)]
     cases["DB-REAR-TRI (fatigue peak)"] = [
         ("down", lambda fr, fp: setups.rear_triangle_fatigue(fr, fp, v["rear_triangle_force"]))]
     cases["DB-HFAT (fatigue peak)"] = [
@@ -255,11 +262,13 @@ def run(build_path, geometry_path, library_path):
                                                     lib.value("LC-ISO-RACE-VFAT-H3"),
                                                     lib.value("LC-ISO-RACE-VFAT-OFFSET")))]
     cases["DB-FMASS (impact screening)"] = [
-        ("energy-equivalent", lambda fr, fp: setups.falling_mass_screening(
-            fr, fp, lib.value("LC-ISO-RACE-FMASS-MASS") / 1000.0, v["fmass_drop"]))]
+        (f"drop-energy/{rear}", (lambda rear: lambda fr, fp: setups.falling_mass_screening(
+            fr, fp, lib.value("LC-ISO-RACE-FMASS-MASS") / 1000.0, v["fmass_drop"], rear))(rear))
+        for rear in setups.IMPACT_RESTRAINTS]
     cases["DB-IMPACT-ENERGY (impact screening, governing)"] = [
-        ("design-basis-energy", lambda fr, fp: setups.impact_energy_screening(
-            fr, fp, v["impact_energy_Nmm"]))]
+        (f"design-basis-energy/{rear}", (lambda rear: lambda fr, fp: setups.impact_energy_screening(
+            fr, fp, v["impact_energy_Nmm"], rear))(rear))
+        for rear in setups.IMPACT_RESTRAINTS]
     cases["DB-FORK-REACTION (fatigue peak)"] = [
         (sense, (lambda sgn: lambda fr, fp: setups.fork_reaction(fr, fp, sgn * v["fork_fatigue"]))(sgn))
         for sense, sgn in (("forward", 1.0), ("rearward", -1.0))]

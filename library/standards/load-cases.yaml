@@ -828,8 +828,9 @@ load_cases:
   boundary_conditions: "Not public."
   parameters:
     - {id: LC-EFBE-GRAVITY-PEDAL-F, quantity: "pedalling fatigue force", value: 1300, units: N, status: literature, confidence: medium, source: "POLE (100,000 cycles, dummy cranks at 45°)", notes: "Stated as similar to ISO 4210-6:2014 §4.3 'but the forces are greater'."}
-    - {id: LC-EFBE-GRAVITY-PEDAL-MAX-ANGLE, quantity: "angle quoted with the static pedal overload", value: 26, units: deg, status: literature, confidence: low, source: "POLE ('2500N at 26° for 10 seconds')", notes: "What the angle refers to is not stated; modelled as a crank angle below horizontal and enveloped with the ISO 45° crank."}
-    - {id: LC-EFBE-GRAVITY-PEDAL-MAX, quantity: "maximum static pedal load", value: 2500, units: N, status: literature, confidence: medium, source: "POLE ('2500N at 26° for 10 seconds', no cracks, deformation ≤ 10 mm)", notes: "ADOPTED as static design case DB-PEDAL-OVERLOAD (R-003 rework, D-014/D-018). '26°' not defined in the public text: modelled both as crank angle 26° below horizontal and as the ISO 45° crank, force vertical ± ISO 7.5° tilt, ISO pedalling fixture with both rear-restraint readings; envelope taken. Source is a gravity-MTB programme — more demanding than gravel use."}
+    - {id: LC-EFBE-GRAVITY-PEDAL-MAX-ANGLE, quantity: "lateral tilt of the static overload force from vertical", value: 26, units: deg, status: literature, confidence: medium, source: "POLE ('A single-sided static load of 2500N at a lateral angle of 26degrees is applied to a dummy crank arm placed on the 6 o'clock position and then held for 10 seconds') (re-read 2026-12-03)", notes: "LATERAL tilt of the force in the transverse (Y-Z) plane — corrected in rework-2 (it was wrongly modelled as a crank angle in fb7e6e1). Sense (inward/outward) not stated: both run."}
+    - {id: LC-EFBE-GRAVITY-PEDAL-MAX-CRANK, quantity: "crank position for the static overload, degrees below horizontal (6 o'clock = 90)", value: 90, units: deg, status: literature, confidence: medium, source: "POLE ('dummy crank arm placed on the 6 o'clock position')", notes: "Single-sided (one pedal). Dummy crank length and pedal offset not given by the source: the model uses LC-ISO-RACE-PEDAL-CRANK and LC-ISO-RACE-PEDAL-Q."}
+    - {id: LC-EFBE-GRAVITY-PEDAL-MAX, quantity: "maximum static pedal load (single-sided, held 10 s)", value: 2500, units: N, status: literature, confidence: medium, source: "POLE (2500 N, lateral angle 26°, crank at 6 o'clock, held 10 s; pass: no visible cracks, fractures or permanent deformation > 10 mm at the point of application)", notes: "ADOPTED as static design case DB-PEDAL-OVERLOAD (D-014/D-018). Rework-2: crank straight down (LC-EFBE-GRAVITY-PEDAL-MAX-CRANK), force tilted LC-EFBE-GRAVITY-PEDAL-MAX-ANGLE laterally, inward and outward; one pedal, left and right run separately; ISO pedalling fixture with both rear-axle readings. With the crank vertical there is no drive torque (tie-rod/chain force zero). Source is a gravity-MTB programme — more demanding than gravel use."}
 
 # =====================================================================================
 # MEASURED RIDING LOADS (literature). Each record states the rider mass of the study.
@@ -972,32 +973,40 @@ load_cases:
       units: N
       status: literature
       confidence: medium
-      source: "DELOR Discussion p.403 ('1900 N for the front wheel contact'; abstract p.399: about three times rider weight)"
-      notes: "Direction not stated (in-plane resultant). Suspension fork absorbs part; a rigid gravel fork would likely see higher peaks for the same terrain — not quantified."
+      source: "DELOR Discussion, p.403–404 (unconfirmed; check PDF — VER-004 reads p.404, loads-analyst fetch reads the sentence after the p.403 running header): '…were 1900 N for the front wheel contact and 4000 N for the rear wheel contact'"
+      notes: "Abstract p.399 says loading was 'approaching 3 and 5 times the weight of the test subjects' (front, rear). Divided by the paper's normalising load LC-RIDE-OFFROAD-WEIGHT-NORM the peaks are ≈2.2× (front) and ≈4.7× (rear) — runs/R-003/scripts/delorenzo_ratios.py. Direction not stated (in-plane resultant). Suspension fork absorbs part; a rigid gravel fork would likely see higher peaks for the same terrain — not quantified."
     - id: LC-RIDE-OFFROAD-REAR
       quantity: rear wheel contact peak load
       value: 4000
       units: N
       status: literature
       confidence: medium
-      source: "DELOR Discussion p.403 ('4000 N for the rear wheel contact'; abstract p.399: about five times rider weight)"
-      notes: "With rear suspension. Rough MTB trail at 6–9 m/s — more severe than the gravel use stated for gravel-01; used as upper-bound sensitivity."
+      source: "DELOR Discussion, p.403–404 (unconfirmed; check PDF), same sentence as LC-RIDE-OFFROAD-FRONT"
+      notes: "≈4.7× the normalising load LC-RIDE-OFFROAD-WEIGHT-NORM (not 'five times'; abstract says 'approaching 5 times'). With rear suspension. Rough MTB trail at 6–9 m/s — more severe than the gravel use stated for gravel-01; used as upper-bound sensitivity."
     - id: LC-RIDE-OFFROAD-FRONT-FX
       quantity: front wheel fore-aft (x) load exceeded 1500 N (3 times in run)
       value: 1500
       units: N
       status: literature
       confidence: medium
-      source: "DELOR Results p.402 ('the loading exceeded 1500 N three times in the x direction') (page re-verified 2026-12-02)"
-      notes: "Corrected from p.403 in b86a30a. Context is the rainflow/load-range analysis; treat as a load range (peak-to-peak), not necessarily a peak."
+      source: "DELOR Results, p.402–403 (unconfirmed; check PDF — two fetches disagree) ('the loading exceeded 1500 N three times in the x direction')"
+      notes: "Page uncertain (rework-2). Context is the rainflow/load-range analysis; treat as a load range (peak-to-peak), not necessarily a peak."
     - id: LC-RIDE-OFFROAD-BAR-FX
       quantity: handlebar fore-aft (x) load RANGE exceeded 500 N (13 times in run)
       value: 500
       units: N
       status: literature
       confidence: medium
-      source: "DELOR Results p.402 ('load ranges above 500 N occurred 13 times in the x direction') (page re-verified 2026-12-02)"
-      notes: "Corrected in R-003 rework: this is a load range (peak-to-peak from rainflow counting), not a peak; page corrected from p.403."
+      source: "DELOR Results, p.402–403 (unconfirmed; check PDF — two fetches disagree) ('load ranges above 500 N occurred 13 times in the x direction')"
+      notes: "This is a load range (peak-to-peak from rainflow counting), not a peak. Page uncertain (rework-2)."
+    - id: LC-RIDE-OFFROAD-WEIGHT-NORM
+      quantity: load used by the paper to normalise ('accelerate an 850 N load'), taken as rider + equipment weight
+      value: 850
+      units: N
+      status: literature
+      confidence: medium
+      source: "DELOR Methods ('the corresponding force required to accelerate an 850 N load'); the paper normalises by 'weight of rider and equipment' (fetched 2026-12-03; page not confirmed)"
+      notes: "Used only to state the peak-to-weight ratios in the notes of LC-RIDE-OFFROAD-FRONT/REAR."
     - id: LC-RIDE-OFFROAD-MASS
       quantity: study rider mass
       value: 75000
