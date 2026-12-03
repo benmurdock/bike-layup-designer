@@ -15,14 +15,19 @@ from calcs.materials import micromechanics as mm
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MAT_DIR = REPO_ROOT / "library" / "materials"
 INPUT_FILES = ["lb2-resin.yaml", "ec-twill-200-3k.yaml", "totalboat-ud-9oz.yaml",
-               "ply-estimates-wet-layup.yaml"]
+               "ply-estimates-wet-layup.yaml", "heat-effects.yaml"]
 PLY_FILE = MAT_DIR / "ply-estimates-wet-layup.yaml"
 
 CASES = ("low", "nominal", "high")
 FABRICS = {"TW": "MAT-ECTW200", "UD": "MAT-TBUD94"}
 PROCESSES = {"ST": ("MAT-WL-VF-SHRINK", "MAT-WL-VOID-SHRINK"),
              "VB": ("MAT-WL-VF-VACUUM", "MAT-WL-VOID-VACUUM")}
-CONDITIONS = ("RTD", "HW")
+CONDITIONS = ("RTD", "HW", "HWR")
+# HWR (added R-004): hot/wet at the recommended riding design temperature
+# MAT-HEAT-RIDE-DESIGN-TEMP-REC with design moisture MAT-HEAT-RESIN-MOISTURE-DESIGN,
+# using the LB2 PC80 column (the post-cure made mandatory by D-017).
+HWR_TEMP_ID = "MAT-HEAT-RIDE-DESIGN-TEMP-REC"
+HWR_MOISTURE_ID = "MAT-HEAT-RESIN-MOISTURE-DESIGN"
 
 
 def load_records(mat_dir: Path = MAT_DIR) -> dict:
@@ -30,6 +35,7 @@ def load_records(mat_dir: Path = MAT_DIR) -> dict:
     for name in INPUT_FILES:
         data = yaml.safe_load((mat_dir / name).read_text())
         items = data.get("records", []) if name != "ply-estimates-wet-layup.yaml" else data.get("inputs", [])
+        # heat-effects.yaml: only hand-entered 'records' are inputs; its 'results' are outputs.
         for r in items:
             if r["id"] in recs:
                 raise ValueError(f"duplicate id {r['id']}")
@@ -61,18 +67,23 @@ def pick(recs: dict, rid: str, case: str, favourable: str = "high") -> float:
 
 def matrix_props(recs: dict, condition: str) -> dict:
     """LB2 matrix properties for the chosen post-cure column and condition."""
-    Em = val(recs, "MAT-LB2-TENSILE-MODULUS-PC60")
+    pc = "PC80" if condition == "HWR" else "PC60"
+    Em = val(recs, f"MAT-LB2-TENSILE-MODULUS-{pc}")
     num = recs["MAT-LB2-POISSON"]["nominal"]
     R = 1.0
     if condition == "HW":
         R = hot_wet_retention(recs, "MAT-LB2-TG-ONSET-PC60")
+    elif condition == "HWR":
+        R = kd.chamis_hygrothermal_retention(
+            val(recs, "MAT-LB2-TG-ONSET-PC80"), val(recs, HWR_MOISTURE_ID),
+            val(recs, HWR_TEMP_ID), val(recs, "MAT-WL-REF-TEMP"))
     return {
         "Em": Em * R,
         "num": num,
         "Gm": mm.shear_modulus_isotropic(Em, num) * R,
-        "Smt": val(recs, "MAT-LB2-TENSILE-STRENGTH-PC60") * R,
-        "Smc": val(recs, "MAT-LB2-COMP-STRENGTH-PC60") * R,
-        "Sms": val(recs, "MAT-LB2-SHEAR-STRENGTH-PC60") * R,
+        "Smt": val(recs, f"MAT-LB2-TENSILE-STRENGTH-{pc}") * R,
+        "Smc": val(recs, f"MAT-LB2-COMP-STRENGTH-{pc}") * R,
+        "Sms": val(recs, f"MAT-LB2-SHEAR-STRENGTH-{pc}") * R,
         "retention": R,
     }
 

@@ -45,7 +45,9 @@ FABRIC_TEXT = {"TW": "2x2 twill fabric ply (MAT-ECTW200-*), modelled as one bala
 PROCESS_TEXT = {"ST": "wet layup, heat-shrink tape compaction (NOMINAL PROCESS)",
                 "VB": "wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)"}
 COND_TEXT = {"RTD": "room temperature, dry (reference MAT-WL-REF-TEMP)",
-             "HW": "hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture"}
+             "HW": "hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture",
+             "HWR": ("hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN "
+                     "resin moisture")}
 
 
 def sig(x: float, n: int) -> float:
@@ -79,7 +81,8 @@ def ply_records(res: dict) -> list:
                 "units": units,
                 "status": "estimated",
                 "confidence": conf,
-                "conditions": f"{COND_TEXT[cond]}; post-cure basis MAT-WL-RESIN-BASIS",
+                "conditions": (f"{COND_TEXT[cond]}; post-cure basis MAT-WL-RESIN-BASIS" if cond != "HWR" else
+                               f"{COND_TEXT[cond]}; post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017"),
                 "source": f"calc: {SCRIPT} -> calcs/materials/ply_model.py ply_case('{fab}','{proc}',case,'{cond}')",
                 "basis": (f"Vf {vf_id} and voids {void_id} "
                           f"(Vf used low/nom/high = {sig(cases['low']['vf'],3)}/{sig(cases['nominal']['vf'],3)}/{sig(cases['high']['vf'],3)}; "
@@ -100,6 +103,12 @@ def ply_records(res: dict) -> list:
                 rec.setdefault("notes", "")
                 rec["notes"] = (rec["notes"] + f" Matrix retention factor applied: {sig(cases['nominal']['matrix_retention'], 3)} "
                                 "(MAT-LB2-HW-RETENTION-PC60).").strip()
+            if cond == "HWR":
+                rec.setdefault("notes", "")
+                rec["notes"] = (rec["notes"] + f" Matrix retention factor applied: {sig(cases['nominal']['matrix_retention'], 3)} "
+                                "(MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material operating "
+                                "limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; "
+                                "see library/materials/HEAT.md. ESCALATION.").strip()
             out.append(rec)
     return out
 

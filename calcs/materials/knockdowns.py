@@ -76,3 +76,33 @@ def shrink_tape_pressure(force_per_width_n_per_mm: float, layers: float,
     F_w = tape tension per unit tape width (N/mm), n = layers over a point.
     """
     return layers * force_per_width_n_per_mm / radius_mm
+
+
+# --------------------------------------------------------------------------
+# Moisture and temperature helpers added in run R-004 (see HEAT.md)
+# --------------------------------------------------------------------------
+
+def moisture_at_rh(m_saturation_pct: float, rh_fraction: float, exponent: float = 1.0) -> float:
+    """Equilibrium moisture at relative humidity RH from the water-saturation value.
+
+    M(RH) = M_sat · RH^b. b = 1 is Henry's law. Measured epoxies usually have
+    b ≥ 1 (e.g. Le Guen-Geffroy et al. 2019: 1.0 % at 50 % RH, 1.7 % at 75 % RH),
+    so b = 1 gives the HIGHER (conservative, D-014) moisture at RH < 1.
+    """
+    if not 0.0 <= rh_fraction <= 1.0:
+        raise ValueError("rh_fraction must be in [0, 1]")
+    return m_saturation_pct * rh_fraction ** exponent
+
+
+def tg_wet_linear_c(tg_dry_c: float, moisture_pct: float, slope_c_per_pct: float) -> float:
+    """Wet Tg from a measured linear depression slope (°C per % moisture). Cross-check only."""
+    return tg_dry_c - slope_c_per_pct * moisture_pct
+
+
+def temperature_for_retention_c(tg_dry_c: float, moisture_pct: float, retention: float,
+                                t_ref_c: float) -> float:
+    """Inverse of chamis_hygrothermal_retention: the temperature at which P/P0 = retention."""
+    if not 0.0 <= retention <= 1.0:
+        raise ValueError("retention must be in [0, 1]")
+    tgw = chamis_wet_tg_c(tg_dry_c, moisture_pct)
+    return tgw - retention ** 2 * (tg_dry_c - t_ref_c)
