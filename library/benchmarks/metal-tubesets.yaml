@@ -1,0 +1,319 @@
+# Metal tubes sold to framebuilders - benchmark set (PRIMARY benchmark per R-002 brief addendum 1).
+# Run R-002 (benchmark-researcher), all sources retrieved 2026-12-02.
+#
+# Units: mm. Wall thicknesses are listed as [end1, centre, end2] in mm, in the order the
+# source gives them (Columbus columns R1 / RC / R2). Butt profile follows the Columbus
+# columns [L1, T1, LC, T2, L2] = butt 1 length, taper 1, centre (thin) section, taper 2,
+# butt 2 length. Columbus does not say which end of the tube is "1"; for each Columbus row
+# L1+T1+LC+T2+L2 equals the tube length, which confirms the column mapping.
+# Material grade references point to IDs in library/benchmarks/metal-grades.yaml.
+#
+# Status: Columbus tube-specification page rows are `datasheet` (manufacturer, this exact
+# tube). Retailer listings of Columbus/Kaisei sets are `datasheet` only for what they quote
+# from the maker's code; anything we inferred by matching codes is flagged in notes.
+#
+# Generality rule: no rider- or build-specific numbers here. Rider-weight / use guidance
+# quoted from suppliers is recorded as the supplier's general statement under `guidance`.
+#
+# Shapes: only round (or the stated oval) versions are recorded. Columbus also sells
+# shaped (W, AZ, D, Z, Max, HX, GX, Y01...) versions of many tubes with the same walls;
+# their section shape changes EI/GJ so they are NOT recorded as separate entries.
+
+schema_version: 0
+run: R-002
+retrieved: 2026-12-02
+
+sources:
+  SRC-COLUMBUS-TUBESPEC: "https://www.columbus1919.com/pages/tube-specifications (retrieved 2026-12-02), tables: Main tubes DB/TB; Seat tubes DB/TB, SB, EB; Head tubes straight/tapered; Chain stays DB/SB; Seat stays SB"
+  SRC-COLUMBUS-TUBESETS: "https://www.columbus1919.com/pages/tube-sets (retrieved 2026-12-02)"
+  SRC-COLUMBUS-TI-CAT-2024: "https://www.columbus1919.com/wp-content/uploads/2023/11/Columbus-2024-Titanium-Catalog-v8.pdf (retrieved 2026-12-02); text extraction partly garbled"
+  SRC-MG-XCR-GRAVEL: "https://metal-guru.com/products/columbus-xcr-gravel-tube-set (retrieved 2026-12-02), Description"
+  SRC-MG-LIFE-GRAVEL: "https://metal-guru.com/products/columbus-life-gravel-kit (retrieved 2026-12-02), Description"
+  SRC-MG-ZONA-GRAVEL-CX: "https://metal-guru.com/products/zona-gravel-cx-tube-set (retrieved 2026-12-02)"
+  SRC-MG-ZONA-650B: "https://metal-guru.com/products/zona-650b-gravel-tube-set (retrieved 2026-12-02)"
+  SRC-MG-ZONA-ADV: "https://metal-guru.com/products/zona-adventure-gravel-monster-cx-tube-set (retrieved 2026-12-02)"
+  SRC-MG-TANGE: "https://metal-guru.com/collections/tubing-steel/brand_tange (retrieved 2026-12-02)"
+  SRC-MG-VELOSPEC: "https://metal-guru.com/collections/velospec (retrieved 2026-12-02)"
+  SRC-RH-KAISEI-SUPERLIGHT: "https://www.renehersecycles.com/shop/equipment/framebuilding/kaisei-tubeset-superlight/ (retrieved 2026-12-02)"
+  SRC-RH-KAISEI-MULE: "https://www.renehersecycles.com/shop/equipment/framebuilding/kaisei-tubeset-mule-os-downtube/ (retrieved 2026-12-02)"
+  SRC-RH-KAISEI-OS: "https://www.renehersecycles.com/shop/components/framebuilding/kaisei-tubeset-oversize (retrieved 2026-12-02)"
+  SRC-RH-BLOG-SUPERLIGHT: "https://renehersecycles.com/tubesets-for-our-bikes-superlight/ (retrieved 2026-12-02), post dated 2017-10-25, updated 2021-09-26"
+  SRC-RH-BLOG-OVERSIZED: "https://renehersecycles.com/tubesets-for-our-bikes-oversized/ (retrieved 2026-12-02), post dated 2018-03-29, updated 2021-09-26"
+
+# ============================================================================
+# 1. Columbus individual tubes (manufacturer tube-specification page)
+#    Families relevant to gravel / all-road: Life (Spirit/Life family, OMNICROM),
+#    XCR (stainless), Zona (25CrMo4). Hyperion (Ti) is in section 3.
+# ============================================================================
+columbus_tubes:
+  family_use_statements:
+    - family: Life
+      statement: "Wide range of specifications: road-race, gravel, urban and mtb"
+      source: SRC-COLUMBUS-TUBESETS
+    - family: Spirit
+      statement: "Top-Performance Road-Race"
+      source: SRC-COLUMBUS-TUBESETS
+    - family: Zona
+      statement: "Perfect solution for offroad and training purpose"
+      source: SRC-COLUMBUS-TUBESETS
+    - family: XCr
+      statement: "No intended use stated on the tube-sets page; XCr gravel set (section 2) is marketed 'optimized for gravel frames' by the retailer."
+      source: SRC-COLUMBUS-TUBESETS
+  rider_weight_guidance: "None published by Columbus on the pages read."
+  common: {status: datasheet, confidence: high, source: SRC-COLUMBUS-TUBESPEC}
+
+  tubes:
+    # ---- Spirit/Life family (material MAT-COLUMBUS-OMNICROM-*) ----
+    - {id: BM-COL-TL317T635C112, type: TT, family: Spirit/Life, od: 31.7, length: 635, wall: [0.6, 0.4, 0.6],   butt_profile: [50, 40, 370, 40, 135], shape: round}
+    - {id: BM-COL-TL317T650C120, type: TT, family: Spirit/Life, od: 31.7, length: 650, wall: [0.75, 0.45, 0.75], butt_profile: [100, 40, 345, 40, 125], shape: round}
+    - {id: BM-COL-TL350D650C176, type: DT, family: Spirit/Life, od: 35,   length: 650, wall: [0.65, 0.45, 0.65], butt_profile: [60, 40, 385, 40, 125], shape: round}
+    - {id: BM-COL-TL380D670C177, type: DT, family: Spirit/Life, od: 38,   length: 670, wall: [0.65, 0.45, 0.65], butt_profile: [40, 40, 430, 40, 120], shape: round}
+    - {id: BM-COL-TL440D670C171, type: DT, family: Spirit/Life, od: 44,   length: 670, wall: [0.6, 0.45, 0.6],   butt_profile: [70, 40, 380, 40, 140], shape: round}
+    - {id: BM-COL-TL317S635C110, type: ST, family: Spirit/Life, od: 31.7, length: 635, wall: [0.8, 0.5], butt_profile: [145, 40, 450], butting: single, shape: round}
+    - {id: BM-COL-TL286S520C103, type: ST, family: Spirit/Life, od: [28.6, 29.4], length: 520, wall: [0.8, 0.6, 1.0], butt_profile: [140, 40, 220, 40, 80], butting: external (bulge), shape: round, notes: "Two ODs: 28.6 main, 29.4 at external butt (seat-clamp end)."}
+    - {id: BM-COL-TL286S635C104, type: ST, family: Spirit/Life, od: [28.6, 29.4], length: 635, wall: [0.8, 0.6, 1.0], butt_profile: [170, 40, 305, 40, 80], butting: external (bulge), shape: round}
+    - {id: BM-COL-TL460H600C044, type: HT, family: Spirit/Life, od: 46, length: 600, wall_uniform: 1.1, shape: round}
+    - {id: BM-COL-TL560H600C045, type: HT, family: Spirit/Life, od: 56, length: 600, wall_uniform: 1.0, shape: round}
+    - {id: BM-COL-TL560H250S059, type: HT, family: Spirit/Life, od: [56, 46], length: 250, wall_uniform: 1.0, shape: tapered}
+    - {id: BM-COL-TL240C410S172, type: CS, family: Spirit/Life, od: 24, oval: [16.0, 30.0], length: 410, wall: [0.7, 0.5], butted_length: 130, cone_length: 80, cone_tip_od: 13.2, shape: straight, notes: "Description: '24x410 0,7/0,5 Taper 80 Tip 13,2'. Columbus table heading shows 'Cone length' 80 for this row."}
+    - {id: BM-COL-TL222C500S161, type: CS, family: Spirit/Life, od: 22.2, oval: [26.5, 17.0], length: 500, wall_uniform: 0.75, cone_length: 60, cone_tip_od: 16, butting: single (plain gauge listed), shape: straight}
+    - {id: BM-COL-TL170V560S127, type: SS, family: Spirit/Life, od: 17, length: 560, wall_uniform: 0.5, cone_length: 85, cone_tip_od: 11.8, shape: straight}
+
+    # ---- XCR family (material MAT-COLUMBUS-XCR-*) ----
+    - {id: BM-COL-TX317T600C098, type: TT, family: XCR, od: 31.7, length: 600, wall: [0.6, 0.4, 0.6],   butt_profile: [70, 40, 330, 40, 120], shape: round}
+    - {id: BM-COL-TX350T600S104, type: TT, family: XCR, od: [35, 28.6], length: 600, wall: [0.7, 0.5, 0.7], butt_profile: [100, 40, 320, 40, 100], shape: tapered, production: MTO}
+    - {id: BM-COL-TX350D670C132, type: DT, family: XCR, od: 35,   length: 670, wall: [0.7, 0.5, 0.7],   butt_profile: [60, 40, 385, 40, 145], shape: round}
+    - {id: BM-COL-TX380D670C133, type: DT, family: XCR, od: 38,   length: 670, wall: [0.65, 0.45, 0.65], butt_profile: [40, 40, 450, 40, 100], shape: round}
+    - {id: BM-COL-TX440D670C139, type: DT, family: XCR, od: 44,   length: 670, wall: [0.6, 0.45, 0.6],  butt_profile: [75, 40, 400, 40, 115], shape: round}
+    - {id: BM-COL-TX330S650C093, type: ST, family: XCR, od: 33,   length: 650, wall: [0.65, 0.45, 0.65], butt_profile: [100, 40, 260, 40, 210], shape: round}
+    - {id: BM-COL-TX286S635C105, type: ST, family: XCR, od: 28.6, length: 635, wall: [0.8, 0.6], butt_profile: [145, 40, 450], butting: single, shape: round}
+    - {id: BM-COL-TX317S650C106, type: ST, family: XCR, od: 31.7, length: 650, wall: [0.7, 0.5], butt_profile: [150, 40, 460], butting: single, shape: round}
+    - {id: BM-COL-TX328S550C094, type: ST, family: XCR, od: [32.8, 33.6], length: 550, wall: [0.75, 0.55, 0.9], butt_profile: [245, 40, 145, 40, 80], butting: external (bulge), shape: round}
+    - {id: BM-COL-TX328S635C095, type: ST, family: XCR, od: [32.8, 33.6], length: 635, wall: [0.75, 0.55, 0.9], butt_profile: [160, 40, 315, 40, 80], butting: external (bulge), shape: round}
+    - {id: BM-COL-TX460H600C040, type: HT, family: XCR, od: 46, length: 600, wall_uniform: 1.1, shape: round}
+    - {id: BM-COL-TX560H250S058, type: HT, family: XCR, od: [56, 46], length: 250, wall_uniform: 1.0, shape: tapered}
+    - {id: BM-COL-TX240C500S150, type: CS, family: XCR, od: 24,   oval: [28.5, 18.0], length: 500, wall_uniform: 0.7,  cone_length: 250, cone_tip_od: 13.6, shape: straight}
+    - {id: BM-COL-TX222C500S151, type: CS, family: XCR, od: 22.2, oval: [26.5, 17.0], length: 500, wall_uniform: 0.75, cone_length: 70,  cone_tip_od: 14.5, shape: straight}
+    - {id: BM-COL-TX160V560S114, type: SS, family: XCR, od: 16, length: 560, wall_uniform: 0.5, cone_length: 260, cone_tip_od: 12.5, shape: straight}
+
+    # ---- Zona family (material MAT-COLUMBUS-ZONA-*) ----
+    - {id: BM-COL-TZ286T650C105, type: TT, family: Zona, od: 28.6, length: 650, wall: [0.8, 0.5, 0.8], butt_profile: [95, 40, 320, 40, 155], shape: round}
+    - {id: BM-COL-TZ317T650C106, type: TT, family: Zona, od: 31.7, length: 650, wall: [0.7, 0.5, 0.7], butt_profile: [55, 40, 350, 40, 165], shape: round}
+    - {id: BM-COL-TZ350D750C150, type: DT, family: Zona, od: 35,   length: 750, wall: [0.8, 0.5, 0.8], butt_profile: [120, 40, 350, 40, 200], shape: round}
+    - {id: BM-COL-TZ380D670C151, type: DT, family: Zona, od: 38,   length: 670, wall: [0.7, 0.5, 0.7], butt_profile: [60, 40, 410, 40, 120], shape: round}
+    - {id: BM-COL-TZ380D750C144, type: DT, family: Zona, od: 38,   length: 750, wall: [1.0, 0.5, 0.8], butt_profile: [270, 40, 300, 40, 100], shape: round, notes: "Triple-butted style (asymmetric ends 1.0 / 0.8)."}
+    - {id: BM-COL-TZ420D670C157, type: DT, family: Zona, od: 42,   length: 670, wall: [0.7, 0.5, 0.7], butt_profile: [60, 40, 410, 40, 120], shape: round}
+    - {id: BM-COL-TZ440D670C161, type: DT, family: Zona, od: 44,   length: 670, wall: [0.7, 0.5, 0.7], butt_profile: [85, 40, 380, 40, 125], shape: round}
+    - {id: BM-COL-TZ440D760C166, type: DT, family: Zona, od: 44,   length: 770, wall: [0.75, 0.6, 0.75], butt_profile: [90, 40, 470, 40, 130], shape: round, notes: "Code says 760 but length column says 770; butt profile sums to 770. Recorded 770."}
+    - {id: BM-COL-TZ286S635C107, type: ST, family: Zona, od: 28.6, length: 635, wall: [0.8, 0.6], butt_profile: [145, 40, 450], butting: single, shape: round}
+    - {id: BM-COL-TZ317S635C108, type: ST, family: Zona, od: 31.7, length: 635, wall: [0.8, 0.6], butt_profile: [145, 40, 450], butting: single, shape: round}
+    - {id: BM-COL-TZ286S640C096, type: ST, family: Zona, od: [28.6, 29.8], length: 640, wall: [0.8, 0.6, 1.2], butt_profile: [245, 40, 220, 40, 95], butting: external (bulge), shape: round}
+    - {id: BM-COL-TZ286S550C101, type: ST, family: Zona, od: [28.6, 29.8], length: 550, wall: [0.8, 0.6, 1.2], butt_profile: [245, 40, 150, 40, 75], butting: external (bulge), shape: round}
+    - {id: BM-COL-TZ328S560C098, type: ST, family: Zona, od: [32.8, 33.6], length: 560, wall: [0.7, 0.5, 0.9], butt_profile: [160, 40, 240, 40, 80], butting: external (bulge), shape: round}
+    - {id: BM-COL-TZ360H600C043, type: HT, family: Zona, od: 36, length: 600, wall_uniform: 1.1, shape: round}
+    - {id: BM-COL-TZ240C425S176, type: CS, family: Zona, od: 24,   oval: [16.0, 30.0], length: 425, wall: [0.8, 0.6], butted_length: 150, cone_length: 290, cone_tip_od: 12.5, shape: straight}
+    - {id: BM-COL-TZ240C500S158, type: CS, family: Zona, od: 24,   oval: [31.0, 15.0], length: 500, wall_uniform: 0.9, cone_length: 280, cone_tip_od: 12.5, shape: straight}
+    - {id: BM-COL-TZ222C500S154, type: CS, family: Zona, od: 22.2, oval: [26.5, 17.0], length: 500, wall_uniform: 0.75, cone_length: 160, cone_tip_od: 16, shape: straight}
+    - {id: BM-COL-TZ160V560S116, type: SS, family: Zona, od: 16, length: 560, wall_uniform: 0.7, cone_length: 260, cone_tip_od: 12.5, shape: straight, notes: "Also offered with 'Gravel bend' (TZ160V560S120, MTO), same section."}
+    - {id: BM-COL-TZ190V560S117, type: SS, family: Zona, od: 19, length: 560, wall_uniform: 0.6, cone_length: 290, cone_tip_od: 12.5, shape: straight, notes: "Also 'Gravel bend' TZ190V560S125 (MTO)."}
+
+# ============================================================================
+# 2. Gravel / all-road tubesets as sold to framebuilders (complete sets)
+#    These are the closest thing to "the tube selection a supplier recommends for a
+#    gravel frame". None of them states a rider-weight rating.
+# ============================================================================
+tubesets:
+
+  - id: BM-SET-COL-XCR-GRAVEL
+    name: Columbus XCr Gravel Tube Set (sold by Metal-Guru)
+    material: MAT-COLUMBUS-XCR-UTS
+    use_stated: "optimized for gravel frames (retailer text)"
+    rider_weight_guidance: none stated
+    source: SRC-MG-XCR-GRAVEL
+    status: datasheet
+    confidence: medium
+    notes: "Retailer listing with Columbus set codes; walls quoted; butt lengths NOT in the listing. Where an equivalent row exists on the Columbus tube-spec page it is linked under `matches`; the match is by OD/length/wall and is our inference."
+    tubes:
+      - {type: DT, code: XCRA12670, od: 38, length: 670, wall: [0.65, 0.45, 0.65], matches: BM-COL-TX380D670C133}
+      - {type: TT, code: XCRL11570, od: 31.7, length: 570, wall: [0.6, 0.4, 0.6], matches: null, notes: "Same walls as BM-COL-TX317T600C098 but length 570 vs 600; butt lengths unknown."}
+      - {type: ST, code: XCRS13650, od: 31.7, length: 635, wall: [0.7, 0.5], butting: single, matches: BM-COL-TX317S650C106, notes: "CONFLICT: listing says 31.7 x 635, but the code ends '650' and the Columbus page row with these walls is 650 long. Escalated."}
+      - {type: HT, code: XCRX18250, od: 46, length: 250, wall_uniform: 1.1}
+      - {type: CS, code: XCR114OV425133CR, od: 24, oval: true, length: 425, wall_uniform: 0.7, bend: "CX S-bend", notes: "Oval dims not given."}
+      - {type: SS, code: XCR615560133CR, od: 16, length: 560, wall_uniform: 0.5, bend: "CX S-bend", matches_section_of: BM-COL-TX160V560S114}
+
+  - id: BM-SET-COL-LIFE-GRAVEL
+    name: Columbus Life Gravel Kit (sold by Metal-Guru)
+    material: MAT-COLUMBUS-OMNICROM-UTS
+    use_stated: "Life family: road-race, gravel, urban and mtb; top tube custom butting 'accommodates a wide range of frame sizes'"
+    rider_weight_guidance: none stated
+    source: SRC-MG-LIFE-GRAVEL
+    status: datasheet
+    confidence: medium
+    notes: "Butt lengths not stated in the listing."
+    tubes:
+      - {type: HT, code: CYRG18240, od: 46, length: 240, wall_uniform: 1.1, notes: "Alternative CYRG18245001 46/36 tapered x 1.1 x 245."}
+      - {type: TT, code: SLFL11600001, od: 31.7, length: 600, wall: [0.65, 0.45, 0.65], notes: "'custom butted' - not on the Columbus public table."}
+      - {type: DT, code: SLFA12670, od: 38, length: 670, wall: [0.65, 0.45, 0.65], matches: BM-COL-TL380D670C177}
+      - {type: ST, code: SLFI13635001, od: [28.6, 29.4], length: 635, wall: [0.8, 0.6, 1.0], butting: external (bulge), matches: BM-COL-TL286S635C104, notes: "Alternative SLFI13520001, 520 long (BM-COL-TL286S520C103)."}
+      - {type: CS, code: "SLF114OV450DX001", od: null, oval: [30, 17], length: 450, wall_uniform: 0.9, bend: "Disc Gravel, 3 bend"}
+      - {type: SS, code: ZON615560133CR, od: 16, length: 560, wall_uniform: 0.7, bend: "S bend CR", material_note: "Zona (25CrMo4) seat stays in a Life kit", matches_section_of: BM-COL-TZ160V560S116}
+
+  - id: BM-SET-COL-ZONA-GRAVEL-CX
+    name: Columbus Zona Gravel/CX Tube Set (sold by Metal-Guru)
+    material: MAT-COLUMBUS-ZONA-UTS
+    use_stated: "All-Purpose Hi-Resistance tubes family ... off road and training"
+    rider_weight_guidance: none stated
+    source: SRC-MG-ZONA-GRAVEL-CX
+    status: datasheet
+    confidence: low
+    notes: "Listing gives ODs and lengths only (wall only for HT). GAP: walls and butts for TT/DT/ST/CS/SS not stated; the Columbus public table has no Zona 31.7 x 560/600 TT or 35 x 670 DT, so walls cannot be matched."
+    tubes:
+      - {type: HT, code: CYRK18200, od: 36, length: 200, wall_uniform: 1.0, notes: "Options: CYRG18240 46x1.0x240; CYRG18245001 36/46x1.0x245."}
+      - {type: TT, code: ZONL11560, od: 31.7, length: 560, wall: null, notes: "Also ZONL11600 (600 long)."}
+      - {type: DT, code: ZONL12670, od: 35, length: 670, wall: null}
+      - {type: ST, code: ZON113550, od: [28.6, 29.8], length: 550, wall: null, butting: external (bulge), notes: "Likely BM-COL-TZ286S550C101 (same ODs/length) - inference. Also ZON113640 640 long (likely BM-COL-TZ286S640C096)."}
+      - {type: CS, code: ZON114OV425133CR, od: 24, oval: true, length: 425, wall: null, bend: "CR S bend", notes: "Likely BM-COL-TZ240C425S176 section (24 OD oval, 425) - inference."}
+      - {type: SS, code: ZON615560133CR, od: 16, length: 560, wall: null, bend: "CR S bend", notes: "Likely BM-COL-TZ160V560S116 section (16 x 0.7) - inference; Life kit listing states 0.7 for this code."}
+
+  - id: BM-SET-COL-ZONA-650B-GRAVEL
+    name: Columbus Zona 650B Gravel Tube Set (sold by Metal-Guru)
+    source: SRC-MG-ZONA-650B
+    status: datasheet
+    confidence: low
+    notes: "Same as BM-SET-COL-ZONA-GRAVEL-CX except DT code ZONL12670001 (35 x 670) and 27.5 MTN S-bend stays (ZON114OV425133, ZON615560133). Walls not stated."
+  - id: BM-SET-COL-ZONA-ADVENTURE
+    name: Columbus Zona Adventure Gravel / Monster CX Tube Set (sold by Metal-Guru)
+    source: SRC-MG-ZONA-ADV
+    status: datasheet
+    confidence: low
+    notes: "Differs from the Gravel/CX set by a 42 x 670 DT (ZONH12670; likely BM-COL-TZ420D670C157 - inference) and 24 x 440 29in S-bend CS (ZON114OV44029). Retailer: 'the larger down tube adds stability'. Walls not stated."
+
+  - id: BM-SET-KAISEI-RH-SUPERLIGHT
+    name: Rene Herse x Kaisei Superlight tubeset
+    material: MAT-KAISEI-RH-GRADE
+    source: SRC-RH-KAISEI-SUPERLIGHT
+    status: datasheet
+    confidence: medium
+    use_stated: "custom-drawn dimensions for modern allroad and randonneur bikes (Kaisei family statement on SRC-RH-KAISEI-OS)"
+    guidance:
+      - "'ultra-thinwall tubes for the lightest, most flexible frame' (SRC-RH-KAISEI-SUPERLIGHT)"
+      - "'A very strong rider probably would find the superlight tubeset too flexible'; 'taller or significantly heavier riders may need a stiffer tubeset'; suits smaller frames even more because shorter tubes are stiffer; not for bikes that commonly carry heavy loads (SRC-RH-BLOG-SUPERLIGHT)"
+      - "Reference rider in that article: author 181 cm, 70 kg, 58 cm frame, rides this tubeset (SRC-RH-BLOG-SUPERLIGHT). Anecdotal - one rider, not a rating."
+    notes: "Main tubes 'ultra-thin 0.7-0.4-0.7 mm walls', heat treated. Butt lengths and lengths in mm NOT published ('long or short' belly options)."
+    tubes:
+      - {type: TT, od: 25.4, wall: [0.7, 0.4, 0.7], length: null}
+      - {type: DT, od: 28.6, wall: [0.7, 0.4, 0.7], length: null, notes: "Wall inferred from the 'main tubes 0.7-0.4-0.7' statement; not given per tube."}
+      - {type: ST, od: 28.6, wall: null, notes: "for 27.2 mm seatpost"}
+      - {type: HT, od: 31.7, length: 240, wall: null, notes: "or OS 36.6 mm"}
+      - {type: SS, od: null, length: 610, wall: null, notes: "single taper"}
+      - {type: CS, od: 22.2, length: 410, wall_options: [0.7, 0.8], notes: "round"}
+
+  - id: BM-SET-KAISEI-RH-MULE
+    name: Rene Herse x Kaisei 'Mule' tubeset (OS down tube)
+    material: MAT-KAISEI-RH-GRADE
+    source: SRC-RH-KAISEI-MULE
+    status: datasheet
+    confidence: medium
+    guidance:
+      - "'ideal for riders who find the Superlight tubeset too flexible'; suits front low-rider camping loads (SRC-RH-KAISEI-MULE)"
+    tubes:
+      - {type: TT, od: 25.4, wall: [0.7, 0.4, 0.7], length: null}
+      - {type: DT, od: 31.8, wall: [0.7, 0.5, 0.7], length: null, notes: "'higher resistance to dents'"}
+      - {type: ST, od: 28.6, wall: null}
+      - {type: HT, od: 31.7, length: 240, wall: null, notes: "or OS 36.6"}
+      - {type: SS, length: 610, wall: null}
+      - {type: CS, od: 22.2, length: 410, wall_options: [0.7, 0.8, 1.0]}
+
+  - id: BM-SET-KAISEI-RH-OVERSIZE
+    name: Rene Herse x Kaisei Oversize tubeset
+    material: MAT-KAISEI-RH-GRADE
+    source: SRC-RH-KAISEI-OS
+    status: datasheet
+    confidence: medium
+    guidance:
+      - "'Ultimate performance for tall, heavy and/or very strong riders' (SRC-RH-KAISEI-OS)"
+      - "'perfect for tall, heavy and/or strong riders' (SRC-RH-BLOG-OVERSIZED). No numeric rider-weight limit."
+    tubes:
+      - {type: TT, od: 28.6, wall: [0.7, 0.4, 0.7], length: null}
+      - {type: DT, od: 31.8, wall: [0.7, 0.5, 0.7], length: null}
+      - {type: ST, od: 28.6, wall: null}
+      - {type: HT, od: 31.7, length: 240, wall: null, notes: "or OS 36.6"}
+      - {type: SS, length: 610, wall: null}
+      - {type: CS, od: 22.2, length: 410, wall_options: [0.7, 0.8, 1.0]}
+
+# ============================================================================
+# 3. Titanium - Columbus Hyperion (Ti-3Al-2.5V, Grade 9 per SRC-COLUMBUS-TI-CAT-2024)
+#    Material: MAT-TI3AL25V-*. Columbus tube-spec web page rows (clean HTML table).
+# ============================================================================
+titanium_tubes:
+  common: {status: datasheet, confidence: high, source: SRC-COLUMBUS-TUBESPEC, family: Hyperion}
+  rider_weight_guidance: "None published."
+  tubes:
+    - {id: BM-COL-TY350T600S127, type: TT, od: [35, 28.6], length: 600, wall: [0.9, 0.7, 0.9], butt_profile: [110, 40, 220, 40, 190], shape: tapered, production: MTO}
+    - {id: BM-COL-TY400T600S128, type: TT, od: [40, 35],   length: 600, wall: [0.9, 0.7, 0.9], butt_profile: [110, 40, 330, 40, 80],  shape: tapered, production: MTO}
+    - {id: BM-COL-TY400D650C188, type: DT, od: 40, length: 650, wall: [0.9, 0.7, 0.9], butt_profile: [110, 40, 330, 40, 130], shape: round}
+    - {id: BM-COL-TY440D670C183, type: DT, od: 44, length: 670, wall: [0.9, 0.7, 0.9], butt_profile: [110, 40, 330, 40, 150], shape: round}
+    - {id: BM-COL-TY500D670C187, type: DT, od: 50, length: 670, wall: [0.9, 0.7, 0.9], butt_profile: [110, 40, 330, 40, 150], shape: round}
+    - {id: BM-COL-TY317S650C111, type: ST, od: 31.7, length: 650, wall: [0.9, 0.7, 0.9], butt_profile: [65, 40, 330, 40, 175], shape: round}
+    - {id: BM-COL-TY350S650C112, type: ST, od: 35,   length: 650, wall: [0.9, 0.7, 0.9], butt_profile: [110, 40, 220, 40, 240], shape: round}
+    - {id: BM-COL-TY317S620C113, type: ST, od: 31.7, length: 620, wall: [0.9, 0.7], butt_profile: [130, 40, 450], butting: single, shape: round}
+    - {id: BM-COL-TY464H600C054, type: HT, od: 46.4, length: 600, wall_uniform: 1.2, shape: round}
+    - {id: BM-COL-TY560H250S060, type: HT, od: [56, 46], length: 250, wall_uniform: 1.2, shape: tapered}
+    - {id: BM-COL-TY240C500S166, type: CS, od: 24, length: 500, wall_uniform: 0.9, cone_length: 120, cone_tip_od: 16, shape: "straight, round"}
+    - {id: BM-COL-TY240C500S175, type: CS, od: 24, oval: [17.0, 30.0], length: 500, wall_uniform: 0.9, cone_length: 120, cone_tip_od: 16, shape: "straight, oval", production: MTO}
+    - {id: BM-COL-TY190V560S129, type: SS, od: 19, length: 560, wall_uniform: 0.75, cone_length: 200, cone_tip_od: 12.5, shape: straight, notes: "Gravel bend version TY190V560S132 (MTO)."}
+    - {id: BM-COL-TY160V560C135, type: SS, od: 16, length: 560, wall_uniform: 0.75, shape: "straight, no taper", notes: "Gravel bend tapered version TY160V560S139 (MTO)."}
+  catalogue_2024_cross_check:
+    source: SRC-COLUMBUS-TI-CAT-2024
+    confidence: low
+    notes: >
+      The 2024 Ti catalogue (PDF) main-tube rows agree with the web page where both exist
+      (e.g. HYPG12670 44 x 670, 0.9/0.7/0.9, 110/40/330/40/150 = BM-COL-TY440D670C183).
+      CONFLICTS (escalated): the PDF lists 24 OD stays (codes HYP114...) at 450 mm length,
+      0.9 wall, including a 'Gravel Disc Bend' version HYP114OV450DX001 (18 x 30 oval), whereas
+      the web page lists 24 OD chainstays at 500 mm; and the PDF lists 16/19 OD stays
+      (HYP615560..., HYP915560...) with 0.9 mm wall, whereas the web page lists 16/19 OD seat
+      stays at 0.75 mm wall. The PDF text extraction is garbled (headings appear shifted), so
+      the PDF values are NOT used; web-page rows are recorded above.
+
+# ============================================================================
+# 4. Other framebuilder-supplier tubes (partial data)
+# ============================================================================
+other_tubes:
+  - id: BM-TANGE-PRESTIGE-DT-381x650
+    type: DT
+    maker: Tange
+    grade: Prestige (heat-treated CrMo; properties not published in source)
+    od: 38.1
+    length: 650
+    wall: [0.8, 0.5, 0.8]
+    butt_profile: [80, 50, 340, 50, 130]
+    mass_g: 402
+    status: datasheet
+    confidence: medium
+    source: "SRC-MG-TANGE; product https://metal-guru.com/collections/tubing-steel/products/tange-down-tube-38-1-x-650 (retrieved 2026-12-02)"
+    notes: "Retailer table; units not stated but butt profile sums to 650, consistent with mm. The same retailer page shows identical data for a 19 x 0.9 wishbone seat stay - a listing error, so that stay is NOT recorded."
+  - id: BM-VELOSPEC-PRO-TT-318x650
+    type: TT (MTB)
+    maker: Velospec (Metal-Guru house brand)
+    material: MAT-VELOSPEC-PRO-UTS
+    od: 31.8
+    length: 650
+    wall: [0.9, 0.6, 0.9]
+    butt_ends: [120, 170]
+    status: datasheet
+    confidence: low
+    source: SRC-MG-VELOSPEC
+    notes: "MTB tube - included only as a heavier-duty reference. Taper lengths not given. Other Velospec rows (34.9 x 680 0.8/0.5/0.8; 38.1 x 800 1.0/0.7/0.9; 42 x 850 0.9/0.7/0.9; 44.5 x 850 1.0/0.7/0.9) are MTB down/top tubes; two listings have titles that disagree with their spec rows, so they are not recorded individually."
+
+gaps:
+  - "Reynolds (853/725/631/921/953): NO tube dimension tables are published on reynoldstechnology.biz; Reynolds directs framebuilders to toptubes@reynoldstechnology.biz. No supplier listing with walls+butts was found. Material data only (metal-grades.yaml)."
+  - "Dedacciai: no current framebuilding tube tables found (catalogues found cover complete framesets only)."
+  - "Kaisei: Rene Herse publishes ODs and wall profiles but no butt lengths or tube lengths; Kaisei's own catalogue was not found online. Grade not stated."
+  - "Tange: only one Prestige down tube with full data found."
+  - "True Temper: not found (brand discontinued; no current published data located)."
+  - "Nova Cycles Supply, Framebuilder Supply (US), Ceeway: no tube specification pages surfaced in search; not checked directly."
+  - "Aluminium: optional in brief; not collected."
+  - "Titanium: only Columbus Hyperion. No second Ti supplier with published walls/butts found (Reynolds Ti page gives material only)."
+  - "Rider-weight-banded tube recommendations: none found from any tube maker or supplier. Seven Cycles publishes a tubeset rider-weight chart only as an image (https://sevencycles.com/articles/tubeset-model-weight-limits.php) which could not be read. Rene Herse gives qualitative guidance (recorded above)."
+  - "Columbus butt-end orientation (which end is L1) is not stated."

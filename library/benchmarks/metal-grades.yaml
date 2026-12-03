@@ -1,0 +1,463 @@
+# Metal grade properties for benchmark tubesets.
+# Run R-002 (benchmark-researcher), retrieved 2026-12-02.
+# Units: MPa for moduli and strengths; g/mm^3 for density (1 g/cm^3 = 0.001 g/mm^3);
+#        elongation in %. Original values and units are kept in notes.
+# Status follows skill provenance-and-units. Manufacturer statements for the exact tube
+# family are `datasheet`; producer datasheets for the generic alloy and reference
+# databases are `literature`.
+#
+# IMPORTANT: Bicycle tube makers rarely publish E, G or fatigue data. Where they do not,
+# the values below are literature values for the generic alloy and are marked as such.
+# Where two sources disagree, both are recorded (rule 6) and a recommendation is given.
+
+schema_version: 0
+run: R-002
+retrieved: 2026-12-02
+
+sources:
+  SRC-COLUMBUS-TUBESET-GUIDE: "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf (retrieved 2026-12-02), section 'Columbus Steel'"
+  SRC-COLUMBUS-TUBESETS-PAGE: "https://www.columbus1919.com/pages/tube-sets (retrieved 2026-12-02)"
+  SRC-COLUMBUS-TI-CAT-2024: "https://www.columbus1919.com/wp-content/uploads/2023/11/Columbus-2024-Titanium-Catalog-v8.pdf (retrieved 2026-12-02)"
+  SRC-REYNOLDS-ALLOYS-EXTRACT: "https://www.reynoldstechnology.biz/wp-content/uploads/2015/08/rtl_steel_alloys_extract.pdf (retrieved 2026-12-02), comparison table"
+  SRC-REYNOLDS-STEEL-PAGE: "https://www.reynoldstechnology.biz/materials/steel/ (retrieved 2026-12-02), 853 section"
+  SRC-REYNOLDS-631-PAGE: "https://www.reynoldstechnology.biz/materials/steel/s-631/ (retrieved 2026-12-02)"
+  SRC-REYNOLDS-TI-PAGE: "https://www.reynoldstechnology.biz/?p=353 (retrieved 2026-12-02), 3-2.5Ti seamless page"
+  SRC-TIMET-3-2.5: "https://www.timet.com/documents/datasheets/alpha-and-beta-alloys/timetal-3-2.5.pdf (retrieved 2026-12-02), Tables 2 and 3"
+  SRC-ALLEIMA-TI-GR9: "https://www.alleima.com/cz/technical-center/material-datasheets/tube-and-pipe-seamless/sandvik-ti-grade-9/ (retrieved 2026-12-02), tensile, modulus, fatigue sections"
+  SRC-MIF-4130-N: "https://makeitfrom.com/material-properties/Normalized-4130-Cr-Mo-Steel (retrieved 2026-12-02)"
+  SRC-MIF-4130-QT: "https://www.makeitfrom.com/material-properties/Quenched-and-Tempered-4130-Cr-Mo-Steel (retrieved 2026-12-02)"
+  SRC-VELOSPEC: "https://metal-guru.com/collections/velospec (retrieved 2026-12-02)"
+  SRC-RH-KAISEI-OS: "https://www.renehersecycles.com/shop/components/framebuilding/kaisei-tubeset-oversize (retrieved 2026-12-02)"
+
+grades:
+
+  # ---------------------------------------------------------------- Columbus steels
+  - grade: Columbus Zona (25CrMo4)
+    used_by: [Columbus Zona tubes (TZ...), Zona gravel/CX sets]
+    records:
+      - id: MAT-COLUMBUS-ZONA-UTS
+        quantity: ultimate tensile strength
+        value: 800
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-COLUMBUS-TUBESET-GUIDE
+        notes: "Quoted 'UTS=800MPa, Ys=760MPa, Ap5 =12%' for 25CrMo4 (Zona). Single value, no min/typ stated; treat as typical, not a design minimum."
+      - id: MAT-COLUMBUS-ZONA-YIELD
+        quantity: yield strength
+        value: 760
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-COLUMBUS-TUBESET-GUIDE
+        notes: "Ys=760 MPa. Same caveat as UTS."
+      - id: MAT-COLUMBUS-ZONA-ELONG
+        quantity: elongation (Ap5)
+        value: 12
+        units: "%"
+        status: datasheet
+        confidence: medium
+        source: SRC-COLUMBUS-TUBESET-GUIDE
+        notes: ""
+
+  - grade: Columbus Cromor (25CrMo4-based)
+    used_by: [not mapped to any tube in the current Columbus tube tables]
+    records:
+      - id: MAT-COLUMBUS-CROMOR-UTS
+        quantity: ultimate tensile strength
+        value: 750
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-COLUMBUS-TUBESET-GUIDE
+        notes: "'UTS=750MPa, Ys=700MPa, Ap5 >= 12%'."
+      - id: MAT-COLUMBUS-CROMOR-YIELD
+        quantity: yield strength
+        value: 700
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-COLUMBUS-TUBESET-GUIDE
+        notes: ""
+
+  - grade: Columbus OMNICROM (Spirit / Life / Spirit HSS / SL)
+    used_by: [Columbus Spirit/Life tubes (TL...), Life gravel kit]
+    records:
+      - id: MAT-COLUMBUS-OMNICROM-UTS
+        quantity: ultimate tensile strength
+        value: 1300
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-COLUMBUS-TUBESET-GUIDE
+        notes: "'UTS=1300MPa, Ys>=920 MPa, Ap5>15%'. The guide associates Life, Spirit, Spirit HSS and SL with OMNICROM; the per-tubeset mapping is from product descriptions in the same guide (medium confidence)."
+      - id: MAT-COLUMBUS-OMNICROM-YIELD
+        quantity: yield strength (minimum)
+        value: 920
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-COLUMBUS-TUBESET-GUIDE
+        notes: "Stated as a minimum (>=)."
+      - id: MAT-COLUMBUS-OMNICROM-ELONG
+        quantity: elongation (Ap5, minimum)
+        value: 15
+        units: "%"
+        status: datasheet
+        confidence: medium
+        source: SRC-COLUMBUS-TUBESET-GUIDE
+        notes: ""
+
+  - grade: Columbus XCr (biphasic stainless)
+    used_by: [Columbus XCR tubes (TX...), XCr gravel tube set]
+    records:
+      - id: MAT-COLUMBUS-XCR-UTS
+        quantity: ultimate tensile strength
+        low: 1250
+        high: 1350
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-COLUMBUS-TUBESET-GUIDE
+        notes: "Quoted 'UTS: 1350-1250MPa Ys:1000-900MPa, Ap5: >10%'. Use the low end for strength checks."
+      - id: MAT-COLUMBUS-XCR-YIELD
+        quantity: yield strength
+        low: 900
+        high: 1000
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-COLUMBUS-TUBESET-GUIDE
+        notes: ""
+      - id: MAT-COLUMBUS-XCR-ELONG
+        quantity: elongation (Ap5, minimum)
+        value: 10
+        units: "%"
+        status: datasheet
+        confidence: medium
+        source: SRC-COLUMBUS-TUBESET-GUIDE
+        notes: ""
+
+  # ---------------------------------------------------------------- Reynolds steels
+  - grade: Reynolds (all steel grades) - elastic modulus
+    records:
+      - id: MAT-REYNOLDS-STEEL-E
+        quantity: Young's modulus (all Reynolds steels)
+        value: 207000
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-REYNOLDS-ALLOYS-EXTRACT
+        notes: "Table lists 'Stiffness 207 GPa' for 953, 853, 931, 725, 921, 631, 525. Converted 207 GPa -> 207000 MPa. Single nominal value; no test basis given. Compare MAT-STEEL-4130-E-LIT (190 GPa) - see conflict note at end of file."
+
+  - grade: Reynolds 853 (heat-treated air-hardening CrMo)
+    records:
+      - id: MAT-REYNOLDS-853-UTS-PAGE
+        quantity: ultimate tensile strength
+        low: 1250
+        high: 1400
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-REYNOLDS-STEEL-PAGE
+        notes: "'UTS: 1250-1400 MPa, density 7.78 gm/cc'."
+      - id: MAT-REYNOLDS-853-UTS-TABLE
+        quantity: ultimate tensile strength
+        value: 1200
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-REYNOLDS-ALLOYS-EXTRACT
+        notes: "Comparison table value. Disagrees with MAT-REYNOLDS-853-UTS-PAGE (1250-1400). Use the lower (1200) for strength checks until Reynolds confirms."
+      - id: MAT-REYNOLDS-853-DENSITY
+        quantity: density
+        value: 0.00778
+        units: g/mm^3
+        status: datasheet
+        confidence: high
+        source: SRC-REYNOLDS-STEEL-PAGE
+        notes: "Original 7.78 g/cm3."
+      - id: MAT-REYNOLDS-853-YIELD
+        quantity: yield strength
+        value: null
+        units: MPa
+        status: datasheet
+        confidence: low
+        source: SRC-REYNOLDS-STEEL-PAGE
+        notes: "NOT PUBLISHED on the page (gap). Page says only that heat treatment raises yield along the whole tube."
+
+  - grade: Reynolds 631 (air-hardening CrMo, cold worked)
+    records:
+      - id: MAT-REYNOLDS-631-UTS-PAGE
+        quantity: ultimate tensile strength
+        low: 800
+        high: 900
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-REYNOLDS-631-PAGE
+        notes: "'UTS: 800-900 MPa, density 7.78 gm/cc'."
+      - id: MAT-REYNOLDS-631-UTS-TABLE
+        quantity: ultimate tensile strength
+        value: 850
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-REYNOLDS-ALLOYS-EXTRACT
+        notes: "Consistent with page range (mid-point)."
+      - id: MAT-REYNOLDS-631-DENSITY
+        quantity: density
+        value: 0.00778
+        units: g/mm^3
+        status: datasheet
+        confidence: high
+        source: SRC-REYNOLDS-631-PAGE
+        notes: "Original 7.78 g/cm3."
+
+  - grade: Reynolds 725 / 921 / 953 / 525 / 931 (UTS only)
+    records:
+      - id: MAT-REYNOLDS-725-UTS
+        quantity: ultimate tensile strength
+        value: 1080
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-REYNOLDS-ALLOYS-EXTRACT
+        notes: "Heat-treated CrMo."
+      - id: MAT-REYNOLDS-921-UTS
+        quantity: ultimate tensile strength
+        value: 1000
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-REYNOLDS-ALLOYS-EXTRACT
+        notes: "Austenitic cold-worked stainless."
+      - id: MAT-REYNOLDS-953-UTS
+        quantity: ultimate tensile strength
+        value: 1850
+        units: MPa
+        status: datasheet
+        confidence: low
+        source: SRC-REYNOLDS-ALLOYS-EXTRACT
+        notes: "Table says 1850 MPa; text elsewhere in the same document says max 2000 MPa; About page says 'over 1800 MPa'. Sources disagree; 1850 recorded as table value."
+      - id: MAT-REYNOLDS-525-UTS
+        quantity: ultimate tensile strength
+        value: 800
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-REYNOLDS-ALLOYS-EXTRACT
+        notes: ""
+      - id: MAT-REYNOLDS-931-UTS
+        quantity: ultimate tensile strength
+        value: 1200
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-REYNOLDS-ALLOYS-EXTRACT
+        notes: ""
+
+  # ---------------------------------------------------------------- other steels
+  - grade: Kaisei (Rene Herse x Kaisei) heat-treated CrMo
+    records:
+      - id: MAT-KAISEI-RH-GRADE
+        quantity: alloy designation
+        value: null
+        units: "-"
+        status: datasheet
+        confidence: low
+        source: SRC-RH-KAISEI-OS
+        notes: "GAP: seller states only 'Kaisei, made in Japan' and 'main tubes are heat-treated' / 'Heat-treated CrMo'. No grade (e.g. 8630R / 019 / 022), UTS or yield published. Use generic CrMo literature values (MAT-STEEL-4130-*) only as placeholders."
+
+  - grade: Velospec Elite / Pro (Metal-Guru house brand, air-hardening steel)
+    records:
+      - id: MAT-VELOSPEC-ELITE-UTS
+        quantity: ultimate tensile strength (approx.)
+        value: 1150
+        units: MPa
+        status: datasheet
+        confidence: low
+        source: SRC-VELOSPEC
+        notes: "'heat-treated ... tensile strength to about 1150 MPa'. Grade not named; raw material to AMS 2301. Only MTB tubes listed."
+      - id: MAT-VELOSPEC-PRO-UTS
+        quantity: ultimate tensile strength (upper)
+        value: 950
+        units: MPa
+        status: datasheet
+        confidence: low
+        source: SRC-VELOSPEC
+        notes: "'tensile strength up to about 950 MPa' (cold drawn, not heat treated). An 'up to' value - not a minimum."
+
+  - grade: Generic CrMo steel (AISI 4130) - literature reference for elastic and fatigue properties
+    records:
+      - id: MAT-STEEL-4130-E-LIT
+        quantity: Young's modulus
+        value: 190000
+        units: MPa
+        status: literature
+        confidence: medium
+        source: SRC-MIF-4130-N
+        notes: "'190 GPa 27 x 10^6 psi'. Reference database value for 4130; lower than Reynolds' 207 GPa (MAT-REYNOLDS-STEEL-E). Handbook values for low-alloy steels are commonly 200-210 GPa. See conflict note."
+      - id: MAT-STEEL-4130-G-LIT
+        quantity: shear modulus
+        value: 73000
+        units: MPa
+        status: literature
+        confidence: medium
+        source: SRC-MIF-4130-N
+        notes: "'73 GPa 11 x 10^6 psi'. No bicycle tube maker publishes G."
+      - id: MAT-STEEL-4130-NU-LIT
+        quantity: Poisson's ratio
+        value: 0.29
+        units: "-"
+        status: literature
+        confidence: medium
+        source: SRC-MIF-4130-N
+        notes: ""
+      - id: MAT-STEEL-4130-DENSITY-LIT
+        quantity: density
+        value: 0.0078
+        units: g/mm^3
+        status: literature
+        confidence: high
+        source: SRC-MIF-4130-N
+        notes: "Original 7.8 g/cm3. Reynolds states 7.78 g/cm3 (MAT-REYNOLDS-853-DENSITY)."
+      - id: MAT-STEEL-4130-N-FATIGUE-LIT
+        quantity: fatigue strength (normalized 4130)
+        value: 320
+        units: MPa
+        status: literature
+        confidence: low
+        source: SRC-MIF-4130-N
+        notes: "'Fatigue Strength: 320 MPa'. Database does not state cycles, R-ratio or surface condition. Normalized condition: UTS 670, yield 440 MPa. Not specific to any bicycle tube; weld/brazed zones in real frames are far weaker in fatigue."
+      - id: MAT-STEEL-4130-QT-FATIGUE-LIT
+        quantity: fatigue strength (quenched and tempered 4130)
+        value: 660
+        units: MPa
+        status: literature
+        confidence: low
+        source: SRC-MIF-4130-QT
+        notes: "'Fatigue Strength: 660 MPa' at UTS 1040, yield 980 MPa. Same caveats as the normalized value."
+
+  # ---------------------------------------------------------------- titanium
+  - grade: Ti-3Al-2.5V (ASTM Grade 9), cold-worked stress-relieved (CWSR) tubing
+    used_by: [Columbus Hyperion (Grade 9 main tubes and stays per SRC-COLUMBUS-TI-CAT-2024), Reynolds 3Al-2.5V]
+    records:
+      - id: MAT-TI3AL25V-E-TIMET
+        quantity: Young's modulus
+        low: 95000
+        high: 105000
+        units: MPa
+        status: literature
+        confidence: high
+        source: SRC-TIMET-3-2.5
+        notes: "'14-15x10^6 psi (95-105 GPa)' at room temperature. Alloy producer datasheet."
+      - id: MAT-TI3AL25V-E-ALLEIMA-CWSR
+        quantity: Young's modulus (CWSR)
+        value: 100000
+        units: MPa
+        status: literature
+        confidence: high
+        source: SRC-ALLEIMA-TI-GR9
+        notes: "CWSR 14.5x10^6 psi / 100 GPa; annealed 103 GPa. Tube producer datasheet."
+      - id: MAT-TI3AL25V-E-REYNOLDS
+        quantity: Young's modulus
+        value: 115000
+        units: MPa
+        status: datasheet
+        confidence: low
+        source: SRC-REYNOLDS-ALLOYS-EXTRACT
+        notes: "'3Al-2.5V Titanium ... Stiffness 115 GPa'. Disagrees with both alloy-producer datasheets (95-105 GPa). See conflict note."
+      - id: MAT-TI3AL25V-G
+        quantity: shear modulus
+        low: 43000
+        high: 45000
+        units: MPa
+        status: literature
+        confidence: high
+        source: SRC-TIMET-3-2.5
+        notes: "'6.2-6.5x10^6 psi (43-45 GPa)'."
+      - id: MAT-TI3AL25V-NU
+        quantity: Poisson's ratio
+        value: 0.30
+        units: "-"
+        status: literature
+        confidence: high
+        source: SRC-TIMET-3-2.5
+        notes: "'Typically 0.30'."
+      - id: MAT-TI3AL25V-CWSR-UTS
+        quantity: ultimate tensile strength (CWSR)
+        value: 860
+        units: MPa
+        status: literature
+        confidence: high
+        source: SRC-ALLEIMA-TI-GR9
+        notes: "Minimum per ASTM B338 as listed: 125 ksi / 860 MPa. TIMET Table 3 gives 125 ksi (862 MPa) for CWSR."
+      - id: MAT-TI3AL25V-CWSR-YIELD
+        quantity: yield strength (CWSR)
+        value: 725
+        units: MPa
+        status: literature
+        confidence: high
+        source: SRC-ALLEIMA-TI-GR9
+        notes: "Minimum per ASTM B338 as listed: 105 ksi / 725 MPa. TIMET: 105 ksi (724 MPa)."
+      - id: MAT-TI3AL25V-CWSR-ELONG
+        quantity: elongation (CWSR)
+        value: 10
+        units: "%"
+        status: literature
+        confidence: high
+        source: SRC-ALLEIMA-TI-GR9
+        notes: ""
+      - id: MAT-TI3AL25V-ANN-UTS
+        quantity: ultimate tensile strength (annealed)
+        value: 620
+        units: MPa
+        status: literature
+        confidence: high
+        source: SRC-ALLEIMA-TI-GR9
+        notes: "90 ksi. Annealed yield 483 MPa (70 ksi), elongation 15 %. Relevant to heat-affected zones."
+      - id: MAT-TI3AL25V-UTS-REYNOLDS
+        quantity: ultimate tensile strength
+        low: 810
+        high: 960
+        units: MPa
+        status: datasheet
+        confidence: medium
+        source: SRC-REYNOLDS-TI-PAGE
+        notes: "'Ultimate Tensile Strength: 810-960 MPa'. Alloys extract table gives 900 MPa. Low end (810) is below the ASTM B338 CWSR minimum (860) - suggests Reynolds tubes may not all be CWSR; unresolved."
+      - id: MAT-TI3AL25V-DENSITY
+        quantity: density
+        value: 0.00448
+        units: g/mm^3
+        status: literature
+        confidence: high
+        source: SRC-TIMET-3-2.5
+        notes: "4.48 g/cm3 (TIMET; Reynolds page also 4.48). Alleima lists 4.51 g/cm3."
+      - id: MAT-TI3AL25V-FATIGUE-RATIO
+        quantity: endurance limit as fraction of UTS
+        value: 0.5
+        units: "-"
+        status: literature
+        confidence: low
+        source: SRC-ALLEIMA-TI-GR9
+        notes: "'endurance fatigue limit ... about 50%' of UTS, annealed or CWSR. Basis: planar flexure of 9.53 mm x 0.5 mm hydraulic tube with 275 bar internal pressure - not a bicycle loading; weld zones not represented."
+      - id: MAT-COLUMBUS-HYPERION-UTS-CLAIM
+        quantity: UTS increase from butting (claim)
+        value: null
+        units: "-"
+        status: datasheet
+        confidence: low
+        source: SRC-COLUMBUS-TUBESETS-PAGE
+        notes: "Columbus claims '+22% increase in UTS relative to non-butted tubes' for Hyperion but gives no absolute values. Not usable as a number."
+
+conflicts:
+  - topic: "Steel Young's modulus"
+    records: [MAT-REYNOLDS-STEEL-E, MAT-STEEL-4130-E-LIT]
+    note: "207 GPa (Reynolds, all grades) vs 190 GPa (reference database for 4130). For matching a steel benchmark's stiffness, the higher E gives the higher (more demanding) stiffness target, so 207 GPa is the conservative choice for target-setting. Decision belongs to chief-engineer."
+  - topic: "Ti-3Al-2.5V Young's modulus"
+    records: [MAT-TI3AL25V-E-REYNOLDS, MAT-TI3AL25V-E-TIMET, MAT-TI3AL25V-E-ALLEIMA-CWSR]
+    note: "115 GPa (Reynolds comparison table) vs 95-105 GPa (TIMET) and 100 GPa CWSR (Alleima). Alloy producers are more authoritative for the real tube; 115 GPa would overstate titanium benchmark stiffness by roughly the ratio of the moduli. Recommend 100 GPa nominal for describing real Ti tubes, and flag the choice to chief-engineer for target-setting."
+  - topic: "Reynolds 853 UTS"
+    records: [MAT-REYNOLDS-853-UTS-PAGE, MAT-REYNOLDS-853-UTS-TABLE]
+    note: "1250-1400 MPa vs 1200 MPa. Use 1200 for any strength comparison."

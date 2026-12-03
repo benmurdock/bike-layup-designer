@@ -1,0 +1,236 @@
+# Published frame-level stiffness data (secondary benchmark per R-002 addendum 1).
+# Run R-002 (benchmark-researcher), all sources retrieved 2026-12-02.
+#
+# READ FIRST: test methods differ between labs and between protocol versions of the SAME
+# lab. Values from different `method` IDs below must NOT be compared directly. Each dataset
+# names its method. Units: N, mm, N/mm. Where a source used other units they are kept
+# with a note.
+#
+# Status: all values are `literature` (published by a magazine/third party, not by us and
+# not for a frame we will build). Several values are second-hand (a website reporting
+# TOUR data) - flagged as such.
+
+schema_version: 0
+run: R-002
+retrieved: 2026-12-02
+
+methods:
+
+  - id: METHOD-TOUR-2024
+    lab: TOUR Magazin laboratory (Germany)
+    source: "https://www.tour-magazin.de/en/buying-advice/components/how-tour-tests/how-tour-tests-our-new-test-procedure/ (retrieved 2026-12-02), article dated 2024-01-12"
+    measures:
+      - name: frame+fork lateral (steering) stiffness
+        units: N/mm
+        description: "Frame and fork tested together 'as the bike is ridden'. Per CyclingAbout's description (SRC-CA-GRAVEL-STIFF) the load is applied laterally at the tyre contact patch through a very stiff dummy wheel; stiffness = force per 1 mm lateral deflection. TOUR states no direct conversion from its earlier Nm/deg values is possible."
+        typical_range: "Typically 6.5-10 N/mm; overall 5-11 N/mm; >9 rated very good, <=5 poor (TOUR)."
+      - name: bottom bracket stiffness
+        units: N/mm
+        description: "Measured in TOUR lab; load, load point and fixture NOT described in the 2024 article (see METHOD-TOUR-2018 for the earlier description). Values are capped in scoring."
+      - name: handlebar comfort (vertical)
+        units: N/mm
+        description: "40 kg (about 392 N) applied to the handlebar via a crossbar at brake-lever height; fork can roll; vertical deflection of whole front system measured. <=50 N/mm rated 1.0; >=150 N/mm poor; suspension systems reach ~20 N/mm."
+        notes: "40 kg is the source value; the N figure is g x 40 kg and is indicative only."
+      - name: seat comfort (vertical)
+        units: N/mm
+        description: "Frame and seatpost always measured together; load and geometry not given in the 2024 article. Method stated unchanged from earlier protocol (see METHOD-TOUR-2018)."
+    notes: "Includes tyre/wheel? - the lateral test uses a stiff dummy wheel, so wheel and tyre are excluded."
+
+  - id: METHOD-TOUR-2018
+    lab: TOUR Magazin laboratory (earlier protocol)
+    source: "https://www.tour-magazin.de/kaufberatung/komponenten/so-testet-tour/so-testet-tour-der-tour-rennrad-test-im-detail/ (retrieved 2026-12-02), article dated 2018-04-18 (German)"
+    measures:
+      - name: bottom bracket stiffness (Tretlagersteifigkeit)
+        units: N/mm
+        description: "Simulates standing pedalling. Frameset fixed by quick-release on an inclined test stand with a crank dummy; rear contact point has realistic degrees of freedom; pedal displacement 'senkrecht und quer zur Fahrtrichtung' measured under the test force. Force magnitude NOT stated."
+      - name: head tube stiffness (Lenkkopfsteifigkeit)
+        units: N·m/deg (source unit Nm/°)
+        description: "Frame on its side, fork replaced by a dummy; defined bending plus torsion applied; stiffness = torsional moment / measured rotation (dial gauge). Values capped. Moment magnitude NOT stated."
+      - name: frame comfort
+        units: N/mm (implied; source gives 'Federhärte' = force / displacement)
+        description: "Frame clamped vertical at the dropouts; vertical force behind the seat-tube/saddle-clamp intersection; deflection measured parallel. Manufacturer's seatpost (or Ritchey WCS alloy) at 750 mm seat height for a 57 cm frame."
+    notes: "This is the protocol most older published TOUR numbers (Nm/deg steering) come from."
+
+  - id: METHOD-TOUR-AGG-CA
+    lab: TOUR Magazin (as summarised by CyclingAbout)
+    source: "SRC-CA-STIFF-FEEL"
+    description: "'a standardised static deflection test'; 'how much force in newtons (N) is needed to deflect the head tube or bottom bracket by one millimetre' on >1,500 road and gravel bikes of roughly the same size. Load magnitudes not given. Protocol version not stated; the head-tube value is reported in N/mm, which matches neither the 2018 head tube unit (Nm/deg) nor clearly the 2024 frame+fork lateral test - treat as an unidentified TOUR protocol."
+
+  - id: METHOD-RINARD-1995
+    lab: Damon Rinard at Bill Holland Cycles (independent, 1995-96)
+    source: "https://www.sheldonbrown.com/rinard/rinard_frametest.html (retrieved 2026-12-02), page (c) 1996"
+    description: >
+      Frame anchored by its BB shell on a granite alignment table. Front: a 1-inch (25.4 mm)
+      solid steel bar through the head tube, located by machined cones (simulates a fork);
+      47.5 lb (211.3 N) hung on the bar 23 cm (230 mm) below the bottom of the head tube;
+      deflection measured at the load point. Rear: Dura-Ace axle + skewer in the dropouts;
+      same 47.5 lb load hung from the dropouts; deflection at the load point.
+      Load direction: gravity, with the frame lying on its side (lateral to the frame plane).
+    units: "deflection in inches at the source; converted to mm here (x 25.4). Load 47.5 lb -> 211.3 N (x 4.448)."
+    notes: "Mostly road frames of the 1980s-90s (lugged steel, Ti, early carbon, aluminium). Frame size = c-t in cm (source). Not a modern gravel frame, but a rare dataset that includes many steel and Ti frames under ONE method. Lower deflection = stiffer."
+
+  - id: METHOD-CN-SILVERSTONE-2026
+    lab: Cyclingnews tests at Silverstone Sports Engineering Hub (UK)
+    source: "https://www.cyclingnews.com/bikes/stiffness-testing-colnago-y1rs-vs-cervelo-s5-specialized-tarmac-vs-allez-sprint-steel-vs-carbon-budget-vs-expensive-and-much-more/ (retrieved 2026-12-02), dated 2026-04-20"
+    measures:
+      - name: bottom bracket lateral stiffness
+        units: N/mm
+        description: "Bike fixed by thru-axles, wheels out; Shimano FC-R8100 170 mm cranks, drive-side crank at 45 deg, locked by a chain around the big ring; load cell on a custom pedal spindle pulls the drive-side pedal down, ramped slowly to '1100nm' (unit as printed, ambiguous - probably 1100 N); lateral BB displacement measured. 3 runs averaged."
+      - name: seatpost vertical compliance
+        units: N/mm
+        description: "Saddle replaced by a mount on the saddle clamp; seat height 730 mm BB-to-rail-centre; saddle slammed forward; downward pull '1000nm' (unit as printed, probably 1000 N); 3 runs averaged."
+    notes: "Per-bike values are only in chart images (not extracted). Includes one steel frame (Fairlight Strael, BB only). Head tube not tested. Road bikes only."
+
+sources:
+  SRC-CA-STIFF-FEEL: "https://www.cyclingabout.com/?p=18693 'Why Frame Stiffness is Critical In Understanding Ride Feel' (retrieved 2026-12-02); no date or author shown; data attributed to TOUR"
+  SRC-CA-GRAVEL-STIFF: "https://www.cyclingabout.com/?p=28341 '15 Extra Stiff Gravel Bikes Built for Loaded Touring and Bikepacking', Alee Denham, published 2025-12-08, modified 2026-01-30 (retrieved 2026-12-02); data from TOUR"
+
+datasets:
+
+  - id: BM-FS-TOUR-AGG-BY-MATERIAL
+    method: METHOD-TOUR-AGG-CA
+    source: SRC-CA-STIFF-FEEL
+    status: literature
+    confidence: medium
+    second_hand: true
+    population: ">1,500 road and gravel bikes, roughly the same size (TOUR data, summarised by CyclingAbout)"
+    steering_stiffness_n_per_mm:
+      aluminium: {mean: 105, low: 69, high: 145}
+      carbon:    {mean: 97,  low: 63, high: 131}
+      steel:     {mean: 88,  low: 69, high: 115}
+      titanium:  {mean: 86,  low: 75, high: 106}
+    bb_stiffness_n_per_mm:
+      aluminium: {mean: 63, low: 45, high: 87}
+      carbon:    {mean: 62, low: 39, high: 84}
+      steel:     {mean: 53, low: 42, high: 77}
+      titanium:  {mean: 53, low: 44, high: 68}
+    by_size_note: "Aluminium 50 cm / 56 cm: steering 101 / 105, BB 66 / 63; carbon 50 / 56 cm: steering 95 / 97, BB 62 / 62 (N/mm)."
+    notes: "Road and gravel pooled; sample sizes per material not given. Vertical compliance not reported."
+
+  - id: BM-FS-TOUR-GRAVEL-STIFF-2025
+    method: METHOD-TOUR-2024
+    source: SRC-CA-GRAVEL-STIFF
+    status: literature
+    confidence: medium
+    second_hand: true
+    selection_bias: "The 15 STIFFEST gravel bikes in TOUR's data (chosen for loaded touring) - not a representative sample; skews toward aluminium."
+    columns: [bike, material, frame_fork_lateral_n_per_mm, bb_n_per_mm]
+    rows:
+      - ["Focus Atlas", aluminium, 12.5, 87]
+      - ["Stevens Gavere", aluminium, 11.4, 77]
+      - ["Scott Speedster Gravel", aluminium, 11.0, 70]
+      - ["KOGA Colmaro", aluminium, 10.9, 71]
+      - ["Canyon Grizl AL", aluminium, 10.6, 87]
+      - ["Bulls Grinder", aluminium, 10.5, 94]
+      - ["Trek Checkpoint ALR", aluminium, 10.2, 62]
+      - ["3T Primo2", carbon, 10.0, 67]
+      - ["Fuji Jari Carbon", carbon, 9.9, 71]
+      - ["Rose Backroad AL", aluminium, 9.8, 76]
+      - ["Rose Backroad Carbon", carbon, 9.8, 60]
+      - ["Carver Gravel", aluminium, 9.8, 69]
+      - ["Rondo Ruut AL", aluminium, 9.7, 69]
+      - ["VSF GX-500", steel, 9.5, 74]
+      - ["Ridley Kanzo Adventure Alu", aluminium, 9.5, 67]
+    notes: "Frame sizes not given. BB method assumed TOUR's current BB test (not described). Only one steel gravel bike; no titanium."
+
+  - id: BM-FS-TOUR-GRAVEL-OLD-PROTOCOL
+    method: METHOD-TOUR-2018
+    source: SRC-CA-GRAVEL-STIFF
+    status: literature
+    confidence: low
+    second_hand: true
+    columns: [bike, material, test_year, lateral_as_reported, bb_n_per_mm]
+    rows:
+      - ["Focus Atlas", aluminium, null, "143 N per degree", 88]
+      - ["Cube Nuroad", aluminium, 2020, "136 N per degree", 77]
+      - ["Centurion Crossfire", aluminium, 2016, "132 N per degree", 75]
+      - ["Merida Silex", aluminium, 2020, "127 N per degree", 77]
+      - ["Corratec All Road Travel", aluminium, 2023, "122 N per degree", 73]
+    notes: "CyclingAbout writes 'N per degree'; TOUR's earlier steering unit is Nm/deg (METHOD-TOUR-2018), so these are probably Nm/deg. Unit not confirmed - do not use quantitatively. Not comparable with BM-FS-TOUR-GRAVEL-STIFF-2025."
+
+  - id: BM-FS-RINARD-1995
+    method: METHOD-RINARD-1995
+    source: "https://www.sheldonbrown.com/rinard/rinard_frametest.html (retrieved 2026-12-02)"
+    status: literature
+    confidence: medium
+    load_n: 211.3
+    front_lever_mm: 230
+    notes: "Deflection under the stated load (not stiffness). Sizes are c-t in cm as listed (a size label, not converted). 'db' = double butted. Material column as written by Rinard."
+    rows:  # [n, brand, model, material_as_listed, size_ct_cm, front_defl_mm, rear_defl_mm]  (converted from inches x 25.4)
+      - [1, "Cannondale", "2.8 road", "aluminum", 50.0, 4.32, 4.83]  # orig in: 0.17 / 0.19
+      - [2, "Eddy Merckx", "753R", "lugged steel", 51.0, 11.18, 4.32]  # orig in: 0.44 / 0.17
+      - [3, "Litespeed", "Ultimate", "titanium", 52.0, 6.86, 5.08]  # orig in: 0.27 / 0.20
+      - [4, "J. Durso", "TIG", "AerMet100", 52.0, 11.94, 4.83]  # orig in: 0.47 / 0.19
+      - [5, "Cannondale", "track", "welded aluminum", 52.5, 3.56, 3.05]  # orig in: 0.14 / 0.12
+      - [6, "Pinarello", "Gavia TSX", "lugged steel", 52.5, 9.4, 3.81]  # orig in: 0.37 / 0.15
+      - [7, "Holland", "#50", "db Ti", 53.0, 10.16, 4.57]  # orig in: 0.40 / 0.18
+      - [8, "Cannondale", "3.0 road", "aluminum", 53.5, 3.81, 4.06]  # orig in: 0.15 / 0.16
+      - [9, "DeRosa", "SLX", "lugged steel", 53.5, 10.16, 3.81]  # orig in: 0.40 / 0.15
+      - [10, "LeMond", "V-2 Boomerang", "carbon", 54.0, 5.08, 5.08]  # orig in: 0.20 / 0.20
+      - [11, "Bob Jackson", "531 C", "lugged steel", 54.0, 9.65, 3.56]  # orig in: 0.38 / 0.14
+      - [12, "Richard Sachs", "-", "lugged steel", 54.0, 9.65, 4.06]  # orig in: 0.38 / 0.16
+      - [13, "Casati", "Gold Line", "lugged steel", 54.0, 11.18, 3.81]  # orig in: 0.44 / 0.15
+      - [14, "Trek", "5200", "carbon", 54.0, 8.89, 6.1]  # orig in: 0.35 / 0.24
+      - [15, "Holland", "#69", "Ti", 54.5, 9.4, 4.57]  # orig in: 0.37 / 0.18
+      - [16, "Specialized", "Allez Comp", "lugged steel OS", 55.5, 11.18, 4.57]  # orig in: 0.44 / 0.18
+      - [17, "Kestrel", "KM40 (650c whls)", "carbon", 55.5, 11.68, 4.57]  # orig in: 0.46 / 0.18
+      - [18, "Masi", "3-V", "lugged steel", 56.0, 9.65, 3.05]  # orig in: 0.38 / 0.12
+      - [19, "Holland", "SL/SP", "lugged steel", 56.0, 9.65, 3.3]  # orig in: 0.38 / 0.13
+      - [20, "Paramount", "OS (Waterford)", "steel", 56.0, 9.4, 3.56]  # orig in: 0.37 / 0.14
+      - [21, "Litespeed", "Classic", "Ti", 56.0, 9.65, 4.83]  # orig in: 0.38 / 0.19
+      - [22, "Serotta", "Colorado Legend", "Ti", 56.0, 9.4, 5.33]  # orig in: 0.37 / 0.21
+      - [23, "Kestrel", "200 SC (700c whls)", "carbon", 56.0, 10.41, 4.57]  # orig in: 0.41 / 0.18
+      - [24, "Tomasso", "SLX", "lugged steel", 56.0, 11.18, 4.32]  # orig in: 0.44 / 0.17
+      - [25, "Holland", "#3792", "Genius fillet brazed steel", 56.0, 11.18, 4.57]  # orig in: 0.44 / 0.18
+      - [26, "Holland", "#80", "db Ti", 56.0, 11.43, 5.08]  # orig in: 0.45 / 0.20
+      - [27, "Holland", "#60", "db Ti", 56.0, 11.43, 5.59]  # orig in: 0.45 / 0.22
+      - [28, "Trek", "2300", "lugged Al w/3 main carbon", 56.5, 9.91, 4.57]  # orig in: 0.39 / 0.18
+      - [29, "Pinarello", "X142", "Columbus Air steel", 56.5, 17.78, 4.06]  # orig in: 0.70 / 0.16
+      - [30, "Tomasso", "Aelle", "lugged steel", 57.0, 9.65, 3.56]  # orig in: 0.38 / 0.14
+      - [31, "Eddy Merckx", "TSX", "lugged steel", 57.0, 9.91, 3.56]  # orig in: 0.39 / 0.14
+      - [32, "Giubilato", "Aelle", "lugged steel", 57.0, 10.41, 3.56]  # orig in: 0.41 / 0.14
+      - [33, "Hedgehog", "EL OS", "lugged steel", 57.0, 10.16, 4.32]  # orig in: 0.40 / 0.17
+      - [34, "Litespeed", "custom", "Ti", 57.0, 11.18, 5.84]  # orig in: 0.44 / 0.23
+      - [35, "Behringer", "lugged", "Columbus Record?", 57.0, 15.24, 4.57]  # orig in: 0.60 / 0.18
+      - [36, "Medici", "531", "lugged steel", 57.5, 10.92, 4.06]  # orig in: 0.43 / 0.16
+      - [37, "Holland", "#1994", "Logic Ti", 58.0, 7.37, 3.05]  # orig in: 0.29 / 0.12
+      - [38, "Holland", "Herrick track", "TIG steel", 58.0, 7.87, 2.54]  # orig in: 0.31 / 0.10
+      - [39, "Holland", "#64", "db Ti", 58.0, 8.13, 4.83]  # orig in: 0.32 / 0.19
+      - [40, "Kestrel", "200 SC (700c whls)", "carbon", 58.0, 10.41, 4.32]  # orig in: 0.41 / 0.17
+      - [41, "Litespeed", "custom", "Ti", 58.0, 10.67, 5.59]  # orig in: 0.42 / 0.22
+      - [42, "Tesch", "S-22", "oversized fillet brazed steel", 58.0, 7.87, 3.05]  # orig in: 0.31 / 0.12
+      - [43, "Eddy Merckx", "653", "lugged steel", 58.0, 12.19, 5.08]  # orig in: 0.48 / 0.20
+      - [44, "Schwinn", "mid 80s", "Tange #2 lugged steel", 58.5, 10.41, 4.32]  # orig in: 0.41 / 0.17
+      - [45, "Eddy Merckx", "-", "lugged steel", 59.0, 10.16, 3.56]  # orig in: 0.40 / 0.14
+      - [46, "Holland", "#63", "db Ti", 59.0, 9.65, 4.83]  # orig in: 0.38 / 0.19
+      - [47, "Hedgehog", "EL OS", "lugged steel", 59.0, 11.18, 4.32]  # orig in: 0.44 / 0.17
+      - [48, "Guerciotti", "SL", "lugged steel", 59.0, 11.43, 4.06]  # orig in: 0.45 / 0.16
+      - [49, "Serotta", "Colorado LT", "lugged steel", 59.5, 7.87, 3.56]  # orig in: 0.31 / 0.14
+      - [50, "Pinarello", "(SL?)", "lugged steel", 59.5, 11.43, 4.06]  # orig in: 0.45 / 0.16
+      - [51, "Holland", "#4092", "Genius fillet brazed steel", 60.0, 11.68, 4.32]  # orig in: 0.46 / 0.17
+      - [52, "Holland", "#3992", "Genius fillet brazed steel", 60.0, 11.68, 4.32]  # orig in: 0.46 / 0.17
+      - [53, "Rigi", "(twin seat tubes)", "lugged", 60.0, 12.45, 4.32]  # orig in: 0.49 / 0.17
+      - [54, "Holland", "#66", "db Ti", 60.0, 12.19, 4.83]  # orig in: 0.48 / 0.19
+      - [55, "Eddy Merckx", "-", "lugged steel", 60.5, 9.91, 3.56]  # orig in: 0.39 / 0.14
+      - [56, "Holland", "#62", "Ti", 60.5, 8.89, 5.59]  # orig in: 0.35 / 0.22
+      - [57, "Holland", "#17", "db Ti", 60.5, 10.92, 5.08]  # orig in: 0.43 / 0.20
+      - [58, "Holland", "#15", "Ti", 62.0, 9.4, 5.59]  # orig in: 0.37 / 0.22
+      - [59, "Centurion", "Ironman", "Tange #1 lugged steel", 62.0, 11.68, 4.57]  # orig in: 0.46 / 0.18
+      - [60, "Richard Sachs", "-", "lugged steel", 62.5, 12.45, 3.81]  # orig in: 0.49 / 0.15
+      - [61, "Klein", "Stage", "welded aluminum", 63.5, 6.86, 3.05]  # orig in: 0.27 / 0.12
+      - [62, "Merlin", "custom", "titanium", 67.0, 10.67, 4.57]  # orig in: 0.42 / 0.18
+
+  - id: BM-FS-CN-SILVERSTONE-2026
+    method: METHOD-CN-SILVERSTONE-2026
+    source: "https://www.cyclingnews.com/bikes/stiffness-testing-colnago-y1rs-vs-cervelo-s5-specialized-tarmac-vs-allez-sprint-steel-vs-carbon-budget-vs-expensive-and-much-more/ (retrieved 2026-12-02)"
+    status: literature
+    confidence: low
+    rows: []
+    notes: "Method recorded only. Per-bike N/mm values are in chart images and were not extracted (gap). Text gives Specialized Aethos repeatability only (BB error 0.48 N/mm, 0.58 % of mean; seatpost error 34.67 N/mm, 3.9 % of mean); the 'range' figures quoted alongside are unclear and not recorded."
+
+gaps:
+  - "No numeric titanium GRAVEL frame stiffness found: TOUR's 2024 titanium gravel group test (https://www.tour-magazin.de/en/gravel-bike/titan-gravel-bikes-five-durable-off-road-racers-put-to-the-test/, 2024-03-23) has values only in an image table."
+  - "Only one steel gravel frame value (VSF GX-500, BM-FS-TOUR-GRAVEL-STIFF-2025)."
+  - "Vertical compliance at the saddle: methods recorded (TOUR, Cyclingnews) but no per-bike numeric values extracted for gravel frames."
+  - "TOUR load magnitudes for BB and steering tests are not published in the method articles read."
+  - "All datasets are magazine/independent protocols. To the researcher's knowledge ISO 4210 / EN safety standards define fatigue and strength tests, not stiffness tests (not verified in this run)."
