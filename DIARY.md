@@ -7,6 +7,8 @@ For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, quest
 
 ---
 
+**2026-12-03 · 12:05** — Heat model checked and merged as part of the tool: you can now set post-cure, paint, climate and moisture and see the effect. All 85 tests pass. Waiting on the cheaper oven design and the alternative-resin entries, then the per-tube requirements.
+
 **2026-12-03 · 11:35** — Your call: heat isn't a blocker — it's an input. The tool will let you pick post-cure, resin, paint, climate and moisture, and show the margins for each choice. Default for this bike: LB2 with the 80 °C post-cure and light paint, with the tougher case shown alongside. Oven cost-cutting is back on.
 
 **2026-12-03 · 11:25** — Biggest finding yet: LB2 likely isn't heat-tolerant enough for a bike that sits in summer sun. Even with light paint and the 80 °C post-cure, a parked frame gets hotter than LB2 can safely handle once it has absorbed normal humidity — and a hot car could damage it permanently. This holds even with typical (not worst-case) assumptions. The team is now comparing higher-temperature laminating resins and what oven each needs; oven cost-cutting waits for that choice.

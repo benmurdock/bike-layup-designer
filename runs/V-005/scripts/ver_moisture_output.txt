@@ -1,0 +1,17 @@
+moisture at 85%RH, Henry: {'Hassanpour': 3.822, 'Gibhardt': 2.55, 'LeGuen': 2.295}
+LeGuen exponent 1.309 M85 via power law 2.0
+Gibhardt Chamis check (dry 89.4, M3.0): 62.07 measured 61.5-66.7
+Hassanpour slope: Chamis implied slope at LB2 M=3.9: 9.48 C/%
+design 3.9 Tgw 63.02 (C-units variant 68.61 ) MOL 35.02 ret@ {30: 0.655, 40: 0.547, 45: 0.484, 50: 0.411, 55: 0.323, 60: 0.198, 65: 0.0, 70: 0.0} T(ret=.5) 43.8 margin survival70: -6.98
+nominal 2.6 Tgw 73.36 (C-units variant 77.38 ) MOL 45.36 ret@ {30: 0.75, 40: 0.658, 45: 0.607, 50: 0.551, 55: 0.488, 60: 0.417, 65: 0.329, 70: 0.209} T(ret=.5) 54.1 margin survival70: 3.36
+R-001 1.5 Tgw 83.66 (C-units variant 86.12 ) MOL 55.66 ret@ {30: 0.835, 40: 0.753, 45: 0.709, 50: 0.661, 55: 0.61, 60: 0.554, 65: 0.492, 70: 0.421} T(ret=.5) 64.4 margin survival70: 13.66
+1.0 1.0 Tgw 88.81 (C-units variant 90.5 ) MOL 60.81 ret@ {30: 0.874, 40: 0.796, 45: 0.754, 50: 0.71, 55: 0.663, 60: 0.612, 65: 0.556, 70: 0.494} T(ret=.5) 69.6 margin survival70: 18.81
+Alt linear slope wet Tg at M=3.9/2.6 (slopes 4.4,6.95,9.7,20): {4.4: (82.8, 88.6), 6.95: (72.9, 81.9), 9.7: (62.2, 74.8), 20: (22.0, 48.0)}
+max M (resin %) with Tgw-28>= 45 : 2.64
+max M (resin %) with Tgw-28>= 50 : 2.09
+max M (resin %) with Tgw-28>= 55 : 1.57
+max M (resin %) with Tgw-28>= 60 : 1.08
+max M (resin %) with Tgw-28>= 65 : 0.61
+max M (resin %) with Tgw-28>= 70 : 0.17
+M at which Tgw = 60 : 4.34
+M at which Tgw = 70 : 3.0

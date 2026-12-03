@@ -1,0 +1,28 @@
+h_in 8
+black 0 [np.float64(80.7), np.float64(84.7), np.float64(88.7), np.float64(92.7), np.float64(96.7)] claim [79.5, 83.3, 87.0, 90.7, 94.4] maxdiff 2.3 geom (65, 0.8)
+black 1 [np.float64(62.3), np.float64(66.8), np.float64(71.3), np.float64(75.7), np.float64(80.2)] claim [62.4, 66.7, 71.0, 75.2, 79.5] maxdiff 0.7 geom (65, 0.8)
+black 5 [np.float64(46.0), np.float64(50.9), np.float64(55.7), np.float64(60.5), np.float64(65.4)] claim [46.1, 50.9, 55.7, 60.4, 65.2] maxdiff 0.2 geom (65, 0.8)
+light 0 [np.float64(46.6), np.float64(51.0), np.float64(55.4), np.float64(59.9), np.float64(64.3)] claim [46.7, 51.0, 55.3, 59.6, 63.9] maxdiff 0.4 geom (65, 0.8)
+light 1 [np.float64(37.8), np.float64(42.5), np.float64(47.3), np.float64(52.0), np.float64(56.7)] claim [38.0, 42.7, 47.3, 52.0, 56.7] maxdiff 0.0 geom (65, 0.8)
+light 5 [np.float64(32.0), np.float64(36.9), np.float64(41.8), np.float64(46.7), np.float64(51.6)] claim [32.1, 37.0, 41.9, 46.7, 51.6] maxdiff 0.0 geom (65, 0.8)
+h_in 5
+black 0 [np.float64(84.2), np.float64(88.1), np.float64(92.0), np.float64(95.9), np.float64(99.8)] claim [79.5, 83.3, 87.0, 90.7, 94.4] maxdiff 5.4 geom (65, 0.8)
+black 1 [np.float64(64.3), np.float64(68.7), np.float64(73.2), np.float64(77.6), np.float64(82.0)] claim [62.4, 66.7, 71.0, 75.2, 79.5] maxdiff 2.5 geom (65, 0.8)
+black 5 [np.float64(46.7), np.float64(51.6), np.float64(56.4), np.float64(61.2), np.float64(66.1)] claim [46.1, 50.9, 55.7, 60.4, 65.2] maxdiff 0.9 geom (65, 0.8)
+light 0 [np.float64(48.2), np.float64(52.6), np.float64(57.0), np.float64(61.3), np.float64(65.7)] claim [46.7, 51.0, 55.3, 59.6, 63.9] maxdiff 1.8 geom (65, 0.8)
+light 1 [np.float64(38.5), np.float64(43.2), np.float64(48.0), np.float64(52.7), np.float64(57.4)] claim [38.0, 42.7, 47.3, 52.0, 56.7] maxdiff 0.7 geom (65, 0.8)
+light 5 [np.float64(32.3), np.float64(37.2), np.float64(42.1), np.float64(47.0), np.float64(51.9)] claim [32.1, 37.0, 41.9, 46.7, 51.6] maxdiff 0.3 geom (65, 0.8)
+h_in 3
+black 0 [np.float64(87.1), np.float64(90.9), np.float64(94.8), np.float64(98.6), np.float64(102.4)] claim [79.5, 83.3, 87.0, 90.7, 94.4] maxdiff 8.0 geom (65, 0.8)
+black 1 [np.float64(65.9), np.float64(70.3), np.float64(74.6), np.float64(79.0), np.float64(83.4)] claim [62.4, 66.7, 71.0, 75.2, 79.5] maxdiff 3.9 geom (65, 0.8)
+black 5 [np.float64(47.3), np.float64(52.1), np.float64(56.9), np.float64(61.8), np.float64(66.6)] claim [46.1, 50.9, 55.7, 60.4, 65.2] maxdiff 1.4 geom (65, 0.8)
+light 0 [np.float64(49.6), np.float64(54.0), np.float64(58.3), np.float64(62.6), np.float64(67.0)] claim [46.7, 51.0, 55.3, 59.6, 63.9] maxdiff 3.1 geom (65, 0.8)
+light 1 [np.float64(39.1), np.float64(43.8), np.float64(48.5), np.float64(53.2), np.float64(57.9)] claim [38.0, 42.7, 47.3, 52.0, 56.7] maxdiff 1.2 geom (65, 0.8)
+light 5 [np.float64(32.5), np.float64(37.4), np.float64(42.3), np.float64(47.2), np.float64(52.0)] claim [32.1, 37.0, 41.9, 46.7, 51.6] maxdiff 0.5 geom (65, 0.8)
+h_in 0
+black 0 [np.float64(92.9), np.float64(96.5), np.float64(100.2), np.float64(103.8), np.float64(107.5)] claim [79.5, 83.3, 87.0, 90.7, 94.4] maxdiff 13.4 geom (65, 0.8)
+black 1 [np.float64(68.7), np.float64(73.1), np.float64(77.4), np.float64(81.7), np.float64(86.0)] claim [62.4, 66.7, 71.0, 75.2, 79.5] maxdiff 6.5 geom (65, 0.8)
+black 5 [np.float64(48.2), np.float64(53.0), np.float64(57.8), np.float64(62.6), np.float64(67.4)] claim [46.1, 50.9, 55.7, 60.4, 65.2] maxdiff 2.2 geom (65, 0.8)
+light 0 [np.float64(52.7), np.float64(56.9), np.float64(61.1), np.float64(65.4), np.float64(69.6)] claim [46.7, 51.0, 55.3, 59.6, 63.9] maxdiff 6.0 geom (65, 0.8)
+light 1 [np.float64(40.2), np.float64(44.9), np.float64(49.6), np.float64(54.2), np.float64(58.9)] claim [38.0, 42.7, 47.3, 52.0, 56.7] maxdiff 2.3 geom (65, 0.8)
+light 5 [np.float64(32.8), np.float64(37.7), np.float64(42.6), np.float64(47.5), np.float64(52.3)] claim [32.1, 37.0, 41.9, 46.7, 51.6] maxdiff 0.8 geom (65, 0.8)

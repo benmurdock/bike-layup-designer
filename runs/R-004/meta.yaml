@@ -8,4 +8,4 @@ completed: 2026-12-03T11:05-05:00
 status: complete
 result_commit: eefc1b5
 tests: 83 passed (re-run by CTO)
-verification: V-005 PASS WITH NOTES (3e823f3); rework-1 in progress
+verification: V-005 PASS WITH NOTES (3e823f3); rework-1 a47d364; merged

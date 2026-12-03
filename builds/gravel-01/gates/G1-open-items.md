@@ -12,3 +12,5 @@
 | 8 | Human check of De Lorenzo & Hull PDF page numbers; reword LC-RIDE-OFFROAD-WEIGHT-NORM source | VER-004 | No |
 | 9 | Rider fit: 173 cm near top of Trek 54 cm range (168–174 cm) | VER-003 | No |
 | 10 | Post-cure oven design and validation | R-005 | No for G1; yes before first cure |
+| 11 | Existing RTD/HW ply records use LB2 PC60 resin column; PC80 (mandatory) is slightly weaker at room temperature — regenerate on PC80 basis | R-004 | No; before G2 sizing |
+| 12 | LB2 moisture uptake and wet Tg unmeasured (coupon test is the highest-value way to tighten heat scenarios) | V-005 | No |

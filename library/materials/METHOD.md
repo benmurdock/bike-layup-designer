@@ -176,3 +176,6 @@ Assessment:
 19. R&G Hi-Shrink tape 390450: https://www.r-g.de/en/art/390450-D
 20. von Heusinger J. et al., ECCM21 2024: https://elib.dlr.de/205850/1/Heusinger2024%20-%20METHODS%20FOR%20THE%20POST-CONSOLIDATION%20OF%20HIGH-SPEED-WOUND%20THERMOPLASTIC%20CFRP%20TUBES.pdf ; Fetecau M., MSc thesis 2025: https://elib.dlr.de/220883/1/IB_2025_208_MA_Fetecau_komprimiert.pdf
 21. Forged carbon and joint-adjacent sources: see `forged-carbon-notes.yaml`.
+
+---
+**CTO note (2026-12-03):** Heat and moisture effects are extended in `library/materials/HEAT.md` and `heat-effects.yaml` (R-004, verified V-005). The 1.5 % moisture used above is superseded there by scenario values (nominal 2.6 %, design 3.9 %); per D-020 these are scenario inputs. The test count above is historical; run `python3 -m pytest calcs` for the current count. Existing RTD/HW ply records use the LB2 PC60 resin column; the mandatory PC80 basis has slightly lower room-temperature properties — tracked as G1 open item 11.
