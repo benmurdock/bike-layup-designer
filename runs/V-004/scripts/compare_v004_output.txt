@@ -1,0 +1,48 @@
+
+## DB-REAR-TRI  rows: tube | claimed [N+,N-,T,M] | mine | worst rel diff (values>=1000 N or N.mm; else abs) 
+HT (0, 408, 0, 224959) (0, 408, 0, 224959) rel% [None, 0.0, None, 0.0] worst 0.0
+TT (0, 1772, 0, 8945) (0, 1772, 0, 8944) rel% [None, 0.0, None, -0.0] worst 0.0
+DT (2464, 0, 0, 45320) (2464, 0, 0, 45319) rel% [0.0, None, None, -0.0] worst 0.0
+ST (1893, 0, 0, 8897) (1893, 0, 0, 8901) rel% [0.0, None, None, 0.0] worst 0.0
+SS (0, 1162, 24, 556) (0, 1162, 28, 558) rel% [None, 0.0, None, 0.4] worst 0.4
+CS (616, 0, 36, 1108) (616, 0, 24, 1107) rel% [0.0, None, None, -0.1] worst 0.1
+
+## DB-PEDAL  rows: tube | claimed [N+,N-,T,M] | mine | worst rel diff (values>=1000 N or N.mm; else abs) 
+HT (0, 205, 101594, 139717) (0, 207, 100842, 139716) rel% [None, 1.0, -0.7, -0.0] worst 1.0
+TT (0, 796, 65660, 115139) (0, 796, 65658, 114480) rel% [None, 0.0, -0.0, -0.6] worst 0.6
+DT (1107, 0, 143745, 253816) (1107, 0, 143212, 253814) rel% [0.0, None, -0.4, -0.0] worst 0.4
+ST (879, 0, 53412, 141406) (882, 0, 53423, 141302) rel% [0.3, None, 0.0, -0.1] worst 0.3
+SS (0, 1013, 2213, 22501) (0, 1013, 2200, 22535) rel% [None, 0.0, -0.6, 0.2] worst 0.6
+CS (342, 2025, 22590, 43810) (338, 2026, 22573, 43712) rel% [-1.2, 0.0, -0.1, -0.2] worst 1.2
+
+## DB-PEDAL-OVERLOAD  rows: tube | claimed [N+,N-,T,M] | mine | worst rel diff (values>=1000 N or N.mm; else abs) 
+HT (0, 417, 195372, 275082) (0, 421, 193926, 275081) rel% [None, 1.0, -0.7, -0.0] worst 1.0
+TT (0, 1624, 126269, 221422) (0, 1624, 126265, 220155) rel% [None, 0.0, -0.0, -0.6] worst 0.6
+DT (2257, 0, 276433, 488107) (2257, 0, 275408, 488105) rel% [0.0, None, -0.4, -0.0] worst 0.4
+ST (1792, 0, 102715, 271934) (1798, 0, 102736, 271735) rel% [0.3, None, 0.0, -0.1] worst 0.3
+SS (0, 2031, 4517, 44580) (0, 2030, 4490, 44660) rel% [None, -0.0, -0.6, 0.2] worst 0.6
+CS (658, 4856, 43997, 90911) (650, 4859, 43980, 90765) rel% [-1.2, 0.1, -0.0, -0.2] worst 1.2
+
+## DB-FORK-REACTION  rows: tube | claimed [N+,N-,T,M] | mine | worst rel diff (values>=1000 N or N.mm; else abs) 
+HT (263, 263, 0, 118508) (263, 263, 0, 118509) rel% [0.0, 0.0, None, 0.0] worst 0.0
+TT (64, 64, 0, 105270) (64, 64, 0, 105271) rel% [None, None, None, 0.0] worst 0.0
+DT (693, 693, 0, 181051) (693, 693, 0, 181051) rel% [0.0, 0.0, None, 0.0] worst 0.0
+ST (342, 342, 0, 57977) (342, 342, 0, 57980) rel% [0.0, 0.0, None, 0.0] worst 0.0
+SS (58, 58, 168, 2325) (58, 58, 164, 2324) rel% [None, None, -2.4, -0.0] worst 2.4
+CS (316, 316, 471, 14324) (316, 316, 474, 14312) rel% [0.0, 0.0, 0.6, -0.1] worst 0.6
+
+## DB-IMPACT-ENERGY (pinned+roller reading)  rows: tube | claimed [N+,N-,T,M] | mine | worst rel diff (values>=1000 N or N.mm; else abs) 
+HT (0, 1871, 0, 804044) (0, 1806, 0, 815219) rel% [None, -3.5, None, 1.4] worst 3.5
+TT (290, 112, 0, 759627) (455, 0, 0, 747811) rel% [56.9, -100.0, None, -1.6] worst 100.0
+DT (0, 4690, 0, 1545146) (0, 4895, 0, 1536606) rel% [None, 4.4, None, -0.6] worst 4.4
+ST (2552, 0, 0, 440763) (2383, 0, 0, 410039) rel% [-6.6, None, None, -7.0] worst 7.0
+SS (0, 584, 1885, 30906) (0, 430, 1128, 13748) rel% [None, -26.4, -40.2, -55.5] worst 55.5
+CS (0, 2537, 4523, 81712) (0, 2610, 3301, 99592) rel% [None, 2.9, -27.0, 21.9] worst 27.0
+
+## DB-IMPACT-ENERGY (clamped reading)  rows: tube | claimed [N+,N-,T,M] | mine | worst rel diff (values>=1000 N or N.mm; else abs) 
+HT (0, 1871, 0, 804044) (0, 1832, 0, 787484) rel% [None, -2.1, None, -2.1] worst 2.1
+TT (290, 112, 0, 759627) (284, 109, 0, 743984) rel% [-2.1, -2.7, None, -2.1] worst 2.7
+DT (0, 4690, 0, 1545146) (0, 4594, 0, 1504834) rel% [None, -2.0, None, -2.6] worst 2.6
+ST (2552, 0, 0, 440763) (2499, 0, 0, 432677) rel% [-2.1, None, None, -1.8] worst 2.1
+SS (0, 584, 1885, 30906) (0, 569, 1826, 30376) rel% [None, -2.6, -3.1, -1.7] worst 3.1
+CS (0, 2537, 4523, 81712) (0, 2471, 4461, 80193) rel% [None, -2.6, -1.4, -1.9] worst 2.6

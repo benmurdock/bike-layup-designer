@@ -1,0 +1,65 @@
+
+== PEDAL 1300 fixture=pin tilt_out=True pairing {0,L,R}  (N range, T range, M range vector-diff, M range |M| diff)
+HT       207     120208     112935     104851
+TT       793      41410     132528      73387
+DT      1042     144287     195266     112977
+ST       882      58158     177466      93141
+SS       850        992      17193      12789
+CS      1838      21477      27010      27010
+
+== PEDAL 1300 fixture=pin tilt_out=False pairing {0,L,R}  (N range, T range, M range vector-diff, M range |M| diff)
+HT       207     188439     204994     136078
+TT       793      97601     215105     114480
+DT      1042     277601     361425     205017
+ST       882      85453     273807     141302
+SS      1013       3272      19830      14076
+CS      2026      38309      51012      43712
+
+== PEDAL 1300 fixture=vert tilt_out=True pairing {0,L,R}  (N range, T range, M range vector-diff, M range |M| diff)
+HT       183      89775     115672     115672
+TT       796      48768     102989      52374
+DT      1107     141109     198457     106488
+ST       849      60664     171853      91472
+SS       840       1015      19231      15013
+CS      1775      20294      24849      24849
+
+== PEDAL 1300 fixture=vert tilt_out=False pairing {0,L,R}  (N range, T range, M range vector-diff, M range |M| diff)
+HT       183      76217     189878     139716
+TT       796     130225     115198      60796
+DT      1107     232929     505992     253814
+ST       849     100733     248923     129990
+SS       978       1306      34287      22535
+CS      1819      31606      32296      28332
+
+== PEDAL range envelope over fixtures/tilts (each range formed within one cycle)  (N range, T range, M range vector-diff, M range |M| diff)
+HT       207     188439     204994     139716
+TT       796     130225     215105     114480
+DT      1107     277601     505992     253814
+ST       882     100733     273807     141302
+SS      1013       3272      34287      22535
+CS      2026      38309      51012      43712
+
+== PEDAL ranges if all fixtures/tilts mixed (NOT physical)  (N range, T range, M range vector-diff, M range |M| diff)
+HT       207     188439     204994     139716
+TT       796     130225     215105     114480
+DT      1107     277601     505992     253814
+ST       882     100733     273807     141302
+SS      1013       3272      34287      22535
+CS      2026      38309      51012      43712
+
+== FORK-REACTION +-700 N horizontal at front axle (fwd vs rwd range)  (N range, T range, M range vector-diff, M range |M| diff)
+HT       554          0     249500          0
+TT       135          0     221630          0
+DT      1458          0     381171          0
+ST       720          0     122068          0
+SS       122        344       4894          0
+CS       664        999      30132          0
+FORK-REACTION peaks
+HT 277 277 0 124750 1|DTx0.5
+TT 68 68 0 110815 1|DTx0.5
+DT 729 729 0 190585 1|DTx2.0
+ST 360 360 0 61034 1|STx2.0
+SS 61 61 172 2447 1|DTx0.5
+CS 332 332 499 15066 1|CSx2.0
+RA/FA reaction at 700 fwd: 
+reactions fwd 700 {'RAC': array([-700. ,   -0. ,  -18.3]), 'FA': array([ 0. ,  0. , 18.3])}

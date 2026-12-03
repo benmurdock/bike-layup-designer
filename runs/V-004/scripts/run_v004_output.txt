@@ -1,0 +1,121 @@
+REAR-TRI reactions {'RAC': array([   0. ,    0. , 2168.3]), 'FA': array([   0. ,   -0. , 1531.7])}
+
+== DB-REAR-TRI 3700 N
+tube   N+     N-     |T|      M     driver
+HT        0     408         0    224959  DTx0.5
+TT        0    1772         0      8944  HTx0.5
+DT     2464       0         0     45319  HTx0.5
+ST     1893       0         0      8901  STx2.0
+SS        0    1162        28       558  HTx0.5
+CS      616       0        24      1107  HTx0.5
+
+== DB-REAR-TRI alt FA vertical only (symmetric load -> same)
+tube   N+     N-     |T|      M     driver
+HT        0     408         0    224959  DTx0.5
+TT        0    1772         0      8944  HTx0.5
+DT     2464       0         0     45319  HTx0.5
+ST     1893       0         0      8901  STx2.0
+SS        0    1162        28       558  HTx0.5
+CS      616       0        24      1107  HTx0.5
+
+== PEDAL F=1300 ang=45.0 ra=pin
+HT        0     207    100842    136078  L/in|DTx0.5
+TT        0     793     49709    114480  L/in|DTx0.5
+DT     1042       0    143212    205017  R/in|DTx2.0
+ST      882       0     47107    141302  R/in|DTx0.5
+SS        0    1013      2200     14076  L/in|SSx2.0
+CS      338    2026     22573     43712  R/in|DTx0.5
+ tie rod N 2126.5 reactions {'FA': array([ -75.8, -211.5,  685.7]), 'RAC': array([ 75.8,  41.8, 603.1])}
+
+== PEDAL F=1300 ang=45.0 ra=vert
+HT        0     183     45498    139716  L/in|DTx0.5
+TT        0     796     65658     60796  L/in|DTx0.5
+DT     1107       0    120038    253814  L/in|TTx0.5
+ST      849       0     53423    129990  R/in|DTx0.5
+SS        0     978      1299     22535  L/in|SSx2.0
+CS      205    1819     19469     28332  R/in|DTx0.5
+ tie rod N 2126.5 reactions {'FA': array([   0. , -169.7,  687.7]), 'RAC': array([  0. ,  -0. , 601.2])}
+
+== OVL26 F=2500 ang=26.0 ra=pin
+HT        0     421    192247    265618  L/in|DTx0.5
+TT        0    1618     94008    217915  L/in|DTx0.5
+DT     2129       0    272139    401419  R/in|DTx2.0
+ST     1798       0     89465    266693  R/in|DTx0.5
+SS        0    2030      4490     28851  L/in|SSx2.0
+CS      541    4859     43980     90765  R/in|DTx0.5
+ tie rod N 5198.1 reactions {'FA': array([-150.2, -436.5, 1399. ]), 'RAC': array([ 150.2,  110.2, 1079.6])}
+
+== OVL26 F=2500 ang=26.0 ra=vert
+HT        0     373     83987    275081  L/in|DTx0.5
+TT        0    1624    122323    112222  L/in|DTx0.5
+DT     2257       0    230876    471353  L/in|TTx0.5
+ST     1733       0     99799    247176  R/in|DTx0.5
+SS        0    1975      3029     44660  L/in|SSx2.0
+CS      323    4491     38653     63617  R/in|DTx0.5
+ tie rod N 5198.1 reactions {'FA': array([   0. , -326.3, 1402.9]), 'RAC': array([  -0. ,   -0. , 1075.7])}
+
+== OVL45 F=2500 ang=45.0 ra=pin
+HT        0     398    193926    261688  L/in|DTx0.5
+TT        0    1525     95594    220155  L/in|DTx0.5
+DT     2003       0    275408    394263  R/in|DTx2.0
+ST     1696       0     90590    271735  R/in|DTx0.5
+SS        0    1948      4232     27069  L/in|SSx2.0
+CS      650    3896     43410     84062  R/in|DTx0.5
+ tie rod N 4089.5 reactions {'FA': array([-145.7, -406.7, 1318.7]), 'RAC': array([ 145.7,   80.4, 1159.9])}
+
+== OVL45 F=2500 ang=45.0 ra=vert
+HT        0     352     87497    268684  L/in|DTx0.5
+TT        0    1531    126265    116915  L/in|DTx0.5
+DT     2128       0    230843    488105  L/in|TTx0.5
+ST     1634       0    102736    249981  R/in|DTx0.5
+SS        0    1881      2498     43336  L/in|SSx2.0
+CS      395    3499     37440     54485  R/in|DTx0.5
+ tie rod N 4089.5 reactions {'FA': array([   0. , -326.3, 1322.5]), 'RAC': array([   0. ,   -0. , 1156.1])}
+
+== DB-PEDAL (fatigue) both readings
+HT        0     207    100842    139716  ('PEDAL', 'vert')|('DTx0.5', 'L', False)
+TT        0     796     65658    114480  ('PEDAL', 'pin')|('DTx0.5', 'L', False)
+DT     1107       0    143212    253814  ('PEDAL', 'vert')|('TTx0.5', 'L', False)
+ST      882       0     53423    141302  ('PEDAL', 'pin')|('DTx0.5', 'R', False)
+SS        0    1013      2200     22535  ('PEDAL', 'vert')|('SSx2.0', 'L', False)
+CS      338    2026     22573     43712  ('PEDAL', 'pin')|('DTx0.5', 'R', False)
+
+== DB-PEDAL-OVERLOAD (26+45, both readings)
+HT        0     421    193926    275081  ('OVL26', 'vert')|('DTx0.5', 'L', False)
+TT        0    1624    126265    220155  ('OVL45', 'pin')|('DTx0.5', 'L', False)
+DT     2257       0    275408    488105  ('OVL45', 'vert')|('TTx0.5', 'L', False)
+ST     1798       0    102736    271735  ('OVL45', 'pin')|('DTx0.5', 'R', False)
+SS        0    2030      4490     44660  ('OVL26', 'vert')|('SSx2.0', 'L', False)
+CS      650    4859     43980     90765  ('OVL26', 'pin')|('DTx0.5', 'R', False)
+
+==   OVL 26 only
+HT        0     421    192247    275081  ('OVL26', 'vert')|('DTx0.5', 'L', False)
+TT        0    1624    122323    217915  ('OVL26', 'pin')|('DTx0.5', 'L', False)
+DT     2257       0    272139    471353  ('OVL26', 'vert')|('TTx0.5', 'L', False)
+ST     1798       0     99799    266693  ('OVL26', 'pin')|('DTx0.5', 'R', False)
+SS        0    2030      4490     44660  ('OVL26', 'vert')|('SSx2.0', 'L', False)
+CS      541    4859     43980     90765  ('OVL26', 'pin')|('DTx0.5', 'R', False)
+
+==   OVL 45 only
+HT        0     398    193926    268684  ('OVL45', 'vert')|('DTx0.5', 'L', False)
+TT        0    1531    126265    220155  ('OVL45', 'pin')|('DTx0.5', 'L', False)
+DT     2128       0    275408    488105  ('OVL45', 'vert')|('TTx0.5', 'L', False)
+ST     1696       0    102736    271735  ('OVL45', 'pin')|('DTx0.5', 'R', False)
+SS        0    1948      4232     43336  ('OVL45', 'vert')|('SSx2.0', 'L', False)
+CS      650    3896     43410     84062  ('OVL45', 'pin')|('DTx0.5', 'R', False)
+
+==   OVL both angles, pinned only
+HT        0     421    193926    265618  ('OVL26', 'pin')|('DTx0.5', 'L', False)
+TT        0    1618     95594    220155  ('OVL45', 'pin')|('DTx0.5', 'L', False)
+DT     2129       0    275408    401419  ('OVL26', 'pin')|('DTx2.0', 'R', False)
+ST     1798       0     90590    271735  ('OVL45', 'pin')|('DTx0.5', 'R', False)
+SS        0    2030      4490     28851  ('OVL26', 'pin')|('SSx2.0', 'L', False)
+CS      650    4859     43980     90765  ('OVL26', 'pin')|('DTx0.5', 'R', False)
+
+==   OVL both angles, link only
+HT        0     373     87497    275081  ('OVL26', 'vert')|('DTx0.5', 'L', False)
+TT        0    1624    126265    116915  ('OVL45', 'vert')|('DTx0.5', 'L', False)
+DT     2257       0    230876    488105  ('OVL45', 'vert')|('TTx0.5', 'L', False)
+ST     1733       0    102736    249981  ('OVL45', 'vert')|('DTx0.5', 'R', False)
+SS        0    1975      3029     44660  ('OVL26', 'vert')|('SSx2.0', 'L', False)
+CS      395    4491     38653     63617  ('OVL26', 'vert')|('DTx0.5', 'R', False)

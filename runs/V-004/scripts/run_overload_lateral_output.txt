@@ -1,0 +1,32 @@
+
+== 6 o clock, lateral 26 deg, 2500 N, both rear readings
+HT        0     283    254802    318635  pin/R/in|DTx0.5
+TT        0    1076    230894    295849  pin/R/in|DTx0.5
+DT     1496       0    395047   1038717  vert/L/in|TTx0.5
+ST     1199       0    163200    364878  pin/R/in|DTx0.5
+SS      454    1876      5306     56700  vert/L/in|SSx2.0
+CS     1597     960     57649    109688  pin/R/in|DTx0.5
+
+== 6 o clock, lateral 26, pinned only
+HT        0     283    254802    318635  pin/R/in|DTx0.5
+TT        0    1072    152761    295849  pin/R/in|DTx0.5
+DT     1394       0    395047    645229  pin/L/in|DTx2.0
+ST     1199       0    124017    364878  pin/R/in|DTx0.5
+SS      454    1876      5306     18882  pin/R/in|SSx2.0
+CS     1597     960     57649    109688  pin/R/in|DTx0.5
+
+== 6 o clock, lateral 26, link only
+HT        0     248    193248    294329  vert/R/in|DTx0.5
+TT        0    1076    230894    195235  vert/R/in|DTx0.5
+DT     1496       0    269154   1038717  vert/L/in|TTx0.5
+ST     1150       0    163200    305299  vert/R/in|DTx0.5
+SS      320    1729      1863     56700  vert/L/in|SSx2.0
+CS      760      13     40519     41461  vert/R/in|CSx2.0
+
+ratio mine(lateral reading)/claimed overload envelope  [N+, N-, T, M]
+HT [None, np.float64(0.68), np.float64(1.3), 1.16]
+TT [None, np.float64(0.66), np.float64(1.83), 1.34]
+DT [np.float64(0.66), None, np.float64(1.43), 2.13]
+ST [np.float64(0.67), None, np.float64(1.59), 1.34]
+SS [None, np.float64(0.92), np.float64(1.17), 1.27]
+CS [np.float64(2.43), np.float64(0.2), np.float64(1.31), 1.21]

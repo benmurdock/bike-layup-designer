@@ -1,0 +1,2 @@
+pinned k base 113.7  rigid x10 113.7  lower_headset_stack 20 105.22
+clamped k base 110.63  rigid x10 110.63  lower_headset_stack 20 104.72
