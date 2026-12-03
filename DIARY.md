@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Phase 1 research is running (materials, benchmark tubes, load cases). Two small open questions remain for you (head tube/dropout parts, chopped fiber for the lugs); neither blocks G1.
+**Right now:** Waiting on the loads research and two blind checks. **Five new questions for you** (Q-10 to Q-14) — the post-cure temperature one matters most.
 
 ---
+
+**2026-12-02 · 22:15** — Materials research is back, and it found the first real safety issue: LB2 resin softens at fairly low temperatures, and how hot you post-cure it decides how hot the bike can safely get. A black frame in summer sun or a parked car can get close. We also learned the twill is a budget grade with wider quality scatter, the TotalBoat UD's fiber type is unknown, and nobody publishes data on shrink tape over wet LB2 — so a trial tube is worth making. Estimates are deliberately pessimistic and now going to a blind check.
 
 **2026-12-02 · 22:05** — The blind check of the benchmark data passed with notes: every Columbus tube, Rock West carbon tube and frame-test number matched its source. It found labeling slips and a formatting bug, now being fixed by the researcher. Following your harder-target rule, stiffness targets will use steel at 210 GPa and titanium at 115 GPa.
 

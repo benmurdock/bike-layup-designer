@@ -7,6 +7,11 @@ Questions for the owner. Answered items are kept at the bottom with the decision
 | ID | Question | Why it matters | Needed by |
 |---|---|---|---|
 | Q-03b | Head tube and rear dropouts: bought parts (which?) or made by you? Rear axle type (e.g. 12 mm thru-axle) and brake mount (e.g. flat-mount disc)? | Highest-load fittings after the BB | G3 |
+| Q-10 | **Post-cure:** can you heat the tubes and the finished frame to 80 °C for 4 hours (oven or home-made hot box with a thermometer)? If not, what temperature can you reach? | LB2 softens at 69 °C after the mildest post-cure but 100 °C after the 80 °C one. A black frame in the sun can exceed 60 °C. (R-001 escalation 1) | G1 |
+| Q-11 | **Heat exposure:** will the bike ever sit in a parked car, on a roof rack in summer sun, or near a heater? | Sets the design temperature | G1 |
+| Q-12 | **Shrink tape:** which tape (brand, shrink temperature) and how will you heat it — heat gun, oven — and how soon after wrapping? | Tape must compact the laminate before the resin gels, without overheating it (R-001 escalation 4) | G1 |
+| Q-13 | **Trial tube:** willing to make a short trial tube and a small flat panel before committing to frame tubes? | Measuring the real fiber content and voids replaces the biggest uncertainty in every property | G2 |
+| Q-14 | **TotalBoat UD:** can you check what holds the tows together (cross threads? colour? spacing?) or ask TotalBoat for the fiber type — or would you consider a UD with a published fiber grade? | Fiber type unknown; the page contradicts itself on tow size (R-001 escalation 2) | G1 |
 | Q-07b | Chopped fiber for the forged-carbon lugs: what fiber and length, and where from? (Molds will be 3D printed — answered.) | Lug strength varies widely with fiber length and content | G3 |
 
 ## Answered
