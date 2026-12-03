@@ -1,0 +1,164 @@
+product: "Easy Composites 200 g/m² (5.9 oz) 2x2 Twill 3k 'Black Stuff' carbon fibre cloth"
+manufacturer: "Easy Composites Ltd (UK). Weaver and fibre producer not disclosed ('Brand: Confidential')."
+record_file_version: 1
+retrieved: 2026-12-02
+retrieved_by: "materials-researcher, run R-001"
+documents:
+  - id: SRC-ECTW200-PAGE-US
+    title: "Easy Composites US product page, 200g Black Stuff 2x2 Twill 3k Carbon Fiber Cloth"
+    url: "https://www.easycomposites.us/200g-black-stuff-22-twill-3k-carbon-fiber-cloth"
+    retrieved: 2026-12-02
+    note: "Specification table and description. There is no TDS or other download for this product."
+  - id: SRC-ECTW200-PAGE-UK
+    title: "Easy Composites UK product page, 200g Black Stuff 2x2 Twill 3k Carbon Fibre Cloth"
+    url: "https://www.easycomposites.co.uk/200g-black-stuff-22-twill-3k-carbon-fibre-cloth"
+    retrieved: 2026-12-02
+    note: "Same specification table as the US page. Describes what 'Black Stuff' means (budget grade, reduced QC)."
+
+general_notes:
+  - "'Black Stuff' is the supplier's budget grade. The UK page says it is made at high speed and volume without the usual quality control, visual inspection or traceability. Pulls, loops, broken fibres and some fabric distortion are expected. It is not for aerospace or any use needing a certificate of conformity. The page makes no claim of structural suitability, and calls the mechanical performance 'typical of a commercial grade carbon fibre'. A customer review says the tows are packed less tightly than the standard twill, so it drapes less well."
+  - "Fibre class is identified (high-strength / standard-modulus 3k, 'virgin' tow, stated 3758 MPa and 231 GPa, i.e. T300 class). The fibre producer and exact grade are not disclosed. Fibre density, sizing and transverse fibre properties are not stated; literature values are used (see records)."
+  - "ESCALATION (see report): no QC and no certificate for this budget-grade cloth, plus expected local faults (broken fibres, distortion). This does not make it unsuitable, but it widens scatter. The low end of the ply strength ranges must be used, and coupon tests on the owner's own laminate are recommended before G2."
+  - "Model consequences: balanced weave (ends = picks), so the fabric ply is modelled as a balanced 0/90 cross-ply of UD sub-plies with crimp knockdowns (METHOD.md). Fibre orientation stated as 0, 90."
+
+records:
+  - id: MAT-ECTW200-AREAL-WEIGHT
+    quantity: "fabric areal weight (dry)"
+    value: 200
+    units: "g/m²"
+    status: datasheet
+    confidence: high
+    source: "SRC-ECTW200-PAGE-US and SRC-ECTW200-PAGE-UK, specification table"
+    notes: "Product title also gives 5.9 oz/yd². No tolerance stated."
+
+  - id: MAT-ECTW200-WEAVE
+    quantity: "weave"
+    value: "2x2 twill, woven fabric, fibre orientation 0/90"
+    units: "n/a"
+    status: datasheet
+    confidence: high
+    source: "SRC-ECTW200-PAGE-US specification table"
+
+  - id: MAT-ECTW200-TOW
+    quantity: "tow size"
+    value: "3k (3000 filaments)"
+    units: "n/a"
+    status: datasheet
+    confidence: high
+    source: "SRC-ECTW200-PAGE-US specification table ('Filament Count 3k')"
+
+  - id: MAT-ECTW200-ENDS
+    quantity: "ends (warp tows) per cm"
+    value: 5
+    units: "1/cm"
+    status: datasheet
+    confidence: medium
+    source: "SRC-ECTW200-PAGE-US specification table"
+    notes: "The page shows 'Ends: 5 cm'. Read as 5 per cm. This is consistent with 3k tow at about 200 tex giving 100 g/m² per direction; the check is computed as MAT-ECTW200-TOW-TEX-IMPLIED in ply-estimates-wet-layup.yaml."
+
+  - id: MAT-ECTW200-PICKS
+    quantity: "picks (weft tows) per cm"
+    value: 5
+    units: "1/cm"
+    status: datasheet
+    confidence: medium
+    source: "SRC-ECTW200-PAGE-US specification table ('Picks: 5 cm', read as 5 per cm)"
+    notes: "Ends = picks, so the fabric is balanced: half the fibre mass in each direction."
+
+  - id: MAT-ECTW200-THICKNESS
+    quantity: "fabric thickness and 'consolidated thickness'"
+    value: 0.28
+    units: mm
+    status: datasheet
+    confidence: medium
+    source: "SRC-ECTW200-PAGE-US specification table ('Thickness 0.28 mm', 'Consolidated Thickness 0.28 mm')"
+    notes: "Both fields give the same number, so the process and fibre volume fraction behind it are unknown. If it is a cured ply thickness, it implies Vf about 0.40 (computed as MAT-ECTW200-VF-IMPLIED-BY-THICKNESS in ply-estimates-wet-layup.yaml). Not used directly; cured ply thickness is computed from areal weight and Vf."
+
+  - id: MAT-ECTW200-WIDTH
+    quantity: "roll width"
+    value: 1000
+    units: mm
+    status: datasheet
+    confidence: high
+    source: "SRC-ECTW200-PAGE-US (1000 mm; 1250 mm also offered)"
+
+  - id: MAT-ECTW200-FIBER-CLASS
+    quantity: "fibre type and class"
+    value: "carbon fibre, 'High Strength 3k', virgin tow; producer and grade confidential"
+    units: "n/a"
+    status: datasheet
+    confidence: medium
+    source: "SRC-ECTW200-PAGE-US/UK ('Fibre Specifics: High Strength 3k'; 'Brand: Confidential'; 'always woven from virgin, high strength 3k carbon fibre tow')"
+    notes: "The stated 231 GPa modulus places it in the standard-modulus (T300-type) class. Exact grade unknown, so transverse fibre properties and density are literature values."
+
+  - id: MAT-ECTW200-FIBER-TENSILE-MODULUS
+    quantity: "fibre tensile modulus"
+    value: 231000
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: "SRC-ECTW200-PAGE-US/UK, 'Fibre Properties' table ('Tensile Modulus 231 GPa')"
+    notes: "Converted from 231 GPa. Stated for this product but likely a typical fibre-maker value, not a lot test. Confidence medium because the producer is undisclosed and there is no QC."
+
+  - id: MAT-ECTW200-FIBER-TENSILE-STRENGTH
+    quantity: "fibre tensile strength"
+    value: 3758
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: "SRC-ECTW200-PAGE-US/UK, 'Fibre Properties' table ('Tensile Strength 3758 MPa')"
+    notes: "Typical fibre value. A lot/handling knockdown is applied in the ply estimates (MAT-WL-FIBER-STRENGTH-FACTOR-TW)."
+
+  - id: MAT-ECTW200-FIBER-DENSITY
+    quantity: "fibre density"
+    low: 1.76
+    nominal: 1.78
+    high: 1.80
+    units: "g/cm³"
+    status: literature
+    confidence: medium
+    source: "Not stated by Easy Composites. Toray T300 TDS gives 1.76 g/cm³ (https://www.toraycma.com/wp-content/uploads/T300-Technical-Data-Sheet-1.pdf, retrieved 2026-12-02). Standard-modulus fibres are typically 1.76-1.80 g/cm³."
+    notes: "Used for ply thickness and density. Nominal 1.78 is the mid-range of the standard-modulus class."
+
+  - id: MAT-ECTW200-FIBER-TRANSVERSE-MODULUS
+    quantity: "fibre transverse modulus Ef2"
+    value: 18400
+    units: MPa
+    status: literature
+    confidence: low
+    source: "Autodesk Helius PFA default constituent properties, 'Carbon Low' (standard modulus) fibre: E22 = 18.4 GPa (https://help.autodesk.com/cloudhelp/2019/ENU/ACMPAN/files/GUID-A2495083-07A8-44B4-9F19-F80E0BFC96F4.htm, retrieved 2026-12-02)"
+    notes: "Generic value for the fibre class; no product data. Converted from 18.4 GPa. Ply E2 is only moderately sensitive to it."
+
+  - id: MAT-ECTW200-FIBER-SHEAR-MODULUS
+    quantity: "fibre shear modulus Gf12"
+    value: 16600
+    units: MPa
+    status: literature
+    confidence: low
+    source: "Autodesk Helius PFA default constituent properties, 'Carbon Low' fibre: G12 = 16.6 GPa (same URL as MAT-ECTW200-FIBER-TRANSVERSE-MODULUS, retrieved 2026-12-02)"
+    notes: "Converted from 16.6 GPa."
+
+  - id: MAT-ECTW200-FIBER-POISSON
+    quantity: "fibre major Poisson's ratio νf12"
+    value: 0.239
+    units: "-"
+    status: literature
+    confidence: low
+    source: "Autodesk Helius PFA default constituent properties, 'Carbon Low' fibre: ν12 = 0.239 (same URL, retrieved 2026-12-02)"
+
+  - id: MAT-ECTW200-SIZING
+    quantity: "fibre sizing"
+    value: "not stated"
+    units: "n/a"
+    status: datasheet
+    confidence: low
+    source: "SRC-ECTW200-PAGE-US/UK"
+    notes: "Page states compatibility with epoxy, polyester and vinylester ('Yes' for each). Multi-compatible sizing is common on commercial cloth; fibre/matrix adhesion with LB2 is not documented and is one more reason for coupon tests."
+
+  - id: MAT-ECTW200-RESIN-COMPAT
+    quantity: "stated resin compatibility"
+    value: "epoxy: yes; polyester: yes; vinylester: yes"
+    units: "n/a"
+    status: datasheet
+    confidence: high
+    source: "SRC-ECTW200-PAGE-US specification table"
