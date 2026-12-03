@@ -4,7 +4,8 @@ gate: G1
 branch: run/R-002-benchmark-researcher
 worktree: /home/claude/worktrees/R-002
 launched: 2026-12-02T21:25-05:00
-model: inherit (session model)
-status: running
-result_commit: null
-verification: pending
+completed: 2026-12-02T21:42-05:00
+status: complete
+result_commit: b062026
+verification: V-001 (pending)
+addenda: [brief-addendum-1.md]

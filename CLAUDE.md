@@ -58,6 +58,8 @@ Every number that feeds a design has a record with: `id`, `value` (or `low`/`nom
 
 Numbers that come from a calculation are produced by code (in `calcs/` or a script in the run folder) with tests, never by arithmetic in prose. Reports cite the script and inputs that produced each number.
 
+One-off scripts (unit conversions, data extraction, checks) are always committed to `runs/<run-id>/scripts/`. That path is implicitly part of every brief's allowed outputs. Never leave a script that produced a recorded number only in `/tmp`.
+
 ## How agents work
 
 1. Read your brief (`runs/<run-id>/brief.md`), this file, `docs/glossary.md` and any skill your role file names.

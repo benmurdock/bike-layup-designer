@@ -15,6 +15,7 @@ Shared vocabulary for every agent and every document. Add terms by proposing the
 | Strain | µε (microstrain) | 1000 µε = 0.1 % |
 | Mass | g | 1 lb = 453.6 g |
 | Areal weight | g/m² (gsm) | 1 oz/yd² = 33.9 g/m² |
+| Density | g/mm³ | 1 g/cm³ = 0.001 g/mm³ (added after R-002) |
 | Temperature | °C | |
 
 ## Axes and angles
