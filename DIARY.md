@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Waiting on the loads research and two blind checks. **Five new questions for you** (Q-10 to Q-14) — the post-cure temperature one matters most.
+**Right now:** All Phase 1 research is done; two blind checks are running (materials, loads). **Five new questions for you** (Q-10 to Q-14) — the post-cure temperature one matters most.
 
 ---
+
+**2026-12-02 · 22:30** — Loads research is back. Gravel has no test category of its own, and real gravel riding hits harder than road-bike tests, so following your harder-target rule the team proposes designing to mountain-bike strength, tested for longer. Working geometry: a 54 cm Trek Checkpoint with a straight-steerer carbon fork. A tested frame model now turns those loads into forces in each tube. Blind check running.
 
 **2026-12-02 · 22:20** — First verified data is in the main project: the benchmark tube library, after the researcher fixed every issue the blind checker found. I double-checked that the fixes changed no numbers.
 
