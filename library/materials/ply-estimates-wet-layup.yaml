@@ -1,0 +1,2043 @@
+title: Cured ply property estimates for hand wet layup with LB2 resin
+generated_by: calcs/materials/generate_ply_estimates.py
+how_to_regenerate: python3 calcs/materials/generate_ply_estimates.py  (run from the repository root; rewrites only the 'results'
+  section)
+method: library/materials/METHOD.md
+process_note: The owner confirmed the tube process (CTO addendum 1 to brief R-001). Fabric is wound around a mandrel, wet-laid
+  with LB2 and compacted with heat-shrink tape, with no vacuum bag. Shrink tape (process code ST) is the nominal process.
+  Vacuum bag (process code VB) results are kept only as a SECONDARY COMPARISON and must not be used for design unless the
+  process changes.
+cure_basis: All results assume the laminate gets at least the LB2 TDS '+8 h at 60 °C' post-cure (resin IDs ending -PC60).
+  Do not use these results for a part cured at room temperature only, because its Tg is not stated (MAT-LB2-TG-ONSET-RT-ONLY).
+  The TDS cycle
+case_convention: '''low'', ''nominal'' and ''high'' are property cases, not the size of each input. The low case combines
+  every unfavourable input: lowest Vf, highest void content, lowest efficiencies, largest misalignment, largest weft fraction
+  and lowest fibre factors. This stacking is deliberately conservative. Ply thickness and density go the other way (low Vf
+  gives a thicker ply), so those records carry a ''by_case'' map. Downstream calculations must take a whole case set together
+  and never mix cases.'
+design_use: Per CLAUDE.md and D-002, design checks use the LOW case of the shrink-tape (ST) process, under the hot/wet (HW)
+  condition for strengths. Nominal values are for comparison only.
+inputs:
+- id: MAT-WL-VF-SHRINK
+  quantity: fibre volume fraction, wet layup on mandrel with heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 0.3
+  nominal: 0.38
+  high: 0.45
+  units: '-'
+  status: assumed
+  confidence: low
+  source: 'Engineering judgement anchored on: Gurit Guide to Composites p.5, hand lay-up FVF limit ''approximately 30-40%''
+    (https://www.gurit.com/wp-content/uploads/2022/12/guide-to-composites-1.pdf, retrieved 2026-12-02); Abdurohman et al.,
+    Automotive Experiences 9(2) 2026, T300 12K UD/epoxy measured Vf 0.269 hand lay-up and 0.379 vacuum bag (https://journal.unimma.ac.id/AutomotiveExperiences/article/download/16310/7014/68966,
+    retrieved 2026-12-02); computed shrink-tape pressure (results MAT-WL-SHRINK-PRESSURE-*).'
+  basis: No published Vf or void data were found for wet layup with shrink tape. Shrink tape gives roughly as much pressure
+    as a vacuum bag on small tubes (see MAT-WL-SHRINK-PRESSURE-*), but trapped air is not pulled out and excess resin has
+    no bleeder to go into, so it can only escape at the tape edges. Vf is therefore set at or a little below the vacuum-bag
+    range. Larger tubes get less pressure for the same tape (pressure goes as 1/radius), so they sit toward the low end.
+  notes: Low confidence. The owner can measure Vf directly. Cure a flat or tube sample with known ply count, measure cured
+    wall thickness, and compute Vf = areal weight / (fibre density x thickness) using calcs/materials/micromechanics.py vf_from_thickness.
+    Burn-off (ASTM D3171 style) is better if possible. Replace this record with a measured one before G2 if at all possible.
+- id: MAT-WL-VOID-SHRINK
+  quantity: void content, wet layup with heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 3.0
+  nominal: 6.0
+  high: 10.0
+  units: '%'
+  status: assumed
+  confidence: low
+  source: Anchored on Abdurohman et al. 2026 (see MAT-WL-VF-SHRINK), measured voids 9.12 % hand lay-up and 7.97 % vacuum bag
+    for T300 UD wet layup; no shrink-tape data found.
+  basis: No vacuum means no air removal. Medium-viscosity LB2 (MAT-LB2-VISCOSITY-MIXED) and 12K UD tows are slow to wet out.
+    The high case matches the poor end of the published hand lay-up data.
+  notes: The low property case uses the HIGH void value.
+- id: MAT-WL-VF-VACUUM
+  quantity: fibre volume fraction, wet layup with vacuum bag (SECONDARY COMPARISON ONLY)
+  low: 0.35
+  nominal: 0.42
+  high: 0.5
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: 'Gurit Guide to Composites p.50: vacuum bagging gives ''higher fibre content laminates'' than standard wet lay-up
+    (same URL as above); Abdurohman et al. 2026 measured 0.379 (same URL as above); MAT-ECTW200-THICKNESS implies about 0.40
+    (results MAT-ECTW200-VF-IMPLIED-BY-THICKNESS).'
+  basis: Wet layup with vacuum bag, peel ply and breather.
+- id: MAT-WL-VOID-VACUUM
+  quantity: void content, wet layup with vacuum bag (SECONDARY COMPARISON ONLY)
+  low: 2.0
+  nominal: 4.0
+  high: 8.0
+  units: '%'
+  status: assumed
+  confidence: low
+  source: Abdurohman et al. 2026 measured 7.97 % for vacuum bag (see MAT-WL-VF-SHRINK); lower values assume careful debulking.
+  notes: The low property case uses the HIGH void value.
+- id: MAT-WL-XT-EFFICIENCY
+  quantity: fibre-direction tensile strength translation efficiency, Xt / (Vf x fibre strength)
+  low: 0.5
+  nominal: 0.7
+  high: 0.85
+  units: '-'
+  status: assumed
+  confidence: low
+  source: Bracketed by two literature anchors computed in code (results MAT-WL-XT-EFFICIENCY-ANCHOR-*). The upper anchor is
+    Toray T300/#2500 prepreg at Vf 0.60, the lower is Abdurohman et al. 2026 wet-layup vacuum-bag T300 UD.
+  basis: Wet layup with loose fabric has more fibre misalignment, damage and voids than prepreg. The low value sits just below
+    the measured wet-layup anchor.
+- id: MAT-WL-E1-EFFICIENCY-UD
+  quantity: UD fibre-direction stiffness efficiency (misalignment/waviness) applied to rule of mixtures E1
+  low: 0.9
+  nominal: 0.95
+  high: 1.0
+  units: '-'
+  status: assumed
+  confidence: low
+  source: Engineering judgement. The Toray T300/#2500 prepreg anchor (MAT-LIT-T300-2500-*) matches the rule of mixtures within
+    about 1 %. Abdurohman et al. 2026 reported 0° modulus about 0.38 of the rule of mixtures for wet layup. That is not used
+    because it is too far below the physical lower bound, probably a test or strain-measurement problem, but it is a warning
+    (see report).
+  notes: Applied to UD only. The twill uses MAT-WL-CRIMP-MODULUS-TW instead.
+- id: MAT-WL-MISALIGNMENT-UD
+  quantity: initial fibre misalignment angle φ0 for kink-band compression, UD
+  low: 2.0
+  nominal: 3.0
+  high: 4.0
+  units: deg
+  status: assumed
+  confidence: low
+  source: Budiansky & Fleck, 'Compressive failure of fibre composites', J. Mech. Phys. Solids 41(1):183-211, 1993 (model and
+    typical aerospace misalignments of a few degrees). Values for hand-laid loose UD are engineering judgement.
+  notes: The low property case uses the HIGH angle.
+- id: MAT-WL-MISALIGNMENT-TW
+  quantity: initial fibre misalignment angle φ0 for kink-band compression, twill sub-plies (before crimp knockdown)
+  low: 1.5
+  nominal: 2.0
+  high: 3.0
+  units: deg
+  status: assumed
+  confidence: low
+  source: Engineering judgement. The weave keeps tows straighter in-plane than loose UD, and crimp is covered separately by
+    MAT-WL-CRIMP-COMPRESSION-TW.
+- id: MAT-WL-MATRIX-STRENGTH-MODEL-FACTOR
+  quantity: model factor on Chamis matrix-dominated strengths (Yt, Yc, S12)
+  low: 0.6
+  nominal: 0.8
+  high: 1.0
+  units: '-'
+  status: assumed
+  confidence: low
+  source: Engineering judgement. The Chamis strength equations (NASA TM-83320) assume a well-made ply. Measured wet-layup
+    transverse and shear strengths (Abdurohman et al. 2026) fall well below them, even allowing for voids.
+- id: MAT-WL-VOID-STRENGTH-RATE
+  quantity: Judd & Wright void knockdown on matrix-dominated strength
+  value: 7.0
+  units: '% strength loss per 1 % voids, up to 4 % voids; half this rate beyond 4 %'
+  status: literature
+  confidence: medium
+  source: 'Judd N.C.W. & Wright W.W., ''Voids and their effects on the mechanical properties of composites - an appraisal'',
+    SAMPE Journal 14(1):10-14, 1978, as quoted by Summerscales, Plymouth University MATS347 notes (https://ecm-academics.plymouth.ac.uk/jsummerscales/MATS347/MATS347A3%20IfaceMeso.htm,
+    retrieved 2026-12-02): ILSS ''decreases by about 7 per cent for each 1 per cent voids... up to at least the 4 per cent
+    void content level, beyond which the rate of decrease diminishes''; ''Other mechanical properties may be affected to a
+    similar extent.'''
+  notes: The half rate beyond 4 % is an assumption (the source says only that the rate 'diminishes'). Applied to S12, Yt,
+    Yc, and to Xc through S12. Fibre-dominated Xt gets half the rate (MAT-WL-VOID-FIBER-STRENGTH-RATE-FACTOR).
+- id: MAT-WL-VOID-FIBER-STRENGTH-RATE-FACTOR
+  quantity: fraction of the Judd & Wright void rate applied to fibre-direction tensile strength
+  value: 0.5
+  units: '-'
+  status: assumed
+  confidence: low
+  source: Engineering judgement. Fibre-dominated tension is less void-sensitive than matrix-dominated properties.
+- id: MAT-WL-VOID-MODULUS-COEFF
+  quantity: matrix-dominated modulus knockdown coefficient k in (1 - k x void fraction) applied to E2 and G12
+  value: 2.0
+  units: '-'
+  status: assumed
+  confidence: low
+  source: Engineering judgement, in the range of dilute-porosity rules for isotropic solids (modulus falls about twice as
+    fast as porosity rises).
+- id: MAT-WL-CRIMP-MODULUS-TW
+  quantity: 2x2 twill crimp knockdown on in-plane fabric modulus relative to an equal-Vf 0/90 cross-ply
+  low: 0.9
+  nominal: 0.94
+  high: 0.98
+  units: '-'
+  status: assumed
+  confidence: low
+  source: 'Qualitative basis: Gurit Guide to Composites p.10, ''Woven fabrics introduce a crimp to fibres which causes misalignment
+    of load paths''; p.34, plain weave has the highest crimp and lowest properties (twill less). No quantitative source was
+    found in this run; values are engineering judgement.'
+- id: MAT-WL-CRIMP-TENSION-TW
+  quantity: 2x2 twill crimp knockdown on fibre-direction tensile strength
+  low: 0.85
+  nominal: 0.9
+  high: 0.95
+  units: '-'
+  status: assumed
+  confidence: low
+  source: Engineering judgement (see MAT-WL-CRIMP-MODULUS-TW).
+- id: MAT-WL-CRIMP-COMPRESSION-TW
+  quantity: 2x2 twill crimp knockdown on fibre-direction compressive strength
+  low: 0.75
+  nominal: 0.85
+  high: 0.95
+  units: '-'
+  status: assumed
+  confidence: low
+  source: 'Gurit Guide p.10 (misalignment ''markedly'' reduces compressive strength). Adams D., ''Effects of yarn crimping
+    on braided composite design allowables'', NASA-ODU ASEE 1995 (https://ntrs.nasa.gov/citations/19960020756, retrieved 2026-12-02):
+    about 30 % gain in compressive strength from removing axial yarn crimp in BRAIDED composites, which corresponds to a knockdown
+    of about 0.77. The low value is set at that level.'
+- id: MAT-WL-FIBER-MODULUS-FACTOR
+  quantity: factor on stated or literature fibre modulus (lot variation, undisclosed producer)
+  low: 0.95
+  nominal: 1.0
+  high: 1.0
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: Engineering judgement. No upside is taken above the stated value.
+- id: MAT-WL-FIBER-STRENGTH-FACTOR-TW
+  quantity: factor on stated fibre strength, Easy Composites twill (no QC, possible broken fibres)
+  low: 0.85
+  nominal: 1.0
+  high: 1.0
+  units: '-'
+  status: assumed
+  confidence: low
+  source: Engineering judgement based on the 'Black Stuff' description (SRC-ECTW200-PAGE-UK).
+- id: MAT-WL-FIBER-STRENGTH-FACTOR-UD
+  quantity: factor on literature (T300) fibre strength for the unidentified TotalBoat fibre
+  low: 0.75
+  nominal: 1.0
+  high: 1.0
+  units: '-'
+  status: assumed
+  confidence: low
+  source: Engineering judgement. The fibre is unidentified (MAT-TBUD94-FIBER-TYPE), so a wider downside is allowed.
+- id: MAT-WL-UD-OFFAXIS-FRACTION
+  quantity: fraction of TotalBoat UD fibre mass not at 0° (weft / binder threads)
+  low: 0.0
+  nominal: 0.03
+  high: 0.05
+  units: '-'
+  status: assumed
+  confidence: low
+  source: Engineering judgement. Woven UD fabrics commonly carry a few percent of light weft. Summerscales (Plymouth MATS347
+    fabrics notes, https://ecm-academics.plymouth.ac.uk/jsummerscales/MATS347/MATS347C2 fabrics.htm, retrieved 2026-12-02)
+    notes 'unidirectional' fabric definitions ranging from 75-90 % to at least 95 % of fibre in the main direction.
+  notes: The low property case uses the HIGH fraction. If the owner finds glass or polyester weft, this can be measured by
+    weighing.
+- id: MAT-WL-RESIN-BASIS
+  quantity: LB2 property column used for the matrix
+  value: post-cure +8 h at 60 °C (IDs MAT-LB2-*-PC60, Tg MAT-LB2-TG-ONSET-PC60)
+  units: n/a
+  status: assumed
+  confidence: medium
+  source: Process assumption. The TDS column for the minimum post-cure that keeps Tg near 90 °C.
+  notes: If the owner post-cures to 80 °C (MAT-LB2-CURE-CYCLE-2), room-temperature stiffness is slightly lower and hot/wet
+    retention clearly better (see MAT-LB2-HW-RETENTION-PC80).
+- id: MAT-WL-HOTWET-TEMP
+  quantity: hot/wet design temperature for ply properties
+  value: 60.0
+  units: °C
+  status: assumed
+  confidence: low
+  source: 'Engineering judgement for a dark frame in sun. Supporting data: ASTM D4803-24 (sample, https://cdn.standards.iteh.ai/samples/117373/b0a4aa3b550c46e69cb1695a39b3ed3b/ASTM-D4803-24.pdf,
+    retrieved 2026-12-02) gives a maximum rise of 50 °C above ambient for a horizontal black surface and 41 °C for a vertical
+    one (still air, insulated back). BIKE magazine (M. Fuchs, 2026-08-05, https://www.bike-magazin.de/en/magazine/backgrounds/storing-mountain-bikes-in-a-hot-car-these-parts-will-be-damaged-but-these-won-t/,
+    retrieved 2026-12-02) says car interiors reach about 70 °C and black surfaces in cars often exceed 90 °C.'
+  notes: 60 °C is NOT a worst case. A frame parked in sun on a hot day or in a car can exceed it. That is an escalation item.
+    The CTO and owner must set the design temperature (and storage rules) at G1; these results are regenerated by changing
+    this record.
+- id: MAT-WL-HOTWET-MOISTURE
+  quantity: assumed moisture content in the resin for the hot/wet condition
+  value: 1.5
+  units: '% by weight of resin'
+  status: assumed
+  confidence: low
+  source: Engineering judgement. No moisture-uptake data for LB2. Laminating epoxies typically absorb low single-digit percent
+    at saturation in humid air.
+- id: MAT-WL-REF-TEMP
+  quantity: reference (test) temperature of LB2 TDS properties
+  value: 23.0
+  units: °C
+  status: assumed
+  confidence: medium
+  source: Not stated in SRC-LB2-TDS. Standard laboratory temperature assumed.
+- id: MAT-LIT-T300-2500-XT
+  quantity: Toray T300/#2500 UD composite tensile strength at Vf 0.60
+  value: 1820
+  units: MPa
+  status: literature
+  confidence: high
+  source: Toray T300 TDS, composite properties (#2500 resin, 130 °C cure, normalised to 60 % fibre volume, ASTM D3039) (https://www.toraycma.com/wp-content/uploads/T300-Technical-Data-Sheet-1.pdf,
+    retrieved 2026-12-02)
+- id: MAT-LIT-T300-2500-E1
+  quantity: Toray T300/#2500 UD composite tensile modulus at Vf 0.60
+  value: 140000
+  units: MPa
+  status: literature
+  confidence: high
+  source: Toray T300 TDS (same as MAT-LIT-T300-2500-XT)
+  notes: Converted from 140 GPa.
+- id: MAT-LIT-T300-2500-VF
+  quantity: fibre volume fraction normalisation of Toray T300 composite data
+  value: 0.6
+  units: '-'
+  status: literature
+  confidence: high
+  source: Toray T300 TDS (same as MAT-LIT-T300-2500-XT)
+- id: MAT-LIT-T300-FIBER-STRENGTH
+  quantity: Toray T300 fibre tensile strength
+  value: 3530
+  units: MPa
+  status: literature
+  confidence: high
+  source: Toray T300 TDS (same as MAT-LIT-T300-2500-XT)
+- id: MAT-LIT-T300-FIBER-MODULUS
+  quantity: Toray T300 fibre tensile modulus
+  value: 230000
+  units: MPa
+  status: literature
+  confidence: high
+  source: Toray T300 TDS (same as MAT-LIT-T300-2500-XT)
+- id: MAT-LIT-ABDUROHMAN-VB-XT
+  quantity: measured 0° tensile strength, T300 12K UD wet layup, vacuum bag
+  value: 685.7
+  units: MPa
+  status: literature
+  confidence: medium
+  source: Abdurohman K. et al., 'Effect of Manufacturing Route and Fiber Orientation on the Mechanical Performance of Carbon
+    Fiber Composites for Automotive Lightweight Components', Automotive Experiences 9(2):365-393, 2026, Table 2 (https://journal.unimma.ac.id/AutomotiveExperiences/article/download/16310/7014/68966,
+    retrieved 2026-12-02)
+  notes: 'Std dev 62.7 MPa. Same paper: hand lay-up 507.7 MPa at Vf 0.269.'
+- id: MAT-LIT-ABDUROHMAN-VB-VF
+  quantity: measured Vf, T300 12K UD wet layup, vacuum bag
+  value: 0.3786
+  units: '-'
+  status: literature
+  confidence: medium
+  source: Abdurohman et al. 2026 (as MAT-LIT-ABDUROHMAN-VB-XT)
+  notes: Converted from 37.86 %. Measured void content 7.97 %.
+- id: MAT-LIT-HISHRINK-FORCE
+  quantity: maximum shrink force of a polyester 'Hi-Shrink' composites tape (R&G 390450, PTFE-coated, 0.05 mm)
+  value: 1.5
+  units: N/mm (force per mm of tape width)
+  status: literature
+  confidence: medium
+  source: R&G product page 390450-D (https://www.r-g.de/en/art/390450-D, retrieved 2026-12-02), 'max shrink force 8.59 lb/in';
+    shrink 5-20 %, shrink onset 65 °C, max use 165 °C.
+  notes: Converted from 8.59 lb/in (8.59 x 4.448 / 25.4). This is a maximum, reached only at full shrink temperature. The
+    owner's tape is not identified.
+- id: MAT-LIT-EC-SHRINK-TAPE
+  quantity: Easy Composites 'Composites High Shrink Tape' CST (polypropylene, 0.038 mm) shrink temperature
+  value: 130
+  units: °C
+  status: literature
+  confidence: medium
+  source: Easy Composites product page (https://www.easycomposites.co.uk/composites-shrink-tape, retrieved 2026-12-02), 'will
+    contract by up to 5%' when heated to 130 °C, maximum operating temperature 130 °C. Shrink force not stated.
+- id: MAT-WL-SHRINK-TAPE-LAYERS
+  quantity: effective tape layers under any point (overlap)
+  value: 2
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: 50 % overlap, as suggested by Easy Composites ('one third to half of the width', MAT-LIT-EC-SHRINK-TAPE source page).
+- id: MAT-WL-SHRINK-ILLUSTRATIVE-RADII
+  quantity: illustrative laminate outer radii for the shrink-pressure table (not build values)
+  value:
+  - 10.0
+  - 15.0
+  - 20.0
+  - 25.0
+  units: mm
+  status: assumed
+  confidence: high
+  source: Generic range for bicycle tubes, used only to show how pressure scales with radius.
+- id: MAT-LIT-ATMOSPHERIC-PRESSURE
+  quantity: upper limit of vacuum-bag consolidation pressure (one atmosphere)
+  value: 0.101
+  units: MPa
+  status: literature
+  confidence: high
+  source: Standard atmosphere, 101.3 kPa. A real bag gives somewhat less.
+results_note: 'Generated. Do not edit by hand; change an input record and rerun the generator. IDs: MAT-PLY-<TW|UD>-<ST|VB>-<RTD|HW>-<PROPERTY>.
+  ST = shrink tape (nominal process), VB = vacuum bag (secondary comparison only). Design checks use the LOW value of ST records
+  (owner rule D-014; CLAUDE.md safety stance).'
+results:
+- id: MAT-ECTW200-TOW-TEX-IMPLIED
+  quantity: tow linear density implied by areal weight and ends/picks
+  value: 200.0
+  units: tex (g/km)
+  status: estimated
+  confidence: high
+  source: 'calc: calcs/materials/generate_ply_estimates.py using MAT-ECTW200-AREAL-WEIGHT, -ENDS, -PICKS'
+  notes: Consistent with a 3k standard-modulus tow (Toray T300 3K is 198 tex), which supports reading 'Ends 5 cm' as 5 per
+    cm.
+- id: MAT-ECTW200-VF-IMPLIED-BY-THICKNESS
+  quantity: Vf implied if MAT-ECTW200-THICKNESS were a cured ply thickness
+  low: 0.397
+  nominal: 0.401
+  high: 0.406
+  units: '-'
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_ply_estimates.py micromechanics.vf_from_thickness with MAT-ECTW200-AREAL-WEIGHT,
+    -FIBER-DENSITY, -THICKNESS'
+  notes: Cross-check only. The basis of the supplier's thickness is unknown.
+- id: MAT-WL-XT-EFFICIENCY-ANCHOR-PREPREG
+  quantity: Xt translation efficiency of Toray T300/#2500 prepreg
+  value: 0.859
+  units: '-'
+  status: estimated
+  confidence: high
+  source: 'calc: calcs/materials/generate_ply_estimates.py from MAT-LIT-T300-2500-XT, -VF, MAT-LIT-T300-FIBER-STRENGTH'
+- id: MAT-WL-XT-EFFICIENCY-ANCHOR-WETLAYUP
+  quantity: Xt translation efficiency of wet-layup vacuum-bag T300 UD (Abdurohman et al. 2026)
+  value: 0.513
+  units: '-'
+  status: estimated
+  confidence: medium
+  source: 'calc: calcs/materials/generate_ply_estimates.py from MAT-LIT-ABDUROHMAN-VB-XT, -VF, MAT-LIT-T300-FIBER-STRENGTH'
+  notes: Assumes the paper's 'T300' fibre has the Toray T300 strength.
+- id: MAT-WL-E1-ROM-CHECK-PREPREG
+  quantity: Toray T300/#2500 measured E1 divided by fibre-only rule of mixtures
+  value: 1.01
+  units: '-'
+  status: estimated
+  confidence: high
+  source: 'calc: calcs/materials/generate_ply_estimates.py from MAT-LIT-T300-2500-E1, -VF, MAT-LIT-T300-FIBER-MODULUS'
+  notes: Matrix adds about 1 %. Confirms the rule of mixtures for well-aligned fibre.
+- id: MAT-LB2-TG-WET-PC40
+  quantity: estimated wet Tg onset, LB2 post-cure PC40
+  value: 57.0
+  units: °C
+  status: estimated
+  confidence: low
+  conditions: resin moisture MAT-WL-HOTWET-MOISTURE
+  source: 'calc: calcs/materials/generate_ply_estimates.py knockdowns.chamis_wet_tg_c(MAT-LB2-TG-ONSET-PC40, MAT-WL-HOTWET-MOISTURE)'
+  notes: Chamis wet-Tg formula (evaluated in °F). No LB2 moisture data.
+- id: MAT-LB2-MOL-PC40
+  quantity: material operating limit (wet Tg - 28 °C), LB2 post-cure PC40
+  value: 29.0
+  units: °C
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_ply_estimates.py from MAT-LB2-TG-WET-PC40; 28 °C margin per CompositesWorld ''Environmental
+    testing of composites'' (https://compositesworld.com/articles/environmental-testing-of-composites, retrieved 2026-12-02)'
+  notes: Compare with MAT-WL-HOTWET-TEMP and with the sun/car temperatures in its source. ESCALATION.
+- id: MAT-LB2-HW-RETENTION-PC40
+  quantity: matrix property retention factor at MAT-WL-HOTWET-TEMP, LB2 post-cure PC40
+  value: 0.0
+  units: '-'
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_ply_estimates.py knockdowns.chamis_hygrothermal_retention(MAT-LB2-TG-ONSET-PC40,
+    MAT-WL-HOTWET-MOISTURE, MAT-WL-HOTWET-TEMP, MAT-WL-REF-TEMP)'
+  retention_by_temperature:
+    40 °C: 0.607
+    50 °C: 0.389
+    60 °C: 0.0
+    70 °C: 0.0
+    80 °C: 0.0
+  notes: Applied to resin modulus and strengths before micromechanics. 0 means at or above the estimated wet Tg.
+- id: MAT-LB2-TG-WET-PC60
+  quantity: estimated wet Tg onset, LB2 post-cure PC60
+  value: 75.0
+  units: °C
+  status: estimated
+  confidence: low
+  conditions: resin moisture MAT-WL-HOTWET-MOISTURE
+  source: 'calc: calcs/materials/generate_ply_estimates.py knockdowns.chamis_wet_tg_c(MAT-LB2-TG-ONSET-PC60, MAT-WL-HOTWET-MOISTURE)'
+  notes: Chamis wet-Tg formula (evaluated in °F). No LB2 moisture data.
+- id: MAT-LB2-MOL-PC60
+  quantity: material operating limit (wet Tg - 28 °C), LB2 post-cure PC60
+  value: 47.0
+  units: °C
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_ply_estimates.py from MAT-LB2-TG-WET-PC60; 28 °C margin per CompositesWorld ''Environmental
+    testing of composites'' (https://compositesworld.com/articles/environmental-testing-of-composites, retrieved 2026-12-02)'
+  notes: Compare with MAT-WL-HOTWET-TEMP and with the sun/car temperatures in its source. ESCALATION.
+- id: MAT-LB2-HW-RETENTION-PC60
+  quantity: matrix property retention factor at MAT-WL-HOTWET-TEMP, LB2 post-cure PC60
+  value: 0.474
+  units: '-'
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_ply_estimates.py knockdowns.chamis_hygrothermal_retention(MAT-LB2-TG-ONSET-PC60,
+    MAT-WL-HOTWET-MOISTURE, MAT-WL-HOTWET-TEMP, MAT-WL-REF-TEMP)'
+  retention_by_temperature:
+    40 °C: 0.723
+    50 °C: 0.611
+    60 °C: 0.474
+    70 °C: 0.274
+    80 °C: 0.0
+  notes: Applied to resin modulus and strengths before micromechanics. 0 means at or above the estimated wet Tg.
+- id: MAT-LB2-TG-WET-PC80
+  quantity: estimated wet Tg onset, LB2 post-cure PC80
+  value: 83.7
+  units: °C
+  status: estimated
+  confidence: low
+  conditions: resin moisture MAT-WL-HOTWET-MOISTURE
+  source: 'calc: calcs/materials/generate_ply_estimates.py knockdowns.chamis_wet_tg_c(MAT-LB2-TG-ONSET-PC80, MAT-WL-HOTWET-MOISTURE)'
+  notes: Chamis wet-Tg formula (evaluated in °F). No LB2 moisture data.
+- id: MAT-LB2-MOL-PC80
+  quantity: material operating limit (wet Tg - 28 °C), LB2 post-cure PC80
+  value: 55.7
+  units: °C
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_ply_estimates.py from MAT-LB2-TG-WET-PC80; 28 °C margin per CompositesWorld ''Environmental
+    testing of composites'' (https://compositesworld.com/articles/environmental-testing-of-composites, retrieved 2026-12-02)'
+  notes: Compare with MAT-WL-HOTWET-TEMP and with the sun/car temperatures in its source. ESCALATION.
+- id: MAT-LB2-HW-RETENTION-PC80
+  quantity: matrix property retention factor at MAT-WL-HOTWET-TEMP, LB2 post-cure PC80
+  value: 0.554
+  units: '-'
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_ply_estimates.py knockdowns.chamis_hygrothermal_retention(MAT-LB2-TG-ONSET-PC80,
+    MAT-WL-HOTWET-MOISTURE, MAT-WL-HOTWET-TEMP, MAT-WL-REF-TEMP)'
+  retention_by_temperature:
+    40 °C: 0.753
+    50 °C: 0.661
+    60 °C: 0.554
+    70 °C: 0.421
+    80 °C: 0.218
+  notes: Applied to resin modulus and strengths before micromechanics. 0 means at or above the estimated wet Tg.
+- id: MAT-WL-SHRINK-PRESSURE-R10
+  quantity: upper-bound shrink-tape consolidation pressure at outer radius 10 mm
+  value: 0.3
+  units: MPa
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_ply_estimates.py knockdowns.shrink_tape_pressure(MAT-LIT-HISHRINK-FORCE, MAT-WL-SHRINK-TAPE-LAYERS,
+    radius)'
+  notes: 2.97 x one atmosphere (MAT-LIT-ATMOSPHERIC-PRESSURE). Uses the tape's MAXIMUM shrink force, which needs full shrink
+    temperature. Pressure from hand winding tension alone is not known.
+- id: MAT-WL-SHRINK-PRESSURE-R15
+  quantity: upper-bound shrink-tape consolidation pressure at outer radius 15 mm
+  value: 0.2
+  units: MPa
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_ply_estimates.py knockdowns.shrink_tape_pressure(MAT-LIT-HISHRINK-FORCE, MAT-WL-SHRINK-TAPE-LAYERS,
+    radius)'
+  notes: 1.98 x one atmosphere (MAT-LIT-ATMOSPHERIC-PRESSURE). Uses the tape's MAXIMUM shrink force, which needs full shrink
+    temperature. Pressure from hand winding tension alone is not known.
+- id: MAT-WL-SHRINK-PRESSURE-R20
+  quantity: upper-bound shrink-tape consolidation pressure at outer radius 20 mm
+  value: 0.15
+  units: MPa
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_ply_estimates.py knockdowns.shrink_tape_pressure(MAT-LIT-HISHRINK-FORCE, MAT-WL-SHRINK-TAPE-LAYERS,
+    radius)'
+  notes: 1.49 x one atmosphere (MAT-LIT-ATMOSPHERIC-PRESSURE). Uses the tape's MAXIMUM shrink force, which needs full shrink
+    temperature. Pressure from hand winding tension alone is not known.
+- id: MAT-WL-SHRINK-PRESSURE-R25
+  quantity: upper-bound shrink-tape consolidation pressure at outer radius 25 mm
+  value: 0.12
+  units: MPa
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_ply_estimates.py knockdowns.shrink_tape_pressure(MAT-LIT-HISHRINK-FORCE, MAT-WL-SHRINK-TAPE-LAYERS,
+    radius)'
+  notes: 1.19 x one atmosphere (MAT-LIT-ATMOSPHERIC-PRESSURE). Uses the tape's MAXIMUM shrink force, which needs full shrink
+    temperature. Pressure from hand winding tension alone is not known.
+- id: MAT-PLY-TW-ST-RTD-E1
+  quantity: ply modulus, fibre (1) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 32600.0
+  nominal: 44860.0
+  high: 55180.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-TW-ST-RTD-E2
+  quantity: ply modulus, transverse (2) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 32600.0
+  nominal: 44860.0
+  high: 55180.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 5780.0, Halpin-Tsai 5418.0
+    MPa. For the twill the E2 record equals E1 (balanced fabric); the sub-ply E2 enters through the cross-ply calculation.'
+- id: MAT-PLY-TW-ST-RTD-G12
+  quantity: ply in-plane shear modulus; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 1628.0
+  nominal: 2086.0
+  high: 2567.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 2460.0, Halpin-Tsai 2086.0
+    MPa.'
+- id: MAT-PLY-TW-ST-RTD-NU12
+  quantity: ply major Poisson's ratio; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 0.0347
+  nominal: 0.0351
+  high: 0.038
+  by_case:
+    low_property_case: 0.038
+    nominal: 0.0351
+    high_property_case: 0.0347
+  units: '-'
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply.
+- id: MAT-PLY-TW-ST-RTD-T-PLY
+  quantity: cured ply thickness; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, heat-shrink
+    tape compaction (NOMINAL PROCESS)
+  low: 0.25
+  nominal: 0.296
+  high: 0.375
+  by_case:
+    low_property_case: 0.375
+    nominal: 0.296
+    high_property_case: 0.25
+  units: mm
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply.
+- id: MAT-PLY-TW-ST-RTD-DENSITY
+  quantity: cured ply density; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, heat-shrink
+    tape compaction (NOMINAL PROCESS)
+  low: 1.24
+  nominal: 1.32
+  high: 1.38
+  units: g/cm³
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: ''
+- id: MAT-PLY-TW-ST-RTD-XT
+  quantity: tensile strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 164.0
+  nominal: 395.0
+  high: 651.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-TW-ST-RTD-XC
+  quantity: compressive strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 82.0
+  nominal: 212.0
+  high: 425.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-TW-ST-RTD-YT
+  quantity: tensile strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 164.0
+  nominal: 395.0
+  high: 651.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-TW-ST-RTD-YC
+  quantity: compressive strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 82.0
+  nominal: 212.0
+  high: 425.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-TW-ST-RTD-S12
+  quantity: in-plane shear strength; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 12.3
+  nominal: 21.1
+  high: 32.7
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-TW-ST-RTD-EPS1T
+  quantity: failure strain, 1-direction tension (Xt/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric
+    ply; wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 5040.0
+  nominal: 8810.0
+  high: 11800.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-TW-ST-RTD-EPS1C
+  quantity: failure strain, 1-direction compression (Xc/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced
+    fabric ply; wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 2520.0
+  nominal: 4730.0
+  high: 7700.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-TW-ST-HW-E1
+  quantity: ply modulus, fibre (1) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 31200.0
+  nominal: 43230.0
+  high: 53310.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-ST-HW-E2
+  quantity: ply modulus, transverse (2) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 31200.0
+  nominal: 43230.0
+  high: 53310.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 3098.0, Halpin-Tsai 3069.0
+    MPa. For the twill the E2 record equals E1 (balanced fabric); the sub-ply E2 enters through the cross-ply calculation.
+    Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-ST-HW-G12
+  quantity: ply in-plane shear modulus; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 806.6
+  nominal: 1048.0
+  high: 1310.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 1233.0, Halpin-Tsai 1048.0
+    MPa. Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-ST-HW-NU12
+  quantity: ply major Poisson's ratio; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 0.0206
+  nominal: 0.0206
+  high: 0.0216
+  by_case:
+    low_property_case: 0.0216
+    nominal: 0.0206
+    high_property_case: 0.0207
+  units: '-'
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-ST-HW-T-PLY
+  quantity: cured ply thickness; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, heat-shrink
+    tape compaction (NOMINAL PROCESS)
+  low: 0.25
+  nominal: 0.296
+  high: 0.375
+  by_case:
+    low_property_case: 0.375
+    nominal: 0.296
+    high_property_case: 0.25
+  units: mm
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-ST-HW-DENSITY
+  quantity: cured ply density; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, heat-shrink
+    tape compaction (NOMINAL PROCESS)
+  low: 1.24
+  nominal: 1.32
+  high: 1.38
+  units: g/cm³
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-ST-HW-XT
+  quantity: tensile strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 160.0
+  nominal: 385.0
+  high: 635.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-ST-HW-XC
+  quantity: compressive strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 37.6
+  nominal: 98.3
+  high: 200.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-ST-HW-YT
+  quantity: tensile strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 160.0
+  nominal: 385.0
+  high: 635.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-ST-HW-YC
+  quantity: compressive strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 37.6
+  nominal: 98.3
+  high: 200.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-ST-HW-S12
+  quantity: in-plane shear strength; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 5.74
+  nominal: 9.89
+  high: 15.3
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-ST-HW-EPS1T
+  quantity: failure strain, 1-direction tension (Xt/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric
+    ply; wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 5120.0
+  nominal: 8910.0
+  high: 11900.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-ST-HW-EPS1C
+  quantity: failure strain, 1-direction compression (Xc/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced
+    fabric ply; wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 1200.0
+  nominal: 2280.0
+  high: 3740.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-VB-RTD-E1
+  quantity: ply modulus, fibre (1) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 37790.0
+  nominal: 49480.0
+  high: 61140.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-TW-VB-RTD-E2
+  quantity: ply modulus, transverse (2) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 37790.0
+  nominal: 49480.0
+  high: 61140.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 6381.0, Halpin-Tsai 6047.0
+    MPa. For the twill the E2 record equals E1 (balanced fabric); the sub-ply E2 enters through the cross-ply calculation.'
+- id: MAT-PLY-TW-VB-RTD-G12
+  quantity: ply in-plane shear modulus; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 1879.0
+  nominal: 2361.0
+  high: 2927.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 2761.0, Halpin-Tsai 2361.0
+    MPa.'
+- id: MAT-PLY-TW-VB-RTD-NU12
+  quantity: ply major Poisson's ratio; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 0.0342
+  nominal: 0.035
+  high: 0.0367
+  by_case:
+    low_property_case: 0.0367
+    nominal: 0.035
+    high_property_case: 0.0342
+  units: '-'
+  status: estimated
+  confidence: medium
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply.
+- id: MAT-PLY-TW-VB-RTD-T-PLY
+  quantity: cured ply thickness; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, vacuum
+    bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 0.225
+  nominal: 0.268
+  high: 0.321
+  by_case:
+    low_property_case: 0.321
+    nominal: 0.268
+    high_property_case: 0.225
+  units: mm
+  status: estimated
+  confidence: medium
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply.
+- id: MAT-PLY-TW-VB-RTD-DENSITY
+  quantity: cured ply density; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, vacuum
+    bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 1.3
+  nominal: 1.37
+  high: 1.43
+  units: g/cm³
+  status: estimated
+  confidence: medium
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: ''
+- id: MAT-PLY-TW-VB-RTD-XT
+  quantity: tensile strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 200.0
+  nominal: 456.0
+  high: 752.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-TW-VB-RTD-XC
+  quantity: compressive strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 93.9
+  nominal: 238.0
+  high: 475.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-TW-VB-RTD-YT
+  quantity: tensile strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 200.0
+  nominal: 456.0
+  high: 752.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-TW-VB-RTD-YC
+  quantity: compressive strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 93.9
+  nominal: 238.0
+  high: 475.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-TW-VB-RTD-S12
+  quantity: in-plane shear strength; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 14.0
+  nominal: 23.6
+  high: 36.1
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-TW-VB-RTD-EPS1T
+  quantity: failure strain, 1-direction tension (Xt/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric
+    ply; wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 5300.0
+  nominal: 9210.0
+  high: 12300.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-TW-VB-RTD-EPS1C
+  quantity: failure strain, 1-direction compression (Xc/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced
+    fabric ply; wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 2490.0
+  nominal: 4810.0
+  high: 7770.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-TW-VB-HW-E1
+  quantity: ply modulus, fibre (1) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 36300.0
+  nominal: 47750.0
+  high: 59160.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-VB-HW-E2
+  quantity: ply modulus, transverse (2) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 36300.0
+  nominal: 47750.0
+  high: 59160.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 3470.0, Halpin-Tsai 3493.0
+    MPa. For the twill the E2 record equals E1 (balanced fabric); the sub-ply E2 enters through the cross-ply calculation.
+    Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-VB-HW-G12
+  quantity: ply in-plane shear modulus; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 938.9
+  nominal: 1197.0
+  high: 1514.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 1394.0, Halpin-Tsai 1197.0
+    MPa. Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-VB-HW-NU12
+  quantity: ply major Poisson's ratio; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 0.0204
+  nominal: 0.0208
+  high: 0.0213
+  by_case:
+    low_property_case: 0.0213
+    nominal: 0.0208
+    high_property_case: 0.0204
+  units: '-'
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-VB-HW-T-PLY
+  quantity: cured ply thickness; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, vacuum
+    bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 0.225
+  nominal: 0.268
+  high: 0.321
+  by_case:
+    low_property_case: 0.321
+    nominal: 0.268
+    high_property_case: 0.225
+  units: mm
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-VB-HW-DENSITY
+  quantity: cured ply density; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, vacuum
+    bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 1.3
+  nominal: 1.37
+  high: 1.43
+  units: g/cm³
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-VB-HW-XT
+  quantity: tensile strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 195.0
+  nominal: 444.0
+  high: 733.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-VB-HW-XC
+  quantity: compressive strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 43.1
+  nominal: 111.0
+  high: 224.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-VB-HW-YT
+  quantity: tensile strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 195.0
+  nominal: 444.0
+  high: 733.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-VB-HW-YC
+  quantity: compressive strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 43.1
+  nominal: 111.0
+  high: 224.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-VB-HW-S12
+  quantity: in-plane shear strength; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 6.57
+  nominal: 11.1
+  high: 17.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-VB-HW-EPS1T
+  quantity: failure strain, 1-direction tension (Xt/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric
+    ply; wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 5370.0
+  nominal: 9300.0
+  high: 12400.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-VB-HW-EPS1C
+  quantity: failure strain, 1-direction compression (Xc/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced
+    fabric ply; wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 1190.0
+  nominal: 2320.0
+  high: 3780.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-ST-RTD-E1
+  quantity: ply modulus, fibre (1) direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 57790.0
+  nominal: 82260.0
+  high: 105200.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-UD-ST-RTD-E2
+  quantity: ply modulus, transverse (2) direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL
+    PROCESS)
+  low: 4321.0
+  nominal: 5418.0
+  high: 6491.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 5780.0, Halpin-Tsai 5418.0
+    MPa.'
+- id: MAT-PLY-UD-ST-RTD-G12
+  quantity: ply in-plane shear modulus; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 1628.0
+  nominal: 2086.0
+  high: 2567.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 2460.0, Halpin-Tsai 2086.0
+    MPa.'
+- id: MAT-PLY-UD-ST-RTD-NU12
+  quantity: ply major Poisson's ratio; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 0.3
+  nominal: 0.308
+  high: 0.317
+  by_case:
+    low_property_case: 0.317
+    nominal: 0.308
+    high_property_case: 0.3
+  units: '-'
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply.
+- id: MAT-PLY-UD-ST-RTD-T-PLY
+  quantity: cured ply thickness; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 0.398
+  nominal: 0.471
+  high: 0.597
+  by_case:
+    low_property_case: 0.597
+    nominal: 0.471
+    high_property_case: 0.398
+  units: mm
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply.
+- id: MAT-PLY-UD-ST-RTD-DENSITY
+  quantity: cured ply density; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 1.24
+  nominal: 1.32
+  high: 1.38
+  units: g/cm³
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: ''
+- id: MAT-PLY-UD-ST-RTD-XT
+  quantity: tensile strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 285.0
+  nominal: 751.0
+  high: 1210.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-UD-ST-RTD-XC
+  quantity: compressive strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 158.0
+  nominal: 338.0
+  high: 686.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-UD-ST-RTD-YT
+  quantity: tensile strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 19.0
+  nominal: 32.7
+  high: 50.4
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-UD-ST-RTD-YC
+  quantity: compressive strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 26.1
+  nominal: 44.8
+  high: 69.1
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-UD-ST-RTD-S12
+  quantity: in-plane shear strength; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 12.3
+  nominal: 21.1
+  high: 32.7
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-UD-ST-RTD-EPS1T
+  quantity: failure strain, 1-direction tension (Xt/E1); UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL
+    PROCESS)
+  low: 4930.0
+  nominal: 9130.0
+  high: 11500.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-UD-ST-RTD-EPS1C
+  quantity: failure strain, 1-direction compression (Xc/E1); UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction
+    (NOMINAL PROCESS)
+  low: 2740.0
+  nominal: 4110.0
+  high: 6520.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+- id: MAT-PLY-UD-ST-HW-E1
+  quantity: ply modulus, fibre (1) direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 56870.0
+  nominal: 81350.0
+  high: 104300.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-ST-HW-E2
+  quantity: ply modulus, transverse (2) direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL
+    PROCESS)
+  low: 2358.0
+  nominal: 3069.0
+  high: 3737.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 3098.0, Halpin-Tsai 3069.0
+    MPa. Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-ST-HW-G12
+  quantity: ply in-plane shear modulus; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 806.6
+  nominal: 1048.0
+  high: 1310.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 1233.0, Halpin-Tsai 1048.0
+    MPa. Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-ST-HW-NU12
+  quantity: ply major Poisson's ratio; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 0.3
+  nominal: 0.308
+  high: 0.317
+  by_case:
+    low_property_case: 0.317
+    nominal: 0.308
+    high_property_case: 0.3
+  units: '-'
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-ST-HW-T-PLY
+  quantity: cured ply thickness; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 0.398
+  nominal: 0.471
+  high: 0.597
+  by_case:
+    low_property_case: 0.597
+    nominal: 0.471
+    high_property_case: 0.398
+  units: mm
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-ST-HW-DENSITY
+  quantity: cured ply density; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 1.24
+  nominal: 1.32
+  high: 1.38
+  units: g/cm³
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-ST-HW-XT
+  quantity: tensile strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 285.0
+  nominal: 751.0
+  high: 1210.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-ST-HW-XC
+  quantity: compressive strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 74.6
+  nominal: 160.0
+  high: 329.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-ST-HW-YT
+  quantity: tensile strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 8.74
+  nominal: 15.1
+  high: 23.3
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-ST-HW-YC
+  quantity: compressive strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 12.0
+  nominal: 20.7
+  high: 31.9
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-ST-HW-S12
+  quantity: in-plane shear strength; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 5.74
+  nominal: 9.89
+  high: 15.3
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-ST-HW-EPS1T
+  quantity: failure strain, 1-direction tension (Xt/E1); UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL
+    PROCESS)
+  low: 5010.0
+  nominal: 9240.0
+  high: 11600.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-ST-HW-EPS1C
+  quantity: failure strain, 1-direction compression (Xc/E1); UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction
+    (NOMINAL PROCESS)
+  low: 1310.0
+  nominal: 1970.0
+  high: 3150.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HW'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-VB-RTD-E1
+  quantity: ply modulus, fibre (1) direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not
+    the owner's process)
+  low: 67040.0
+  nominal: 90670.0
+  high: 116600.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-UD-VB-RTD-E2
+  quantity: ply modulus, transverse (2) direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY
+    - not the owner's process)
+  low: 4924.0
+  nominal: 6047.0
+  high: 7208.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 6381.0, Halpin-Tsai 6047.0
+    MPa.'
+- id: MAT-PLY-UD-VB-RTD-G12
+  quantity: ply in-plane shear modulus; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the
+    owner's process)
+  low: 1879.0
+  nominal: 2361.0
+  high: 2927.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 2761.0, Halpin-Tsai 2361.0
+    MPa.'
+- id: MAT-PLY-UD-VB-RTD-NU12
+  quantity: ply major Poisson's ratio; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's
+    process)
+  low: 0.294
+  nominal: 0.303
+  high: 0.311
+  by_case:
+    low_property_case: 0.311
+    nominal: 0.303
+    high_property_case: 0.294
+  units: '-'
+  status: estimated
+  confidence: medium
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply.
+- id: MAT-PLY-UD-VB-RTD-T-PLY
+  quantity: cured ply thickness; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's
+    process)
+  low: 0.358
+  nominal: 0.426
+  high: 0.512
+  by_case:
+    low_property_case: 0.512
+    nominal: 0.426
+    high_property_case: 0.358
+  units: mm
+  status: estimated
+  confidence: medium
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply.
+- id: MAT-PLY-UD-VB-RTD-DENSITY
+  quantity: cured ply density; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 1.3
+  nominal: 1.37
+  high: 1.43
+  units: g/cm³
+  status: estimated
+  confidence: medium
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: ''
+- id: MAT-PLY-UD-VB-RTD-XT
+  quantity: tensile strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the
+    owner's process)
+  low: 348.0
+  nominal: 866.0
+  high: 1400.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-UD-VB-RTD-XC
+  quantity: compressive strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not
+    the owner's process)
+  low: 182.0
+  nominal: 379.0
+  high: 765.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-UD-VB-RTD-YT
+  quantity: tensile strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the
+    owner's process)
+  low: 21.7
+  nominal: 36.5
+  high: 55.6
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-UD-VB-RTD-YC
+  quantity: compressive strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not
+    the owner's process)
+  low: 29.8
+  nominal: 50.0
+  high: 76.3
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-UD-VB-RTD-S12
+  quantity: in-plane shear strength; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's
+    process)
+  low: 14.0
+  nominal: 23.6
+  high: 36.1
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-UD-VB-RTD-EPS1T
+  quantity: failure strain, 1-direction tension (Xt/E1); UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON
+    ONLY - not the owner's process)
+  low: 5190.0
+  nominal: 9550.0
+  high: 12000.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-UD-VB-RTD-EPS1C
+  quantity: failure strain, 1-direction compression (Xc/E1); UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON
+    ONLY - not the owner's process)
+  low: 2710.0
+  nominal: 4180.0
+  high: 6560.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: room temperature, dry (reference MAT-WL-REF-TEMP); post-cure basis MAT-WL-RESIN-BASIS
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''RTD'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+- id: MAT-PLY-UD-VB-HW-E1
+  quantity: ply modulus, fibre (1) direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not
+    the owner's process)
+  low: 66170.0
+  nominal: 89800.0
+  high: 115700.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-VB-HW-E2
+  quantity: ply modulus, transverse (2) direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY
+    - not the owner's process)
+  low: 2750.0
+  nominal: 3470.0
+  high: 4178.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 3470.0, Halpin-Tsai 3493.0
+    MPa. Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-VB-HW-G12
+  quantity: ply in-plane shear modulus; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the
+    owner's process)
+  low: 938.9
+  nominal: 1197.0
+  high: 1514.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 1394.0, Halpin-Tsai 1197.0
+    MPa. Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-VB-HW-NU12
+  quantity: ply major Poisson's ratio; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's
+    process)
+  low: 0.294
+  nominal: 0.303
+  high: 0.311
+  by_case:
+    low_property_case: 0.311
+    nominal: 0.303
+    high_property_case: 0.294
+  units: '-'
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-VB-HW-T-PLY
+  quantity: cured ply thickness; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's
+    process)
+  low: 0.358
+  nominal: 0.426
+  high: 0.512
+  by_case:
+    low_property_case: 0.512
+    nominal: 0.426
+    high_property_case: 0.358
+  units: mm
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-VB-HW-DENSITY
+  quantity: cured ply density; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 1.3
+  nominal: 1.37
+  high: 1.43
+  units: g/cm³
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-VB-HW-XT
+  quantity: tensile strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the
+    owner's process)
+  low: 348.0
+  nominal: 866.0
+  high: 1400.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-VB-HW-XC
+  quantity: compressive strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not
+    the owner's process)
+  low: 85.6
+  nominal: 180.0
+  high: 368.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-VB-HW-YT
+  quantity: tensile strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the
+    owner's process)
+  low: 10.0
+  nominal: 16.8
+  high: 25.8
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-VB-HW-YC
+  quantity: compressive strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not
+    the owner's process)
+  low: 13.7
+  nominal: 23.1
+  high: 35.3
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-VB-HW-S12
+  quantity: in-plane shear strength; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's
+    process)
+  low: 6.57
+  nominal: 11.1
+  high: 17.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-VB-HW-EPS1T
+  quantity: failure strain, 1-direction tension (Xt/E1); UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON
+    ONLY - not the owner's process)
+  low: 5250.0
+  nominal: 9640.0
+  high: 12100.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-VB-HW-EPS1C
+  quantity: failure strain, 1-direction compression (Xc/E1); UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON
+    ONLY - not the owner's process)
+  low: 1290.0
+  nominal: 2000.0
+  high: 3180.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet: MAT-WL-HOTWET-TEMP with MAT-WL-HOTWET-MOISTURE resin moisture; post-cure basis MAT-WL-RESIN-BASIS'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HW'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'

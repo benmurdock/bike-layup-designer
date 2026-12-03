@@ -1,0 +1,135 @@
+product: "TotalBoat Unidirectional Weave Carbon Fiber Fabric, 9.4 oz (SKU 58678)"
+manufacturer: "Sold under the TotalBoat brand (Jamestown Distributors, USA). The page does not name the weaver or fibre producer."
+record_file_version: 1
+retrieved: 2026-12-02
+retrieved_by: "materials-researcher, run R-001"
+documents:
+  - id: SRC-TBUD94-PAGE
+    title: "TotalBoat product page, Unidirectional Weave Carbon Fiber Fabric"
+    url: "https://www.totalboat.com/products/unidrectional-weave-carbon-fabric"
+    retrieved: 2026-12-02
+    note: "The URL really is spelled 'unidrectional'. No TDS, spec sheet, FAQ or reviews on the page."
+  - id: SRC-TBUD94-MIRROR
+    title: "Reseller mirror of the TotalBoat page (reach.dog)"
+    url: "https://reach.dog/shop/totalboat/products/unidrectional-weave-carbon-fabric"
+    retrieved: 2026-12-02
+    note: "Same text, but states the weight as '9.4 oz. per square yard'."
+  - id: SRC-TBUD94-JAMESTOWN
+    title: "Jamestown Distributors product detail page 2477"
+    url: "https://jamestowndistributors.com/product/product-detail/2477"
+    retrieved: 2026-12-02
+    note: "Page content did not load (JavaScript-rendered); nothing could be read."
+
+general_notes:
+  - "The product page is marketing text only. No fibre producer, grade, modulus, strength, density, thickness, ends per inch, or construction details are given."
+  - "The page contradicts itself on tow size: the description says '12K carbon filaments' and '12K filaments', but the summary line says 'Sold by the yard in 12\" width with 3K filaments'. 12K is stated three times and 3K once."
+  - "Called a 'single direction weave'. How the 0° tows are held together (carbon, glass or polyester weft threads, stitching, or a binder) is not stated, so the fraction of fibre mass that is not at 0° is unknown. The page warns that the fabric 'requires careful handling to maintain fiber alignment', which points to a loose construction that can be distorted when wetting and winding."
+  - "ESCALATION (see report): fibre type cannot be identified beyond 'carbon fiber'. All fibre properties are literature values for a standard-modulus fibre with an extra strength knockdown, status literature/assumed, confidence low. Coupon tests or a supplier declaration are needed before G2."
+  - "Model consequences: (1) 0° fibre fraction reduced by an assumed weft/binder fraction (MAT-WL-UD-OFFAXIS-FRACTION); (2) higher assumed fibre misalignment for hand-handled loose UD (MAT-WL-MISALIGNMENT-UD); (3) weft threads, if present, create small crimp and resin-rich lines; not modelled beyond (1) and (2)."
+
+records:
+  - id: MAT-TBUD94-AREAL-WEIGHT
+    quantity: "fabric areal weight (dry)"
+    value: 318.7
+    units: "g/m²"
+    status: datasheet
+    confidence: medium
+    source: "SRC-TBUD94-PAGE ('9.4 oz.'); unit 'per square yard' from SRC-TBUD94-MIRROR"
+    notes: "Original value 9.4 oz/yd². Converted with 1 oz/yd² = 33.906 g/m² (the conversion is checked in code: calcs/materials/micromechanics.py oz_per_sqyd_to_gsm, test test_oz_conversion). Confidence medium because the maker's own page does not state the area unit; oz/yd² is the US fabric convention. Whether the 9.4 oz includes weft/binder is not stated."
+
+  - id: MAT-TBUD94-TOW
+    quantity: "tow size"
+    value: "12K (stated three times); 3K (stated once). Contradictory."
+    units: "n/a"
+    status: datasheet
+    confidence: low
+    source: "SRC-TBUD94-PAGE description, details list and summary line"
+    notes: "12K treated as more likely. Tow size does not enter the micromechanics directly, but 12K tows in a loose UD are harder to wet out and keep straight."
+
+  - id: MAT-TBUD94-WIDTH
+    quantity: "roll width"
+    value: 304.8
+    units: mm
+    status: datasheet
+    confidence: high
+    source: "SRC-TBUD94-PAGE ('Sold by the yard in a 12\" width')"
+    notes: "Converted from 12 in."
+
+  - id: MAT-TBUD94-CONSTRUCTION
+    quantity: "construction / how the 0° tows are held"
+    value: "'single direction weave'; weft, stitching or binder not stated"
+    units: "n/a"
+    status: datasheet
+    confidence: low
+    source: "SRC-TBUD94-PAGE"
+    notes: "Owner can find this by inspecting the fabric: look for cross threads, their colour (white = glass/polyester, black = carbon) and spacing, and weigh a pulled-out sample of weft. That would replace MAT-WL-UD-OFFAXIS-FRACTION with a measured value."
+
+  - id: MAT-TBUD94-FIBER-TYPE
+    quantity: "fibre type"
+    value: "'carbon fiber' only; producer, grade and modulus class not stated"
+    units: "n/a"
+    status: datasheet
+    confidence: low
+    source: "SRC-TBUD94-PAGE"
+    notes: "ESCALATION item. Treated as a standard-modulus fibre using Toray T300 literature values with extra knockdowns."
+
+  - id: MAT-TBUD94-FIBER-TENSILE-MODULUS
+    quantity: "fibre tensile modulus (assumed standard-modulus class)"
+    value: 230000
+    units: MPa
+    status: literature
+    confidence: low
+    source: "Toray T300 TDS, tensile modulus 230 GPa (https://www.toraycma.com/wp-content/uploads/T300-Technical-Data-Sheet-1.pdf, retrieved 2026-12-02). Applied as a stand-in; NOT the product's data."
+    notes: "Converted from 230 GPa. A low-end factor is applied in the ply estimates (MAT-WL-FIBER-MODULUS-FACTOR)."
+
+  - id: MAT-TBUD94-FIBER-TENSILE-STRENGTH
+    quantity: "fibre tensile strength (assumed standard-modulus class)"
+    value: 3530
+    units: MPa
+    status: literature
+    confidence: low
+    source: "Toray T300 TDS, tensile strength 3530 MPa (same URL, retrieved 2026-12-02). Stand-in only."
+    notes: "A larger low-end factor is applied for this unknown fibre (MAT-WL-FIBER-STRENGTH-FACTOR-UD)."
+
+  - id: MAT-TBUD94-FIBER-DENSITY
+    quantity: "fibre density (assumed standard-modulus class)"
+    low: 1.76
+    nominal: 1.78
+    high: 1.80
+    units: "g/cm³"
+    status: literature
+    confidence: low
+    source: "Toray T300 TDS 1.76 g/cm³ (same URL); standard-modulus class typically 1.76-1.80 g/cm³"
+
+  - id: MAT-TBUD94-FIBER-TRANSVERSE-MODULUS
+    quantity: "fibre transverse modulus Ef2"
+    value: 18400
+    units: MPa
+    status: literature
+    confidence: low
+    source: "Autodesk Helius PFA default constituents, 'Carbon Low' fibre E22 = 18.4 GPa (https://help.autodesk.com/cloudhelp/2019/ENU/ACMPAN/files/GUID-A2495083-07A8-44B4-9F19-F80E0BFC96F4.htm, retrieved 2026-12-02)"
+
+  - id: MAT-TBUD94-FIBER-SHEAR-MODULUS
+    quantity: "fibre shear modulus Gf12"
+    value: 16600
+    units: MPa
+    status: literature
+    confidence: low
+    source: "Autodesk Helius PFA default constituents, 'Carbon Low' fibre G12 = 16.6 GPa (same URL, retrieved 2026-12-02)"
+
+  - id: MAT-TBUD94-FIBER-POISSON
+    quantity: "fibre major Poisson's ratio νf12"
+    value: 0.239
+    units: "-"
+    status: literature
+    confidence: low
+    source: "Autodesk Helius PFA default constituents, 'Carbon Low' fibre ν12 = 0.239 (same URL, retrieved 2026-12-02)"
+
+  - id: MAT-TBUD94-RESIN-COMPAT
+    quantity: "stated resin compatibility"
+    value: "epoxy and polyester"
+    units: "n/a"
+    status: datasheet
+    confidence: high
+    source: "SRC-TBUD94-PAGE ('Compatible with Epoxy & Polyester Resin'; recommends TotalBoat 2:1 and 5:1 epoxies and polyester resins)"
+    notes: "No statement about other epoxies such as LB2. Sizing not stated."

@@ -1,0 +1,404 @@
+product: "Easy Composites LB2 Epoxy Laminating Bio Resin (with LB2 amine hardener)"
+manufacturer: "Easy Composites Ltd (UK); US distribution via easycomposites.us"
+record_file_version: 1
+retrieved: 2026-12-02
+retrieved_by: "materials-researcher, run R-001"
+documents:
+  - id: SRC-LB2-TDS
+    title: "LB2 Epoxy Laminating Bio Resin - Technical Datasheet, Version 1.0, revised 29/05/2025 (3 pages)"
+    url: "https://media.easycomposites.us/datasheets/EC-TDS-LB2-Epoxy-Laminating-Bio-Resin.pdf"
+    retrieved: 2026-12-02
+    copy_saved: false
+    copy_note: "Shell has no web access in this run, so no copy was saved under library/sources/. Page and table references are given per record. Values were read through a web text extractor; the working-time row on p.2 came out run together and was re-read once. The verifier should re-read every number against the PDF."
+  - id: SRC-LB2-PAGE
+    title: "Easy Composites US product page, LB2 Epoxy Laminating Bio Resin"
+    url: "https://www.easycomposites.us/LB2-epoxy-laminating-resin"
+    retrieved: 2026-12-02
+  - id: SRC-LB2-SDS
+    title: "Safety Data Sheet (EN), LB2 resin and hardener combined"
+    url: "https://media.easycomposites.us/datasheets/EC-SDS-LB2-Epoxy-Bio-Resin-Combined.pdf"
+    retrieved: 2026-12-02
+    note: "Listed on the product page; not read for properties."
+
+general_notes:
+  - "The TDS gives cured properties in three columns, one per post-cure: ambient + 24 h at 40 °C, ambient + 8 h at 60 °C, ambient + 4 h at 80 °C. No properties or Tg are given for a room-temperature-only cure. No test standards, specimen types or test temperatures are stated for any property."
+  - "The product page and the TDS disagree on working times and post-cure cycles. For working times (MAT-LB2-POT-LIFE, MAT-LB2-GEL-TIME, MAT-LB2-DEMOULD-TIME), owner rule D-014 is applied: the harder-to-pass value is used (shorter pot life and gel, longer demould), and both values are recorded. For post-cure, the TDS cycles are used, because the product FAQ says its own cycles were written for EL2/IN2 (MAT-LB2-POSTCURE-CYCLES-PAGE)."
+  - "The headline cured properties on the product page are the TDS '+8 h at 60 °C' column."
+  - "ESCALATION (see report): Tg onset is 69 °C after the 40 °C post-cure, 90 °C after the 60 °C post-cure and 100 °C after the 80 °C post-cure. Tg for a room-temperature-only cure is not stated. A black frame in sun or in a parked car can get near or above these temperatures. See MAT-LB2-TG-ONSET-* and the hot/wet results in ply-estimates-wet-layup.yaml."
+
+records:
+  # ---------------- Mixing and handling ----------------
+  - id: MAT-LB2-MIX-RATIO-WT
+    quantity: "mix ratio resin : hardener by weight"
+    value: "100:27"
+    units: "parts by weight"
+    status: datasheet
+    confidence: high
+    source: "SRC-LB2-TDS p.1, specification table; also SRC-LB2-PAGE"
+    notes: "The product page FAQ also gives 100:31 by volume."
+
+  - id: MAT-LB2-HARDENER
+    quantity: "hardener chemistry"
+    value: "amine (single hardener; light yellow clear liquid)"
+    units: "n/a"
+    status: datasheet
+    confidence: high
+    source: "SRC-LB2-TDS p.1"
+    notes: "The TDS lists only one hardener, with no fast/slow options. No hardener product name is given beyond 'Amine'."
+
+  - id: MAT-LB2-VISCOSITY-MIXED
+    quantity: "mixed viscosity"
+    value: 1575
+    units: "mPa·s"
+    status: datasheet
+    confidence: high
+    conditions: "20 °C"
+    source: "SRC-LB2-TDS p.1 (resin 3410, hardener 135, mixed 1575 mPa·s at 20 °C)"
+    notes: "Same value on SRC-LB2-PAGE. Medium viscosity: tight 2x2 twill and 12k UD tows need a long working time to wet out fully."
+
+  - id: MAT-LB2-DENSITY-MIXED-UNCURED
+    quantity: "density of mixed, uncured resin"
+    value: 1.12
+    units: "g/cm³"
+    status: datasheet
+    confidence: high
+    conditions: "20 °C, liquid"
+    source: "SRC-LB2-TDS p.1 (resin 1.16, hardener 1.00, combined 1.12 g/cm³)"
+    notes: "Liquid density, not cured density. See MAT-LB2-DENSITY-CURED."
+
+  - id: MAT-LB2-DENSITY-CURED
+    quantity: "density of cured resin"
+    low: 1.12
+    nominal: 1.15
+    high: 1.18
+    units: "g/cm³"
+    status: assumed
+    confidence: medium
+    source: "Engineering judgement; low end = MAT-LB2-DENSITY-MIXED-UNCURED"
+    basis: "Epoxies shrink a few percent in volume on cure, so cured density is a little above liquid density. Not stated by the manufacturer."
+    notes: "Only affects ply density and mass estimates. Use the high value for conservative mass."
+
+  - id: MAT-LB2-POT-LIFE
+    quantity: "pot life"
+    value: 20
+    units: "min"
+    status: datasheet
+    confidence: medium
+    conditions: "typical (product page spec table); TDS gives 23 min for 500 g at 20 °C"
+    source: "SRC-LB2-PAGE spec table (20 min); SRC-LB2-TDS p.2 working-time table (23 min)"
+    notes: "Sources disagree. Owner rule D-014: the shorter value (20 min) is used, because less working time makes the process harder. Pot life in a mixing cup is much shorter than working time spread thin on a laminate."
+
+  - id: MAT-LB2-GEL-TIME
+    quantity: "gel time, 1 mm film"
+    value: 4.5
+    units: "h"
+    status: datasheet
+    confidence: medium
+    conditions: "product page 'typical'; TDS gives 5 h 4 min (5.07 h) for a 1 mm film at 20 °C"
+    source: "SRC-LB2-PAGE spec table (4.5 h); SRC-LB2-TDS p.2 working-time table ('5hrs 4mins')"
+    notes: "Sources disagree. D-014: the shorter gel time is used. All shrink-tape compaction must be finished before gel (METHOD.md section 6). The TDS row was read through a text extractor; verifier should confirm the column order."
+
+  - id: MAT-LB2-DEMOULD-TIME
+    quantity: "demould time"
+    value: 24
+    units: "h"
+    status: datasheet
+    confidence: medium
+    conditions: "product page 'recommended demould'; TDS gives 17 h at 20 °C"
+    source: "SRC-LB2-PAGE (24 h recommended demould; 13.5 h initial cure); SRC-LB2-TDS p.2 working-time table (17 h)"
+    notes: "Sources disagree. D-014: the longer wait (24 h) is used, so parts are not handled under-cured."
+
+  - id: MAT-LB2-FULL-CURE-TIME
+    quantity: "time to full mechanical properties without post-cure"
+    value: 14
+    units: "days"
+    status: datasheet
+    confidence: high
+    conditions: "25 °C"
+    source: "SRC-LB2-TDS p.2; SRC-LB2-PAGE"
+    notes: "No property values are given for this room-temperature-only condition."
+
+  - id: MAT-LB2-AMBIENT-RANGE
+    quantity: "working ambient temperature"
+    low: 15
+    nominal: 20
+    high: 30
+    units: "°C"
+    status: datasheet
+    confidence: high
+    source: "SRC-LB2-TDS p.2 (15-30 °C, at least 20 °C recommended); SRC-LB2-PAGE (recommended 20-25 °C)"
+
+  - id: MAT-LB2-SHELF-LIFE
+    quantity: "shelf life"
+    value: 24
+    units: "months"
+    status: datasheet
+    confidence: high
+    conditions: "stored at 10-25 °C"
+    source: "SRC-LB2-TDS p.2"
+
+  - id: MAT-LB2-BIO-CONTENT
+    quantity: "plant-derived content of resin component"
+    value: 35
+    units: "%"
+    status: datasheet
+    confidence: high
+    source: "SRC-LB2-TDS p.1; SRC-LB2-PAGE (resin ~35 %, mixed system ~27 %)"
+    notes: "Informational. Not known to change the mechanical model; no long-term durability or moisture-uptake data are given."
+
+  # ---------------- Cure schedules ----------------
+  - id: MAT-LB2-CURE-CYCLE-1
+    quantity: "TDS cure cycle #1 ('suitable for most situations')"
+    value: "16 h at room temperature, then 24 h at 40 °C"
+    units: "n/a"
+    status: datasheet
+    confidence: high
+    source: "SRC-LB2-TDS p.2"
+    notes: "Gives the '+24 h 40 °C' property column (Tg onset 69 °C). Not adequate for a black bicycle frame; see escalation."
+
+  - id: MAT-LB2-CURE-CYCLE-2
+    quantity: "TDS cure cycle #2 ('maximum Tg')"
+    value: "16 h at room temperature, then 4 h at 40 °C, 4 h at 60 °C, 4 h at 80 °C"
+    units: "n/a"
+    status: datasheet
+    confidence: high
+    source: "SRC-LB2-TDS p.2 (stated maximum Tg of around 100 °C)"
+    notes: "The TDS recommends post-curing in the mould, before demoulding, for parts that will see high temperatures."
+
+  - id: MAT-LB2-POSTCURE-CYCLES-PAGE
+    quantity: "post-cure cycles on the product page FAQ"
+    value: "(1) 24 h RT + 6 h 60 °C; (2) 24 h RT + 2 h 40 + 2 h 50 + 5 h 60 °C; (3) 24 h RT + 2 h each at 40/50/60/70 °C + 4 h 80 °C"
+    units: "n/a"
+    status: literature
+    confidence: low
+    source: "SRC-LB2-PAGE, FAQ"
+    notes: "The FAQ says these were written for EL2/IN2 resins, so they are not LB2 data. Recorded only because they differ from the TDS. Not used."
+
+  # ---------------- Cured properties: three post-cure columns ----------------
+  - id: MAT-LB2-TENSILE-MODULUS-PC40
+    quantity: "cured resin tensile modulus, post-cure +24 h 40 °C"
+    value: 3400
+    units: MPa
+    status: datasheet
+    confidence: medium
+    conditions: "ambient cure + 24 h at 40 °C; test standard and temperature not stated"
+    source: "SRC-LB2-TDS p.2, cured properties table"
+    notes: "Converted from 3.40 GPa. Confidence medium because test method is not stated."
+  - id: MAT-LB2-TENSILE-MODULUS-PC60
+    quantity: "cured resin tensile modulus, post-cure +8 h 60 °C"
+    value: 3230
+    units: MPa
+    status: datasheet
+    confidence: medium
+    conditions: "ambient cure + 8 h at 60 °C; test standard and temperature not stated"
+    source: "SRC-LB2-TDS p.2, cured properties table; same value on SRC-LB2-PAGE"
+    notes: "Converted from 3.23 GPa."
+  - id: MAT-LB2-TENSILE-MODULUS-PC80
+    quantity: "cured resin tensile modulus, post-cure +4 h 80 °C"
+    value: 3050
+    units: MPa
+    status: datasheet
+    confidence: medium
+    conditions: "ambient cure + 4 h at 80 °C"
+    source: "SRC-LB2-TDS p.2, cured properties table"
+    notes: "Converted from 3.05 GPa."
+
+  - id: MAT-LB2-TENSILE-STRENGTH-PC40
+    quantity: "cured resin tensile strength, post-cure +24 h 40 °C"
+    value: 82
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: "SRC-LB2-TDS p.2, cured properties table"
+  - id: MAT-LB2-TENSILE-STRENGTH-PC60
+    quantity: "cured resin tensile strength, post-cure +8 h 60 °C"
+    value: 78
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: "SRC-LB2-TDS p.2, cured properties table; same value on SRC-LB2-PAGE"
+  - id: MAT-LB2-TENSILE-STRENGTH-PC80
+    quantity: "cured resin tensile strength, post-cure +4 h 80 °C"
+    value: 75
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: "SRC-LB2-TDS p.2, cured properties table"
+
+  - id: MAT-LB2-ELONGATION-PC40
+    quantity: "cured resin elongation at break, post-cure +24 h 40 °C"
+    value: 4.3
+    units: "%"
+    status: datasheet
+    confidence: medium
+    source: "SRC-LB2-TDS p.2, cured properties table"
+  - id: MAT-LB2-ELONGATION-PC60
+    quantity: "cured resin elongation at break, post-cure +8 h 60 °C"
+    value: 5.8
+    units: "%"
+    status: datasheet
+    confidence: medium
+    source: "SRC-LB2-TDS p.2; same value on SRC-LB2-PAGE"
+  - id: MAT-LB2-ELONGATION-PC80
+    quantity: "cured resin elongation at break, post-cure +4 h 80 °C"
+    value: 6.0
+    units: "%"
+    status: datasheet
+    confidence: medium
+    source: "SRC-LB2-TDS p.2"
+
+  - id: MAT-LB2-FLEX-MODULUS-PC40
+    quantity: "cured resin flexural modulus, post-cure +24 h 40 °C"
+    value: 3400
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: "SRC-LB2-TDS p.2"
+    notes: "Converted from 3.40 GPa."
+  - id: MAT-LB2-FLEX-MODULUS-PC60
+    quantity: "cured resin flexural modulus, post-cure +8 h 60 °C"
+    value: 3200
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: "SRC-LB2-TDS p.2; same on SRC-LB2-PAGE"
+    notes: "Converted from 3.20 GPa."
+  - id: MAT-LB2-FLEX-MODULUS-PC80
+    quantity: "cured resin flexural modulus, post-cure +4 h 80 °C"
+    value: 2900
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: "SRC-LB2-TDS p.2"
+    notes: "Converted from 2.90 GPa."
+
+  - id: MAT-LB2-FLEX-STRENGTH-PC40
+    quantity: "cured resin flexural strength, post-cure +24 h 40 °C"
+    value: 127
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: "SRC-LB2-TDS p.2"
+  - id: MAT-LB2-FLEX-STRENGTH-PC60
+    quantity: "cured resin flexural strength, post-cure +8 h 60 °C"
+    value: 127
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: "SRC-LB2-TDS p.2; same on SRC-LB2-PAGE"
+  - id: MAT-LB2-FLEX-STRENGTH-PC80
+    quantity: "cured resin flexural strength, post-cure +4 h 80 °C"
+    value: 125
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: "SRC-LB2-TDS p.2"
+
+  - id: MAT-LB2-SHEAR-STRENGTH-PC40
+    quantity: "cured resin shear strength, post-cure +24 h 40 °C"
+    value: 52
+    units: MPa
+    status: datasheet
+    confidence: low
+    source: "SRC-LB2-TDS p.2 (row 'Shear Strength')"
+    notes: "Test method not stated. SRC-LB2-PAGE calls the same 52 MPa 'interlaminar shear strength', which would be a laminate test, not a neat-resin test. Treated as neat-resin shear strength in the micromechanics, with low confidence."
+  - id: MAT-LB2-SHEAR-STRENGTH-PC60
+    quantity: "cured resin shear strength, post-cure +8 h 60 °C"
+    value: 52
+    units: MPa
+    status: datasheet
+    confidence: low
+    source: "SRC-LB2-TDS p.2 (row 'Shear Strength'); SRC-LB2-PAGE labels it 'interlaminar shear strength'"
+    notes: "See MAT-LB2-SHEAR-STRENGTH-PC40 notes."
+  - id: MAT-LB2-SHEAR-STRENGTH-PC80
+    quantity: "cured resin shear strength, post-cure +4 h 80 °C"
+    value: 53
+    units: MPa
+    status: datasheet
+    confidence: low
+    source: "SRC-LB2-TDS p.2"
+
+  - id: MAT-LB2-COMP-STRENGTH-PC40
+    quantity: "cured resin compressive strength, post-cure +24 h 40 °C"
+    value: 110
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: "SRC-LB2-TDS p.2"
+  - id: MAT-LB2-COMP-STRENGTH-PC60
+    quantity: "cured resin compressive strength, post-cure +8 h 60 °C"
+    value: 107
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: "SRC-LB2-TDS p.2; same on SRC-LB2-PAGE"
+  - id: MAT-LB2-COMP-STRENGTH-PC80
+    quantity: "cured resin compressive strength, post-cure +4 h 80 °C"
+    value: 104
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: "SRC-LB2-TDS p.2"
+
+  - id: MAT-LB2-IMPACT-PC60
+    quantity: "cured resin impact resistance, post-cure +8 h 60 °C"
+    value: 25
+    units: "kJ/m²"
+    status: datasheet
+    confidence: low
+    source: "SRC-LB2-TDS p.2 (40 °C: 25, 60 °C: 25, 80 °C: 23 kJ/m²)"
+    notes: "Test method (Charpy/Izod, notched or not) not stated. Informational only."
+
+  - id: MAT-LB2-TG-ONSET-PC40
+    quantity: "glass transition temperature, onset, post-cure +24 h 40 °C"
+    value: 69
+    units: "°C"
+    status: datasheet
+    confidence: medium
+    conditions: "dry, as cured; method not stated in TDS (SRC-LB2-PAGE says DMA onset)"
+    source: "SRC-LB2-TDS p.2, cured properties table"
+    notes: "Too low for a black frame in sun. See escalation."
+  - id: MAT-LB2-TG-ONSET-PC60
+    quantity: "glass transition temperature, onset, post-cure +8 h 60 °C"
+    value: 90
+    units: "°C"
+    status: datasheet
+    confidence: medium
+    conditions: "dry, as cured; DMA onset per SRC-LB2-PAGE"
+    source: "SRC-LB2-TDS p.2; SRC-LB2-PAGE ('Tg onset (DMA) 90 °C')"
+  - id: MAT-LB2-TG-ONSET-PC80
+    quantity: "glass transition temperature, onset, post-cure +4 h 80 °C"
+    value: 100
+    units: "°C"
+    status: datasheet
+    confidence: medium
+    conditions: "dry, as cured"
+    source: "SRC-LB2-TDS p.2 table; TDS cure cycle #2 text says maximum Tg 'around 100 °C'"
+  - id: MAT-LB2-TG-ONSET-RT-ONLY
+    quantity: "glass transition temperature, room-temperature cure only"
+    value: null
+    units: "°C"
+    status: assumed
+    confidence: low
+    source: "Not stated in SRC-LB2-TDS or SRC-LB2-PAGE"
+    notes: "Unknown. For ambient-cure epoxies it is usually below the 40 °C post-cure value (69 °C). No ply properties in this library may be used for a part that has not been post-cured. This is an escalation item."
+
+  - id: MAT-LB2-MAX-SERVICE-TEMP-PAGE
+    quantity: "'max service temperature' stated on product page"
+    value: 90
+    units: "°C"
+    status: datasheet
+    confidence: low
+    source: "SRC-LB2-PAGE spec table"
+    notes: "Equals the Tg onset of the 60 °C post-cure. It is not in the TDS and has no margin below Tg. Not a design value. Common aerospace practice sets the material operating limit about 28 °C below the wet Tg (CompositesWorld, 'Environmental testing of composites', https://compositesworld.com/articles/environmental-testing-of-composites, retrieved 2026-12-02)."
+
+  - id: MAT-LB2-POISSON
+    quantity: "cured resin Poisson's ratio"
+    low: 0.33
+    nominal: 0.35
+    high: 0.38
+    units: "-"
+    status: assumed
+    confidence: medium
+    source: "Not stated by manufacturer. Typical epoxy value; e.g. the epoxy default in Autodesk Helius PFA constituent library uses 0.35 (https://help.autodesk.com/cloudhelp/2019/ENU/ACMPAN/files/GUID-A2495083-07A8-44B4-9F19-F80E0BFC96F4.htm, retrieved 2026-12-02)"
+    notes: "Only nominal is used in calculations. Gm is derived from Em and this value; ply results are not sensitive to it within this range."

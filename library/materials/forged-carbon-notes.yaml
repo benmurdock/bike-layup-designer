@@ -1,0 +1,173 @@
+title: "Forged (chopped) carbon/epoxy - literature ranges (brief; for the joints specialist to develop before G3)"
+record_file_version: 1
+retrieved: 2026-12-02
+retrieved_by: "materials-researcher, run R-001"
+scope: >
+  Literature only. Nothing here is a property of the owner's lug material, whose chopped fibre, length, resin
+  and moulding method are not yet chosen (builds/gravel-01 Q-07). The published data come mainly from
+  high-pressure compression moulding of chopped PREPREG (HexMC-type, Vf about 0.55). A hand-pressed or
+  vacuum-bagged lug made from dry chopped tow and laminating resin will be lower and more variable. That gap
+  is handled by the 'assumed' design-range records at the end, which follow D-014 (take the value that makes
+  the design harder to pass).
+sources:
+  - id: SRC-FC-HEXMC
+    title: "Hexcel HexMC-i C/2000/M77 data sheet (chopped carbon prepreg moulding compound, 50 mm fibre, Vf 57 %)"
+    url: "https://hexcel.com/wp-content/uploads/2025/12/HexMCi_C_2000_M77_RA_DataSheet_updatedOctober20.pdf"
+    retrieved: 2026-12-02
+  - id: SRC-FC-FERABOLI-2009
+    title: "Feraboli P., Peitso E., Cleveland T., Stickler P.B., 'Modulus measurement for prepreg-based discontinuous carbon fiber/epoxy systems', J. Composite Materials 43(19):1947-1965, 2009"
+    url: "https://www.lambolab.org/wp-content/uploads/03research/pub/05chop/2009-JCM-chopped3-modulus-PF.pdf"
+    retrieved: 2026-12-02
+  - id: SRC-FC-FERABOLI-CICCU
+    title: "Feraboli P., Ciccu M., 'Modeling approach for HexMC discontinuous composite materials based on probabilistic laminate analogy' (University of Washington, undated, refs to 2009)"
+    url: "https://www.amtas.washington.edu/wordpress/wp-content/uploads/2022/05/pap6-feraboli.pdf"
+    retrieved: 2026-12-02
+  - id: SRC-FC-EC-TEST
+    title: "Easy Composites, 'Investigating the mechanical performance of forged carbon fibre components' (comparative brake-lever tests, no ISO/ASTM standard, 12 mm chopped tow in IN2 epoxy, compression moulded in a 3D-printed mould; comments dated 2022)"
+    url: "https://www.easycomposites.co.uk/learning/mechanical-properties-of-forged-carbon-fibre"
+    retrieved: 2026-12-02
+
+records:
+  - id: MAT-FC-LIT-HEXMC-TENSILE-STRENGTH
+    quantity: "tensile strength, HexMC-i C/2000/M77 (prepreg chips, 150 °C press cure)"
+    value: 300
+    units: MPa
+    status: literature
+    confidence: high
+    conditions: "4 mm moulded plate, 3 min at 150 °C, ASTM D3039 (32 mm wide specimens), nominal value"
+    source: "SRC-FC-HEXMC"
+    notes: "Upper-bound reference for an industrial process. The data sheet gives no CoV."
+  - id: MAT-FC-LIT-HEXMC-TENSILE-MODULUS
+    quantity: "tensile modulus, HexMC-i C/2000/M77"
+    value: 38000
+    units: MPa
+    status: literature
+    confidence: high
+    source: "SRC-FC-HEXMC (38 GPa, ASTM D3039)"
+  - id: MAT-FC-LIT-HEXMC-COMP-STRENGTH
+    quantity: "compressive strength, HexMC-i C/2000/M77"
+    value: 290
+    units: MPa
+    status: literature
+    confidence: high
+    source: "SRC-FC-HEXMC (EN 6036; compressive modulus 38 GPa)"
+  - id: MAT-FC-LIT-HEXMC-FLEX-STRENGTH
+    quantity: "flexural strength, HexMC-i C/2000/M77"
+    value: 500
+    units: MPa
+    status: literature
+    confidence: high
+    source: "SRC-FC-HEXMC (ASTM D790; flexural modulus 30 GPa)"
+  - id: MAT-FC-LIT-HEXMC-ILSS
+    quantity: "interlaminar shear strength, HexMC-i C/2000/M77"
+    value: 70
+    units: MPa
+    status: literature
+    confidence: high
+    source: "SRC-FC-HEXMC (EN 2563)"
+  - id: MAT-FC-LIT-HEXMC-DENSITY
+    quantity: "density, HexMC-i C/2000/M77"
+    value: 1.55
+    units: "g/cm³"
+    status: literature
+    confidence: high
+    source: "SRC-FC-HEXMC (nominal Vf 57 %, Tg 120 °C DMA onset)"
+
+  - id: MAT-FC-LIT-MODULUS-COV-LOCAL
+    quantity: "coefficient of variation of measured tensile modulus within and between specimens, chopped T700/977 prepreg chips 50.8 x 8.4 mm"
+    low: 12
+    nominal: 17
+    high: 19
+    units: "%"
+    status: literature
+    confidence: high
+    source: "SRC-FC-FERABOLI-2009: overall mean 43.2 GPa (6.26 Msi) with CoV 17 % over 77 measurements; per-specimen CoV 12-18 %; 'variations as high as 19%'; DIC local modulus 30.1-48.3 GPa on one specimen, and the lowest-modulus region was the rupture site"
+    notes: "Variation comes from the random chip meso-structure, not process variability. Strain gauges shorter than about 12 mm give unreliable readings. This matters for any lug test the test engineer plans."
+  - id: MAT-FC-LIT-STRENGTH-COV-CONTROLLED
+    quantity: "coefficient of variation of strength, well-controlled discontinuous carbon (HexMC-type)"
+    low: 6
+    nominal: 7
+    high: 8
+    units: "%"
+    status: literature
+    confidence: medium
+    source: "SRC-FC-FERABOLI-CICCU (citing earlier work): strength CoV about 6-8 % when material and process are well controlled, versus 4-6 % for the tape precursor"
+    notes: "For an industrial process. Hand-moulded parts will scatter more. No source for hand-moulded CoV was found in this run."
+  - id: MAT-FC-LIT-TENSILE-VS-QI-TAPE
+    quantity: "tensile strength of discontinuous chopped prepreg relative to quasi-isotropic continuous tape of the same prepreg"
+    value: 0.5
+    units: "- (ratio, upper bound: 'less than half')"
+    status: literature
+    confidence: medium
+    source: "SRC-FC-FERABOLI-CICCU introduction: tensile strength 'less than half' of the QI tape laminate; compression and shear strengths 'much closer'; average modulus can match QI tape; virtually notch-insensitive in open-hole tension"
+  - id: MAT-FC-LIT-EC-FORGED-TENSILE
+    quantity: "tensile 'yield' of forged carbon test token, 12 mm chopped tow in IN2 epoxy, compression moulded"
+    value: 192
+    units: MPa
+    status: literature
+    confidence: low
+    source: "SRC-FC-EC-TEST (tensile test table; no standard; number of specimens and scatter not stated; IN2 Tg 92 °C per a reply in the comments)"
+    notes: "Density 1.5 g/cm³ and flexural modulus 35.5 GPa from the same page. Closest published example to a hobby process, but not a qualified test."
+
+  # ---- design ranges for hand-moulded lugs: assumed, conservative, for joints specialist to replace ----
+  - id: MAT-FC-HAND-TENSILE-MODULUS
+    quantity: "in-plane tensile modulus, hand-moulded chopped carbon/laminating epoxy (owner process TBD)"
+    low: 15000
+    nominal: 25000
+    high: 38000
+    units: MPa
+    status: assumed
+    confidence: low
+    source: "Engineering judgement bracketed by MAT-FC-LIT-HEXMC-TENSILE-MODULUS (high end, industrial) and the lower Vf and alignment expected from hand moulding of dry tow"
+    notes: "D-014: design with the low value. Local modulus varies by about 15-20 % (MAT-FC-LIT-MODULUS-COV-LOCAL)."
+  - id: MAT-FC-HAND-TENSILE-STRENGTH
+    quantity: "tensile strength, hand-moulded chopped carbon/laminating epoxy"
+    low: 80
+    nominal: 150
+    high: 300
+    units: MPa
+    status: assumed
+    confidence: low
+    source: "Engineering judgement bracketed by MAT-FC-LIT-EC-FORGED-TENSILE and MAT-FC-LIT-HEXMC-TENSILE-STRENGTH"
+    notes: "D-014: design with the low value; also apply the hot/wet matrix knockdown (LB2 Tg issue) and B-basis-style scatter. Must be replaced by coupon data from the owner's own process before G3."
+  - id: MAT-FC-HAND-COMP-STRENGTH
+    quantity: "compressive strength, hand-moulded chopped carbon/laminating epoxy"
+    low: 100
+    nominal: 180
+    high: 290
+    units: MPa
+    status: assumed
+    confidence: low
+    source: "Engineering judgement; high end = MAT-FC-LIT-HEXMC-COMP-STRENGTH"
+  - id: MAT-FC-HAND-SHEAR-STRENGTH
+    quantity: "in-plane / interlaminar shear strength, hand-moulded chopped carbon/laminating epoxy"
+    low: 25
+    nominal: 40
+    high: 70
+    units: MPa
+    status: assumed
+    confidence: low
+    source: "Engineering judgement; high end = MAT-FC-LIT-HEXMC-ILSS. The low end allows for voids in hand-pressed parts (Judd & Wright, see MAT-WL-VOID-STRENGTH-RATE)."
+
+# ---------------------------------------------------------------------------
+# Joint-adjacent notes requested in CTO addendum 1 to brief R-001 (item 4).
+# Put here because the brief lists no other output file for them; the CTO may
+# move them. Brief records only; the joints specialist owns these topics.
+# ---------------------------------------------------------------------------
+joint_adjacent_notes:
+  - id: MAT-NOTE-LB2-AS-TACK-ADHESIVE
+    quantity: "LB2 laminating epoxy used as a tack adhesive between coped tubes"
+    value: "no lap-shear or adhesive data published for LB2"
+    units: "n/a"
+    status: literature
+    confidence: low
+    source: "SRC-LB2-TDS (https://media.easycomposites.us/datasheets/EC-TDS-LB2-Epoxy-Laminating-Bio-Resin.pdf, retrieved 2026-12-02): neat-resin tensile 78 MPa, elongation 5.8 %, 'shear strength' 52 MPa (method not stated) for the 60 °C post-cure (see MAT-LB2-* records). No lap-shear, peel or gap-filling data."
+    notes: "LB2 is a medium-viscosity laminating resin, not a toughened, thickened structural adhesive. Used neat in a coped joint it can drain out of gaps (joint starvation), and it has no stated peel or fatigue performance. Unfilled resin is only reasonable as a tack to hold tube position before the lug carries load; it should not be counted on for strength. The same Tg/hot-wet limits apply (MAT-LB2-TG-ONSET-*, MAT-LB2-HW-RETENTION-*). Joints specialist to decide."
+  - id: MAT-NOTE-GLASS-ISOLATION-STEEL
+    quantity: "fibreglass isolation layer between carbon laminate and a steel BB shell"
+    value: "recommended practice: E-glass barrier ply plus sealing; steel is among the metals least compatible with carbon"
+    units: "n/a"
+    status: literature
+    confidence: medium
+    source: "Rambalakos A., 'Formation of galvanic corrosion between metallic and composite aerospace structure', FAA Technical Note DOT/FAA/TC-TN17/42, 2017 (https://rosap.ntl.bts.gov/view/dot/57867/dot_57867_DS1.pdf, retrieved 2026-12-02): 'steel and aluminum alloys were least compatible'; most stainless steels showed no galvanic corrosion; titanium is on par with carbon; recommends 'an insulating layer of E-glass barrier' that extends beyond the contact area, with sealants."
+    notes: "No glass-cloth product chosen yet, so no properties recorded. The barrier ply should extend past the carbon edge, and no fastener or bare-metal contact should bridge it. Steel's thermal expansion differs from carbon's, which adds bond-line stress on heat cycles (relevant to the shrink-tape heat and post-cure). Joints specialist to develop."
