@@ -1,9 +1,12 @@
 run: V-004
 role: verifier
+checks: R-003 rework-1 @ fb7e6e1
 gate: G1
 branch: run/V-004-verifier
 worktree: /home/claude/worktrees/V-004
-launched: 2026-12-03T09:55-05:00
-status: running
-checks: R-003 rework-1 @ fb7e6e1
 model: sonnet
+launched: 2026-12-03T09:55-05:00
+completed: 2026-12-03T10:05-05:00
+status: complete
+result: PASS WITH NOTES (EFBe overload misdefined -> rework-2)
+result_commit: ecf1504
