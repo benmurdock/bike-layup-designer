@@ -4,4 +4,8 @@ gate: G1
 branch: run/R-004-materials-researcher
 worktree: /home/claude/worktrees/R-004
 launched: 2026-12-03T09:55-05:00
-status: running
+completed: 2026-12-03T11:05-05:00
+status: complete
+result_commit: eefc1b5
+tests: 83 passed (re-run by CTO)
+verification: V-005 (pending)

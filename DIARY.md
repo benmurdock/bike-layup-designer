@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Temperature numbers still being worked out. **Waiting on you:** the oven design came back pricier (~$1,000–1,400) and slower (19-hour cycle) than hoped — choose a direction (see 11:00).
+**Right now:** Researching higher-temperature resins and blind-checking the heat numbers. Oven redesign on hold until the resin is chosen. **Questions for you:** your hottest riding days, and whether a light-coloured paint is OK.
 
 ---
+
+**2026-12-03 · 11:25** — Biggest finding yet: LB2 likely isn't heat-tolerant enough for a bike that sits in summer sun. Even with light paint and the 80 °C post-cure, a parked frame gets hotter than LB2 can safely handle once it has absorbed normal humidity — and a hot car could damage it permanently. This holds even with typical (not worst-case) assumptions. The team is now comparing higher-temperature laminating resins and what oven each needs; oven cost-cutting waits for that choice.
 
 **2026-12-03 · 11:00** — Oven design is back. A heat gun isn't safe for hours of unattended switching, so it uses ceramic heat bulbs behind a baffle, a programmable controller and two independent safety cut-outs. Catch: LB2's full-strength post-cure is a stepped 40/60/80 °C cycle, about 19 hours with someone home, and the parts list estimates $1,000–1,400. Also, PLA/PETG lug molds can't go in the oven. Asking you which way to go before refining it.
 

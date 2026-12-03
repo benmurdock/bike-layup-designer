@@ -1,0 +1,7 @@
+run: R-006
+role: materials-researcher
+gate: G1
+branch: run/R-006-materials-researcher (based on run/R-004 @ eefc1b5)
+worktree: /home/claude/worktrees/R-006
+launched: 2026-12-03T11:25-05:00
+status: running

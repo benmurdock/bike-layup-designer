@@ -1,0 +1,9 @@
+run: V-005
+role: verifier
+checks: R-004 @ eefc1b5
+gate: G1
+branch: run/V-005-verifier
+worktree: /home/claude/worktrees/V-005
+model: sonnet
+launched: 2026-12-03T11:25-05:00
+status: running

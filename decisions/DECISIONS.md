@@ -4,6 +4,12 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 
 ---
 
+### D-019 · 2026-12-03 · Oven: cut cost; molds: resin-printed
+- **Decided by:** Owner
+- **What:** Owner asked for a cheaper DIY oven rather than the ~$1,000–1,400 design (R-005). Lug molds will be made on a resin (SLA/MSLA) printer.
+- **CTO note:** Cost-cutting is held until the resin decision (R-004/R-006), because a higher-Tg resin may need a hotter post-cure than the polyiso box (rated 121 °C) allows. Mold resin must have a heat-deflection temperature well above the post-cure temperature, or lugs are demolded first; to be specified with the resin choice.
+- **Status:** Active (oven rework on hold).
+
 ### D-018 · 2026-12-02 · Load basis additions from VER-003
 - **Decided by:** CTO, applying owner rule D-014
 - **What:** Add to the design basis: TBIS MTB fork fatigue ±700 N; TBIS MTB static energy absorption 92.3 J; TBIS Annex H rear-triangle fatigue 3700 N / 100 000 cycles (possibly ~2× current rear-triangle fatigue loads); EFBe 2500 N static pedal overload. Pedalling case enveloped over both plausible rear-axle restraints (up to 2.2× on some tubes).
@@ -18,7 +24,8 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 - **Owner input 2026-12-02 22:50:** won't ride the bike while it's hot from a car; asked whether heat damage is permanent. CTO proposal: split into a riding design temperature and an unloaded survival temperature, with the 80 °C post-cure mandatory. Owner unsure whether 80 °C post-cure is possible yet; car-rack use not yet answered.
 - **Owner input 2026-12-03 09:47:** can post-cure (will build an oven); bike will never be carried on a roof or hitch rack.
 - **Direction (CTO):** keep LB2; 80 °C / 4 h post-cure mandatory; heat requirement split into a riding design temperature (full strength with margin) and an unloaded survival temperature (no permanent damage). Values to be set from R-004; oven designed in R-005.
-- **Status:** Direction set; values pending R-004.
+- **R-004 result (2026-12-03):** riding design temperature 60 °C (light opaque finish, ambient ≤ 40 °C); unloaded survival 70 °C. LB2 after 80 °C post-cure: operating limit 35–45 °C (design/nominal moisture) — below both. Escalated; higher-Tg resin options commissioned (R-006); verification V-005.
+- **Status:** Open — resin choice pending.
 
 ### D-016 · 2026-12-02 · Metal moduli for stiffness targets
 - **Decided by:** CTO, applying the owner's rule D-014 to verification VER-001 escalations 1–2
