@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** All Phase 1 research is done; two blind checks are running (materials, loads). **Five new questions for you** (Q-10 to Q-14) — the post-cure temperature one matters most.
+**Right now:** Loads blind check running. **Decision needed from you: the resin heat problem** (see 22:40). **Five new questions for you** (Q-10 to Q-14) — the post-cure temperature one matters most.
 
 ---
+
+**2026-12-02 · 22:40** — Materials data passed its blind check and is merged. But the checker made the heat problem worse: a car interior hits ~70 °C, and even with its best post-cure LB2 keeps under half its strength at that temperature and has no safety margin. You need to choose: a higher-temperature resin, LB2 with strict heat rules, or testing at temperature. Also: the fiber content of shrink-tape layup is still a guess until you make a test panel.
 
 **2026-12-02 · 22:30** — Loads research is back. Gravel has no test category of its own, and real gravel riding hits harder than road-bike tests, so following your harder-target rule the team proposes designing to mountain-bike strength, tested for longer. Working geometry: a 54 cm Trek Checkpoint with a straight-steerer carbon fork. A tested frame model now turns those loads into forces in each tube. Blind check running.
 
