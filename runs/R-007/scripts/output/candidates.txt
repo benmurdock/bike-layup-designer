@@ -1,0 +1,12 @@
+tube | candidate | EI_inplane_eq | EI_lateral_eq | GJ_eq | EA_eq | EI_min
+TT | Zona 31.7 TT | 1.567e+09 | 1.567e+09 | 1.087e+09 | 1.162e+07 | 1.253e+09
+TT | Life Gravel TT (butts assumed) | 1.498e+09 | 1.498e+09 | 1.007e+09 | 1.074e+07 | 1.133e+09
+DT | Life Gravel DT | 2.42e+09 | 2.42e+09 | 1.667e+09 | 1.229e+07 | 1.965e+09
+DT | Zona Adventure DT | 3.636e+09 | 3.636e+09 | 2.505e+09 | 1.512e+07 | 2.948e+09
+ST | Life Gravel ST | 1.462e+09 | 1.462e+09 | 9.748e+08 | 1.289e+07 | 1.087e+09
+ST | Zona Gravel ST | 1.581e+09 | 1.581e+09 | 1.061e+09 | 1.405e+07 | 1.087e+09
+HT | Life Gravel HT | 8.216e+09 | 8.216e+09 | 6.338e+09 | 3.258e+07 | 8.216e+09
+HT | Zona Gravel HT | 3.539e+09 | 3.539e+09 | 2.73e+09 | 2.309e+07 | 3.539e+09
+CS | Life Gravel CS (oval) | 1.246e+09 | 5.056e+08 | 5.433e+08 | 1.369e+07 | 1.246e+09
+CS | Zona 24 CS (oval, centre wall) | 8.326e+08 | 3.096e+08 | 3.402e+08 | 9.079e+06 | 8.326e+08
+SS | Life Gravel SS (Zona 16 x 0.7, coned) | 2.029e+08 | 2.029e+08 | 1.303e+08 | 6.648e+06 | 9.518e+07

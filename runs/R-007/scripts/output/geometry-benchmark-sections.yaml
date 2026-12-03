@@ -1,0 +1,447 @@
+build_id: gravel-01
+status: literature
+owner_accepted: 'Brief R-003 addendum 1 (2026-12-02): any endurance gravel geometry
+  acceptable for a 173 cm rider; this file is the working geometry until the owner
+  supplies their own.'
+reference_frame:
+  name: Trek Checkpoint SL 5 (2023), size 54 cm
+  source: https://bikeinsights.com/bike-geometries/640d62a8c4a612001b5131e1-2023-trek-bikes-checkpoint-sl-5-54-cm
+    (data credited to Trek Bikes; retrieved 2026-12-02)
+  size_choice_note: 54 cm chosen per CTO addendum ('typically ~54 cm / M' for 173
+    cm). Trek's own rider-height range for this size was not shown on the source page
+    and was not verified — owner/fitter should confirm fit.
+reference_fork:
+  name: Ritchey WCS Carbon Disc Cross fork (straight 1-1/8" steerer, 100x12 thru-axle,
+    flat mount)
+  source: https://ritcheylogic.com/wcs-carbon-disc-cross-bike-fork (retrieved 2026-12-02)
+  note: A representative published straight-steerer carbon gravel fork; the owner's
+    actual fork model is not known. Using a shorter (383 vs ~396 mm) fork in the Checkpoint
+    frame would in reality lower the front slightly and steepen the head angle by
+    a fraction of a degree; the model keeps the published frame angles and places
+    the front axle from the fork dimensions.
+geometry:
+  stack:
+    id: GEO-G01-STACK
+    value: 571
+    units: mm
+    status: literature
+    confidence: medium
+    source: reference_frame.source
+    notes: ''
+  reach:
+    id: GEO-G01-REACH
+    value: 403
+    units: mm
+    status: literature
+    confidence: medium
+    source: reference_frame.source
+    notes: ''
+  head_tube_length:
+    id: GEO-G01-HT-LENGTH
+    value: 125
+    units: mm
+    status: literature
+    confidence: medium
+    source: reference_frame.source
+    notes: Checkpoint head tube is tapered; owner's fork is straight 1-1/8 — head-tube
+      diameter is a design choice for the tube analyst.
+  head_tube_angle:
+    id: GEO-G01-HTA
+    value: 71.8
+    units: deg
+    status: literature
+    confidence: medium
+    source: reference_frame.source
+    notes: ''
+  seat_tube_angle:
+    id: GEO-G01-STA
+    value: 73.2
+    units: deg
+    status: literature
+    confidence: medium
+    source: reference_frame.source
+    notes: ''
+  seat_tube_length:
+    id: GEO-G01-ST-LENGTH
+    value: 540
+    units: mm
+    status: literature
+    confidence: medium
+    source: reference_frame.source
+    notes: centre-to-top
+  chainstay_length:
+    id: GEO-G01-CS-LENGTH
+    value: 435
+    units: mm
+    status: literature
+    confidence: medium
+    source: reference_frame.source
+    notes: ''
+  bb_drop:
+    id: GEO-G01-BB-DROP
+    value: 76
+    units: mm
+    status: literature
+    confidence: medium
+    source: reference_frame.source
+    notes: ''
+  front_center:
+    id: GEO-G01-FRONT-CENTER
+    value: 617.4
+    units: mm
+    status: literature
+    confidence: medium
+    source: reference_frame.source
+    notes: Used only for consistency checks when the fork-based front axle is used.
+  fork_offset:
+    id: GEO-G01-FORK-OFFSET
+    value: 47
+    units: mm
+    status: literature
+    confidence: medium
+    source: 'reference_fork.source (''Rake/Offset: 47mm'')'
+    notes: 'Checkpoint''s own fork: 45 mm (reference_checks).'
+  fork_axle_to_crown:
+    id: GEO-G01-FORK-A2C
+    value: 383
+    units: mm
+    status: literature
+    confidence: medium
+    source: 'reference_fork.source (''Axle-to-crown: 383mm'')'
+    notes: ''
+  lower_headset_stack:
+    id: GEO-G01-LOWER-HS-STACK
+    value: 0
+    units: mm
+    status: assumed
+    confidence: low
+    source: assumption
+    notes: Unknown until the head-tube/headset design (Q-03). Zero places the crown
+      at the head-tube bottom. Effect on tube loads is small (moves the front axle
+      ~10 mm).
+  wheel_radius:
+    id: GEO-G01-WHEEL-R
+    value: 351
+    units: mm
+    status: literature
+    confidence: medium
+    source: reference_frame.source (tyre outer diameter 702 mm, 700x40)
+    notes: 702/2
+  rear_hub_spacing:
+    id: GEO-G01-REAR-OLD
+    value: 142
+    units: mm
+    status: assumed
+    confidence: low
+    source: 'assumption: 12x142 thru-axle, common gravel standard'
+    notes: Owner to confirm (Q-03).
+  bb_shell_width:
+    id: GEO-G01-BB-WIDTH
+    value: 68
+    units: mm
+    status: assumed
+    confidence: low
+    source: 'assumption: 68 mm threaded shell'
+    notes: Owner to confirm (Q-03).
+  tt_junction_below_ht_top:
+    id: GEO-G01-TT-HT-OFFSET
+    value: 0
+    units: mm
+    status: assumed
+    confidence: low
+    source: 'assumption: tube centrelines meet at head-tube top'
+    notes: Real joints sit a few tens of mm inside; refine with lug design (G3).
+  dt_junction_above_ht_bottom:
+    id: GEO-G01-DT-HT-OFFSET
+    value: 0
+    units: mm
+    status: assumed
+    confidence: low
+    source: assumption
+    notes: ''
+  tt_junction_below_st_top:
+    id: GEO-G01-TT-ST-OFFSET
+    value: 0
+    units: mm
+    status: assumed
+    confidence: low
+    source: 'assumption: top tube meets seat tube at seat-tube top'
+    notes: ''
+  ss_junction_below_st_top:
+    id: GEO-G01-SS-ST-OFFSET
+    value: 0
+    units: mm
+    status: assumed
+    confidence: low
+    source: 'assumption: seatstays meet at seat-tube top (not dropped)'
+    notes: Dropped seatstays would raise seat-tube bending above the junction — rerun
+      if the design drops them.
+  steerer_stack_above_head_tube:
+    id: GEO-G01-STEM-STACK
+    value: 30
+    units: mm
+    status: assumed
+    confidence: low
+    source: 'assumption: spacers + half stem height'
+    notes: Handlebar load point only.
+  stem_length:
+    id: GEO-G01-STEM-LENGTH
+    value: 90
+    units: mm
+    status: assumed
+    confidence: low
+    source: assumption
+    notes: Longer stem gives larger head-tube moments; rerun when known.
+  handlebar_half_width:
+    id: GEO-G01-BAR-HALF-WIDTH
+    value: 210
+    units: mm
+    status: assumed
+    confidence: low
+    source: 'assumption: 420 mm bar'
+    notes: ''
+  saddle_height_above_seat_tube_top:
+    id: GEO-G01-SADDLE-EXT
+    value: 180
+    units: mm
+    status: assumed
+    confidence: low
+    source: assumption for a 173 cm rider (BB-to-saddle ~720 mm along the seat axis)
+    notes: Owner to supply actual saddle height.
+reference_checks:
+  checkpoint_fork_offset:
+    id: GEO-G01-REF-OFFSET
+    value: 45
+    units: mm
+    status: literature
+    confidence: medium
+    source: reference_frame.source
+    notes: ''
+  checkpoint_trail:
+    id: GEO-G01-REF-TRAIL
+    value: 68
+    units: mm
+    status: literature
+    confidence: medium
+    source: reference_frame.source
+    notes: ''
+  checkpoint_wheelbase:
+    id: GEO-G01-REF-WHEELBASE
+    value: 1041
+    units: mm
+    status: literature
+    confidence: medium
+    source: reference_frame.source
+    notes: ''
+  checkpoint_effective_top_tube:
+    id: GEO-G01-REF-ETT
+    value: 570
+    units: mm
+    status: literature
+    confidence: medium
+    source: reference_frame.source
+    notes: ''
+  checkpoint_bb_height:
+    id: GEO-G01-REF-BB-HEIGHT
+    value: 275
+    units: mm
+    status: literature
+    confidence: medium
+    source: reference_frame.source
+    notes: ''
+model_sections:
+  HT:
+    od:
+      value: 46.0
+      units: mm
+    wall:
+      value: 1.0999999999999994
+      units: mm
+    E:
+      value: 210000
+      units: MPa
+    G:
+      value: 81000
+      units: MPa
+    status: estimated
+    confidence: low
+    source: runs/R-007/scripts/make_requirements.py (sensitivity rerun only)
+  TT:
+    od:
+      value: 31.7
+      units: mm
+    wall:
+      value: 0.6336090696563472
+      units: mm
+    E:
+      value: 210000
+      units: MPa
+    G:
+      value: 81000
+      units: MPa
+    status: estimated
+    confidence: low
+    source: runs/R-007/scripts/make_requirements.py (sensitivity rerun only)
+  DT:
+    od:
+      value: 42.0
+      units: mm
+    wall:
+      value: 0.6222325263755674
+      units: mm
+    E:
+      value: 210000
+      units: MPa
+    G:
+      value: 81000
+      units: MPa
+    status: estimated
+    confidence: low
+    source: runs/R-007/scripts/make_requirements.py (sensitivity rerun only)
+  ST:
+    od:
+      value: 29.8
+      units: mm
+    wall:
+      value: 0.784442043795157
+      units: mm
+    E:
+      value: 210000
+      units: MPa
+    G:
+      value: 81000
+      units: MPa
+    status: estimated
+    confidence: low
+    source: runs/R-007/scripts/make_requirements.py (sensitivity rerun only)
+  CS:
+    od:
+      value: 30.0
+      units: mm
+    wall:
+      value: 0.5941923090534996
+      units: mm
+    E:
+      value: 210000
+      units: MPa
+    G:
+      value: 81000
+      units: MPa
+    status: estimated
+    confidence: low
+    source: runs/R-007/scripts/make_requirements.py (sensitivity rerun only)
+  SS:
+    od:
+      value: 16.0
+      units: mm
+    wall:
+      value: 0.6834358975673934
+      units: mm
+    E:
+      value: 210000
+      units: MPa
+    G:
+      value: 81000
+      units: MPa
+    status: estimated
+    confidence: low
+    source: runs/R-007/scripts/make_requirements.py (sensitivity rerun only)
+  BB:
+    rigid: true
+  AXLE:
+    rigid: true
+  STEERER:
+    rigid: true
+  FORK:
+    rigid: true
+model_inputs:
+  bike_mass_kg:
+    id: GEO-G01-BIKE-MASS
+    value: 12
+    units: kg
+    status: assumed
+    confidence: low
+    source: assumption, high end for a carbon gravel bike (conservative for braking)
+    notes: Only used in hard braking. kg used here because build.yaml rider mass is
+      in kg; convert to g = 12000 g.
+  crank_length:
+    id: GEO-G01-CRANK
+    value: 165
+    units: mm
+    status: assumed
+    confidence: low
+    source: 'assumption: shortest common gravel crank (gives the highest pedal force
+      for a measured crank torque)'
+    notes: Standard pedalling test uses LC-ISO-RACE-PEDAL-CRANK instead.
+  chainring_teeth:
+    id: GEO-G01-CHAINRING
+    value: 30
+    units: teeth
+    status: assumed
+    confidence: low
+    source: 'assumption: small gravel chainring (highest chain tension)'
+    notes: Q-04 (1x or 2x).
+  cog_teeth:
+    id: GEO-G01-COG
+    value: 11
+    units: teeth
+    status: assumed
+    confidence: low
+    source: assumption
+    notes: Only sets chain-line angle.
+  chainline:
+    id: GEO-G01-CHAINLINE
+    value: 45
+    units: mm
+    status: assumed
+    confidence: low
+    source: assumption
+    notes: ''
+  rider_bar_fractions:
+    id: GEO-G01-BAR-FRACTIONS
+    value:
+    - 0.3
+    - 0.5
+    - 0.7
+    units: '-'
+    status: assumed
+    confidence: low
+    source: 'assumption: share of a standing braking rider''s weight and inertia taken
+      at the handlebar (rest at pedals); envelope over the list'
+    notes: Used by hard braking only. No public measurement found.
+  rider_postures:
+    id: GEO-G01-RIDER-POSTURES
+    value:
+      standing_bar30:
+        BAR: 0.3
+        BB: 0.7
+      standing_bar50:
+        BAR: 0.5
+        BB: 0.5
+      seated:
+        SADDLE: 0.6
+        BB: 0.4
+      seated_bar:
+        SADDLE: 0.5
+        BB: 0.2
+        BAR: 0.3
+    units: '-'
+    status: assumed
+    confidence: low
+    source: 'assumption: shares of the rider''s reaction at each contact point during
+      wheel impacts; envelope over all postures'
+    notes: No public measurement of the split was found. Standing postures with more
+      than ~50 % on the bar put the rider's reaction close to the front axle and give
+      non-physical (very large, opposite-sign) rear-impact solutions, so they are
+      not used; the run reports rider_total and other_wheel for every posture so this
+      can be checked.
+  stiffness_variant_factors:
+    id: GEO-G01-STIFF-FACTORS
+    value:
+    - 0.5
+    - 2.0
+    units: '-'
+    status: assumed
+    confidence: low
+    source: project choice for load-distribution sensitivity
+    notes: ''

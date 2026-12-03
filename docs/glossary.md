@@ -44,6 +44,12 @@ Shared vocabulary for every agent and every document. Add terms by proposing the
 - **Forged carbon** — chopped carbon fiber in resin, molded under pressure. Roughly in-plane isotropic but with much lower and more variable properties than continuous-fiber laminate.
 - **Tg** — glass transition temperature of the resin; above it, stiffness and strength drop sharply.
 - **Cured ply thickness (t_ply)** — thickness of one ply after cure; depends on areal weight and Vf.
+- **Post-cure** — heating a laminate after its room-temperature cure to raise Tg and finish the cure (e.g. LB2 PC80 = +4 h at 80 °C). Written PC<temperature>. (added R-007)
+- **Ramp / soak** — post-cure oven schedule terms: *ramp* = the controlled rate of temperature rise or fall (°C/h); *soak* = the hold at the set temperature. (added R-007)
+- **Wet Tg** — Tg of the resin after it has absorbed moisture; lower than the dry Tg. Estimated here with the Chamis formula (library/materials/METHOD.md §5). (added R-007)
+- **MOL (material operating limit)** — wet Tg − 28 °C; the highest temperature at which matrix-dependent properties are used without elevated-temperature test data (CompositesWorld; METHOD.md §5). (added R-007)
+- **HDT (heat-deflection temperature)** — the temperature at which a plastic deflects a set amount under a set load (ISO 75 / ASTM D648); used for mold resins, not laminates. (added R-007)
+- **Property case** — `low` / `nominal` / `high` set of ply properties computed together from stacked inputs (low = every unfavourable input at once). Never mix cases. (added R-007)
 
 ## Analysis terms
 
@@ -63,7 +69,26 @@ Shared vocabulary for every agent and every document. Add terms by proposing the
 - **Reserve factor (RF)** — allowable ÷ applied. **Failure index (FI)** — applied ÷ allowable (FI < 1 passes). State which one you use.
 - **Factor of safety (FoS)** — multiplier on design load; project values are set in `decisions/DECISIONS.md`.
 - **Knockdown factor** — multiplier < 1 applied to a property or capacity to account for effects such as moisture, temperature, defects or buckling imperfections.
+- **Kink-band compression** — fibre compressive failure by local fibre rotation (microbuckling) into a band; strength ≈ matrix shear strength ÷ (shear yield strain + initial fibre misalignment) (Budiansky). Very sensitive to matrix softening by heat and moisture. (added R-007)
+- **Brazier effect** — ovalisation of a thin-walled tube under bending, which lowers its bending stiffness and leads to collapse at a limit moment. (added R-007)
+- **BVID** — barely visible impact damage: internal delamination from an impact that leaves little surface mark; the main reason composite compression allowables are knocked down. (added R-007)
+- **Damage knockdown (KDAM)**, **fatigue fraction (KFAT)** — project factors (build requirement records `REQ-<build>-KDAM`, `-KFAT`) applied to ply failure strains to set the design strain limit. (added R-007)
+- **Ultimate (`_ult`) / fatigue (`_fat`) strain limit** — the design strain limit applied to strains at FoS × static or impact load / at the peak of a fatigue cycle. (added R-007)
+- **Compliance-equivalent stiffness** — the uniform EI (GJ, EA) that stores the same strain energy as a butted or tapered tube for a stated moment shape along it: 1/K_eq = ∫m²/K dx ÷ ∫m² dx (`calcs/sections/tube.py`). Used to turn a butted benchmark tube into one target number. (added R-007)
+- **Stiffness floor** — the smallest section stiffness allowed anywhere along a tube (the benchmark's thinnest section). (added R-007)
+- **Impact screening** — a quasi-static estimate of impact-test tube loads from an energy balance; screens designs, does not replace the physical test. (added R-007)
+- **Loads-method case** — a mapping of load-case records onto the frame model, named `DB-*` (design-basis standard tests) or `R-*` (measured riding loads) in a build's `requirements/loads-method.md`. Cite with the underlying `LC-` IDs. (added R-007)
+- **In-plane / lateral bending** — bending in the frame's X–Z plane / X–Y plane. (added R-007)
 - **Verification** — checking that a calculation was done correctly. **Validation** — checking that the model matches reality (tests, published data).
+
+## Heat and environment (added R-007, from R-004 / D-020)
+
+- **Heat scenario** — a user-selected set of resin, post-cure, finish, ambient, sun exposure and moisture (D-020); requirements and margins are reported per scenario. Scenario IDs for a build are listed in its requirements file (e.g. `SC-DEFAULT`).
+- **Riding design temperature** — the frame temperature at which full strength with margin is required while riding (scenario input, e.g. `MAT-HEAT-RIDE-DESIGN-TEMP-REC`). Replaces the looser "design temperature".
+- **Survival temperature** — the highest unloaded frame temperature (e.g. in a car) that must cause no permanent damage (`MAT-HEAT-SURVIVAL-TEMP-REC`).
+- **Thermal spike** — heating a moisture-laden laminate past its wet Tg; causes permanent damage (`MAT-HEAT-REV-THERMAL-SPIKE`).
+- **Solar absorptance** — fraction of incident sunlight absorbed by a surface (0–1); sets how hot a frame gets in sun (`MAT-HEAT-ABSORPTANCE-*`).
+- **Matrix retention** — factor (0–1) on resin-dominated properties at temperature and moisture (Chamis); 0 means at or above wet Tg.
 
 ## Data status (provenance)
 
