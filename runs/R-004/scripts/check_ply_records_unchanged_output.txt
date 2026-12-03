@@ -1,0 +1,16 @@
+records before: 122  after: 174  changed: 0  added: 52
+MAT-PLY-TW-ST-HWR-E2: low 30300.0  nominal 42090.0  high 51950.0  MPa
+MAT-PLY-TW-ST-HWR-G12: low 326.8  nominal 428.5  high 540.6  MPa
+MAT-PLY-TW-ST-HWR-S12: low 2.43  nominal 4.19  high 6.49  MPa
+MAT-PLY-TW-ST-HWR-XC: low 15.5  nominal 40.5  high 82.1  MPa
+MAT-PLY-TW-ST-HWR-YT: low 156.0  nominal 377.0  high 621.0  MPa
+MAT-PLY-UD-ST-HWR-E2: low 1026.0  nominal 1317.0  high 1618.0  MPa
+MAT-PLY-UD-ST-HWR-G12: low 326.8  nominal 428.5  high 540.6  MPa
+MAT-PLY-UD-ST-HWR-S12: low 2.43  nominal 4.19  high 6.49  MPa
+MAT-PLY-UD-ST-HWR-XC: low 31.4  nominal 67.4  high 138.0  MPa
+MAT-PLY-UD-ST-HWR-YT: low 3.46  nominal 5.96  high 9.23  MPa
+MAT-PLY-TW-ST-RTD-XC: low 82.0  nominal 212.0
+MAT-PLY-TW-ST-RTD-S12: low 12.3  nominal 21.1
+MAT-PLY-UD-ST-RTD-XC: low 158.0  nominal 338.0
+MAT-PLY-TW-ST-HW-XC: low 37.6  nominal 98.3
+MAT-PLY-UD-ST-HW-XC: low 74.6  nominal 160.0

@@ -928,6 +928,240 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-ST-HWR-E1
+  quantity: ply modulus, fibre (1) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 30300.0
+  nominal: 42090.0
+  high: 51950.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-ST-HWR-E2
+  quantity: ply modulus, transverse (2) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 30300.0
+  nominal: 42090.0
+  high: 51950.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 1317.0, Halpin-Tsai 1372.0
+    MPa. For the twill the E2 record equals E1 (balanced fabric); the sub-ply E2 enters through the cross-ply calculation.
+    Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the
+    material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-ST-HWR-G12
+  quantity: ply in-plane shear modulus; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 326.8
+  nominal: 428.5
+  high: 540.6
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 502.7, Halpin-Tsai 428.5
+    MPa. Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-ST-HWR-NU12
+  quantity: ply major Poisson's ratio; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 0.00907
+  nominal: 0.00907
+  high: 0.00967
+  by_case:
+    low_property_case: 0.00967
+    nominal: 0.00907
+    high_property_case: 0.00917
+  units: '-'
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-ST-HWR-T-PLY
+  quantity: cured ply thickness; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, heat-shrink
+    tape compaction (NOMINAL PROCESS)
+  low: 0.25
+  nominal: 0.296
+  high: 0.375
+  by_case:
+    low_property_case: 0.375
+    nominal: 0.296
+    high_property_case: 0.25
+  units: mm
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-ST-HWR-DENSITY
+  quantity: cured ply density; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, heat-shrink
+    tape compaction (NOMINAL PROCESS)
+  low: 1.24
+  nominal: 1.32
+  high: 1.38
+  units: g/cm³
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-ST-HWR-XT
+  quantity: tensile strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 156.0
+  nominal: 377.0
+  high: 621.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-ST-HWR-XC
+  quantity: compressive strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 15.5
+  nominal: 40.5
+  high: 82.1
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-ST-HWR-YT
+  quantity: tensile strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 156.0
+  nominal: 377.0
+  high: 621.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-ST-HWR-YC
+  quantity: compressive strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 15.5
+  nominal: 40.5
+  high: 82.1
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-ST-HWR-S12
+  quantity: in-plane shear strength; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 2.43
+  nominal: 4.19
+  high: 6.49
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-ST-HWR-EPS1T
+  quantity: failure strain, 1-direction tension (Xt/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric
+    ply; wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 5160.0
+  nominal: 8960.0
+  high: 12000.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-ST-HWR-EPS1C
+  quantity: failure strain, 1-direction compression (Xc/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced
+    fabric ply; wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 511.0
+  nominal: 962.0
+  high: 1580.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-VB-RTD-E1
   quantity: ply modulus, fibre (1) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
     layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
@@ -1307,6 +1541,240 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-TW-VB-HWR-E1
+  quantity: ply modulus, fibre (1) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 35300.0
+  nominal: 46510.0
+  high: 57710.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-VB-HWR-E2
+  quantity: ply modulus, transverse (2) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 35300.0
+  nominal: 46510.0
+  high: 57710.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 1490.0, Halpin-Tsai 1585.0
+    MPa. For the twill the E2 record equals E1 (balanced fabric); the sub-ply E2 enters through the cross-ply calculation.
+    Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the
+    material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-VB-HWR-G12
+  quantity: ply in-plane shear modulus; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 382.5
+  nominal: 491.7
+  high: 629.9
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 571.0, Halpin-Tsai 491.7
+    MPa. Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-VB-HWR-NU12
+  quantity: ply major Poisson's ratio; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 0.00915
+  nominal: 0.00915
+  high: 0.00943
+  by_case:
+    low_property_case: 0.00943
+    nominal: 0.00915
+    high_property_case: 0.00919
+  units: '-'
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-VB-HWR-T-PLY
+  quantity: cured ply thickness; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, vacuum
+    bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 0.225
+  nominal: 0.268
+  high: 0.321
+  by_case:
+    low_property_case: 0.321
+    nominal: 0.268
+    high_property_case: 0.225
+  units: mm
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-VB-HWR-DENSITY
+  quantity: cured ply density; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, vacuum
+    bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 1.3
+  nominal: 1.37
+  high: 1.43
+  units: g/cm³
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-VB-HWR-XT
+  quantity: tensile strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 191.0
+  nominal: 435.0
+  high: 718.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-VB-HWR-XC
+  quantity: compressive strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 17.8
+  nominal: 45.6
+  high: 92.4
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-VB-HWR-YT
+  quantity: tensile strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
+    layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 191.0
+  nominal: 435.0
+  high: 718.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-VB-HWR-YC
+  quantity: compressive strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
+    wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 17.8
+  nominal: 45.6
+  high: 92.4
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-VB-HWR-S12
+  quantity: in-plane shear strength; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
+    vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 2.78
+  nominal: 4.69
+  high: 7.19
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-VB-HWR-EPS1T
+  quantity: failure strain, 1-direction tension (Xt/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric
+    ply; wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 5410.0
+  nominal: 9350.0
+  high: 12400.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-TW-VB-HWR-EPS1C
+  quantity: failure strain, 1-direction compression (Xc/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced
+    fabric ply; wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 504.0
+  nominal: 980.0
+  high: 1600.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''TW'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-ST-RTD-E1
   quantity: ply modulus, fibre (1) direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
   low: 57790.0
@@ -1665,6 +2133,229 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-ST-HWR-E1
+  quantity: ply modulus, fibre (1) direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 56370.0
+  nominal: 80860.0
+  high: 103800.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-ST-HWR-E2
+  quantity: ply modulus, transverse (2) direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL
+    PROCESS)
+  low: 1026.0
+  nominal: 1317.0
+  high: 1618.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 1317.0, Halpin-Tsai 1372.0
+    MPa. Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-ST-HWR-G12
+  quantity: ply in-plane shear modulus; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 326.8
+  nominal: 428.5
+  high: 540.6
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 502.7, Halpin-Tsai 428.5
+    MPa. Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-ST-HWR-NU12
+  quantity: ply major Poisson's ratio; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 0.3
+  nominal: 0.308
+  high: 0.317
+  by_case:
+    low_property_case: 0.317
+    nominal: 0.308
+    high_property_case: 0.3
+  units: '-'
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-ST-HWR-T-PLY
+  quantity: cured ply thickness; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 0.398
+  nominal: 0.471
+  high: 0.597
+  by_case:
+    low_property_case: 0.597
+    nominal: 0.471
+    high_property_case: 0.398
+  units: mm
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-ST-HWR-DENSITY
+  quantity: cured ply density; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 1.24
+  nominal: 1.32
+  high: 1.38
+  units: g/cm³
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-ST-HWR-XT
+  quantity: tensile strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 285.0
+  nominal: 751.0
+  high: 1210.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-ST-HWR-XC
+  quantity: compressive strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 31.4
+  nominal: 67.4
+  high: 138.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-ST-HWR-YT
+  quantity: tensile strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 3.46
+  nominal: 5.96
+  high: 9.23
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-ST-HWR-YC
+  quantity: compressive strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 4.8
+  nominal: 8.27
+  high: 12.8
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-ST-HWR-S12
+  quantity: in-plane shear strength; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
+  low: 2.43
+  nominal: 4.19
+  high: 6.49
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-ST-HWR-EPS1T
+  quantity: failure strain, 1-direction tension (Xt/E1); UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL
+    PROCESS)
+  low: 5050.0
+  nominal: 9290.0
+  high: 11600.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-ST-HWR-EPS1C
+  quantity: failure strain, 1-direction compression (Xc/E1); UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction
+    (NOMINAL PROCESS)
+  low: 558.0
+  nominal: 833.0
+  high: 1330.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''ST'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
+    see METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-VB-RTD-E1
   quantity: ply modulus, fibre (1) direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not
     the owner's process)
@@ -2041,3 +2732,235 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.474 (MAT-LB2-HW-RETENTION-PC60).'
+- id: MAT-PLY-UD-VB-HWR-E1
+  quantity: ply modulus, fibre (1) direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not
+    the owner's process)
+  low: 65700.0
+  nominal: 89330.0
+  high: 115300.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-VB-HWR-E2
+  quantity: ply modulus, transverse (2) direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY
+    - not the owner's process)
+  low: 1187.0
+  nominal: 1490.0
+  high: 1835.0
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 1490.0, Halpin-Tsai 1585.0
+    MPa. Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-VB-HWR-G12
+  quantity: ply in-plane shear modulus; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the
+    owner's process)
+  low: 382.5
+  nominal: 491.7
+  high: 629.9
+  units: MPa
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 571.0, Halpin-Tsai 491.7
+    MPa. Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-VB-HWR-NU12
+  quantity: ply major Poisson's ratio; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's
+    process)
+  low: 0.294
+  nominal: 0.303
+  high: 0.311
+  by_case:
+    low_property_case: 0.311
+    nominal: 0.303
+    high_property_case: 0.294
+  units: '-'
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-VB-HWR-T-PLY
+  quantity: cured ply thickness; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's
+    process)
+  low: 0.358
+  nominal: 0.426
+  high: 0.512
+  by_case:
+    low_property_case: 0.512
+    nominal: 0.426
+    high_property_case: 0.358
+  units: mm
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
+    retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-VB-HWR-DENSITY
+  quantity: cured ply density; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
+  low: 1.3
+  nominal: 1.37
+  high: 1.43
+  units: g/cm³
+  status: estimated
+  confidence: medium
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-VB-HWR-XT
+  quantity: tensile strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the
+    owner's process)
+  low: 348.0
+  nominal: 866.0
+  high: 1400.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-VB-HWR-XC
+  quantity: compressive strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not
+    the owner's process)
+  low: 36.1
+  nominal: 75.7
+  high: 155.0
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-VB-HWR-YT
+  quantity: tensile strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the
+    owner's process)
+  low: 3.96
+  nominal: 6.67
+  high: 10.2
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-VB-HWR-YC
+  quantity: compressive strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not
+    the owner's process)
+  low: 5.5
+  nominal: 9.25
+  high: 14.2
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-VB-HWR-S12
+  quantity: in-plane shear strength; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's
+    process)
+  low: 2.78
+  nominal: 4.69
+  high: 7.19
+  units: MPa
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-VB-HWR-EPS1T
+  quantity: failure strain, 1-direction tension (Xt/E1); UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON
+    ONLY - not the owner's process)
+  low: 5290.0
+  nominal: 9690.0
+  high: 12100.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
+- id: MAT-PLY-UD-VB-HWR-EPS1C
+  quantity: failure strain, 1-direction compression (Xc/E1); UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON
+    ONLY - not the owner's process)
+  low: 550.0
+  nominal: 848.0
+  high: 1350.0
+  units: µε
+  status: estimated
+  confidence: low
+  conditions: 'hot/wet riding case (R-004): MAT-HEAT-RIDE-DESIGN-TEMP-REC with MAT-HEAT-RESIN-MOISTURE-DESIGN resin moisture;
+    post-cure basis LB2 PC80 (MAT-LB2-*-PC80, Tg MAT-LB2-TG-ONSET-PC80), per D-017'
+  source: 'calc: calcs/materials/generate_ply_estimates.py -> calcs/materials/ply_model.py ply_case(''UD'',''VB'',case,''HWR'')'
+  basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
+    METHOD.md section for this property
+  notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
