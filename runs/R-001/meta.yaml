@@ -1,0 +1,10 @@
+run: R-001
+role: materials-researcher
+gate: G1
+branch: run/R-001-materials-researcher
+worktree: /home/claude/worktrees/R-001
+launched: 2026-12-02T21:25-05:00
+model: inherit (session model)
+status: running
+result_commit: null
+verification: pending

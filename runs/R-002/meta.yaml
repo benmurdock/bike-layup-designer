@@ -1,0 +1,10 @@
+run: R-002
+role: benchmark-researcher
+gate: G1
+branch: run/R-002-benchmark-researcher
+worktree: /home/claude/worktrees/R-002
+launched: 2026-12-02T21:25-05:00
+model: inherit (session model)
+status: running
+result_commit: null
+verification: pending

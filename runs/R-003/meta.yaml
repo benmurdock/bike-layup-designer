@@ -1,0 +1,10 @@
+run: R-003
+role: loads-analyst
+gate: G1
+branch: run/R-003-loads-analyst
+worktree: /home/claude/worktrees/R-003
+launched: 2026-12-02T21:25-05:00
+model: inherit (session model)
+status: running
+result_commit: null
+verification: pending
