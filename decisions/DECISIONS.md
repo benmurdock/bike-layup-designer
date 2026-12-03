@@ -4,6 +4,22 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 
 ---
 
+### D-008 · 2026-12-02 · Stiffness targets from frame builders' metal tubes; test standard chosen by the team
+- **Decided by:** Owner
+- **What:** Per-tube stiffness targets (EI, GJ, EA) will be anchored to metal tubes sold by frame builders' suppliers, in the selections recommended for this rider and use. The owner delegates the choice of load standard to the team; the loads analyst proposes it in plain language and the owner approves at G1.
+- **Why:** Proven tubes give a ride-quality and stiffness reference with a long safety record.
+- **CTO note:** Load cases are still required for strength, fatigue, buckling and joint checks, because a carbon tube that matches a steel tube's stiffness can still fail differently.
+- **Status:** Active.
+
+### D-007 · 2026-12-02 · No bikepacking or luggage loads
+- **Decided by:** Owner
+- **Status:** Active.
+
+### D-006 · 2026-12-02 · Geometry: any published endurance gravel geometry for a 173 cm rider
+- **Decided by:** Owner
+- **What:** Rider 5 ft 8 in (173 cm). The loads analyst selects and cites a published endurance gravel frame in the appropriate size (~54 cm / M) as the working geometry.
+- **Status:** Active.
+
 ### D-005 · 2026-12-02 · Repository is the single source of truth
 - **Decided by:** Owner (with CTO)
 - **Why:** Auditability. Agents hand off through files; shared documents are views; run logs record every brief and report.

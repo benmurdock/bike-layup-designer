@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Phase 1 research is running (materials, benchmark tubes, load cases). Waiting on you for frame geometry and the other open questions. Pushes to GitHub are blocked until the Claude GitHub App is given access to this repo.
+**Right now:** Phase 1 research is running (materials, benchmark tubes, load cases). Seven open questions remain for you in `builds/gravel-01/open-questions.md`; the tube-making method (Q-06) matters most.
 
 ---
+
+**2026-12-02 · 21:30** — GitHub is connected and the repo is pushed. You answered: 5'8" rider, any endurance gravel geometry, no bikepacking, and benchmark against frame builders' metal tubes. I passed those to the specialists mid-run. The team will pick the test standard and explain it in plain words for you to approve.
 
 **2026-12-02 · 21:20** — Kicked off Phase 1. Three specialists are researching in parallel: what your resin and fabrics are really made of (and what a wet layup of them should be able to do), proven metal and carbon tubes to compare against, and the forces a gravel frame has to survive. Each result gets a blind check before we use it.
 

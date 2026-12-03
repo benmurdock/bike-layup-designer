@@ -7,17 +7,23 @@ owner: benmurdock
 status: G1 in progress
 
 use_case:
-  discipline: gravel
-  notes: "Use category for load standards to be proposed by loads-analyst (R-003) and approved at G1."
-  luggage_or_bikepacking: TBD   # see open-questions.md
+  discipline: endurance gravel
+  terrain: "fire roads and rough unpaved roads"
+  notes: "Owner delegated test-standard choice to the team (D-008); loads-analyst proposes in R-003, owner approves at G1."
+  luggage_or_bikepacking: none   # owner, 2026-12-02 (D-007)
 
 rider:
   mass_kg: 74.8          # 165 lb, owner-supplied
   mass_lb: 165
-  status: datasheet      # owner-stated
+  height_cm: 173         # 5 ft 8 in, owner-supplied
+  status: owner-stated
 
 geometry:
-  status: TBD            # owner to supply; placeholder representative geometry may be used for G1 sizing, flagged as such
+  status: "owner-accepted: any published endurance gravel geometry in the size for a 173 cm rider (~54 cm / M) (D-006); specific frame chosen in R-003"
+  file: requirements/placeholder-geometry.yaml
+
+stiffness_targets:
+  approach: "Benchmark against metal tubes sold by frame builders' suppliers (owner's approach, D-008)"
 
 construction:
   tubes: "Carbon tubes made by owner (method TBD), coped to fit and bonded"
