@@ -1,0 +1,1019 @@
+# Load cases for bicycle frames — by standard, test-lab practice and measured riding loads.
+# Frame-agnostic library: no build-specific numbers. See README.md in this folder for the
+# standards landscape and the recommended design basis.
+#
+# Conventions
+# - Internal units (docs/glossary.md): N, mm, N·mm, g. Cycle counts in `cycles`.
+#   Deceleration in m/s² (no internal acceleration unit is defined yet; proposed in R-003 report).
+# - Frame axes: X forward, Y rider's left, Z up, origin at BB centre.
+# - Every number is a record with id / value / units / status / confidence / source / notes.
+# - status `missing` = searched for, not found in any public source. value: null. Code that
+#   asks for a missing record raises an error (calcs/frame/loadlib.py).
+# - All web sources retrieved 2026-12-02 by the loads-analyst (run R-003).
+# - The ISO 4210-6, ASTM and EN documents themselves are paywalled. Numbers are taken from
+#   (a) the publishers' own free preview pages, (b) the Taiwan Bicycle Association's public
+#   TBIS 4210-6 (which adopts ISO 4210-6 and adds stricter stages), (c) test-lab, research
+#   and manufacturer publications that quote the ISO values. Where (a) is not available,
+#   at least two independent public sources are cited, or the record is marked medium/low.
+#
+# Source keys (full URLs repeated in each record):
+#   ISO23P  ISO 4210-6:2023 free preview, iTeh: https://cdn.standards.iteh.ai/samples/78081/916de37247b1427f9a68021190fba522/ISO-4210-6-2023.pdf
+#   ISO14P  ISO 4210-6:2014 free preview, iTeh: https://cdn.standards.iteh.ai/samples/59913/56c13a7c6fee427689025874cc8c0db0/ISO-4210-6-2014.pdf
+#   TBIS26  TBIS 4210-6 (7th ed., cover date 2026-01-01; ref. ISO 4210-6:2023), Taiwan Bicycle Association: https://www.tba-cycling.org/uploadfiles/454/TBIS-4210-6%EF%BC%9A2026/ENG.pdf
+#   TBIS19  TBIS 4210-6:2019 (ref. ISO 4210-6:2015): https://en.tba-cycling.org/uploadfiles/454/%E5%85%AC%E4%BD%88%E6%AC%84/TBIS%E8%87%AA%E8%A1%8C%E8%BB%8A%E7%94%A2%E6%A5%AD%E6%A8%99%E6%BA%96/English/tbis_4210-6_2019__en_.pdf
+#   MOND    Mondince Cycle, "Carbon Bike Frame Testing to ISO 4210": https://www.mondincecycle.com/technology/testing-certifications
+#   BOSSI   Bossi Bicycles, "Testing": https://bossibicycles.com/pages/testing
+#   TUHH    E. Groß, "Research Report: Cycles designed to pedal of vehicle category L1e-B — vehicle structure integrity…", TU Hamburg-Harburg, 16 Mar 2015 (EU CIRCABC): https://circabc.europa.eu/sd/a/e34b42a6-09b4-46e0-bc6e-32ee3aeaceb5/03.c.2.%20TUHH%20Research%20Final%20Report%20Cycles%20designed%20to%20pedal%20-%20Vehicle%20structure%20integrity.pdf
+#   F2868P  ASTM F2868-19 (Condition 2 frames) free preview: https://cdn.standards.iteh.ai/samples/103327/cef6fa1f2f1048a49666af18319fe3c3/ASTM-F2868-19.pdf
+#   F2614P  ASTM F2614-19 (Condition 3 frames) free preview: https://cdn.standards.iteh.ai/samples/103320/08f451652e1b4a7cabf09c503978d74b/ASTM-F2614-19.pdf
+#   F2711P  ASTM F2711-19 (frame test methods) free preview: https://cdn.standards.iteh.ai/samples/104387/3d8a7b0c746b48cd868af198bd0a2aec/ASTM-F2711-19.pdf
+#   F2043P  ASTM F2043-13 (use classification) free preview: https://cdn.standards.iteh.ai/samples/86710/b00e19f18d2a4f508ed8a8066b9bbb88/ASTM-F2043-13.pdf
+#   DELOR   De Lorenzo & Hull, "Quantification of structural loading during off-road cycling", J Biomech Eng 121:399-405 (1999): https://hull.bme.ucdavis.edu/files/2011/07/DeLorenzo_JBiomechEng_1999-2.pdf
+#   COLEM   Coleman & Hale, "The use of force pedals for analysis of cycling sprint performance", ISBS 1998: https://ojs.ub.uni-konstanz.de/cpa/article/view/1668
+#   GROSS17 Gross et al. (2017), BMX start performance determinants, J Science & Cycling: https://www.jsc-journal.com/index.php/JSC/article/download/312/475
+#   STONE   Stone & Hull, "Rider/bicycle interaction loads during standing treadmill cycling", J Appl Biomech 9(3):202-218 (1993), abstract: https://www.bisp-surf.de/Record/PU199312069195
+#   HUERT   Huertas-Leyva, Dozza & Baldanzini, "E-bikers' braking behaviour…", Traffic Inj Prev 20:62-67 (2019), accepted ms: https://flore.unifi.it/bitstream/2158/1188914/1/HuertasDozzaBaldanzini2019_TIP_AM.pdf
+#   POLE    Pole Bicycles, "Voima passed the EFBe Tri-Test" (Pinkbike blog): https://www.pinkbike.com/u/polebicycles/blog/powering-through--voima-passed-the-efbe-tri-test.html
+
+schema_version: 1
+retrieved: 2026-12-02
+
+load_cases:
+
+# =====================================================================================
+# ISO 4210-6:2023 — RACING category (industry default for drop-bar gravel; one of the
+# candidates enveloped in the design basis, see README.md)
+# =====================================================================================
+
+- id: LC-ISO-RACE-FMASS
+  standard: "ISO 4210-6:2023 §4.1 frame impact test (falling mass); requirement in ISO 4210-2 §4.8"
+  category: racing
+  load_type: falling mass (impact)
+  application: "Striker dropped onto a roller (≤ 1 kg) fitted in the front fork dropouts, frame-fork assembly held at the rear axle attachment; impact rearward, against the fork rake."
+  boundary_conditions: "Rear dropouts held in a rigid fixture at the rear axle attachment (ISO 4210-6 §4.1, Fig. 1 — preview shows text, figure detail not checked)."
+  cycles: 1
+  parameters:
+    - id: LC-ISO-RACE-FMASS-MASS
+      quantity: striker mass
+      value: 22500
+      units: g
+      status: literature
+      confidence: high
+      source: "ISO23P §4.1.2 (retrieved 2026-12-02); also BOSSI ('212mm fall @ 22.5Kg'), MOND"
+      notes: "22.5 kg. Same value in ISO 4210-6:2014 preview (ISO14P §4.1.2)."
+    - id: LC-ISO-RACE-FMASS-DROP
+      quantity: drop height h1
+      value: 212
+      units: mm
+      status: literature
+      confidence: high
+      source: "ISO23P §4.1.2 Table 1, racing column (retrieved 2026-12-02); MOND; BOSSI"
+      notes: "City/trekking 180, young adult 180, mountain 360, racing 212 mm."
+    - id: LC-ISO-RACE-FMASS-PASS
+      quantity: pass criterion (permanent set limit)
+      value: null
+      units: mm
+      status: missing
+      confidence: low
+      source: "Requirement is in ISO 4210-2 §4.8 — not in any public preview found."
+      notes: "Mondince reports its own result (4.1 mm set) but not the limit. ASTM Condition 2/3 limit is < 40 mm (see LC-ASTM-C2-FMASS-PASS)."
+
+- id: LC-ISO-RACE-FFRAME
+  standard: "ISO 4210-6:2023 §4.2 frame and fork assembly impact test (falling frame)"
+  category: racing
+  load_type: falling frame (impact)
+  application: "Frame-fork assembly with masses at seat post (M1), steering head (M2) and BB (M3) pivots about the rear axle and is dropped so the front axle roller strikes a steel anvil."
+  boundary_conditions: "Pivot at rear axle; drop height measured at the front axle roller."
+  cycles: 1
+  parameters:
+    - id: LC-ISO-RACE-FFRAME-M1
+      quantity: seat-post mass M1
+      value: 30000
+      units: g
+      status: literature
+      confidence: high
+      source: "ISO23P §4.2.2 Table 2 (retrieved 2026-12-02); BOSSI"
+      notes: "30 kg; centre of gravity 75 mm along the post from the insertion point (LC-ISO-RACE-FFRAME-D)."
+    - id: LC-ISO-RACE-FFRAME-M2
+      quantity: steering-head mass M2
+      value: 10000
+      units: g
+      status: literature
+      confidence: high
+      source: "ISO23P §4.2.2 Table 2; BOSSI"
+      notes: "10 kg"
+    - id: LC-ISO-RACE-FFRAME-M3
+      quantity: bottom-bracket mass M3
+      value: 50000
+      units: g
+      status: literature
+      confidence: high
+      source: "ISO23P §4.2.2 Table 2; BOSSI"
+      notes: "50 kg"
+    - id: LC-ISO-RACE-FFRAME-DROP
+      quantity: drop height h2
+      value: 200
+      units: mm
+      status: literature
+      confidence: high
+      source: "ISO23P §4.2.2 Table 2; BOSSI; MOND"
+      notes: "Mountain category 300 mm."
+    - id: LC-ISO-RACE-FFRAME-D
+      quantity: seat-post mass c.g. distance D from insertion point
+      value: 75
+      units: mm
+      status: literature
+      confidence: high
+      source: "ISO23P §4.2.2"
+      notes: ""
+    - id: LC-ISO-RACE-FFRAME-PASS
+      quantity: pass criterion
+      value: null
+      units: mm
+      status: missing
+      confidence: low
+      source: "ISO 4210-2 §4.8 — not public."
+      notes: ""
+
+- id: LC-ISO-RACE-PEDAL
+  standard: "ISO 4210-6:2023 §4.3 frame fatigue test with pedalling forces"
+  category: racing
+  load_type: pedalling fatigue
+  application: "Downward force on each pedal spindle in turn (alternating left/right), crank inclined forward-down; force at a lateral offset from the frame centreline, tilted in the transverse plane. Next pedal loaded only after the previous has fallen to ≤ 5 % of peak (TBIS19 §4.3, TBIS adopts the ISO method)."
+  boundary_conditions: "Front (dummy) fork axle in a rigid mount, hub free to rotate about its axle; rear axle fixed to a stiff vertical link of wheel-radius height with a ball joint at its lower end. Crank torque reacted by the chain, or by a tie rod from a vertical arm on the spindle to the rear axle (TBIS19 §4.3)."
+  modelled_by: "calcs/frame/setups.py::iso_pedalling"
+  parameters:
+    - id: LC-ISO-RACE-PEDAL-F
+      quantity: peak pedal force per pedal F1
+      value: 1100
+      units: N
+      status: literature
+      confidence: high
+      source: "MOND table 'ISO 4210-6:2023 load values' racing column + FM286 gravel report (1,100 N, 100,000 cycles); BOSSI ('100,000 cycles @ 1100N') (retrieved 2026-12-02)"
+      notes: "Two independent public sources agree. TBIS26 Stage 1 also 1100 N (but 120,000 cycles). City 1000, young adult 1000, mountain 1200 N."
+    - id: LC-ISO-RACE-PEDAL-FMIN
+      quantity: minimum force in each pedal cycle
+      value: 0
+      units: N
+      status: literature
+      confidence: medium
+      source: "TBIS19 §4.3 (next pedal loaded only after the first falls to ≤ 5 % of peak); TUHH Table 3 lists ISO pedalling tests as '0 to 1000 N' (city) / '0 to 1200 N' (mountain)"
+      notes: "Pulsating 0 → F per pedal, alternating sides."
+    - id: LC-ISO-RACE-PEDAL-N
+      quantity: test cycles
+      value: 100000
+      units: cycles
+      status: literature
+      confidence: high
+      source: "MOND FM286 report (100,000); BOSSI (100,000)"
+      notes: "One cycle = one left + one right loading, as usually counted — counting convention not confirmed publicly."
+    - id: LC-ISO-RACE-PEDAL-CRANK
+      quantity: crank length L1 (if bicycle's own not known)
+      value: 175
+      units: mm
+      status: literature
+      confidence: high
+      source: "ISO23P §4.3.2"
+      notes: "Use the bicycle's own crank length if known."
+    - id: LC-ISO-RACE-PEDAL-ANGLE
+      quantity: crank inclination, forward and downward from horizontal
+      value: 45
+      units: deg
+      status: literature
+      confidence: high
+      source: "ISO23P §4.3.2 (45° ± 2°)"
+      notes: ""
+    - id: LC-ISO-RACE-PEDAL-Q
+      quantity: lateral distance of force from frame centreline
+      value: 150
+      units: mm
+      status: literature
+      confidence: medium
+      source: "TBIS19 §4.3 and TBIS26 §4.3 (TBIS adopts ISO 4210-6 test method); the ISO preview cuts off before this value"
+      notes: ""
+    - id: LC-ISO-RACE-PEDAL-TILT
+      quantity: tilt of force from the vertical, in the transverse plane
+      value: 7.5
+      units: deg
+      status: literature
+      confidence: medium
+      source: "TBIS19 §4.3; TBIS26 §4.3 (7.5° ± 0.5°)"
+      notes: "Sense of tilt (outward/inward) not confirmed from public text: the model runs both and takes the envelope."
+    - id: LC-ISO-RACE-PEDAL-RC
+      quantity: vertical arm length Rc (tie-rod adaptor)
+      value: 75
+      units: mm
+      status: literature
+      confidence: high
+      source: "ISO23P §4.3.2 (75 mm, adjustable by Formula (1) if the chainstay interferes)"
+      notes: ""
+    - id: LC-ISO-RACE-PEDAL-TIE
+      quantity: tie-rod lateral offset from centreline (drive side)
+      value: 50
+      units: mm
+      status: literature
+      confidence: medium
+      source: "TBIS19 §4.3 (alternative adaptor)"
+      notes: ""
+    - id: LC-ISO-RACE-PEDAL-PASS
+      quantity: pass criterion
+      value: null
+      units: "-"
+      status: missing
+      confidence: low
+      source: "ISO 4210-2 §4.8 not public. Public summaries (MOND, BOSSI, POLE) describe pass as 'no cracks or fractures'."
+      notes: ""
+
+- id: LC-ISO-RACE-HFAT
+  standard: "ISO 4210-6:2023 §4.4 frame fatigue test with horizontal forces"
+  category: racing
+  load_type: horizontal fatigue
+  application: "Fully reversed horizontal force at the front fork dropouts along the line of the axles: forward F2 then rearward F3."
+  boundary_conditions: "Rear dropouts on a rigid pivoted mount at the rear axle attachment (no rotational restraint about the axle); front fork free to move fore-aft, restrained vertically (roller). Axles horizontally in line (TBIS19 §4.4)."
+  modelled_by: "calcs/frame/setups.py::iso_horizontal"
+  parameters:
+    - id: LC-ISO-RACE-HFAT-FFWD
+      quantity: forward force F2
+      value: 600
+      units: N
+      status: literature
+      confidence: high
+      source: "MOND (ISO table, racing, forward 600 N; FM286 report '600 N forward / 600 N rearward, 100,000'); BOSSI ('100,000 cycles @ 600N forward, 600N backwards')"
+      notes: "City 450, young adult 450, mountain 1200 N."
+    - id: LC-ISO-RACE-HFAT-FRWD
+      quantity: rearward force F3
+      value: 600
+      units: N
+      status: literature
+      confidence: high
+      source: "MOND FM286 report; BOSSI"
+      notes: "Mountain 600 N."
+    - id: LC-ISO-RACE-HFAT-N
+      quantity: test cycles
+      value: 100000
+      units: cycles
+      status: literature
+      confidence: high
+      source: "MOND FM286 report; BOSSI"
+      notes: "Mountain category: 50,000 (LC-ISO-MTB-HFAT-N)."
+
+- id: LC-ISO-RACE-VFAT
+  standard: "ISO 4210-6:2023 §4.5 frame fatigue test with a vertical force"
+  category: racing
+  load_type: vertical fatigue
+  application: "Vertical downward force on a horizontal rearward extension of a seat post (or steel bar) clamped in the seat tube; force 70 mm behind the intersection of bar and extension axes."
+  boundary_conditions: "Rear dropouts secured without rotational restraint; front axle on a roller (fore-aft free). Post at minimum insertion; extension height h3 = 250 mm if max saddle height unknown (TBIS19 §4.5)."
+  modelled_by: "calcs/frame/setups.py::iso_vertical"
+  parameters:
+    - id: LC-ISO-RACE-VFAT-F
+      quantity: peak vertical force F4
+      value: 1200
+      units: N
+      status: literature
+      confidence: high
+      source: "MOND (ISO table racing 1,200 N; FM286 report 1,200 N, 50,000 cycles); BOSSI ('50,000 cycles @ 1200N')"
+      notes: "City 1000, young adult 500, mountain 1200 N."
+    - id: LC-ISO-RACE-VFAT-FMIN
+      quantity: minimum force in cycle
+      value: null
+      units: N
+      status: missing
+      confidence: low
+      source: "Not in any public source found. TUHH Table 3 writes the ISO mountain/city tests as '0 to 1200 N' / '0 to 1000 N', which suggests 0, but not stated for racing."
+      notes: "Model uses peak only (static mapping); fatigue analysis must assume R = 0 (pulsating) as the conservative choice versus ASTM's 120 N minimum."
+    - id: LC-ISO-RACE-VFAT-N
+      quantity: test cycles
+      value: 50000
+      units: cycles
+      status: literature
+      confidence: high
+      source: "MOND FM286 report; BOSSI"
+      notes: ""
+    - id: LC-ISO-RACE-VFAT-OFFSET
+      quantity: load offset behind bar/extension intersection
+      value: 70
+      units: mm
+      status: literature
+      confidence: medium
+      source: "TBIS19 §4.5; TBIS26 §4.5"
+      notes: ""
+    - id: LC-ISO-RACE-VFAT-H3
+      quantity: default extension height h3
+      value: 250
+      units: mm
+      status: literature
+      confidence: medium
+      source: "TBIS19 §4.5; TBIS26 §4.5"
+      notes: "Interpreted in the model as distance along the seat-tube axis above the seat-tube top. Exact datum not confirmed (figure not available)."
+
+- id: LC-ISO-RACE-BRAKEMOUNT
+  standard: "ISO 4210-6:2023 §4.6 rear brake mount tests (new in the 2023 edition per ISO23P foreword) — values from TBIS26, ISO values not confirmed"
+  category: racing
+  load_type: brake mount fatigue (rear disc)
+  application: "Force at a brake arm of length Rw (wheel radius) on the rear brake mount, rearward F5 and forward F6."
+  boundary_conditions: "Not confirmed from public text."
+  parameters:
+    - id: LC-ISO-RACE-BRAKEMOUNT-ARM
+      quantity: brake arm length Rw, 700C / 29"
+      value: 368
+      units: mm
+      status: literature
+      confidence: medium
+      source: "TBIS26 §4.6.2 Table 7"
+      notes: ""
+    - id: LC-ISO-RACE-BRAKEMOUNT-FRWD
+      quantity: rearward force F5 (racing)
+      value: 400
+      units: N
+      status: literature
+      confidence: low
+      source: "TBIS26 §4.6.3 (city 500, young adult 300, mountain 500, racing 400 N)"
+      notes: "TBIS value; whether ISO 4210-6:2023 uses the same is not confirmed publicly."
+    - id: LC-ISO-RACE-BRAKEMOUNT-FFWD
+      quantity: forward force F6 (racing)
+      value: 50
+      units: N
+      status: literature
+      confidence: low
+      source: "TBIS26 §4.6.3"
+      notes: "Mountain 200 N."
+    - id: LC-ISO-RACE-BRAKEMOUNT-N1
+      quantity: Stage 1 cycles (at 100 °C)
+      value: 2000
+      units: cycles
+      status: literature
+      confidence: low
+      source: "TBIS26 §4.6.3"
+      notes: "Stage 1 is run at 100 °C — relevant to resin Tg (flag for materials-researcher)."
+    - id: LC-ISO-RACE-BRAKEMOUNT-T1
+      quantity: Stage 1 test temperature
+      value: 100
+      units: °C
+      status: literature
+      confidence: low
+      source: "TBIS26 §4.6.3"
+      notes: ""
+    - id: LC-ISO-RACE-BRAKEMOUNT-N2
+      quantity: Stage 2 cycles (ambient)
+      value: 20000
+      units: cycles
+      status: literature
+      confidence: low
+      source: "TBIS26 §4.6.3"
+      notes: ""
+    - id: LC-ISO-RACE-BRAKEMOUNT-STATIC
+      quantity: static brake torque test force (frame)
+      value: null
+      units: N
+      status: missing
+      confidence: low
+      source: "Arm lengths found (TBIS26 Table 7) but no frame static force in the public summary."
+      notes: ""
+
+# Fork tests load the head tube and down tube through the steerer; they apply to the fork
+# but their reactions are needed for head-tube junction design. Values from TBIS26.
+- id: LC-ISO-RACE-FORK
+  standard: "ISO 4210-6:2023 §5 fork tests — values from TBIS26 (which adopts ISO); ISO-only values not confirmed"
+  category: racing
+  load_type: fork static bending, bending fatigue, rearward impact
+  application: "Force at the fork dropouts perpendicular to the steerer, in the plane of the wheel; fork clamped by its steerer."
+  boundary_conditions: "Steerer clamped in a fixture (fork test, not frame test)."
+  parameters:
+    - id: LC-ISO-RACE-FORK-STATIC
+      quantity: static bending force F5 (racing)
+      value: 1200
+      units: N
+      status: literature
+      confidence: medium
+      source: "TBIS26 §5.3 (1000/1000/1500/1200 N); TUHH Table 3 gives ISO mountain 1500 N and city 1000 N, matching TBIS, which supports TBIS = ISO for this test"
+      notes: "Held 1 min, 100 N preload."
+    - id: LC-ISO-RACE-FORK-FAT
+      quantity: bending fatigue force amplitude (fully reversed), Stage 1
+      value: 620
+      units: N
+      status: literature
+      confidence: medium
+      source: "TBIS26 §5.5 Stage 1 (±450/±450/±650/±620 N, 120,000 cycles); TUHH Table 3 ISO mountain ±650 N and city ±450 N match TBIS Stage 1 forces"
+      notes: "ISO cycle count not confirmed (TBIS Stage 1 120,000; Stage 2 ±670 N 100,000)."
+    - id: LC-ISO-RACE-FORK-TORSION
+      quantity: fork torsion torque (method 3)
+      value: 80000
+      units: N·mm
+      status: literature
+      confidence: low
+      source: "TBIS26 §5.4.3 (50/50/80/80 N·m)"
+      notes: "80 N·m"
+
+- id: LC-ISO-MTB-FORK
+  standard: "ISO 4210-6:2023 §5 fork tests, mountain category"
+  category: mountain
+  load_type: fork static bending and bending fatigue
+  application: "As LC-ISO-RACE-FORK."
+  boundary_conditions: "As LC-ISO-RACE-FORK."
+  parameters:
+    - id: LC-ISO-MTB-FORK-STATIC
+      quantity: static bending force (mountain)
+      value: 1500
+      units: N
+      status: literature
+      confidence: high
+      source: "TUHH Table 3 p.42 (ISO 4210 mountain [EN 14766] front fork static 1500 N); TBIS26 §5.3 (mountain 1500 N)"
+      notes: "Two independent public sources agree."
+    - id: LC-ISO-MTB-FORK-FAT
+      quantity: bending fatigue force amplitude (fully reversed, mountain)
+      value: 650
+      units: N
+      status: literature
+      confidence: high
+      source: "TUHH Table 3 (±650 N); TBIS26 §5.5 Stage 1 (±650 N)"
+      notes: "ISO cycle count not confirmed publicly."
+
+- id: LC-ISO-MTB-BRAKEMOUNT
+  standard: "ISO 4210-6:2023 §4.6 — values from TBIS26, ISO values not confirmed"
+  category: mountain
+  load_type: rear brake mount fatigue
+  application: "As LC-ISO-RACE-BRAKEMOUNT."
+  boundary_conditions: "Not confirmed."
+  parameters:
+    - {id: LC-ISO-MTB-BRAKEMOUNT-FRWD, quantity: "rearward force F5 (mountain)", value: 500, units: N, status: literature, confidence: low, source: "TBIS26 §4.6.3", notes: "TBIS value"}
+    - {id: LC-ISO-MTB-BRAKEMOUNT-FFWD, quantity: "forward force F6 (mountain)", value: 200, units: N, status: literature, confidence: low, source: "TBIS26 §4.6.3", notes: "TBIS value"}
+
+# =====================================================================================
+# ISO 4210-6:2023 — MOUNTAIN category (enters the design basis under D-014)
+# =====================================================================================
+
+- id: LC-ISO-MTB-FMASS
+  standard: "ISO 4210-6:2023 §4.1"
+  category: mountain
+  load_type: falling mass (impact)
+  application: "As LC-ISO-RACE-FMASS."
+  boundary_conditions: "As LC-ISO-RACE-FMASS."
+  cycles: 1
+  parameters:
+    - id: LC-ISO-MTB-FMASS-DROP
+      quantity: drop height h1
+      value: 360
+      units: mm
+      status: literature
+      confidence: high
+      source: "ISO23P §4.1.2 Table 1; ISO14P Table 1; MOND"
+      notes: "Striker 22.5 kg (LC-ISO-RACE-FMASS-MASS)."
+
+- id: LC-ISO-MTB-FFRAME
+  standard: "ISO 4210-6:2023 §4.2"
+  category: mountain
+  load_type: falling frame (impact)
+  application: "As LC-ISO-RACE-FFRAME."
+  boundary_conditions: "As LC-ISO-RACE-FFRAME."
+  cycles: 1
+  parameters:
+    - id: LC-ISO-MTB-FFRAME-DROP
+      quantity: drop height h2
+      value: 300
+      units: mm
+      status: literature
+      confidence: high
+      source: "ISO23P §4.2.2 Table 2"
+      notes: "Masses identical to racing: M1 30 kg, M2 10 kg, M3 50 kg (ISO23P Table 2) — use LC-ISO-RACE-FFRAME-M1/M2/M3."
+
+- id: LC-ISO-MTB-PEDAL
+  standard: "ISO 4210-6:2023 §4.3"
+  category: mountain
+  load_type: pedalling fatigue
+  application: "As LC-ISO-RACE-PEDAL."
+  boundary_conditions: "As LC-ISO-RACE-PEDAL."
+  parameters:
+    - id: LC-ISO-MTB-PEDAL-F
+      quantity: peak pedal force F1
+      value: 1200
+      units: N
+      status: literature
+      confidence: high
+      source: "MOND ISO table (mountain 1,200 N); TUHH Table 3 ('0 to 1200 N', ISO 4210 mountain [EN 14766])"
+      notes: ""
+    - id: LC-ISO-MTB-PEDAL-N
+      quantity: test cycles
+      value: null
+      units: cycles
+      status: missing
+      confidence: low
+      source: "Not found publicly for ISO. TBIS26 Stage 2 uses 100,000 (see LC-TBIS-MTB-PEDAL)."
+      notes: ""
+
+- id: LC-ISO-MTB-HFAT
+  standard: "ISO 4210-6:2023 §4.4"
+  category: mountain
+  load_type: horizontal fatigue
+  application: "As LC-ISO-RACE-HFAT."
+  boundary_conditions: "As LC-ISO-RACE-HFAT."
+  parameters:
+    - id: LC-ISO-MTB-HFAT-FFWD
+      quantity: forward force F2
+      value: 1200
+      units: N
+      status: literature
+      confidence: high
+      source: "MOND ISO table (mountain forward 1,200 N); TUHH Table 3 and §6.3 ('1200 N forward / 600 N rearward', 50,000 cycles)"
+      notes: ""
+    - id: LC-ISO-MTB-HFAT-FRWD
+      quantity: rearward force F3
+      value: 600
+      units: N
+      status: literature
+      confidence: high
+      source: "TUHH Table 3"
+      notes: ""
+    - id: LC-ISO-MTB-HFAT-N
+      quantity: test cycles
+      value: 50000
+      units: cycles
+      status: literature
+      confidence: medium
+      source: "TUHH §6.3 p.38"
+      notes: "Single source; consistent with TBIS26 Stage 2 mountain (50,000)."
+
+- id: LC-ISO-MTB-VFAT
+  standard: "ISO 4210-6:2023 §4.5"
+  category: mountain
+  load_type: vertical fatigue
+  application: "As LC-ISO-RACE-VFAT."
+  boundary_conditions: "As LC-ISO-RACE-VFAT."
+  parameters:
+    - id: LC-ISO-MTB-VFAT-F
+      quantity: peak vertical force F4
+      value: 1200
+      units: N
+      status: literature
+      confidence: high
+      source: "MOND ISO table (mountain 1,200 N); TUHH Table 3 ('0 to 1200 N')"
+      notes: "Same force as racing."
+    - id: LC-ISO-MTB-VFAT-N
+      quantity: test cycles
+      value: null
+      units: cycles
+      status: missing
+      confidence: low
+      source: "Not found publicly for ISO. TBIS26 Stage 2: 50,000."
+      notes: ""
+
+- id: LC-ISO-SYSTEM-MASS
+  standard: "ISO 4210 scope"
+  category: all adult categories
+  load_type: applicability limit
+  application: "Maximum total mass (rider + bicycle + luggage) the ISO 4210 tests are intended to cover."
+  boundary_conditions: "-"
+  parameters:
+    - id: LC-ISO-SYSTEM-MASS-MAX
+      quantity: total system mass covered by ISO 4210
+      value: 100000
+      units: g
+      status: literature
+      confidence: medium
+      source: "Dirk Zedler interview, TOUR magazine 05.08.2025: 'the ISO ends at a total weight of 100 kilograms, which is quickly exceeded on a gravel bike with rider and panniers' https://www.tour-magazin.de/en/buying-advice/counsellor/interview-with-dirk-zedler-how-safe-are-gravel-bikes/ (retrieved 2026-12-02)"
+      notes: "100 kg. Secondary source (expert interview). ISO fixtures also set suspension sag for an 80 kg rider (ISO23P §4.1.1)."
+
+# =====================================================================================
+# ASTM — Condition 2 (gravel roads) and Condition 3
+# Test methods: ASTM F2711; requirements: F2868 (Cond. 2), F2614 (Cond. 3), F2802 (Cond. 1)
+# ASTM F2711 has horizontal fatigue, vertical fatigue, falling mass and falling frame tests
+# only — NO pedalling fatigue test (F2711P §1.2).
+# =====================================================================================
+
+- id: LC-ASTM-C2-HFAT
+  standard: "ASTM F2868-19 §5.1.1 (Condition 2 frames), method ASTM F2711 §4.1"
+  category: ASTM Condition 2
+  load_type: horizontal fatigue
+  application: "Cyclic load along the X axis at the front dropouts, rear dropouts restrained (F2711P §4.1)."
+  boundary_conditions: "Rear dropouts restrained; details beyond the preview not checked."
+  modelled_by: "calcs/frame/setups.py::iso_horizontal (same rig layout)"
+  parameters:
+    - id: LC-ASTM-C2-HFAT-FTEN
+      quantity: tensile force (front axle pulled forward, away from rear axle)
+      value: 800
+      units: N
+      status: literature
+      confidence: high
+      source: "F2868P §5.1.1 ('800 N tensile and 600 N compressive', ≥ 50,000 cycles) (retrieved 2026-12-02)"
+      notes: "Interpretation: tensile = forward (wheelbase lengthening), compressive = rearward. Direction convention not confirmed from the preview."
+    - id: LC-ASTM-C2-HFAT-FCOMP
+      quantity: compressive force (front axle pushed rearward)
+      value: 600
+      units: N
+      status: literature
+      confidence: high
+      source: "F2868P §5.1.1"
+      notes: ""
+    - id: LC-ASTM-C2-HFAT-N
+      quantity: minimum cycles
+      value: 50000
+      units: cycles
+      status: literature
+      confidence: high
+      source: "F2868P §5.1.1"
+      notes: "Half the ISO racing count (LC-ISO-RACE-HFAT-N)."
+
+- id: LC-ASTM-C2-VFAT
+  standard: "ASTM F2868-19 §5.1.2, method ASTM F2711 §4.2"
+  category: ASTM Condition 2
+  load_type: vertical fatigue
+  application: "Cyclic vertical load behind the seat post; fork free to roll (F2711P §4.2)."
+  boundary_conditions: "As F2711; offset/extension dimensions not in preview — model uses the ISO dimensions."
+  modelled_by: "calcs/frame/setups.py::iso_vertical"
+  parameters:
+    - id: LC-ASTM-C2-VFAT-FMAX
+      quantity: maximum compressive load
+      value: 1200
+      units: N
+      status: literature
+      confidence: high
+      source: "F2868P §5.1.2 ('1200 N to 120 N in the compressive direction', ≥ 50,000 cycles)"
+      notes: ""
+    - id: LC-ASTM-C2-VFAT-FMIN
+      quantity: minimum compressive load
+      value: 120
+      units: N
+      status: literature
+      confidence: high
+      source: "F2868P §5.1.2"
+      notes: ""
+    - id: LC-ASTM-C2-VFAT-N
+      quantity: minimum cycles
+      value: 50000
+      units: cycles
+      status: literature
+      confidence: high
+      source: "F2868P §5.1.2"
+      notes: ""
+
+- id: LC-ASTM-C2-FMASS
+  standard: "ASTM F2868-19 §5.1.3, method ASTM F2711 §4.3"
+  category: ASTM Condition 2
+  load_type: falling mass (impact)
+  application: "Mass dropped on a roller in the fork (F2711P §4.3)."
+  boundary_conditions: "Per F2711 (not in preview)."
+  cycles: 1
+  parameters:
+    - id: LC-ASTM-C2-FMASS-DROP
+      quantity: drop height
+      value: 180
+      units: mm
+      status: literature
+      confidence: high
+      source: "F2868P §5.1.3"
+      notes: "ISO racing is 212 mm (LC-ISO-RACE-FMASS-DROP)."
+    - id: LC-ASTM-C2-FMASS-MASS
+      quantity: falling mass
+      value: null
+      units: g
+      status: missing
+      confidence: low
+      source: "Not stated in F2868P or F2711P preview."
+      notes: ""
+    - id: LC-ASTM-C2-FMASS-PASS
+      quantity: maximum permanent set
+      value: 40
+      units: mm
+      status: literature
+      confidence: high
+      source: "F2868P §5.1.3 ('less than 40 mm', no fracture)"
+      notes: "Strict inequality (< 40 mm)."
+
+- id: LC-ASTM-C2-FFRAME
+  standard: "ASTM F2868-19 §5.1 (falling frame listed)"
+  category: ASTM Condition 2
+  load_type: falling frame (impact)
+  application: "Frame pivots and drops onto a roller in the front dropouts after weights are applied (F2711P §4.4)."
+  boundary_conditions: "Per F2711."
+  cycles: 1
+  parameters:
+    - id: LC-ASTM-C2-FFRAME-ALL
+      quantity: masses and drop height
+      value: null
+      units: "-"
+      status: missing
+      confidence: low
+      source: "Listed in F2868P §5.1 but no numeric requirement visible in the preview."
+      notes: ""
+
+- id: LC-ASTM-C3-FRAME
+  standard: "ASTM F2614-19 §5.1 (Condition 3 frames)"
+  category: ASTM Condition 3
+  load_type: horizontal and vertical fatigue, falling mass, falling frame
+  application: "As ASTM F2711."
+  boundary_conditions: "As ASTM F2711."
+  parameters:
+    - id: LC-ASTM-C3-HFAT-FTEN
+      quantity: horizontal fatigue tensile force
+      value: 1200
+      units: N
+      status: literature
+      confidence: high
+      source: "F2614P §5.1.1 (≥ 50,000 cycles, 1200 N tensile, 600 N compressive) (retrieved 2026-12-02)"
+      notes: ""
+    - id: LC-ASTM-C3-HFAT-FCOMP
+      quantity: horizontal fatigue compressive force
+      value: 600
+      units: N
+      status: literature
+      confidence: high
+      source: "F2614P §5.1.1"
+      notes: ""
+    - id: LC-ASTM-C3-HFAT-N
+      quantity: minimum cycles
+      value: 50000
+      units: cycles
+      status: literature
+      confidence: high
+      source: "F2614P §5.1.1"
+      notes: ""
+    - id: LC-ASTM-C3-VFAT-FMAX
+      quantity: vertical fatigue max load (min 120 N)
+      value: 1200
+      units: N
+      status: literature
+      confidence: high
+      source: "F2614P §5.1.2 (1200 N to 120 N compressive, ≥ 50,000 cycles)"
+      notes: ""
+    - id: LC-ASTM-C3-FMASS-DROP
+      quantity: falling mass drop height
+      value: 360
+      units: mm
+      status: literature
+      confidence: high
+      source: "F2614P §5.1.3 (permanent set < 40 mm)"
+      notes: ""
+    - id: LC-ASTM-C3-FFRAME-DROP
+      quantity: falling frame drop height (Mass1 30 kg, Mass2 10 kg, Mass3 50 kg)
+      value: 300
+      units: mm
+      status: literature
+      confidence: high
+      source: "F2614P §5.1.4"
+      notes: "Masses equal ISO 4210 mountain (LC-ISO-RACE-FFRAME-M1/M2/M3 values)."
+
+# =====================================================================================
+# TBIS 4210-6 (Taiwan Bicycle Association) — public, stricter two-stage version of ISO.
+# Stage 1 = ISO forces with 20 % more cycles; Stage 2 = ~+100 N (≈ +8–9 %) at ISO cycles
+# (compare with LC-ISO-RACE-*). Record of test-lab practice beyond ISO.
+# =====================================================================================
+
+- id: LC-TBIS-RACE-FRAME
+  standard: "TBIS 4210-6 (7th ed., 2026; ref. ISO 4210-6:2023) Tables 3–5"
+  category: racing
+  load_type: pedalling, horizontal, vertical fatigue — two stages
+  application: "As ISO (same rig)."
+  boundary_conditions: "As ISO. Stage 2 only run if Stage 1 passed."
+  parameters:
+    - {id: LC-TBIS-RACE-PEDAL-S1-F, quantity: "pedal force Stage 1", value: 1100, units: N, status: literature, confidence: high, source: "TBIS26 §4.3 Table 3; TBIS19 Table 3", notes: "120,000 cycles"}
+    - {id: LC-TBIS-RACE-PEDAL-S1-N, quantity: "pedal cycles Stage 1", value: 120000, units: cycles, status: literature, confidence: high, source: "TBIS26 §4.3; TBIS19", notes: ""}
+    - {id: LC-TBIS-RACE-PEDAL-S2-F, quantity: "pedal force Stage 2", value: 1200, units: N, status: literature, confidence: high, source: "TBIS26 §4.3 Table 3; TBIS19", notes: "100,000 cycles"}
+    - {id: LC-TBIS-RACE-PEDAL-S2-N, quantity: "pedal cycles Stage 2", value: 100000, units: cycles, status: literature, confidence: high, source: "TBIS26; TBIS19", notes: ""}
+    - {id: LC-TBIS-RACE-HFAT-S1-F, quantity: "horizontal ± force Stage 1", value: 600, units: N, status: literature, confidence: high, source: "TBIS26 §4.4 Table 4; TBIS19", notes: "120,000 cycles"}
+    - {id: LC-TBIS-RACE-HFAT-S1-N, quantity: "horizontal cycles Stage 1", value: 120000, units: cycles, status: literature, confidence: high, source: "TBIS26; TBIS19", notes: ""}
+    - {id: LC-TBIS-RACE-HFAT-S2-F, quantity: "horizontal ± force Stage 2", value: 650, units: N, status: literature, confidence: high, source: "TBIS26 §4.4 Table 4; TBIS19", notes: "100,000 cycles"}
+    - {id: LC-TBIS-RACE-HFAT-S2-N, quantity: "horizontal cycles Stage 2", value: 100000, units: cycles, status: literature, confidence: high, source: "TBIS26; TBIS19", notes: ""}
+    - {id: LC-TBIS-RACE-VFAT-S1-F, quantity: "vertical force Stage 1", value: 1200, units: N, status: literature, confidence: high, source: "TBIS26 §4.5 Table 5; TBIS19", notes: "60,000 cycles"}
+    - {id: LC-TBIS-RACE-VFAT-S1-N, quantity: "vertical cycles Stage 1", value: 60000, units: cycles, status: literature, confidence: high, source: "TBIS26; TBIS19", notes: ""}
+    - {id: LC-TBIS-RACE-VFAT-S2-F, quantity: "vertical force Stage 2", value: 1300, units: N, status: literature, confidence: high, source: "TBIS26 §4.5 Table 5; TBIS19", notes: "50,000 cycles"}
+    - {id: LC-TBIS-RACE-VFAT-S2-N, quantity: "vertical cycles Stage 2", value: 50000, units: cycles, status: literature, confidence: high, source: "TBIS26; TBIS19", notes: ""}
+    - {id: LC-TBIS-RACE-FMASS-S2-E, quantity: "falling-mass Stage 2 static energy absorption", value: 56100, units: N·mm, status: literature, confidence: medium, source: "TBIS26 §4.1 Stage 2 (47.6/47.6/92.3/56.1 J)", notes: "56.1 J, at 15 mm/min"}
+    - {id: LC-TBIS-RACE-FFRAME-S2-M3, quantity: "falling-frame Stage 2 BB mass M3", value: 68000, units: g, status: literature, confidence: medium, source: "TBIS26 §4.2 Stage 2", notes: "68 kg (vs 50 kg Stage 1/ISO)"}
+
+- id: LC-TBIS-MTB-FRAME
+  standard: "TBIS 4210-6 (2026) Tables 3–5"
+  category: mountain
+  load_type: pedalling, horizontal, vertical fatigue — Stage 2
+  application: "As ISO."
+  boundary_conditions: "As ISO."
+  parameters:
+    - {id: LC-TBIS-MTB-PEDAL-S2-F, quantity: "pedal force Stage 2", value: 1300, units: N, status: literature, confidence: high, source: "TBIS26 §4.3 Table 3", notes: "100,000 cycles; Stage 1 1200 N / 120,000"}
+    - {id: LC-TBIS-MTB-PEDAL-S2-N, quantity: "pedal cycles Stage 2", value: 100000, units: cycles, status: literature, confidence: high, source: "TBIS26", notes: ""}
+    - {id: LC-TBIS-MTB-HFAT-S2-FFWD, quantity: "horizontal forward Stage 2", value: 1250, units: N, status: literature, confidence: high, source: "TBIS26 §4.4 Table 4", notes: "rearward 650 N, 50,000 cycles"}
+    - {id: LC-TBIS-MTB-HFAT-S2-FRWD, quantity: "horizontal rearward Stage 2", value: 650, units: N, status: literature, confidence: high, source: "TBIS26 §4.4 Table 4", notes: ""}
+    - {id: LC-TBIS-MTB-VFAT-S2-F, quantity: "vertical Stage 2", value: 1300, units: N, status: literature, confidence: high, source: "TBIS26 §4.5 Table 5", notes: "50,000 cycles"}
+
+- id: LC-TBIS-ANNEX
+  standard: "TBIS 4210-6 (2026) Annexes H, J–M (not in ISO)"
+  category: all
+  load_type: rear-triangle fatigue; stiffness measurements (graded, not pass/fail)
+  application: "See notes per record."
+  boundary_conditions: "Per TBIS annexes (not reviewed in detail)."
+  parameters:
+    - {id: LC-TBIS-REAR-TRI-FAT-F, quantity: "rear-triangle fatigue, vertical at BB", value: 3700, units: N, status: literature, confidence: medium, source: "TBIS26 Annex H", notes: "100,000 cycles. Application detail not reviewed."}
+    - {id: LC-TBIS-REAR-TRI-FAT-N, quantity: "rear-triangle fatigue cycles", value: 100000, units: cycles, status: literature, confidence: medium, source: "TBIS26 Annex H", notes: ""}
+    - {id: LC-TBIS-STIFF-BB-F, quantity: "BB stiffness test force (vertical at 250 mm)", value: 800, units: N, status: literature, confidence: medium, source: "TBIS26 Annexes J–M", notes: "Useful to the benchmark/stiffness work, not a strength case."}
+    - {id: LC-TBIS-STIFF-HT-F, quantity: "head-tube lateral stiffness test force (at 250 mm)", value: 500, units: N, status: literature, confidence: medium, source: "TBIS26 Annexes J–M", notes: ""}
+    - {id: LC-TBIS-STIFF-REAR-F, quantity: "rear-triangle lateral stiffness test force", value: 250, units: N, status: literature, confidence: medium, source: "TBIS26 Annexes J–M", notes: ""}
+    - {id: LC-TBIS-STIFF-VERT-F, quantity: "frame and fork vertical stiffness test force", value: 400, units: N, status: literature, confidence: medium, source: "TBIS26 Annexes J–M", notes: ""}
+
+- id: LC-EFBE-GRAVITY
+  standard: "EFBe TRI-TEST GRAVITY (lab-proprietary, for gravity MTB) — context only, NOT for gravel design"
+  category: gravity mountain bike
+  load_type: example of lab practice above ISO
+  application: "As described by POLE."
+  boundary_conditions: "Not public."
+  parameters:
+    - {id: LC-EFBE-GRAVITY-PEDAL-F, quantity: "pedalling fatigue force", value: 1300, units: N, status: literature, confidence: medium, source: "POLE (100,000 cycles, dummy cranks at 45°)", notes: "Stated as similar to ISO 4210-6:2014 §4.3 'but the forces are greater'."}
+    - {id: LC-EFBE-GRAVITY-PEDAL-MAX, quantity: "maximum static pedal load", value: 2500, units: N, status: literature, confidence: medium, source: "POLE ('2500N at 26° for 10 seconds', no cracks, deformation ≤ 10 mm)", notes: "Shows labs check a static pedal overload ~2× the fatigue force for gravity MTB."}
+
+# =====================================================================================
+# MEASURED RIDING LOADS (literature). Each record states the rider mass of the study.
+# Scaling rule used by calcs (see builds/<id>/requirements/loads-method.md): scale
+# linearly by rider mass, but never below the study value unless a build decision says so.
+# =====================================================================================
+
+- id: LC-RIDE-SPRINT
+  standard: "measurement literature"
+  category: riding — out-of-saddle sprint / standing start
+  load_type: pedal force and crank torque peaks
+  application: "Pedal spindle; crank torque reacted by the chain."
+  boundary_conditions: "Wheel contacts."
+  modelled_by: "calcs/frame/setups.py::standing_sprint"
+  parameters:
+    - id: LC-RIDE-SPRINT-PEDAL-F
+      quantity: peak pedal force, 10 s maximal sprint (ergometer)
+      value: 1100
+      units: N
+      status: literature
+      confidence: medium
+      source: "COLEM abstract page ('up to 1100N', crank angle 90–135° past TDC) (retrieved 2026-12-02)"
+      notes: "Study rider mass 82.0 ± 6.6 kg (n=9). Ergometer (Monark 864), seated/standing not stated; whether resultant or effective force not confirmed (full text fetch blocked)."
+    - id: LC-RIDE-SPRINT-PEDAL-F-MASS
+      quantity: study rider mass for LC-RIDE-SPRINT-PEDAL-F
+      value: 82000
+      units: g
+      status: literature
+      confidence: high
+      source: "COLEM"
+      notes: "82.0 kg mean"
+    - id: LC-RIDE-SPRINT-TORQUE
+      quantity: peak crank torque over one pedal stroke, BMX start (faster group mean)
+      value: 232000
+      units: N·mm
+      status: literature
+      confidence: medium
+      source: "GROSS17 Table 2 (232 ± 24 N·m faster group n=6; 195 ± 27 N·m slower group)"
+      notes: "232 N·m. Study body mass 74 ± 11 kg (56–95 kg), n=12. Crank length not reported."
+    - id: LC-RIDE-SPRINT-TORQUE-SD
+      quantity: standard deviation of LC-RIDE-SPRINT-TORQUE
+      value: 24000
+      units: N·mm
+      status: literature
+      confidence: medium
+      source: "GROSS17 Table 2"
+      notes: "24 N·m"
+    - id: LC-RIDE-SPRINT-TORQUE-MASS
+      quantity: study rider mass for LC-RIDE-SPRINT-TORQUE
+      value: 74000
+      units: g
+      status: literature
+      confidence: high
+      source: "GROSS17 Table 1"
+      notes: "74 kg mean"
+    - id: LC-RIDE-SPRINT-BAR-PULL
+      quantity: handlebar pull-up force during standing sprint
+      value: null
+      units: N
+      status: missing
+      confidence: low
+      source: "STONE abstract states arms pull up and back during the power stroke and peak normal pedal force exceeds body weight; no number in public abstract."
+      notes: "Model derives the pull from rider vertical equilibrium (pedal force − rider weight); flagged estimated."
+
+- id: LC-RIDE-TUHH
+  standard: "measurement literature (TUHH report, speed pedelecs on public roads)"
+  category: riding — service and misuse loads, road/commuter
+  load_type: peak loads at handlebar, fork, seat post
+  application: "See records."
+  boundary_conditions: "Wheel contacts."
+  parameters:
+    - id: LC-RIDE-BAR-SERVICE
+      quantity: handlebar maximum service load
+      value: 510
+      units: N
+      status: literature
+      confidence: medium
+      source: "TUHH §5.2 p.29 ('For service loads at the handlebar during normal use maximum values of 510 N have been recorded')"
+      notes: "Riders 55–98 kg incl. 95th-percentile male (Table 1); per-event rider mass not given → NOT scaled down."
+    - id: LC-RIDE-BAR-CURB
+      quantity: handlebar vertical load, curb strike at 18 km/h (misuse)
+      value: 700
+      units: N
+      status: literature
+      confidence: medium
+      source: "TUHH §5.2 Fig. 26 p.29"
+      notes: "Both sides."
+    - id: LC-RIDE-FORK-SERVICE
+      quantity: fork horizontal maximum service load
+      value: 1300
+      units: N
+      status: literature
+      confidence: medium
+      source: "TUHH §5.2 pp.29–30"
+      notes: ""
+    - id: LC-RIDE-FORK-CURB
+      quantity: fork horizontal load, curb strike at 18 km/h (misuse)
+      value: 2000
+      units: N
+      status: literature
+      confidence: medium
+      source: "TUHH §5.2 Fig. 27 p.30 ('This value is found to go up to 2000 N'); ~1900 N perpendicular to the fork"
+      notes: "Report says this is beyond the demands even for mountain bicycles."
+    - id: LC-RIDE-SEAT-SERVICE
+      quantity: seat post vertical maximum service load
+      value: 1500
+      units: N
+      status: literature
+      confidence: medium
+      source: "TUHH §5.2 p.31"
+      notes: ""
+    - id: LC-RIDE-CS-TORQUE
+      quantity: chainstay torque from hub motor + disc brake
+      value: 160000
+      units: N·mm
+      status: literature
+      confidence: low
+      source: "TUHH §5.4 p.33 ('Maximum torques of approximately 160 Nm acting on the chain stay')"
+      notes: "Includes a hub motor; upper bound for disc-brake torque into the stays of a non-assisted bike. Informational."
+    - id: LC-RIDE-TUHH-MASS
+      quantity: heaviest test rider (95th-percentile male reference)
+      value: 100000
+      units: g
+      status: literature
+      confidence: medium
+      source: "TUHH Table 1 p.17 (95th-percentile male reference 100.0 kg; test riders 55–98 kg)"
+      notes: "Used only to justify not scaling these loads down."
+
+- id: LC-RIDE-OFFROAD
+  standard: "measurement literature (MTB, rough downhill trail)"
+  category: riding — rough terrain, standing, coasting
+  load_type: wheel and handlebar peak loads
+  application: "Wheel hubs (in-plane), handlebars."
+  boundary_conditions: "Full-suspension MTB, front + rear suspension active (also front-only)."
+  modelled_by: "calcs/frame/setups.py::wheel_impact"
+  parameters:
+    - id: LC-RIDE-OFFROAD-FRONT
+      quantity: front wheel contact peak load
+      value: 1900
+      units: N
+      status: literature
+      confidence: medium
+      source: "DELOR Discussion p.404 ('1900 N for the front wheel contact'; abstract: about three times rider weight)"
+      notes: "Direction not stated (in-plane resultant). Suspension fork absorbs part; a rigid gravel fork would likely see higher peaks for the same terrain — not quantified."
+    - id: LC-RIDE-OFFROAD-REAR
+      quantity: rear wheel contact peak load
+      value: 4000
+      units: N
+      status: literature
+      confidence: medium
+      source: "DELOR Discussion p.404 ('4000 N for the rear wheel contact'; about five times rider weight)"
+      notes: "With rear suspension. Rough MTB trail at 6–9 m/s — more severe than the gravel use stated for gravel-01; used as upper-bound sensitivity."
+    - id: LC-RIDE-OFFROAD-FRONT-FX
+      quantity: front hub fore-aft load exceeded (3 times in run)
+      value: 1500
+      units: N
+      status: literature
+      confidence: medium
+      source: "DELOR Results p.403 (front hub fore-aft exceeded 1500 N three times)"
+      notes: ""
+    - id: LC-RIDE-OFFROAD-BAR-FX
+      quantity: handlebar fore-aft load exceeded (13 times in run)
+      value: 500
+      units: N
+      status: literature
+      confidence: medium
+      source: "DELOR Results p.403"
+      notes: ""
+    - id: LC-RIDE-OFFROAD-MASS
+      quantity: study rider mass
+      value: 75000
+      units: g
+      status: literature
+      confidence: high
+      source: "DELOR Methods p.400 (75 ± 4 kg, n=7)"
+      notes: ""
+
+- id: LC-RIDE-BRAKE
+  standard: "literature (braking dynamics)"
+  category: riding — hard front braking
+  load_type: deceleration limit
+  application: "Front contact patch: normal + braking friction; rider and bike inertia."
+  boundary_conditions: "Rear wheel unloaded at the pitch-over limit."
+  modelled_by: "calcs/frame/setups.py::hard_braking"
+  parameters:
+    - id: LC-RIDE-BRAKE-DECEL-PITCHOVER
+      quantity: pitch-over deceleration threshold
+      low: 5.4
+      high: 7.0
+      units: m/s²
+      status: literature
+      confidence: medium
+      source: "HUERT Discussion (cites Beck 2009 and Wilson 2004 for pitch-over thresholds 5.4–7.0 m/s²) — secondary citation"
+      notes: "Design uses `high` (7.0): it is the largest deceleration a bicycle can sustain before going over the bars, so it bounds front braking load."
+    - id: LC-RIDE-BRAKE-DECEL-MEASURED
+      quantity: mean deceleration in unexpected (conflict) events, combined brakes
+      value: 2.40
+      units: m/s²
+      status: literature
+      confidence: medium
+      source: "HUERT Table 4 (2.40 ± 1.64 m/s², naturalistic e-bike riding)"
+      notes: "Shows real emergency braking is usually well below pitch-over."
