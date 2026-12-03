@@ -4,6 +4,17 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 
 ---
 
+### D-016 · 2026-12-02 · Metal moduli for stiffness targets
+- **Decided by:** CTO, applying the owner's rule D-014 to verification VER-001 escalations 1–2
+- **What:** For setting stiffness targets from metal benchmark tubes:
+  - **CrMo / carbon steel:** E = 210 GPa, G = 81 GPa (upper end of the verifier's sourced range; above Reynolds' 207).
+  - **Ti-3Al-2.5V cold-worked tube:** E = 115 GPa (Reynolds; the highest published value, kept because of D-014 even though alloy producers give 95–107 GPa), G = 45 GPa (producers' upper value). E and G are carried separately, not derived from ν.
+  - Real-tube descriptions use E 205 / G 80 (steel) and E 100 / G 44 (Ti), labelled as such.
+  - Stainless steel grades are not yet characterised; they are not used for targets until they are.
+- **Why:** Higher modulus → higher stiffness target → harder for the carbon tube to pass, per D-014.
+- **Open:** VER-001 recommends confirming these from MMPDS or the ASM Handbook. Added to the G1 human-expert review list.
+- **Status:** Active.
+
 ### D-015 · 2026-12-02 · Fork steerer: straight 1-1/8"
 - **Decided by:** Owner. No other fork specifics needed; typical published values for that fork type are used, cited. Answers Q-02b.
 - **Status:** Active.

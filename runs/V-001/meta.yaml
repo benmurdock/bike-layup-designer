@@ -6,5 +6,9 @@ branch: run/V-001-verifier
 worktree: /home/claude/worktrees/V-001
 attempt_1: failed before starting work (model fable needs usage credits)
 attempt_2_launched: 2026-12-02T21:50-05:00
+completed: 2026-12-02T22:00-05:00
 model: sonnet
-status: running
+status: complete
+result: PASS WITH NOTES
+result_commit: 5860b41
+follow_up: R-002 rework-1 (F3-F8)

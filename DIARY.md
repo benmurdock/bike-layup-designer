@@ -7,6 +7,8 @@ For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, quest
 
 ---
 
+**2026-12-02 · 22:05** — The blind check of the benchmark data passed with notes: every Columbus tube, Rock West carbon tube and frame-test number matched its source. It found labeling slips and a formatting bug, now being fixed by the researcher. Following your harder-target rule, stiffness targets will use steel at 210 GPa and titanium at 115 GPa.
+
 **2026-12-02 · 21:55** — New rule from you: when sources disagree, aim for the harder target (stiffer, stronger, higher loads). That settles the steel/titanium stiffness disagreement. Fork has a straight 1-1/8" steerer. Verifier switched to a different AI model after a billing hiccup.
 
 **2026-12-02 · 21:45** — Benchmark research is back: a detailed Columbus tube table (steel and titanium), Columbus gravel tubesets, Rene Herse × Kaisei all-road sets with "who should ride these" guidance, 11 Rock West carbon tubes with published layups, and magazine frame-stiffness data. Sources disagree on how stiff titanium and steel are; that's being settled. A blind checker is now verifying it all against the original sources.
