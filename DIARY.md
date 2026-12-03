@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Loads specialist adding four tougher load cases. **Waiting on you:** can you post-cure at 80 °C, and will the bike ever ride on a car rack in summer sun? **Five new questions for you** (Q-10 to Q-14) — the post-cure temperature one matters most.
+**Right now:** Three specialists working: an oven design for your post-cure, the riding vs. parked-car temperature numbers, and a blind check of the four tougher load tests. Nothing waiting on you.
 
 ---
+
+**2026-12-03 · 09:55** — You'll post-cure (and need an oven) and the bike never goes on a car rack. So we keep LB2, make the 80 °C post-cure mandatory, and size the tubes for riding temperature rather than hot-car temperature. Overnight the four tougher load tests went in: pedal-overload twist on the down tube more than doubled, and the rear-triangle test doubled fatigue push-pull in the top and seat tubes. Started: oven design, temperature numbers, and a blind check of the new loads.
 
 **2026-12-02 · 22:55** — Loads passed their blind check: a separately written frame model matched all 120 checked numbers to within 1%. The checker found four tougher tests we hadn't included and a test setup we'd read the easy way; per your rule they're all going in, which may roughly double some rear-triangle loads. On heat: you asked if heat damage is permanent — mostly no if the frame isn't loaded while hot, so we'll likely size for riding temperature and just require it to survive a hot car unloaded, with the 80 °C post-cure mandatory.
 
