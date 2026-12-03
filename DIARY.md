@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Oven being redesigned for lower cost; heat model being blind-checked; a couple of alternative resins being added to the library as options. Nothing waiting on you.
+**Right now:** Chief Engineer writing per-tube requirements; cheaper oven design and resin-library check in progress. Nothing waiting on you.
 
 ---
+
+**2026-12-03 · 12:25** — Started the per-tube requirements (stiffness targets from a framebuilder steel gravel set, design loads, proposed safety factors). Three alternative resins added to the library as tool options; best home-oven option (LY 5052 at 100 °C) is ~12 °C more heat-tolerant than LB2. Being checked.
 
 **2026-12-03 · 12:05** — Heat model checked and merged as part of the tool: you can now set post-cure, paint, climate and moisture and see the effect. All 85 tests pass. Waiting on the cheaper oven design and the alternative-resin entries, then the per-tube requirements.
 
