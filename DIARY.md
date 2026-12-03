@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Chief Engineer writing per-tube requirements; cheaper oven design and resin-library check in progress. Nothing waiting on you.
+**Right now:** Chief Engineer writing per-tube requirements. **Question for you:** is the ~$700–900 oven (16-hour attended cycle) OK before it goes to safety review?
 
 ---
+
+**2026-12-03 · 13:20** — Cheaper oven design: $700–900 (was $1,000–1,400), one insulation layer, two plug-in temperature controllers plus a heat-fuse that must be reset by hand. Trade-off: about 16 hours per post-cure with someone home, 15 manual setpoint changes, and the room must be at least 15 °C. Lug molds: print in a high-temperature resin (e.g. Siraya Sculpt) or take lugs out of the molds before post-cure. Alternative resins added to the library.
 
 **2026-12-03 · 12:25** — Started the per-tube requirements (stiffness targets from a framebuilder steel gravel set, design loads, proposed safety factors). Three alternative resins added to the library as tool options; best home-oven option (LY 5052 at 100 °C) is ~12 °C more heat-tolerant than LB2. Being checked.
 

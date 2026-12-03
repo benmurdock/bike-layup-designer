@@ -4,6 +4,12 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 
 ---
 
+### D-021 · 2026-12-03 · Cheap oven: engineering acceptances
+- **Decided by:** CTO
+- **What:** (1) Accept two identical Inkbird ITC-308 controllers as main control and limit, because a third, different technology (KSD301 120 °C manual-reset thermal cut-out in the heater compartment) and a pre-run cross-check against an independent thermometer cover a common-mode controller fault. (2) Accept natural (uncontrolled) cool-down after the 80 °C soak; the LB2 TDS gives no cool-down requirement — revisit if the trial tube or rehearsal shows warping or print-through. (3) Room ≥ 15 °C is an operating rule. (4) One box for tubes and frame. (5) Default lug-mold practice: demold after ≥ 24 h and post-cure without molds; in-mold only with fully post-cured high-temperature printer resin after a rehearsal check.
+- **Pending:** owner acceptance of cost (~$700–900 incl. fire gear) and attendance (~16 h per cycle, 15 manual steps); safety review before release.
+- **Status:** Active.
+
 ### D-020 · 2026-12-03 · Heat is an analysis input, not a blocker
 - **Decided by:** Owner — "we're making an analysis tool; include that as part of the analysis; put in a post-cure toggle".
 - **What:** Post-cure schedule, resin, finish, ambient, sun exposure and moisture become user-selectable scenario inputs (`docs/tool-requirements.md`). Requirements and designs report margins per scenario; the owner chooses the scenario for each build. Heat no longer blocks G1.

@@ -77,3 +77,24 @@ Survey pass criteria: every work-zone probe within ±5 °C of the step, spread �
 ---
 ## CTO check (2026-12-03 ~11:00 ET)
 Both scripts' `--test` checks pass. Not merged: awaiting owner decision on cost/time and a safety review (fire/electrical) before the guide is released.
+
+---
+# R-005 Rework-1 report (summary of agent's report; commit 4000c6e on top of 3cff44c)
+
+**Escalations**
+1. Cheap oven needs room ≥ 15 °C: with one insulation layer and 600 W, a 5 °C room in the high-loss case needs 616 W to hold 80 °C. At 15 °C it holds 80 °C in all cases; high-loss last ramp only 8.4 °C/h (`OVN-HOLD80`, `OVN-RAMP-AVAIL`). Rule added; fix if heaters > 80 % on at soak = second insulation layer ($160.20).
+2. More owner time: heaters on 16.4 h (`OVN-CYCLE-CHEAP`) with someone awake in the building; 15 manual actions per cycle; empty survey becomes two ~11 h runs (one 4-probe monitor).
+3. Cool-down no longer controlled: heaters off after 80 °C soak; closed oven cools 28–65 °C/h, 1.0–2.3 h to 40 °C. TDS gives no cool-down requirement. Controlled cool-down would add 8 manual steps and 2.7 h.
+4. Both limits are the same controller model (two Inkbird ITC-308s); covered by KSD301 manual-reset cut-out (different technology, heater compartment) and pre-run cross-check against separate thermometer. CTO to accept/reject.
+5. Worked from coordinator message, not runs/R-005/rework-1.md (not in worktree).
+
+**Summary:** Recommended oven $701–899 (`OVN-BOM-CHEAP`) vs $983–1,397 (`OVN-BOM-FULL`); oven alone $636–784 without fire gear. Changes: one layer 2 in polyiso; two plug-in ITC-308s instead of ramp/soak PID + SSR + thermocouples; one IBT-4XS; no plywood base, latches or spare emitter. Kept: no heat gun; limit 10 °C above current step; KSD301 120 °C manual-reset in heater compartment; porcelain sockets; 200 °C wire; fire gear. Wiring: wall → ITC-308 #2 (limit) → ITC-308 #1 (main) → heater cord → KSD301 → emitters; fan direct to wall. Tubes-only box not cheaper (+$264–431; small box overheats faster if stuck on: 80→90 °C in ~7 min) — build one box. 68 % of low total uses prices seen 2026-12-03. Lug molds (resin printer): standard/ABS-like/tough resins HDT ~50–73 °C (fail); high-temp resins pass (Siraya Sculpt 180 °C, Sculpt Ultra White 250 °C, Formlabs High Temp 142/238 °C after post-cure, 49.3 °C before). Default: demold ≥ 24 h, post-cure without molds; option: in-mold with fully post-cured Sculpt molds (brittle; thick walls; rehearsal check). OQ-1/OQ-2 remain open (TDS gives no ramp rate or interruption rule).
+
+**Key results:** `OVN-UA-CHEAP` 3.57/5.10/8.22 W/K; `OVN-HOLD80` (15 °C room) 232/331/534 W; `OVN-RAMP-AVAIL` 51.3/40.6/18.8 °C/h at 70 °C; `OVN-SOAK-DUTY-CHEAP` 37–85 %; `OVN-PLENUM-RISE-CHEAP` 9.3–21.4 K; `OVN-COOL-CHEAP` 1.0–2.3 h; `OVN-RUNAWAY-CHEAP` 80→90 °C in 13 min, steady 186 °C, 121 °C in 1.1 h; `OVN-CYCLE-CHEAP` 16.42 h, 15 actions; `OVN-BOM-TUBE` +$264–431. New acceptance criterion A10 (heaters ≤ 80 % on at soak); stuck-main-controller simulation added to survey.
+
+**Open questions:** OQ-1–6 unchanged; OQ-7 Siraya Sculpt post-cure to reach 180 °C; OQ-8 service-temperature rating of the polyiso brand bought.
+
+**Verifier first:** A6 setpoint timetable vs `OVN-CYCLE-CHEAP`; A4 controller chain; room ≥ 15 °C rule vs `OVN-HOLD80`; resin HDT values vs datasheets; BOM totals. Human expert review at G1; electrician to check wiring.
+
+## CTO check (2026-12-03 ~13:20 ET)
+Both scripts' `--test` pass. Decisions D-021 recorded. Pending: owner acceptance of cost/time; safety review before release.
