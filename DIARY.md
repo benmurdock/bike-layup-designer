@@ -7,6 +7,8 @@ For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, quest
 
 ---
 
+**2026-12-03 · 10:35** — Corrected load tests passed their re-check (within 1%) and are merged. The project now has verified materials, benchmarks and loads, plus 92 passing tests. Biggest effect: twisting loads on the main tubes went up 30–80%, so expect more ±45° plies. Still waiting on the temperature numbers and the oven design before writing per-tube requirements.
+
 **2026-12-03 · 10:10** — The second blind check earned its keep: one new load test (a 2500 N pedal overload) had been set up from a misread description. Set up the way the source actually says, some tube loads are up to 2.4× higher. Sent back for correction and re-check. Everything else matched within about 1%.
 
 **2026-12-03 · 09:55** — You'll post-cure (and need an oven) and the bike never goes on a car rack. So we keep LB2, make the 80 °C post-cure mandatory, and size the tubes for riding temperature rather than hot-car temperature. Overnight the four tougher load tests went in: pedal-overload twist on the down tube more than doubled, and the rear-triangle test doubled fatigue push-pull in the top and seat tubes. Started: oven design, temperature numbers, and a blind check of the new loads.

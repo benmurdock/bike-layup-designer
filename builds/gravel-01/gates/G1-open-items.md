@@ -1,0 +1,14 @@
+# G1 — running list of open items (to be folded into the G1 gate package)
+
+| # | Item | Source | Blocks G1? |
+|---|---|---|---|
+| 1 | Confirm steel and Ti-3Al-2.5V E and G from MMPDS/ASM (human expert) | VER-001 | No (D-016 uses high values) |
+| 2 | Design temperatures (riding; unloaded survival) and moisture uptake | D-017, R-004 | Yes |
+| 3 | Shrink-tape fiber volume fraction and voids unmeasured — trial tube/panel needed | R-001, VER-002 | No for G1; yes for G2 |
+| 4 | TotalBoat UD fiber type unknown; areal-weight unit not stated (status should be literature) | R-001, VER-002 | No |
+| 5 | TBIS Annex H applicability to rigid frames unresolved (adopted under D-014) | R-003, VER-004 | No |
+| 6 | ISO rig rear-dropout restraint not public (both readings enveloped) | VER-003/004 | No |
+| 7 | EFBe overload 10 mm permanent-deformation criterion not covered by strength-only tube checks | VER-004 | No for G1; G2/G4 |
+| 8 | Human check of De Lorenzo & Hull PDF page numbers; reword LC-RIDE-OFFROAD-WEIGHT-NORM source | VER-004 | No |
+| 9 | Rider fit: 173 cm near top of Trek 54 cm range (168–174 cm) | VER-003 | No |
+| 10 | Post-cure oven design and validation | R-005 | No for G1; yes before first cure |
