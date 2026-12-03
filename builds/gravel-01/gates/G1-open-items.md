@@ -3,7 +3,7 @@
 | # | Item | Source | Blocks G1? |
 |---|---|---|---|
 | 1 | Confirm steel and Ti-3Al-2.5V E and G from MMPDS/ASM (human expert) | VER-001 | No (D-016 uses high values) |
-| 2 | Design temperatures (riding; unloaded survival) and moisture uptake | D-017, R-004 | Yes |
+| 2 | Heat handled as scenario inputs (D-020); G1 reports margins for default and conservative scenarios | D-020, R-004, V-005 | No |
 | 3 | Shrink-tape fiber volume fraction and voids unmeasured — trial tube/panel needed | R-001, VER-002 | No for G1; yes for G2 |
 | 4 | TotalBoat UD fiber type unknown; areal-weight unit not stated (status should be literature) | R-001, VER-002 | No |
 | 5 | TBIS Annex H applicability to rigid frames unresolved (adopted under D-014) | R-003, VER-004 | No |

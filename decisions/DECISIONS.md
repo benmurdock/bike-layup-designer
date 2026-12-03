@@ -4,11 +4,19 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 
 ---
 
+### D-020 · 2026-12-03 · Heat is an analysis input, not a blocker
+- **Decided by:** Owner — "we're making an analysis tool; include that as part of the analysis; put in a post-cure toggle".
+- **What:** Post-cure schedule, resin, finish, ambient, sun exposure and moisture become user-selectable scenario inputs (`docs/tool-requirements.md`). Requirements and designs report margins per scenario; the owner chooses the scenario for each build. Heat no longer blocks G1.
+- **Default scenario for gravel-01 G1/G2 work:** LB2, 80 °C post-cure, light opaque finish, nominal moisture; the conservative scenario (design moisture, 40 °C ambient) is reported alongside so the effect is visible.
+- **Supersedes:** the open status of D-017 (R-004 results are kept as model inputs).
+- **Status:** Active.
+
 ### D-019 · 2026-12-03 · Oven: cut cost; molds: resin-printed
 - **Decided by:** Owner
 - **What:** Owner asked for a cheaper DIY oven rather than the ~$1,000–1,400 design (R-005). Lug molds will be made on a resin (SLA/MSLA) printer.
 - **CTO note:** Cost-cutting is held until the resin decision (R-004/R-006), because a higher-Tg resin may need a hotter post-cure than the polyiso box (rated 121 °C) allows. Mold resin must have a heat-deflection temperature well above the post-cure temperature, or lugs are demolded first; to be specified with the resin choice.
-- **Status:** Active (oven rework on hold).
+- **Update 2026-12-03 (D-020):** LB2 stays the default resin; oven cost-cut resumed for an 80 °C post-cure.
+- **Status:** Active.
 
 ### D-018 · 2026-12-02 · Load basis additions from VER-003
 - **Decided by:** CTO, applying owner rule D-014
@@ -25,7 +33,7 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 - **Owner input 2026-12-03 09:47:** can post-cure (will build an oven); bike will never be carried on a roof or hitch rack.
 - **Direction (CTO):** keep LB2; 80 °C / 4 h post-cure mandatory; heat requirement split into a riding design temperature (full strength with margin) and an unloaded survival temperature (no permanent damage). Values to be set from R-004; oven designed in R-005.
 - **R-004 result (2026-12-03):** riding design temperature 60 °C (light opaque finish, ambient ≤ 40 °C); unloaded survival 70 °C. LB2 after 80 °C post-cure: operating limit 35–45 °C (design/nominal moisture) — below both. Escalated; higher-Tg resin options commissioned (R-006); verification V-005.
-- **Status:** Open — resin choice pending.
+- **Status:** Superseded by D-020.
 
 ### D-016 · 2026-12-02 · Metal moduli for stiffness targets
 - **Decided by:** CTO, applying the owner's rule D-014 to verification VER-001 escalations 1–2
