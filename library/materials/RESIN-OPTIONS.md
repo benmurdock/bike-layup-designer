@@ -10,7 +10,7 @@ Wet Tg and MOL use the same models and LB2 moisture assumptions as R-004: design
 |---|---|---|---|---|---|---|---|---|
 | LB2, 4 h 80 °C (baseline) | 80 °C | 100 (DMA) | 63.0 / 73.4 | 35.0 / 45.4 | no / no | no | yes | `MAT-LB2-*-PC80` |
 | Araldite LY 5052 / Aradur 5052, 8 h 80 °C | 80 °C | 112 (DSC) | 71.3 / 82.6 | 43.3 / 54.6 | no / no | yes (+1.3) | yes | 84 MPa / 7.0 % |
-| LY 5052, 4 h 100 °C | 100 °C | 118 (DSC) | 75.4 / 87.3 | 47.4 / 59.3 | no / no (0.7 short) | yes (+5.4) | yes (21 °C headroom) | no 100 °C column (use PC80) |
+| LY 5052, 4 h 100 °C | 100 °C | 118 (DSC) | 75.4 / 87.3 | 47.4 / 59.3 | no / no (0.7 short) | yes (+5.4) | yes (rating − post-cure = 21 °C, before the 15 °C margin) | no 100 °C column (use PC80) |
 | PRO-SET HTP-182 / HTP-286, 2 h 60 + 12 h 135 °C | 135 °C | 152 (DMA) | 98.7 / 114 | 70.7 / 85.6 | **yes / yes** | yes (+28.7) | **no** (14 °C over the rating) | 62 MPa (low conf.) / 3.8 % |
 | Easy Composites EL160, stepped to 160 °C | 160 °C | 170 (TMA max, not onset) | 111 / 128 | 83.0 / 99.5 | yes / yes | yes | **no** | **20 MPa / 1.0 %, brittle tooling resin** |
 

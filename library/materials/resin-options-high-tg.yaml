@@ -168,11 +168,12 @@ systems:
     records:
       - id: MAT-HTP286-MIX-RATIO-WT
         quantity: "mix ratio resin : hardener by weight"
-        value: "100:20.9"
+        value: "100:21.3"
         units: "parts by weight"
         status: datasheet
         confidence: medium
         source: "SRC-HTP286-TDS mix ratio table (4.70:1; range 100:18.1-100:23.9; by volume 100:25.0 = 4.00:1)"
+        notes: "100:21.3 = 100/4.70 (runs/R-006/scripts/conversions.py); corrected in R-006 rework-1 from 100:20.9 (VER-006). The HTP-284 TDS shows 100:21.5 for the fast hardener."
       - id: MAT-HTP286-VISCOSITY-MIXED
         quantity: "mixed viscosity"
         value: 3000
@@ -181,7 +182,7 @@ systems:
         confidence: low
         conditions: "22 °C, ASTM D2196"
         source: "SRC-HTP286-TDS handling table"
-        notes: "Converted from cP (1 cP = 1 mPa·s). Row mapping inferred from scrambled text (resin 8200, hardener 180). About twice LB2's viscosity: wet-out of tight fabric is harder; warming helps."
+        notes: "ROW MAPPING UNCONFIRMED - human to check TDS PDF. Converted from cP (1 cP = 1 mPa·s). Row mapping inferred from scrambled text (resin 8200, hardener 180). About twice LB2's viscosity: wet-out of tight fabric is harder; warming helps."
       - id: MAT-HTP286-POT-LIFE
         quantity: "pot life, 150 g"
         value: 100
@@ -190,6 +191,7 @@ systems:
         confidence: low
         conditions: "22 °C, ASTM D2471; 500 g: 75 min"
         source: "SRC-HTP286-TDS handling table (row mapping inferred)"
+        notes: "ROW MAPPING UNCONFIRMED - human to check TDS PDF. "
       - id: MAT-HTP286-WORKING-TIME
         quantity: "working time"
         low: 4
@@ -236,10 +238,10 @@ systems:
         status: datasheet
         confidence: high
         source: "SRC-HTP286-TDS (275 °F (135 °C) x 12 hr)"
-      - {id: MAT-HTP286-TG-DMA-ONSET-PC135, quantity: "Tg, DMA storage-modulus onset, after the TDS schedule", value: 152, units: "°C", status: datasheet, confidence: high, conditions: "dry; ASTM E1640, 1 Hz, 3 °C/min; 306 °F", source: "SRC-HTP286-TDS thermal table", notes: "Same Tg definition as LB2 (MAT-LB2-TG-ONSET-*). Used in calculations."}
-      - {id: MAT-HTP286-TG-DSC-ONSET-PC135, quantity: "Tg, DSC onset (1st heat), after the TDS schedule", value: 153, units: "°C", status: datasheet, confidence: high, conditions: "dry; ASTM E1356; 307 °F", source: "SRC-HTP286-TDS thermal table"}
-      - {id: MAT-HTP286-TG-TAND-PC135, quantity: "Tg, DMA tan-delta peak, after the TDS schedule", value: 165, units: "°C", status: datasheet, confidence: high, conditions: "dry; 329 °F", source: "SRC-HTP286-TDS thermal table", notes: "Not used in calculations (peak, not onset)."}
-      - {id: MAT-HTP286-HDT-PC135, quantity: "heat deflection temperature, after the TDS schedule", value: 143, units: "°C", status: datasheet, confidence: high, conditions: "ASTM D648; 289 °F", source: "SRC-HTP286-TDS thermal table"}
+      - {id: MAT-HTP286-TG-DMA-ONSET-PC135, quantity: "Tg, DMA storage-modulus onset, after the TDS schedule", value: 152, units: "°C", status: datasheet, confidence: high, conditions: "dry; ASTM E1640, 1 Hz, 3 °C/min; 306 °F", source: "SRC-HTP286-TDS thermal table", notes: "ROW MAPPING UNCONFIRMED - human to check TDS PDF. Same Tg definition as LB2 (MAT-LB2-TG-ONSET-*). Used in calculations."}
+      - {id: MAT-HTP286-TG-DSC-ONSET-PC135, quantity: "Tg, DSC onset (1st heat), after the TDS schedule", value: 153, units: "°C", status: datasheet, confidence: high, conditions: "dry; ASTM E1356; 307 °F", source: "SRC-HTP286-TDS thermal table", notes: "ROW MAPPING UNCONFIRMED - human to check TDS PDF. "}
+      - {id: MAT-HTP286-TG-TAND-PC135, quantity: "Tg, DMA tan-delta peak, after the TDS schedule", value: 165, units: "°C", status: datasheet, confidence: high, conditions: "dry; 329 °F", source: "SRC-HTP286-TDS thermal table", notes: "ROW MAPPING UNCONFIRMED - human to check TDS PDF. Not used in calculations (peak, not onset)."}
+      - {id: MAT-HTP286-HDT-PC135, quantity: "heat deflection temperature, after the TDS schedule", value: 143, units: "°C", status: datasheet, confidence: high, conditions: "ASTM D648; 289 °F", source: "SRC-HTP286-TDS thermal table", notes: "ROW MAPPING UNCONFIRMED - human to check TDS PDF. "}
       - id: MAT-HTP286-TG-RT-ONLY
         quantity: "Tg after room-temperature cure only, or after any post-cure below 135 °C"
         value: null
@@ -249,7 +251,7 @@ systems:
         source: "Not stated in SRC-HTP286-TDS"
         notes: "Unknown. The tool must not offer this system with a partial post-cure until data exist."
       - {id: MAT-HTP286-TENSILE-MODULUS-PC135, quantity: "cured resin tensile modulus", value: 2820, units: MPa, status: datasheet, confidence: low, conditions: "after TDS schedule; ASTM D638; 4.09E+05 psi", source: "SRC-HTP286-TDS mechanical table", notes: "Row mapping inferred from scrambled extraction. Verifier to confirm."}
-      - {id: MAT-HTP286-TENSILE-STRENGTH-PC135, quantity: "cured resin tensile strength", value: 62, units: MPa, status: datasheet, confidence: low, conditions: "after TDS schedule; ASTM D638", source: "SRC-HTP286-TDS mechanical table", notes: "The extractor placed 104 MPa (15,070 psi) on the tensile row and 62 MPa (9,000 psi) on the flexural row. Flexural strength is normally well ABOVE tensile strength for epoxies, so the two are probably swapped. D-014: the LOWER value (62 MPa) is used for tensile until the PDF is checked. Verifier to confirm."}
+      - {id: MAT-HTP286-TENSILE-STRENGTH-PC135, quantity: "cured resin tensile strength", value: 62, units: MPa, status: datasheet, confidence: low, conditions: "after TDS schedule; ASTM D638", source: "SRC-HTP286-TDS mechanical table", notes: "ROW MAPPING UNCONFIRMED - human to check TDS PDF. Applies equally to the flexural-strength value (no separate flexural-strength record exists). The extractor placed 104 MPa (15,070 psi) on the tensile row and 62 MPa (9,000 psi) on the flexural row. Flexural strength is normally well ABOVE tensile strength for epoxies, so the two are probably swapped. D-014: the LOWER value (62 MPa) is used for tensile until the PDF is checked. Verifier to confirm."}
       - {id: MAT-HTP286-ELONGATION-PC135, quantity: "cured resin tensile elongation", value: 3.8, units: "%", status: datasheet, confidence: low, conditions: "after TDS schedule; ASTM D638", source: "SRC-HTP286-TDS mechanical table (mapping inferred)"}
       - {id: MAT-HTP286-FLEX-MODULUS-PC135, quantity: "cured resin flexural modulus", value: 2760, units: MPa, status: datasheet, confidence: low, conditions: "after TDS schedule; ASTM D790; 4.00E+05 psi", source: "SRC-HTP286-TDS mechanical table (mapping inferred)"}
       - {id: MAT-HTP286-COMP-YIELD-PC135, quantity: "cured resin compression yield", value: 111, units: MPa, status: datasheet, confidence: low, conditions: "ASTM D695; 16,100 psi", source: "SRC-HTP286-TDS mechanical table (mapping inferred)"}
@@ -345,7 +347,7 @@ results:
       survival_below_postcure_temp: true
       survival_dry_tg_margin_ok: true
       postcure_fits_polyiso_oven_with_margin: true
-    oven_headroom_c: 41.0
+    oven_rating_minus_postcure_c_margin_not_subtracted: 41.0
     note: baseline (R-004 values reproduced)
   notes: Moisture assumptions are LB2's (no data for this resin). Chamis is evaluated in °F as in R-004; it depresses a higher
     dry Tg by more °C at the same moisture. Above the MOL the retention is an extrapolation.
@@ -384,7 +386,7 @@ results:
       survival_below_postcure_temp: false
       survival_dry_tg_margin_ok: true
       postcure_fits_polyiso_oven_with_margin: true
-    oven_headroom_c: 61.0
+    oven_rating_minus_postcure_c_margin_not_subtracted: 61.0
   notes: Moisture assumptions are LB2's (no data for this resin). Chamis is evaluated in °F as in R-004; it depresses a higher
     dry Tg by more °C at the same moisture. Above the MOL the retention is an extrapolation.
 - id: MAT-RESOPT-HEAT-LY5052-PC80-8H
@@ -422,7 +424,7 @@ results:
       survival_below_postcure_temp: true
       survival_dry_tg_margin_ok: true
       postcure_fits_polyiso_oven_with_margin: true
-    oven_headroom_c: 41.0
+    oven_rating_minus_postcure_c_margin_not_subtracted: 41.0
   notes: Moisture assumptions are LB2's (no data for this resin). Chamis is evaluated in °F as in R-004; it depresses a higher
     dry Tg by more °C at the same moisture. Above the MOL the retention is an extrapolation.
 - id: MAT-RESOPT-HEAT-LY5052-PC90-4H
@@ -460,7 +462,7 @@ results:
       survival_below_postcure_temp: true
       survival_dry_tg_margin_ok: true
       postcure_fits_polyiso_oven_with_margin: true
-    oven_headroom_c: 31.0
+    oven_rating_minus_postcure_c_margin_not_subtracted: 31.0
   notes: Moisture assumptions are LB2's (no data for this resin). Chamis is evaluated in °F as in R-004; it depresses a higher
     dry Tg by more °C at the same moisture. Above the MOL the retention is an extrapolation.
 - id: MAT-RESOPT-HEAT-LY5052-PC100-4H
@@ -498,7 +500,7 @@ results:
       survival_below_postcure_temp: true
       survival_dry_tg_margin_ok: true
       postcure_fits_polyiso_oven_with_margin: true
-    oven_headroom_c: 21.0
+    oven_rating_minus_postcure_c_margin_not_subtracted: 21.0
   notes: Moisture assumptions are LB2's (no data for this resin). Chamis is evaluated in °F as in R-004; it depresses a higher
     dry Tg by more °C at the same moisture. Above the MOL the retention is an extrapolation.
 - id: MAT-RESOPT-HEAT-HTP286-PC135
@@ -536,7 +538,7 @@ results:
       survival_below_postcure_temp: true
       survival_dry_tg_margin_ok: true
       postcure_fits_polyiso_oven_with_margin: false
-    oven_headroom_c: -14.0
+    oven_rating_minus_postcure_c_margin_not_subtracted: -14.0
   notes: Moisture assumptions are LB2's (no data for this resin). Chamis is evaluated in °F as in R-004; it depresses a higher
     dry Tg by more °C at the same moisture. Above the MOL the retention is an extrapolation.
 - id: MAT-RESOPT-HEAT-EL160-PC160
@@ -574,7 +576,8 @@ results:
       survival_below_postcure_temp: true
       survival_dry_tg_margin_ok: true
       postcure_fits_polyiso_oven_with_margin: false
-    oven_headroom_c: -39.0
-    note: 'TMA maximum Tg, not an onset: orientation only'
+    oven_rating_minus_postcure_c_margin_not_subtracted: -39.0
+    note: The 170 °C TMA MAXIMUM Tg (MAT-EL160-TG-MAX-TMA) is used here as if it were an onset. A true onset is lower, so
+      this case's wet Tg and MOL are OVERSTATED. Orientation only; not a design value.
   notes: Moisture assumptions are LB2's (no data for this resin). Chamis is evaluated in °F as in R-004; it depresses a higher
     dry Tg by more °C at the same moisture. Above the MOL the retention is an extrapolation.

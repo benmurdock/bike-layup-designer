@@ -38,7 +38,8 @@ CASES = [
     ("LY5052-PC100-4H", "MAT-LY5052-TG-ONSET-PC100-4H", 100.0, "MAT-LY5052-TG-ONSET-PC100-4H", ""),
     ("HTP286-PC135", "MAT-HTP286-TG-DMA-ONSET-PC135", None, "MAT-HTP286-POSTCURE-MAX-TEMP", ""),
     ("EL160-PC160", "MAT-EL160-TG-MAX-TMA", None, "MAT-EL160-POSTCURE-MAX-TEMP",
-     "TMA maximum Tg, not an onset: orientation only"),
+     "The 170 °C TMA MAXIMUM Tg (MAT-EL160-TG-MAX-TMA) is used here as if it were an onset. A true onset is lower, "
+     "so this case's wet Tg and MOL are OVERSTATED. Orientation only; not a design value."),
 ]
 
 
@@ -97,7 +98,9 @@ def case_results(recs: dict, tag: str, tg_id: str, pc_temp, pc_id: str, note: st
         "survival_dry_tg_margin_ok": bool(tgd - t_surv >= dry_margin_req),
         "postcure_fits_polyiso_oven_with_margin": bool(pc + oven_margin <= oven),
     }
-    out["oven_headroom_c"] = sig(oven - pc) if oven != pc else 0.0
+    # Rating minus post-cure temperature; MAT-RESOPT-OVEN-MARGIN is NOT subtracted here
+    # (it is applied only in checks.postcure_fits_polyiso_oven_with_margin).
+    out["oven_rating_minus_postcure_c_margin_not_subtracted"] = sig(oven - pc) if oven != pc else 0.0
     if note:
         out["note"] = note
     return out
