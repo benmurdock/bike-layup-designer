@@ -4,7 +4,9 @@ gate: G1
 branch: run/R-001-materials-researcher
 worktree: /home/claude/worktrees/R-001
 launched: 2026-12-02T21:25-05:00
-model: inherit (session model)
-status: running
-result_commit: null
-verification: pending
+completed: 2026-12-02T22:10-05:00
+status: complete
+result_commit: 4fc36b9
+tests: 50 passed (re-run by CTO)
+verification: V-002 (pending)
+addenda: [brief-addendum-1.md, brief-addendum-2.md]
