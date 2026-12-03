@@ -11,4 +11,4 @@ model: sonnet
 status: complete
 result: PASS WITH NOTES
 result_commit: 5860b41
-follow_up: R-002 rework-1 (F3-F8)
+follow_up: R-002 rework-1 (F3-F8) done 12cbc4b; merged to main

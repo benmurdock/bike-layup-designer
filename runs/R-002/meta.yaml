@@ -7,5 +7,5 @@ launched: 2026-12-02T21:25-05:00
 completed: 2026-12-02T21:42-05:00
 status: complete
 result_commit: b062026
-verification: V-001 PASS WITH NOTES; rework-1 in progress
+verification: V-001 PASS WITH NOTES; rework-1 12cbc4b; merged to main
 addenda: [brief-addendum-1.md]
