@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Phase 1 research is running (materials, benchmark tubes, load cases). Seven open questions remain for you in `builds/gravel-01/open-questions.md`; the tube-making method (Q-06) matters most.
+**Right now:** Phase 1 research is running (materials, benchmark tubes, load cases). Three small open questions remain for you: fork model, head tube/dropout parts, and the chopped fiber for the lugs.
 
 ---
+
+**2026-12-02 · 21:35** — You described the build process: tubes wound on a mandrel and squeezed with heat-shrink tape; bought carbon fork; steel T47 BB shell wrapped in fiberglass then carbon; LB2 tack-glue then forged-carbon lugs in 3D-printed molds; a dial indicator for testing. The materials specialist is now checking that shrink-tape heat and LB2 resin play well together.
 
 **2026-12-02 · 21:30** — GitHub is connected and the repo is pushed. You answered: 5'8" rider, any endurance gravel geometry, no bikepacking, and benchmark against frame builders' metal tubes. I passed those to the specialists mid-run. The team will pick the test standard and explain it in plain words for you to approve.
 

@@ -4,6 +4,26 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 
 ---
 
+### D-012 · 2026-12-02 · Dial indicator will be purchased
+- **Decided by:** Owner. Enables accurate weight-plate stiffness tests (G4).
+- **Status:** Active.
+
+### D-011 · 2026-12-02 · Joint process: LB2 tack bond, forged-carbon lugs in 3D-printed molds
+- **Decided by:** Owner
+- **What:** Coped tubes are tacked with LB2 laminating epoxy, then over-molded with forged carbon in 3D-printed molds.
+- **CTO notes for G3 (not decided):** (1) the tack bond only locates the tubes; the lug must carry the load (consistent with skill `bonded-joint-and-lug-design`). (2) The mold plastic must stay rigid at LB2 cure/post-cure and exotherm temperatures — joints specialist to check. (3) Laminating epoxy is less tough than structural adhesives; acceptable as a tack bond if no strength is credited to it.
+- **Status:** Active.
+
+### D-010 · 2026-12-02 · Purchased components: carbon fork, steel T47 BB shell
+- **Decided by:** Owner
+- **What:** Commercial carbon fork (model to confirm). Steel T47 BB shell, over-wrapped with fiberglass then carbon. The fiberglass layer isolates the steel from the carbon, which also guards against galvanic corrosion. Tire and drivetrain specifics are not needed; clearances follow the reference geometry.
+- **Status:** Active.
+
+### D-009 · 2026-12-02 · Tube process: mandrel wet layup with heat-shrink tape compaction
+- **Decided by:** Owner
+- **Consequence:** Material estimates (R-001) use shrink-tape wet layup as nominal. Shrink-tape heat vs. LB2 cure behaviour to be checked in R-001.
+- **Status:** Active.
+
 ### D-008 · 2026-12-02 · Stiffness targets from frame builders' metal tubes; test standard chosen by the team
 - **Decided by:** Owner
 - **What:** Per-tube stiffness targets (EI, GJ, EA) will be anchored to metal tubes sold by frame builders' suppliers, in the selections recommended for this rider and use. The owner delegates the choice of load standard to the team; the loads analyst proposes it in plain language and the owner approves at G1.

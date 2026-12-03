@@ -26,10 +26,12 @@ stiffness_targets:
   approach: "Benchmark against metal tubes sold by frame builders' suppliers (owner's approach, D-008)"
 
 construction:
-  tubes: "Carbon tubes made by owner (method TBD), coped to fit and bonded"
-  joints: "Over-molded forged-carbon lugs around bonded coped joints"
-  head_tube_bb_dropouts: TBD
-  fork: TBD
+  tubes: "Wet layup (LB2) wound on a mandrel, compacted with heat-shrink tape (D-009)"
+  joints: "Coped tubes tacked with LB2, then over-molded with forged carbon in 3D-printed molds (D-011)"
+  bb_shell: "Purchased steel T47 shell, over-wrapped with fiberglass then carbon (D-010)"
+  head_tube: TBD          # Q-03b
+  dropouts_axle_brake: TBD  # Q-03b
+  fork: "Purchased carbon fork; model TBD (Q-02b)"
 
 materials:
   resin: "Easy Composites LB2 Epoxy Laminating Bio Resin"
