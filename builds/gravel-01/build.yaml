@@ -1,0 +1,43 @@
+# Build record: gravel-01
+# Everything specific to this frame lives in this folder. Values reference library IDs where possible.
+
+build_id: gravel-01
+created: 2026-12-02
+owner: benmurdock
+status: G1 in progress
+
+use_case:
+  discipline: gravel
+  notes: "Use category for load standards to be proposed by loads-analyst (R-003) and approved at G1."
+  luggage_or_bikepacking: TBD   # see open-questions.md
+
+rider:
+  mass_kg: 74.8          # 165 lb, owner-supplied
+  mass_lb: 165
+  status: datasheet      # owner-stated
+
+geometry:
+  status: TBD            # owner to supply; placeholder representative geometry may be used for G1 sizing, flagged as such
+
+construction:
+  tubes: "Carbon tubes made by owner (method TBD), coped to fit and bonded"
+  joints: "Over-molded forged-carbon lugs around bonded coped joints"
+  head_tube_bb_dropouts: TBD
+  fork: TBD
+
+materials:
+  resin: "Easy Composites LB2 Epoxy Laminating Bio Resin"
+  fabric_twill: "Easy Composites 200 g/m² (5.9 oz) 2x2 Twill 3k 'Black Stuff' carbon fiber cloth"
+  fabric_ud: "TotalBoat Unidirectional Weave Carbon Fiber Fabric, 9.4 oz"
+  lug_material: TBD      # forged carbon: chopped fiber source TBD
+  adhesive: TBD
+  library_ids: []        # filled after R-001 is verified
+
+source_urls:
+  resin: https://www.easycomposites.us/LB2-epoxy-laminating-resin
+  twill: https://www.easycomposites.us/200g-black-stuff-22-twill-3k-carbon-fiber-cloth
+  ud: https://www.totalboat.com/products/unidrectional-weave-carbon-fabric
+
+testing:
+  available_equipment: "Weight plates up to a few hundred pounds. No lab test equipment."
+  notes: "Non-destructive stiffness tests and proof tests preferred; small coupons and off-cuts acceptable."
