@@ -8,5 +8,5 @@ completed: 2026-12-02T22:10-05:00
 status: complete
 result_commit: 4fc36b9
 tests: 50 passed (re-run by CTO)
-verification: V-002 (pending)
+verification: V-002 PASS WITH NOTES (ac7327a); merged to main with open conditions
 addenda: [brief-addendum-1.md, brief-addendum-2.md]
