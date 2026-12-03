@@ -88,8 +88,8 @@ def test_survival_temperature_covers_cabin_air(recs):
             >= pm.val(recs, "MAT-HEAT-SURVIVAL-MARGIN-DRY-TG"))
 
 
-def test_escalation_flags_are_true(recs, results):
-    """These document the escalations; if inputs change so that they no longer hold, HEAT.md must be revised."""
+def test_scenario_margin_flags(recs, results):
+    """Scenario outputs described in HEAT.md; if inputs change so these no longer hold, revise HEAT.md text."""
     t_ride = pm.val(recs, "MAT-HEAT-RIDE-DESIGN-TEMP-REC")
     assert t_ride > results["MAT-HEAT-LB2-MOL-PC80-DESIGN"]["value"]
     assert results["MAT-HEAT-SURVIVAL-MARGIN-WET-TG-DESIGN"]["value"] < 0.0
@@ -136,3 +136,12 @@ def test_existing_records_unchanged_by_hwr():
                 fresh = pm.ply_case(recs, fab, proc, "nominal", cond)
                 rid = f"MAT-PLY-{fab}-{proc}-{cond}-E2"
                 assert stored[rid]["nominal"] == pytest.approx(fresh["E2"], rel=1e-3)
+
+
+def test_conservative_riding_scenario_covers_h_in_3(recs, results):
+    assert pm.val(recs, "MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE") >= results["MAT-HEAT-TUBE-CROWN-LIGHT-PARKED-HIN3"]["value"]
+    assert pm.val(recs, "MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE") > pm.val(recs, "MAT-HEAT-RIDE-DESIGN-TEMP-REC")
+    for fin in ("LIGHT", "BLACK"):
+        assert (results[f"MAT-HEAT-TUBE-CROWN-{fin}-PARKED-HINADIABATIC"]["value"]
+                > results[f"MAT-HEAT-TUBE-CROWN-{fin}-PARKED-HIN3"]["value"]
+                > results[f"MAT-HEAT-TUBE-CROWN-{fin}-PARKED"]["value"])

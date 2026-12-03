@@ -943,8 +943,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-ST-HWR-E2
   quantity: ply modulus, transverse (2) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
     wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
@@ -962,8 +962,8 @@ results:
   notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 1317.0, Halpin-Tsai 1372.0
     MPa. For the twill the E2 record equals E1 (balanced fabric); the sub-ply E2 enters through the cross-ply calculation.
     Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the
-    material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-ST-HWR-G12
   quantity: ply in-plane shear modulus; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
     heat-shrink tape compaction (NOMINAL PROCESS)
@@ -980,8 +980,8 @@ results:
     see METHOD.md section for this property
   notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 502.7, Halpin-Tsai 428.5
     MPa. Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-ST-HWR-NU12
   quantity: ply major Poisson's ratio; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
     heat-shrink tape compaction (NOMINAL PROCESS)
@@ -1002,8 +1002,8 @@ results:
     see METHOD.md section for this property
   notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
     retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
-    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-ST-HWR-T-PLY
   quantity: cured ply thickness; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, heat-shrink
     tape compaction (NOMINAL PROCESS)
@@ -1024,8 +1024,8 @@ results:
     see METHOD.md section for this property
   notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
     retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
-    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-ST-HWR-DENSITY
   quantity: cured ply density; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, heat-shrink
     tape compaction (NOMINAL PROCESS)
@@ -1041,8 +1041,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-ST-HWR-XT
   quantity: tensile strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
     layup, heat-shrink tape compaction (NOMINAL PROCESS)
@@ -1058,8 +1058,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-ST-HWR-XC
   quantity: compressive strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
     wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
@@ -1075,8 +1075,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-ST-HWR-YT
   quantity: tensile strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
     layup, heat-shrink tape compaction (NOMINAL PROCESS)
@@ -1092,8 +1092,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-ST-HWR-YC
   quantity: compressive strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
     wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
@@ -1109,8 +1109,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-ST-HWR-S12
   quantity: in-plane shear strength; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
     heat-shrink tape compaction (NOMINAL PROCESS)
@@ -1126,8 +1126,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-ST-HWR-EPS1T
   quantity: failure strain, 1-direction tension (Xt/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric
     ply; wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
@@ -1143,8 +1143,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-ST-HWR-EPS1C
   quantity: failure strain, 1-direction compression (Xc/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced
     fabric ply; wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
@@ -1160,8 +1160,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-VB-RTD-E1
   quantity: ply modulus, fibre (1) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
     layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
@@ -1556,8 +1556,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-VB-HWR-E2
   quantity: ply modulus, transverse (2) direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
     wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
@@ -1575,8 +1575,8 @@ results:
   notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 1490.0, Halpin-Tsai 1585.0
     MPa. For the twill the E2 record equals E1 (balanced fabric); the sub-ply E2 enters through the cross-ply calculation.
     Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the
-    material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-VB-HWR-G12
   quantity: ply in-plane shear modulus; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
     vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
@@ -1593,8 +1593,8 @@ results:
     METHOD.md section for this property
   notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 571.0, Halpin-Tsai 491.7
     MPa. Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-VB-HWR-NU12
   quantity: ply major Poisson's ratio; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
     vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
@@ -1615,8 +1615,8 @@ results:
     METHOD.md section for this property
   notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
     retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
-    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-VB-HWR-T-PLY
   quantity: cured ply thickness; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, vacuum
     bag (SECONDARY COMPARISON ONLY - not the owner's process)
@@ -1637,8 +1637,8 @@ results:
     METHOD.md section for this property
   notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
     retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
-    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-VB-HWR-DENSITY
   quantity: cured ply density; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup, vacuum
     bag (SECONDARY COMPARISON ONLY - not the owner's process)
@@ -1654,8 +1654,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-VB-HWR-XT
   quantity: tensile strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
     layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
@@ -1671,8 +1671,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-VB-HWR-XC
   quantity: compressive strength, 1 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
     wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
@@ -1688,8 +1688,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-VB-HWR-YT
   quantity: tensile strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet
     layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
@@ -1705,8 +1705,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-VB-HWR-YC
   quantity: compressive strength, 2 direction; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply;
     wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
@@ -1722,8 +1722,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-VB-HWR-S12
   quantity: in-plane shear strength; 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric ply; wet layup,
     vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
@@ -1739,8 +1739,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-VB-HWR-EPS1T
   quantity: failure strain, 1-direction tension (Xt/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced fabric
     ply; wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
@@ -1756,8 +1756,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-TW-VB-HWR-EPS1C
   quantity: failure strain, 1-direction compression (Xc/E1); 2x2 twill fabric ply (MAT-ECTW200-*), modelled as one balanced
     fabric ply; wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
@@ -1773,8 +1773,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-ST-RTD-E1
   quantity: ply modulus, fibre (1) direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
   low: 57790.0
@@ -2147,8 +2147,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-ST-HWR-E2
   quantity: ply modulus, transverse (2) direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL
     PROCESS)
@@ -2165,8 +2165,8 @@ results:
     see METHOD.md section for this property
   notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 1317.0, Halpin-Tsai 1372.0
     MPa. Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-ST-HWR-G12
   quantity: ply in-plane shear modulus; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
   low: 326.8
@@ -2182,8 +2182,8 @@ results:
     see METHOD.md section for this property
   notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 502.7, Halpin-Tsai 428.5
     MPa. Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-ST-HWR-NU12
   quantity: ply major Poisson's ratio; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
   low: 0.3
@@ -2203,8 +2203,8 @@ results:
     see METHOD.md section for this property
   notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
     retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
-    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-ST-HWR-T-PLY
   quantity: cured ply thickness; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
   low: 0.398
@@ -2224,8 +2224,8 @@ results:
     see METHOD.md section for this property
   notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
     retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
-    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-ST-HWR-DENSITY
   quantity: cured ply density; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
   low: 1.24
@@ -2240,8 +2240,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-ST-HWR-XT
   quantity: tensile strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
   low: 285.0
@@ -2256,8 +2256,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-ST-HWR-XC
   quantity: compressive strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
   low: 31.4
@@ -2272,8 +2272,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-ST-HWR-YT
   quantity: tensile strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
   low: 3.46
@@ -2288,8 +2288,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-ST-HWR-YC
   quantity: compressive strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
   low: 4.8
@@ -2304,8 +2304,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-ST-HWR-S12
   quantity: in-plane shear strength; UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL PROCESS)
   low: 2.43
@@ -2320,8 +2320,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-ST-HWR-EPS1T
   quantity: failure strain, 1-direction tension (Xt/E1); UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction (NOMINAL
     PROCESS)
@@ -2337,8 +2337,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-ST-HWR-EPS1C
   quantity: failure strain, 1-direction compression (Xc/E1); UD ply (MAT-TBUD94-*); wet layup, heat-shrink tape compaction
     (NOMINAL PROCESS)
@@ -2354,8 +2354,8 @@ results:
   basis: Vf MAT-WL-VF-SHRINK and voids MAT-WL-VOID-SHRINK (Vf used low/nom/high = 0.3/0.38/0.45; voids % = 10.0/6.0/3.0);
     see METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-VB-RTD-E1
   quantity: ply modulus, fibre (1) direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not
     the owner's process)
@@ -2747,8 +2747,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-VB-HWR-E2
   quantity: ply modulus, transverse (2) direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY
     - not the owner's process)
@@ -2765,8 +2765,8 @@ results:
     METHOD.md section for this property
   notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 1490.0, Halpin-Tsai 1585.0
     MPa. Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-VB-HWR-G12
   quantity: ply in-plane shear modulus; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the
     owner's process)
@@ -2783,8 +2783,8 @@ results:
     METHOD.md section for this property
   notes: 'D-014: lower of Chamis and Halpin-Tsai (Hewitt-Malherbe ξ). Nominal-case values: Chamis 571.0, Halpin-Tsai 491.7
     MPa. Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-VB-HWR-NU12
   quantity: ply major Poisson's ratio; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's
     process)
@@ -2805,8 +2805,8 @@ results:
     METHOD.md section for this property
   notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
     retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
-    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-VB-HWR-T-PLY
   quantity: cured ply thickness; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's
     process)
@@ -2827,8 +2827,8 @@ results:
     METHOD.md section for this property
   notes: 'Use by_case values together with the other properties of the same case; low Vf gives a thicker, lighter ply. Matrix
     retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material
-    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-VB-HWR-DENSITY
   quantity: cured ply density; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's process)
   low: 1.3
@@ -2843,8 +2843,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-VB-HWR-XT
   quantity: tensile strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the
     owner's process)
@@ -2860,8 +2860,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-VB-HWR-XC
   quantity: compressive strength, 1 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not
     the owner's process)
@@ -2877,8 +2877,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-VB-HWR-YT
   quantity: tensile strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the
     owner's process)
@@ -2894,8 +2894,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-VB-HWR-YC
   quantity: compressive strength, 2 direction; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not
     the owner's process)
@@ -2911,8 +2911,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-VB-HWR-S12
   quantity: in-plane shear strength; UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON ONLY - not the owner's
     process)
@@ -2928,8 +2928,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-VB-HWR-EPS1T
   quantity: failure strain, 1-direction tension (Xt/E1); UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON
     ONLY - not the owner's process)
@@ -2945,8 +2945,8 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'
 - id: MAT-PLY-UD-VB-HWR-EPS1C
   quantity: failure strain, 1-direction compression (Xc/E1); UD ply (MAT-TBUD94-*); wet layup, vacuum bag (SECONDARY COMPARISON
     ONLY - not the owner's process)
@@ -2962,5 +2962,5 @@ results:
   basis: Vf MAT-WL-VF-VACUUM and voids MAT-WL-VOID-VACUUM (Vf used low/nom/high = 0.35/0.42/0.5; voids % = 8.0/4.0/2.0); see
     METHOD.md section for this property
   notes: 'Matrix retention factor applied: 0.198 (MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE
-    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md.
-    ESCALATION.'
+    the material operating limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; see library/materials/HEAT.md
+    (scenario output, D-020).'

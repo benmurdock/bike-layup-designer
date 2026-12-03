@@ -107,3 +107,14 @@ def test_radiative_h():
     assert sh.radiative_h(0.9, 50, 40) == pytest.approx(
         0.9 * sh.SIGMA * (323.15 ** 2 + 313.15 ** 2) * (323.15 + 313.15))
     assert math.isfinite(sh.radiative_h(0.9, 20, 20))
+
+
+def test_inner_wall_h_in_parameter():
+    """R-004 rework-1: h_in controls bore exchange; 0 equals the adiabatic switch; less exchange -> hotter crown."""
+    base = _tube(v_ms=0.0)
+    assert base["h_in"] == pytest.approx(4 * 0.9 * sh.SIGMA * sh.c_to_k(base["mean_c"]) ** 3, rel=1e-6)
+    adiabatic = _tube(v_ms=0.0, h_in=0.0)
+    assert adiabatic["crown_c"] == pytest.approx(_tube(v_ms=0.0, internal_radiation=False)["crown_c"], abs=1e-6)
+    crowns = [_tube(v_ms=0.0, h_in=h)["crown_c"] for h in (0.0, 3.0, 8.0, 20.0)]
+    assert all(a > b for a, b in zip(crowns, crowns[1:]))
+    assert abs(_tube(v_ms=0.0, h_in=3.0)["energy_imbalance"]) < 1e-6

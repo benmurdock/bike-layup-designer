@@ -111,7 +111,8 @@ def flat_surface_temp_k(absorptance: float, emittance: float, irradiance: float,
 def tube_temperature(d_mm: float, t_mm: float, k_hoop: float, absorptance: float,
                      emittance: float, g_beam: float, g_diffuse: float, albedo: float,
                      ta_c: float, tsky_c: float, v_ms: float, n: int = 72,
-                     internal_radiation: bool = True, tol: float = 1e-6) -> dict:
+                     internal_radiation: bool = True, tol: float = 1e-6,
+                     h_in: float | None = None) -> dict:
     """Steady circumferential temperature of a long thin-walled tube in sun.
 
     Sun beam perpendicular to the tube axis, striking the crown (θ = 0).
@@ -122,6 +123,9 @@ def tube_temperature(d_mm: float, t_mm: float, k_hoop: float, absorptance: float
       hoop conduction k_hoop·t·d²T/ds² through the wall
       internal grey-body radiation to the rest of the bore, 2-D view factor dF = ¼·sin(φ/2)·dφ
     The bore air is treated as still and non-conducting (conservative for the crown).
+    h_in (W/m²K) is the inner-wall exchange coefficient between bore nodes: None (default)
+    = linearised grey-body radiation 4·ε·σ·Tm³ (about 8 W/m²K at the temperatures of
+    interest); a number fixes it; 0 or internal_radiation=False = adiabatic bore.
     Ground radiates at Ta (a hot pavement would add heat to the underside; the crown is
     little affected). Returns temperatures in °C.
     """
@@ -151,9 +155,8 @@ def tube_temperature(d_mm: float, t_mm: float, k_hoop: float, absorptance: float
         b = q_abs.copy()
         diag = hconv + f_sky * hr_sky + f_gnd * hr_gnd
         b += hconv * ta + f_sky * hr_sky * tsky + f_gnd * hr_gnd * ta
-        if internal_radiation:
-            Tm = T.mean()
-            hri = 4.0 * emittance * SIGMA * Tm ** 3
+        if internal_radiation and (h_in is None or h_in > 0.0):
+            hri = 4.0 * emittance * SIGMA * T.mean() ** 3 if h_in is None else h_in
             A -= hri * F
             diag = diag + hri
         if k_hoop > 0.0:
@@ -171,7 +174,8 @@ def tube_temperature(d_mm: float, t_mm: float, k_hoop: float, absorptance: float
     # energy balance check (external)
     loss = (hc["h"] * (T - ta) + emittance * SIGMA * (f_sky * (T ** 4 - tsky ** 4) + f_gnd * (T ** 4 - ta ** 4)))
     imbalance = float((q_abs.sum() - loss.sum()) / q_abs.sum())
-    return {"T_c": T - K0, "crown_c": float(T.max() - K0), "mean_c": float(T.mean() - K0),
+    h_in_used = 0.0 if not internal_radiation else (4.0 * emittance * SIGMA * T.mean() ** 3 if h_in is None else h_in)
+    return {"T_c": T - K0, "h_in": float(h_in_used), "crown_c": float(T.max() - K0), "mean_c": float(T.mean() - K0),
             "min_c": float(T.min() - K0), "h_conv": hc["h"], "Re": hc["Re"], "Ra": hc["Ra"],
             "energy_imbalance": imbalance}
 

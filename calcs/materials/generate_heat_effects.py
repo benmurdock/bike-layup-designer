@@ -49,7 +49,8 @@ def solar_common(recs: dict) -> dict:
             "emittance": pm.val(recs, "MAT-HEAT-EMITTANCE")}
 
 
-def worst_crown(recs: dict, absorptance: float, ta_c: float, v: float, k_hoop: float) -> dict:
+def worst_crown(recs: dict, absorptance: float, ta_c: float, v: float, k_hoop: float,
+                h_in: float | None = None) -> dict:
     """Hottest crown over the OD x wall sweep; also returns the geometry that gave it."""
     c = solar_common(recs)
     dsky = pm.val(recs, "MAT-HEAT-SKY-DEPRESSION")
@@ -57,7 +58,7 @@ def worst_crown(recs: dict, absorptance: float, ta_c: float, v: float, k_hoop: f
     for d in pm.val(recs, "MAT-HEAT-TUBE-OD-SWEEP"):
         for t in pm.val(recs, "MAT-HEAT-TUBE-WALL-SWEEP"):
             r = sh.tube_temperature(d, t, k_hoop, absorptance, c["emittance"], c["g_beam"],
-                                    c["g_diffuse"], c["albedo"], ta_c, ta_c - dsky, v)
+                                    c["g_diffuse"], c["albedo"], ta_c, ta_c - dsky, v, h_in=h_in)
             if best is None or r["crown_c"] > best["crown_c"]:
                 best = dict(r, d_mm=d, t_mm=t)
     return best
@@ -105,8 +106,24 @@ def solar_records(recs: dict) -> list:
                 conditions=f"sun perpendicular to tube axis; ambient MAT-HEAT-AMBIENT-DESIGN-DEFAULT; relative air {v:g} m/s",
                 by_ambient=table,
                 notes=(f"Worst geometry OD {w['d_mm']:g} mm, wall {w['t_mm']:g} mm; tube mean {r1(w['mean_c'])} °C; "
-                       f"with MAT-HEAT-K-HOOP nominal the crown is {r1(wn['crown_c'])} °C. Outside h = {sig(w['h_conv'], 3)} W/m²K. "
+                       f"with MAT-HEAT-K-HOOP nominal the crown is {r1(wn['crown_c'])} °C. Outside h = {sig(w['h_conv'], 3)} W/m²K; "
+                       f"inner-wall h_in (MAT-HEAT-H-INNER) = {sig(w['h_in'], 3)} W/m²K. "
                        "by_ambient gives the worst crown at each ambient in MAT-HEAT-AMBIENT-SWEEP.")))
+
+    # --- inner-wall sensitivity (R-004 rework-1) ----------------------------
+    for fin, (a, aid) in finishes.items():
+        for hin in pm.val(recs, "MAT-HEAT-H-INNER-SENSITIVITY"):
+            tag = "HINADIABATIC" if hin == 0 else f"HIN{hin:g}"
+            w = worst_crown(recs, a, ta_design, 0.0, k_low, h_in=hin)
+            out.append(rec(
+                f"MAT-HEAT-TUBE-CROWN-{fin}-PARKED-{tag}",
+                f"sensitivity: {fin.lower()} parked crown with inner-wall h_in = {hin:g} W/m²K"
+                + (" (adiabatic bore)" if hin == 0 else ""),
+                r1(w["crown_c"]), "°C",
+                f"solar_heating.tube_temperature(..., h_in={hin:g}) as MAT-HEAT-TUBE-CROWN-{fin}-PARKED otherwise; "
+                "value from MAT-HEAT-H-INNER-SENSITIVITY",
+                conditions="ambient MAT-HEAT-AMBIENT-DESIGN-DEFAULT; parked; worst geometry",
+                notes=f"Worst geometry OD {w['d_mm']:g} mm, wall {w['t_mm']:g} mm. Compare MAT-HEAT-TUBE-CROWN-{fin}-PARKED (base MAT-HEAT-H-INNER)."))
 
     # --- thermal time constants ---------------------------------------------
     rho = pm.val(recs, "MAT-HEAT-WALL-DENSITY")
@@ -152,6 +169,7 @@ def moisture_records(recs: dict) -> list:
     tg80 = pm.val(recs, "MAT-LB2-TG-ONSET-PC80")
     tref = pm.val(recs, "MAT-WL-REF-TEMP")
     t_ride = pm.val(recs, "MAT-HEAT-RIDE-DESIGN-TEMP-REC")
+    t_cons = pm.val(recs, "MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE")
     t_surv = pm.val(recs, "MAT-HEAT-SURVIVAL-TEMP-REC")
     for tag, mid in (("DESIGN", "MAT-HEAT-RESIN-MOISTURE-DESIGN"), ("NOMINAL", "MAT-HEAT-RESIN-MOISTURE-NOMINAL")):
         M = pm.val(recs, mid)
@@ -172,6 +190,11 @@ def moisture_records(recs: dict) -> list:
                        f"knockdowns.chamis_hygrothermal_retention(MAT-LB2-TG-ONSET-PC80, {mid}, MAT-HEAT-RIDE-DESIGN-TEMP-REC, MAT-WL-REF-TEMP)",
                        retention_by_temperature=table,
                        notes="Applied to resin modulus and strengths before micromechanics. Above the MOL the Chamis formula is an extrapolation." + conf_note))
+        out.append(rec(f"MAT-HEAT-LB2-RETENTION-RIDECONS-PC80-{tag}",
+                       f"matrix property retention at MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE, LB2 PC80, moisture {mid}",
+                       sig(kd.chamis_hygrothermal_retention(tg80, M, t_cons, tref), 3), "-",
+                       f"knockdowns.chamis_hygrothermal_retention(MAT-LB2-TG-ONSET-PC80, {mid}, MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE, MAT-WL-REF-TEMP)",
+                       notes="Scenario output. 0 means at or above the estimated wet Tg." + conf_note))
         out.append(rec(f"MAT-HEAT-SURVIVAL-MARGIN-WET-TG-{tag}",
                        f"estimated wet Tg minus MAT-HEAT-SURVIVAL-TEMP-REC, moisture {mid}",
                        sig(tgw - t_surv, 3), "°C", f"MAT-HEAT-LB2-TG-WET-PC80-{tag} - MAT-HEAT-SURVIVAL-TEMP-REC",

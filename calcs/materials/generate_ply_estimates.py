@@ -108,7 +108,7 @@ def ply_records(res: dict) -> list:
                 rec["notes"] = (rec["notes"] + f" Matrix retention factor applied: {sig(cases['nominal']['matrix_retention'], 3)} "
                                 "(MAT-HEAT-LB2-RETENTION-RIDE-PC80-DESIGN). The riding temperature is ABOVE the material operating "
                                 "limit MAT-HEAT-LB2-MOL-PC80-DESIGN, so the Chamis retention is an extrapolation; "
-                                "see library/materials/HEAT.md. ESCALATION.").strip()
+                                "see library/materials/HEAT.md (scenario output, D-020).").strip()
             out.append(rec)
     return out
 

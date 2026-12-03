@@ -321,6 +321,26 @@ records:
     at Vf 0.30.
   notes: 'Lower k gives a hotter sun-facing crown, so the design sweep uses low (D-014). Units: W/m·K, an exception to the
     internal unit set for heat-transfer inputs.'
+- id: MAT-HEAT-H-INNER
+  quantity: inner-wall (bore) heat exchange treatment in the tube model
+  value: linearised grey-body radiation across the bore, h_in = 4·ε·σ·Tm³ (MAT-HEAT-EMITTANCE, Tm = mean wall temperature)
+  units: W/m²K
+  status: assumed
+  confidence: low
+  source: Engineering judgement; 2-D view factors dF = ¼·sin(φ/2)·dφ inside a circle; bore air still and non-conducting.
+  basis: Gives h_in of about 8 W/m²K at the wall temperatures in this file (computed value reported in each MAT-HEAT-TUBE-CROWN-*
+    note). Bore-air convection ignored.
+  notes: 'Added in R-004 rework-1 after VER-005: crown results depend on this. Lower h_in -> hotter crown; see MAT-HEAT-H-INNER-SENSITIVITY
+    results.'
+- id: MAT-HEAT-H-INNER-SENSITIVITY
+  quantity: fixed inner-wall exchange coefficients used for the sensitivity runs (0 = adiabatic bore)
+  value:
+  - 3.0
+  - 0.0
+  units: W/m²K
+  status: assumed
+  confidence: medium
+  source: R-004 rework-1 brief (values used by VER-005)
 - id: MAT-HEAT-TUBE-OD-SWEEP
   quantity: tube outer diameters swept (generic bicycle range)
   value:
@@ -362,7 +382,8 @@ records:
   confidence: medium
   source: 'Engineering judgement: upper end of the 35-40 °C hot-day range used by SRC-BIKE-MAG and VER-002. Hotter climates
     (e.g. desert SW USA) exceed it; the table in MAT-HEAT-TUBE-CROWN-* covers 45 °C.'
-  notes: Build-specific in principle (depends on where the rider lives and rides). Escalated as an owner input.
+  notes: Build-specific in principle (depends on where the rider lives and rides). A user/build input in the designer tool
+    (D-020).
 - id: MAT-HEAT-RIDE-MIN-AIRSPEED
   quantity: minimum sustained relative airspeed while riding, for the steady riding case
   value: 1.0
@@ -505,8 +526,8 @@ records:
   source: 85 % RH equilibrium of the closest post-cured analogue (MAT-HEAT-M85-GIBHARDT), rounded up to 0.1 %
   notes: Shown only to make the sensitivity visible. Not a design value.
 - id: MAT-HEAT-RIDE-DESIGN-TEMP-REC
-  quantity: recommended riding design temperature (structure must meet all strength requirements with margin), LIGHT opaque
-    finish, design ambient MAT-HEAT-AMBIENT-DESIGN-DEFAULT
+  quantity: riding design temperature, MODEL scenario (light opaque finish, design ambient MAT-HEAT-AMBIENT-DESIGN-DEFAULT,
+    base inner-wall treatment MAT-HEAT-H-INNER)
   value: 60
   units: °C
   status: assumed
@@ -514,11 +535,19 @@ records:
   source: 'Judgement on calc results: MAT-HEAT-TUBE-CROWN-LIGHT-PARKED at the design ambient (rider sets off from a sunny
     stop at full parked temperature), rounded up to the next 5 °C. Test test_heat_effects.py checks it is not below the computed
     value.'
-  notes: 'ONLY valid with a light opaque finish (absorptance <= MAT-HEAT-ABSORPTANCE-LIGHT high) and ambient <= MAT-HEAT-AMBIENT-DESIGN-DEFAULT.
-    For a black or clear-over-carbon finish the same rule gives MAT-HEAT-RIDE-DESIGN-TEMP-BLACK, which is above LB2''s wet
-    Tg: not feasible. If the owner adopted a rule ''after a stop in full sun, ride gently for at least 3 x MAT-HEAT-TAU-RIDE-TYPICAL'',
-    the lower steady value MAT-HEAT-TUBE-CROWN-LIGHT-RIDE could be used instead; this is a behavioural rule and is NOT recommended
-    as the primary safeguard. ESCALATION: exceeds MAT-HEAT-LB2-MOL-PC80-DESIGN and MAT-HEAT-LB2-MOL-PC80-NOMINAL.'
+  notes: 'Scenario value, not a project go/no-go (owner decision D-020: heat is an analysis input). Valid for a light opaque
+    finish (absorptance <= MAT-HEAT-ABSORPTANCE-LIGHT high) and ambient <= MAT-HEAT-AMBIENT-DESIGN-DEFAULT. Compare with MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE
+    (covers lower inner-wall exchange) and MAT-HEAT-RIDE-DESIGN-TEMP-BLACK. Exceeds MAT-HEAT-LB2-MOL-PC80-DESIGN and -NOMINAL;
+    the margins are reported as outputs.'
+- id: MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE
+  quantity: riding design temperature, CONSERVATIVE scenario (light opaque finish, design ambient)
+  value: 65
+  units: °C
+  status: assumed
+  confidence: low
+  source: 'R-004 rework-1 (CTO): covers MAT-HEAT-TUBE-CROWN-LIGHT-PARKED-HIN3 (inner-wall exchange reduced to 3 W/m²K)'
+  notes: The fully adiabatic bore (MAT-HEAT-TUBE-CROWN-LIGHT-PARKED-HINADIABATIC) is slightly hotter; it is a bounding case,
+    not physical, because a hollow tube always radiates across its bore.
 - id: MAT-HEAT-RIDE-DESIGN-TEMP-BLACK
   quantity: riding design temperature that the same rule gives for a black / clear-coated carbon finish
   value: 95
@@ -526,7 +555,7 @@ records:
   status: assumed
   confidence: low
   source: MAT-HEAT-TUBE-CROWN-BLACK-PARKED at the design ambient, rounded up to the next 5 °C
-  notes: 'Recorded to show infeasibility: above the wet Tg in every moisture case and near the dry Tg onset MAT-LB2-TG-ONSET-PC80.'
+  notes: 'Scenario value for a dark finish: above the wet Tg in every moisture case and near the dry Tg onset MAT-LB2-TG-ONSET-PC80.'
 - id: MAT-HEAT-SURVIVAL-TEMP-REC
   quantity: recommended unloaded survival temperature (frame temperature at which no permanent change is allowed)
   value: 70
@@ -537,8 +566,8 @@ records:
     sun (covered with a light-coloured cloth or below window level).'
   notes: 'Meets the 80 °C post-cure (MAT-LB2-CURE-CYCLE-2) with 10 °C margin and the dry Tg onset with 30 °C. Does NOT stay
     below the estimated wet Tg at the design moisture (MAT-HEAT-LB2-TG-WET-PC80-DESIGN), so thermal-spike damage (MAT-HEAT-REV-THERMAL-SPIKE)
-    cannot be ruled out for a moisture-saturated frame. ESCALATION. A black frame in direct sun inside a car can reach MAT-HEAT-CAR-SURFACE-IN-SUN,
-    at or above the dry Tg onset: never allowed.'
+    cannot be ruled out for a moisture-saturated frame. Reported as a scenario margin (D-020). A black frame in direct sun
+    inside a car can reach MAT-HEAT-CAR-SURFACE-IN-SUN, at or above the dry Tg onset: never allowed.'
 - id: MAT-HEAT-SURVIVAL-MARGIN-DRY-TG
   quantity: minimum margin of survival temperature below dry Tg onset (unloaded)
   value: 20
@@ -597,7 +626,7 @@ results:
     40 °C: 90.7
     45 °C: 94.4
   notes: Worst geometry OD 65 mm, wall 0.8 mm; tube mean 70.5 °C; with MAT-HEAT-K-HOOP nominal the crown is 90.2 °C. Outside
-    h = 5.23 W/m²K. by_ambient gives the worst crown at each ambient in MAT-HEAT-AMBIENT-SWEEP.
+    h = 5.23 W/m²K; inner-wall h_in (MAT-HEAT-H-INNER) = 8.28 W/m²K. by_ambient gives the worst crown at each ambient in MAT-HEAT-AMBIENT-SWEEP.
 - id: MAT-HEAT-TUBE-CROWN-BLACK-RIDE
   quantity: hottest (sun-facing crown) tube wall temperature, black finish, riding, relative airspeed MAT-HEAT-RIDE-MIN-AIRSPEED,
     at MAT-HEAT-AMBIENT-DESIGN-DEFAULT
@@ -616,7 +645,7 @@ results:
     40 °C: 75.2
     45 °C: 79.5
   notes: Worst geometry OD 65 mm, wall 0.8 mm; tube mean 59.0 °C; with MAT-HEAT-K-HOOP nominal the crown is 74.9 °C. Outside
-    h = 13.3 W/m²K. by_ambient gives the worst crown at each ambient in MAT-HEAT-AMBIENT-SWEEP.
+    h = 13.3 W/m²K; inner-wall h_in (MAT-HEAT-H-INNER) = 7.48 W/m²K. by_ambient gives the worst crown at each ambient in MAT-HEAT-AMBIENT-SWEEP.
 - id: MAT-HEAT-TUBE-CROWN-BLACK-RIDE-TYPICAL
   quantity: hottest (sun-facing crown) tube wall temperature, black finish, riding, relative airspeed MAT-HEAT-RIDE-TYPICAL-AIRSPEED,
     at MAT-HEAT-AMBIENT-DESIGN-DEFAULT
@@ -635,7 +664,7 @@ results:
     40 °C: 60.4
     45 °C: 65.2
   notes: Worst geometry OD 65 mm, wall 0.8 mm; tube mean 49.9 °C; with MAT-HEAT-K-HOOP nominal the crown is 60.3 °C. Outside
-    h = 32.0 W/m²K. by_ambient gives the worst crown at each ambient in MAT-HEAT-AMBIENT-SWEEP.
+    h = 32.0 W/m²K; inner-wall h_in (MAT-HEAT-H-INNER) = 6.88 W/m²K. by_ambient gives the worst crown at each ambient in MAT-HEAT-AMBIENT-SWEEP.
 - id: MAT-HEAT-TUBE-CROWN-LIGHT-PARKED
   quantity: hottest (sun-facing crown) tube wall temperature, light finish, parked in full sun, natural convection only, at
     MAT-HEAT-AMBIENT-DESIGN-DEFAULT
@@ -654,7 +683,7 @@ results:
     40 °C: 59.6
     45 °C: 63.9
   notes: Worst geometry OD 65 mm, wall 0.8 mm; tube mean 51.4 °C; with MAT-HEAT-K-HOOP nominal the crown is 59.3 °C. Outside
-    h = 4.05 W/m²K. by_ambient gives the worst crown at each ambient in MAT-HEAT-AMBIENT-SWEEP.
+    h = 4.05 W/m²K; inner-wall h_in (MAT-HEAT-H-INNER) = 6.98 W/m²K. by_ambient gives the worst crown at each ambient in MAT-HEAT-AMBIENT-SWEEP.
 - id: MAT-HEAT-TUBE-CROWN-LIGHT-RIDE
   quantity: hottest (sun-facing crown) tube wall temperature, light finish, riding, relative airspeed MAT-HEAT-RIDE-MIN-AIRSPEED,
     at MAT-HEAT-AMBIENT-DESIGN-DEFAULT
@@ -673,7 +702,7 @@ results:
     40 °C: 52.0
     45 °C: 56.7
   notes: Worst geometry OD 65 mm, wall 0.8 mm; tube mean 46.2 °C; with MAT-HEAT-K-HOOP nominal the crown is 51.8 °C. Outside
-    h = 13.3 W/m²K. by_ambient gives the worst crown at each ambient in MAT-HEAT-AMBIENT-SWEEP.
+    h = 13.3 W/m²K; inner-wall h_in (MAT-HEAT-H-INNER) = 6.65 W/m²K. by_ambient gives the worst crown at each ambient in MAT-HEAT-AMBIENT-SWEEP.
 - id: MAT-HEAT-TUBE-CROWN-LIGHT-RIDE-TYPICAL
   quantity: hottest (sun-facing crown) tube wall temperature, light finish, riding, relative airspeed MAT-HEAT-RIDE-TYPICAL-AIRSPEED,
     at MAT-HEAT-AMBIENT-DESIGN-DEFAULT
@@ -692,7 +721,47 @@ results:
     40 °C: 46.7
     45 °C: 51.6
   notes: Worst geometry OD 65 mm, wall 0.8 mm; tube mean 43.2 °C; with MAT-HEAT-K-HOOP nominal the crown is 46.7 °C. Outside
-    h = 32.1 W/m²K. by_ambient gives the worst crown at each ambient in MAT-HEAT-AMBIENT-SWEEP.
+    h = 32.1 W/m²K; inner-wall h_in (MAT-HEAT-H-INNER) = 6.46 W/m²K. by_ambient gives the worst crown at each ambient in MAT-HEAT-AMBIENT-SWEEP.
+- id: MAT-HEAT-TUBE-CROWN-BLACK-PARKED-HIN3
+  quantity: 'sensitivity: black parked crown with inner-wall h_in = 3 W/m²K'
+  value: 97.5
+  units: °C
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_heat_effects.py solar_heating.tube_temperature(..., h_in=3) as MAT-HEAT-TUBE-CROWN-BLACK-PARKED
+    otherwise; value from MAT-HEAT-H-INNER-SENSITIVITY'
+  conditions: ambient MAT-HEAT-AMBIENT-DESIGN-DEFAULT; parked; worst geometry
+  notes: Worst geometry OD 65 mm, wall 0.8 mm. Compare MAT-HEAT-TUBE-CROWN-BLACK-PARKED (base MAT-HEAT-H-INNER).
+- id: MAT-HEAT-TUBE-CROWN-BLACK-PARKED-HINADIABATIC
+  quantity: 'sensitivity: black parked crown with inner-wall h_in = 0 W/m²K (adiabatic bore)'
+  value: 103.8
+  units: °C
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_heat_effects.py solar_heating.tube_temperature(..., h_in=0) as MAT-HEAT-TUBE-CROWN-BLACK-PARKED
+    otherwise; value from MAT-HEAT-H-INNER-SENSITIVITY'
+  conditions: ambient MAT-HEAT-AMBIENT-DESIGN-DEFAULT; parked; worst geometry
+  notes: Worst geometry OD 65 mm, wall 0.8 mm. Compare MAT-HEAT-TUBE-CROWN-BLACK-PARKED (base MAT-HEAT-H-INNER).
+- id: MAT-HEAT-TUBE-CROWN-LIGHT-PARKED-HIN3
+  quantity: 'sensitivity: light parked crown with inner-wall h_in = 3 W/m²K'
+  value: 62.1
+  units: °C
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_heat_effects.py solar_heating.tube_temperature(..., h_in=3) as MAT-HEAT-TUBE-CROWN-LIGHT-PARKED
+    otherwise; value from MAT-HEAT-H-INNER-SENSITIVITY'
+  conditions: ambient MAT-HEAT-AMBIENT-DESIGN-DEFAULT; parked; worst geometry
+  notes: Worst geometry OD 65 mm, wall 0.8 mm. Compare MAT-HEAT-TUBE-CROWN-LIGHT-PARKED (base MAT-HEAT-H-INNER).
+- id: MAT-HEAT-TUBE-CROWN-LIGHT-PARKED-HINADIABATIC
+  quantity: 'sensitivity: light parked crown with inner-wall h_in = 0 W/m²K (adiabatic bore)'
+  value: 65.4
+  units: °C
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_heat_effects.py solar_heating.tube_temperature(..., h_in=0) as MAT-HEAT-TUBE-CROWN-LIGHT-PARKED
+    otherwise; value from MAT-HEAT-H-INNER-SENSITIVITY'
+  conditions: ambient MAT-HEAT-AMBIENT-DESIGN-DEFAULT; parked; worst geometry
+  notes: Worst geometry OD 65 mm, wall 0.8 mm. Compare MAT-HEAT-TUBE-CROWN-LIGHT-PARKED (base MAT-HEAT-H-INNER).
 - id: MAT-HEAT-TAU-PARKED
   quantity: thermal time constant of the thickest swept wall, parked
   value: 250.0
@@ -793,6 +862,15 @@ results:
     70 °C: 0.0
   notes: Applied to resin modulus and strengths before micromechanics. Above the MOL the Chamis formula is an extrapolation.
     DESIGN value (D-014).
+- id: MAT-HEAT-LB2-RETENTION-RIDECONS-PC80-DESIGN
+  quantity: matrix property retention at MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE, LB2 PC80, moisture MAT-HEAT-RESIN-MOISTURE-DESIGN
+  value: 0.0
+  units: '-'
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_heat_effects.py knockdowns.chamis_hygrothermal_retention(MAT-LB2-TG-ONSET-PC80,
+    MAT-HEAT-RESIN-MOISTURE-DESIGN, MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE, MAT-WL-REF-TEMP)'
+  notes: Scenario output. 0 means at or above the estimated wet Tg. DESIGN value (D-014).
 - id: MAT-HEAT-SURVIVAL-MARGIN-WET-TG-DESIGN
   quantity: estimated wet Tg minus MAT-HEAT-SURVIVAL-TEMP-REC, moisture MAT-HEAT-RESIN-MOISTURE-DESIGN
   value: -6.98
@@ -847,6 +925,15 @@ results:
     70 °C: 0.209
   notes: Applied to resin modulus and strengths before micromechanics. Above the MOL the Chamis formula is an extrapolation.
     Comparison only; not a design value.
+- id: MAT-HEAT-LB2-RETENTION-RIDECONS-PC80-NOMINAL
+  quantity: matrix property retention at MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE, LB2 PC80, moisture MAT-HEAT-RESIN-MOISTURE-NOMINAL
+  value: 0.329
+  units: '-'
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/materials/generate_heat_effects.py knockdowns.chamis_hygrothermal_retention(MAT-LB2-TG-ONSET-PC80,
+    MAT-HEAT-RESIN-MOISTURE-NOMINAL, MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE, MAT-WL-REF-TEMP)'
+  notes: Scenario output. 0 means at or above the estimated wet Tg. Comparison only; not a design value.
 - id: MAT-HEAT-SURVIVAL-MARGIN-WET-TG-NOMINAL
   quantity: estimated wet Tg minus MAT-HEAT-SURVIVAL-TEMP-REC, moisture MAT-HEAT-RESIN-MOISTURE-NOMINAL
   value: 3.36

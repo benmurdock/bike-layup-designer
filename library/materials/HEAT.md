@@ -14,15 +14,16 @@ python3 -m pytest calcs
 2. **How hot does a frame get?** This is for a 40 °C day in full sun. A **black or clear-over-carbon** tube that stands still reaches about **91 °C** on its sun-facing top surface. Riding slowly into a following wind it is about 75 °C, and riding at a relaxed pace about 60 °C. A **white/light opaque** finish cuts these to about **60 / 52 / 47 °C**. Clear UV lacquer over bare carbon does **not** help, because the carbon underneath is black.
 3. **Cars.** Air inside a parked car in sun reaches about 70 °C. Dark surfaces in direct sun through the glass reach 90–102 °C, which is LB2's dry Tg after the 80 °C post-cure.
 4. **Moisture.** No LB2 data exist. Similar amine epoxies absorb 2.7–4.5 % water when saturated. Under owner rule D-014 the design value becomes **3.9 %** (was 1.5 %). That drops LB2's estimated wet Tg (80 °C post-cure) to **63 °C**, with an operating limit of **35 °C**.
-5. **Bottom line.** Recommended **riding design temperature: 60 °C**, and only with a light opaque finish. Recommended **unloaded survival temperature: 70 °C**, and only if the frame is kept out of direct sun inside a car. The riding temperature is **above** LB2's operating limit, even at the nominal moisture. The survival temperature is **above** LB2's wet Tg at the design moisture. **Both are escalated.** At 60 °C the hot/wet matrix retention is only 0.20. The resulting ply strengths are very low (e.g. twill shear strength low case 2.4 MPa). As things stand, an LB2 frame designed under D-014 is not shown to be safe in summer sun. The highest-value next step is a measurement: moisture uptake and wet DMA Tg of cured LB2 coupons.
+5. **Scenario outputs.** Heat is an analysis input (owner decision D-020). The designer tool lets the user choose post-cure, resin, finish, ambient and moisture, and reports the margins. The values here are the library's default scenarios. Riding design temperature is **60 °C** (model) or **65 °C** (conservative), both for a light opaque finish at 40 °C ambient. Unloaded survival temperature is **70 °C**, with the frame shaded inside a car. For LB2 PC80 at the D-014 design moisture, both riding scenarios sit above the operating limit, and the survival scenario sits above the estimated wet Tg. Retention at 60 °C is 0.20, and the HWR ply strengths are correspondingly low. At the nominal moisture the margins are larger (see the table). Measuring moisture uptake and wet DMA Tg on cured LB2 coupons would narrow the spread between these scenarios more than anything else.
 
 ## Recommendation table
 
 | Item | Recommendation | Record | Status |
 |---|---|---|---|
-| Riding design temperature (full strength with margin) | **60 °C**, light opaque finish (solar absorptance ≤ 0.35), ambient ≤ 40 °C | `MAT-HEAT-RIDE-DESIGN-TEMP-REC` (covers `MAT-HEAT-TUBE-CROWN-LIGHT-PARKED` = 59.6 °C) | assumed, low; **ESCALATION** (> MOL) |
-| Same rule, black or clear-over-carbon finish | 95 °C, **not feasible** with LB2 | `MAT-HEAT-RIDE-DESIGN-TEMP-BLACK` (covers `MAT-HEAT-TUBE-CROWN-BLACK-PARKED` = 90.7 °C) | assumed |
-| Unloaded survival temperature | **70 °C** frame temperature (car interior, frame shaded) | `MAT-HEAT-SURVIVAL-TEMP-REC` | assumed, low; **ESCALATION** (> wet Tg at design moisture) |
+| Riding design temperature, model scenario | **60 °C**, light opaque finish (solar absorptance ≤ 0.35), ambient ≤ 40 °C | `MAT-HEAT-RIDE-DESIGN-TEMP-REC` (covers `MAT-HEAT-TUBE-CROWN-LIGHT-PARKED` = 59.6 °C) | assumed, low; above MOL in all moisture cases |
+| Riding design temperature, conservative scenario | **65 °C**, same conditions, inner-wall exchange reduced to 3 W/m²K | `MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE` (covers `MAT-HEAT-TUBE-CROWN-LIGHT-PARKED-HIN3` = 62.1 °C) | assumed, low; retention 0 / 0.329 (design / nominal moisture), `MAT-HEAT-LB2-RETENTION-RIDECONS-PC80-*` |
+| Same rule, black or clear-over-carbon finish | 95 °C scenario; above LB2 wet Tg in all moisture cases | `MAT-HEAT-RIDE-DESIGN-TEMP-BLACK` (covers `MAT-HEAT-TUBE-CROWN-BLACK-PARKED` = 90.7 °C) | assumed |
+| Unloaded survival temperature | **70 °C** frame temperature (car interior, frame shaded) | `MAT-HEAT-SURVIVAL-TEMP-REC` | assumed, low; above wet Tg at design moisture, below it at nominal |
 | Required margin of survival temp below dry Tg onset | ≥ 20 °C, **and** below the 80 °C post-cure, **and** below the wet Tg | `MAT-HEAT-SURVIVAL-MARGIN-DRY-TG`; actual 30 °C `MAT-HEAT-SURVIVAL-MARGIN-DRY-TG-ACTUAL` | assumed |
 | Design resin moisture | 3.9 % (nominal 2.6 %) | `MAT-HEAT-RESIN-MOISTURE-DESIGN`, `-NOMINAL` | assumed, low |
 | Wet Tg onset, PC80 | 63.0 °C design / 73.4 °C nominal | `MAT-HEAT-LB2-TG-WET-PC80-DESIGN`, `-NOMINAL` | estimated |
@@ -34,7 +35,7 @@ python3 -m pytest calcs
 
 1. **Light-coloured opaque finish** over the whole frame: white or off-white, solar absorptance ≤ 0.35 (`MAT-HEAT-ABSORPTANCE-LIGHT`). No black, no clear coat over bare carbon, no medium grey or metallic silver. Keep it clean, since dirt raises absorptance.
 2. **In a parked car: never in direct sun.** Lay the frame below window level or cover it with a light-coloured cloth. Never put anything on top of it, and never clamp or strap it under load (creep, `MAT-HEAT-REV-CREEP`).
-3. **Never ridden hot from a car** (owner already agreed). Also, never ride an LB2 frame after it has been in direct sun inside a car until it has been checked (see escalation 2).
+3. **Never ridden hot from a car** (owner already agreed). Also, never ride an LB2 frame after it has been in direct sun inside a car until it has been checked (section 3).
 4. **Design ambient ≤ 40 °C** (`MAT-HEAT-AMBIENT-DESIGN-DEFAULT`). For a hotter climate, read the `by_ambient` tables.
 5. Optional, not recommended as a primary safeguard: "after a stop in full sun, ride gently for 3 × `MAT-HEAT-TAU-RIDE-TYPICAL`". It would allow the lower steady riding value (`MAT-HEAT-TUBE-CROWN-LIGHT-RIDE`, 52.0 °C). That is still above the MOL.
 
@@ -72,13 +73,21 @@ python3 -m pytest calcs
 
 - **Why "parked" governs riding:** a café stop in sun lasts longer than the heating time constant (250 s for the thickest wall, `MAT-HEAT-TAU-PARKED`; thinner walls respond faster). So the rider sets off on a frame at the parked temperature, and it takes about 3 × 69 s (`MAT-HEAT-TAU-RIDE-TYPICAL`) to cool. A slow climb with a following wind can also leave very little relative airflow for several minutes.
 - **Colour (task 5):** going from black (0.95) to a light opaque paint (0.35) removes most of the rise above ambient (compare the rows of the table above). Published flat-surface figures agree. Akbari et al.: "as high as 50 °C" rise for dark surfaces versus "only about 10 °C" for white. CSIRO absorptance: white 0.20, off-white 0.32, medium grey 0.47, charcoal 0.73, black 0.95. **A clear UV-protective coat over bare carbon gives no reduction.** It is transparent to sunlight, and the carbon beneath absorbs like reference black (`MAT-HEAT-ABSORPTANCE-BLACK`, assumed; no measured value for clear-coated carbon was found). Informal IR readings on painted aircraft fins rank jet black hottest and white coolest, with light silver and light grey not much cooler than mid blues (`SRC-KITPLANE-IR`).
+- **Inner-wall treatment (`MAT-HEAT-H-INNER`, assumed):** heat is exchanged across the bore by linearised grey-body radiation, h_in = 4·ε·σ·Tm³. The value used is printed in each crown record's notes (5.2–8.3 W/m²K). Bore-air convection is ignored. This is a parameter of `solar_heating.tube_temperature` (`h_in`). Sensitivity, parked at 40 °C ambient (`MAT-HEAT-H-INNER-SENSITIVITY`):
+
+| Finish | Base (radiative) | h_in = 3 W/m²K | Adiabatic bore |
+|---|---|---|---|
+| Light | 59.6 °C | 62.1 °C `MAT-HEAT-TUBE-CROWN-LIGHT-PARKED-HIN3` | 65.4 °C `-LIGHT-PARKED-HINADIABATIC` |
+| Black | 90.7 °C | 97.5 °C `-BLACK-PARKED-HIN3` | 103.8 °C `-BLACK-PARKED-HINADIABATIC` |
+
+  The adiabatic bore is a bound, not a physical case: a hollow tube always radiates across its bore. The 65 °C conservative riding scenario covers h_in = 3 W/m²K.
 - **Limits of the model:** sun exactly perpendicular to the tube; no rider shading (conservative); ground at air temperature (hot asphalt would warm the underside); irradiance 1000 W/m² (higher at altitude, so raise `MAT-HEAT-IRRADIANCE` for mountain builds).
 
 ## 3. Car interiors and survival temperature (task 3)
 
 - Cabin air: 47 °C (1 h average, Arizona, Vanos et al. 2018) to about 70 °C (BIKE Magazin), `MAT-HEAT-CAR-CABIN-AIR`.
 - Dark surfaces in sun through glass: 69 °C dashboard average (Vanos), "often exceed 90 degrees" (BIKE), 102 °C test set point for instrument-panel tops (Q-Lab AIM box), `MAT-HEAT-CAR-SURFACE-IN-SUN`. A black frame lying in sun under a car window belongs to this group. **That is at LB2's dry Tg onset (`MAT-LB2-TG-ONSET-PC80`) and above its 80 °C post-cure. Permanent change is likely.**
-- Recommended survival temperature 70 °C (`MAT-HEAT-SURVIVAL-TEMP-REC`), for a frame inside a car but out of direct sun. It is below the post-cure temperature, with 30 °C margin to dry Tg. **But it is 7.0 °C above the estimated wet Tg at the design moisture** (`MAT-HEAT-SURVIVAL-MARGIN-WET-TG-DESIGN` = −6.98 °C; nominal +3.4 °C). A moisture-saturated frame could suffer thermal-spike damage. Escalation 2.
+- Recommended survival temperature 70 °C (`MAT-HEAT-SURVIVAL-TEMP-REC`), for a frame inside a car but out of direct sun. It is below the post-cure temperature, with 30 °C margin to dry Tg. **But it is 7.0 °C above the estimated wet Tg at the design moisture** (`MAT-HEAT-SURVIVAL-MARGIN-WET-TG-DESIGN` = −6.98 °C; nominal +3.4 °C). In that scenario a moisture-saturated frame could suffer thermal-spike damage. The margin is reported as a scenario output.
 
 ## 4. Moisture (task 4)
 
