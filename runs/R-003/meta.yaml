@@ -8,5 +8,5 @@ completed: 2026-12-02T22:25-05:00
 status: complete
 result_commit: b86a30a
 tests: 30 passed (re-run by CTO)
-verification: V-003 PASS WITH NOTES (7f6020a); rework-1 in progress
+verification: V-003 PASS WITH NOTES (7f6020a); rework-1 fb7e6e1 under V-004
 addenda: [brief-addendum-1.md, brief-addendum-2.md]

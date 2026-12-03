@@ -1,0 +1,7 @@
+run: R-005
+role: test-engineer
+gate: G1
+branch: run/R-005-test-engineer
+worktree: /home/claude/worktrees/R-005
+launched: 2026-12-03T09:55-05:00
+status: running

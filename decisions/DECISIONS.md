@@ -16,7 +16,9 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 - **Options:** (a) switch to a laminating epoxy with a higher Tg; (b) keep LB2 with a mandatory 80 °C post-cure plus storage/colour rules and a 56 °C design temperature; (c) keep LB2 and design/test at 70 °C with heavy knockdowns.
 - **Also open:** resin moisture uptake 1.5 % assumed; 2–3 % is common and would lower wet Tg further.
 - **Owner input 2026-12-02 22:50:** won't ride the bike while it's hot from a car; asked whether heat damage is permanent. CTO proposal: split into a riding design temperature and an unloaded survival temperature, with the 80 °C post-cure mandatory. Owner unsure whether 80 °C post-cure is possible yet; car-rack use not yet answered.
-- **Status:** Awaiting owner.
+- **Owner input 2026-12-03 09:47:** can post-cure (will build an oven); bike will never be carried on a roof or hitch rack.
+- **Direction (CTO):** keep LB2; 80 °C / 4 h post-cure mandatory; heat requirement split into a riding design temperature (full strength with margin) and an unloaded survival temperature (no permanent damage). Values to be set from R-004; oven designed in R-005.
+- **Status:** Direction set; values pending R-004.
 
 ### D-016 · 2026-12-02 · Metal moduli for stiffness targets
 - **Decided by:** CTO, applying the owner's rule D-014 to verification VER-001 escalations 1–2
