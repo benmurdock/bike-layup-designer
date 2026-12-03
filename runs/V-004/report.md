@@ -66,3 +66,16 @@ I did not open the author's code, method note, branches or `runs/R-003/`.
    - The notes on `LC-EFBE-GRAVITY-PEDAL-MAX` and `-ANGLE` need correcting.
 2. **Falling-mass rear-dropout restraint.** If the rear dropouts can rotate, the claimed CS bending is 22 % low. Suggest enveloping both readings.
 3. **Library nits:** the De Lorenzo page citations, and the "three and five times rider weight" wording. The paper's own roughly 850 N rider and equipment weight gives 2.2x and 4.7x.
+
+---
+# V-004 Rework-2 re-verification (verbatim summary of the verifier's follow-up report, commit 4f81098)
+
+**Rework-2 overall result: PASS.** Appended "Rework-2 re-verification" to `builds/gravel-01/verification/VER-004.md`.
+
+1. **DB-PEDAL-OVERLOAD as redefined** (crank at 6 o'clock, one pedal, 2500 N tilted 26° in and out, no tie-rod force, both rear-axle readings, 13 stiffness variants): author within 0.7 % of verifier on every tube; governing sub-cases and signs agree. DT bending 1 038 719 vs 1 038 717 N·mm; HT torque 255 927 vs 254 802 N·mm; CS tension 1605 vs 1597 N.
+2. **DB-IMPACT-ENERGY and DB-FMASS, both rear-dropout readings enveloped:** every claimed value within 3.1 % of verifier's envelope and at or above it. Pinned reading governs HT, TT, DT, CS; clamped governs ST and SS torque/bending. The 24.3 % vs 22 % difference is a denominator effect (verifier's own pinned/clamped ratio 1.242 vs author's 1.243). Residual ~2 % offset traced to front-axle stiffness k 3.6 % higher in author's model (sensitive to lower-headset stack); within tolerance and conservative.
+3. **Library records:** EFBe records match source (26° lateral, crank 90°, 2500 N held 10 s; pass criterion: no cracks/fractures, permanent deformation ≤ 10 mm). De Lorenzo pages hedges correct; ratios 2.235 / 4.706 confirmed; abstract quote verbatim. Suggest rewording `LC-RIDE-OFFROAD-WEIGHT-NORM` ("normalises by" overstates; 850 N appears in an error estimate).
+
+**Escalations:** none new; first-report escalations 1 and 2 closed. Residual, non-blocking: human check of De Lorenzo PDF pages; reword WEIGHT-NORM source text; the overload case's 10 mm permanent-deformation criterion is not covered by strength-only tube checks; overload now governs HT/TT/ST torque, DT bending (overload) and CS tension. Unchanged: Annex H applicability to rigid frames unresolved; ISO rear-dropout restraint not public.
+
+Scripts: `runs/V-004/scripts/compare_rework2.py`, `k_sensitivity.py` and outputs.
