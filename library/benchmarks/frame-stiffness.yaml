@@ -1,0 +1,236 @@
+# Published frame-level stiffness data (secondary benchmark per R-002 addendum 1).
+# Run R-002 (benchmark-researcher), all sources retrieved 2026-12-02.
+#
+# READ FIRST: test methods differ between labs and between protocol versions of the SAME
+# lab. Values from different `method` IDs below must NOT be compared directly. Each dataset
+# names its method. Units: N, mm, N/mm. Where a source used other units they are kept
+# with a note.
+#
+# Status: all values are `literature` (published by a magazine/third party, not by us and
+# not for a frame we will build). Several values are second-hand (a website reporting
+# TOUR data) - flagged as such.
+
+schema_version: 0
+run: R-002
+retrieved: 2026-12-02
+
+methods:
+
+  - id: METHOD-TOUR-2024
+    lab: TOUR Magazin laboratory (Germany)
+    source: "https://www.tour-magazin.de/en/buying-advice/components/how-tour-tests/how-tour-tests-our-new-test-procedure/ (retrieved 2026-12-02), article dated 2024-01-12"
+    measures:
+      - name: frame+fork lateral (steering) stiffness
+        units: N/mm
+        description: "Frame and fork tested together 'as the bike is ridden'. Per CyclingAbout's description (SRC-CA-GRAVEL-STIFF) the load is applied laterally at the tyre contact patch through a very stiff dummy wheel; stiffness = force per 1 mm lateral deflection. TOUR states no direct conversion from its earlier Nm/deg values is possible."
+        typical_range: "Typically 6.5-10 N/mm; overall 5-11 N/mm; >9 rated very good, <=5 poor (TOUR)."
+      - name: bottom bracket stiffness
+        units: N/mm
+        description: "Measured in TOUR lab; load, load point and fixture NOT described in the 2024 article (see METHOD-TOUR-2018 for the earlier description). Values are capped in scoring."
+      - name: handlebar comfort (vertical)
+        units: N/mm
+        description: "40 kg (about 392 N) applied to the handlebar via a crossbar at brake-lever height; fork can roll; vertical deflection of whole front system measured. <=50 N/mm rated 1.0; >=150 N/mm poor; suspension systems reach ~20 N/mm."
+        notes: "40 kg is the source value; the N figure is g x 40 kg and is indicative only."
+      - name: seat comfort (vertical)
+        units: N/mm
+        description: "Frame and seatpost always measured together; load and geometry not given in the 2024 article. Method stated unchanged from earlier protocol (see METHOD-TOUR-2018)."
+    notes: "Includes tyre/wheel? - the lateral test uses a stiff dummy wheel, so wheel and tyre are excluded."
+
+  - id: METHOD-TOUR-2018
+    lab: TOUR Magazin laboratory (earlier protocol)
+    source: "https://www.tour-magazin.de/kaufberatung/komponenten/so-testet-tour/so-testet-tour-der-tour-rennrad-test-im-detail/ (retrieved 2026-12-02), article dated 2018-04-18 (German)"
+    measures:
+      - name: bottom bracket stiffness (Tretlagersteifigkeit)
+        units: N/mm
+        description: "Simulates standing pedalling. Frameset fixed by quick-release on an inclined test stand with a crank dummy; rear contact point has realistic degrees of freedom; pedal displacement 'senkrecht und quer zur Fahrtrichtung' measured under the test force. Force magnitude NOT stated."
+      - name: head tube stiffness (Lenkkopfsteifigkeit)
+        units: N·m/deg (source unit Nm/°)
+        description: "Frame on its side, fork replaced by a dummy; defined bending plus torsion applied; stiffness = torsional moment / measured rotation (dial gauge). Values capped. Moment magnitude NOT stated."
+      - name: frame comfort
+        units: N/mm (implied; source gives 'Federhärte' = force / displacement)
+        description: "Frame clamped vertical at the dropouts; vertical force behind the seat-tube/saddle-clamp intersection; deflection measured parallel. Manufacturer's seatpost (or Ritchey WCS alloy) at 750 mm seat height for a 57 cm frame."
+    notes: "This is the protocol most older published TOUR numbers (Nm/deg steering) come from."
+
+  - id: METHOD-TOUR-AGG-CA
+    lab: TOUR Magazin (as summarised by CyclingAbout)
+    source: "SRC-CA-STIFF-FEEL"
+    description: "'a standardised static deflection test'; 'how much force in newtons (N) is needed to deflect the head tube or bottom bracket by one millimetre' on >1,500 road and gravel bikes of roughly the same size. Load magnitudes not given. Protocol version not stated; the head-tube value is reported in N/mm, which matches neither the 2018 head tube unit (Nm/deg) nor clearly the 2024 frame+fork lateral test - treat as an unidentified TOUR protocol."
+
+  - id: METHOD-RINARD-1995
+    lab: Damon Rinard at Bill Holland Cycles (independent, 1995-96)
+    source: "https://www.sheldonbrown.com/rinard/rinard_frametest.html (retrieved 2026-12-02), page (c) 1996"
+    description: >
+      Frame anchored by its BB shell on a granite alignment table. Front: a 1-inch (25.4 mm)
+      solid steel bar through the head tube, located by machined cones (simulates a fork);
+      47.5 lb (211.3 N) hung on the bar 23 cm (230 mm) below the bottom of the head tube;
+      deflection measured at the load point. Rear: Dura-Ace axle + skewer in the dropouts;
+      same 47.5 lb load hung from the dropouts; deflection at the load point.
+      Load direction: gravity, with the frame lying on its side (lateral to the frame plane).
+    units: "deflection in inches at the source; converted to mm here (x 25.4). Load 47.5 lb -> 211.3 N (x 4.448)."
+    notes: "Mostly road frames of the 1980s-90s (lugged steel, Ti, early carbon, aluminium). Frame size = c-t in cm (source). Not a modern gravel frame, but a rare dataset that includes many steel and Ti frames under ONE method. Lower deflection = stiffer."
+
+  - id: METHOD-CN-SILVERSTONE-2026
+    lab: Cyclingnews tests at Silverstone Sports Engineering Hub (UK)
+    source: "https://www.cyclingnews.com/bikes/stiffness-testing-colnago-y1rs-vs-cervelo-s5-specialized-tarmac-vs-allez-sprint-steel-vs-carbon-budget-vs-expensive-and-much-more/ (retrieved 2026-12-02), dated 2026-04-20"
+    measures:
+      - name: bottom bracket lateral stiffness
+        units: N/mm
+        description: "Bike fixed by thru-axles, wheels out; Shimano FC-R8100 170 mm cranks, drive-side crank at 45 deg, locked by a chain around the big ring; load cell on a custom pedal spindle pulls the drive-side pedal down, ramped slowly to '1100nm' (unit as printed, ambiguous - probably 1100 N); lateral BB displacement measured. 3 runs averaged."
+      - name: seatpost vertical compliance
+        units: N/mm
+        description: "Saddle replaced by a mount on the saddle clamp; seat height 730 mm BB-to-rail-centre; saddle slammed forward; downward pull '1000nm' (unit as printed, probably 1000 N); 3 runs averaged."
+    notes: "Per-bike values are only in chart images (not extracted). Includes one steel frame (Fairlight Strael, BB only). Head tube not tested. Road bikes only."
+
+sources:
+  SRC-CA-STIFF-FEEL: "https://www.cyclingabout.com/?p=18693 'Why Frame Stiffness is Critical In Understanding Ride Feel' (retrieved 2026-12-02); no date or author shown; data attributed to TOUR"
+  SRC-CA-GRAVEL-STIFF: "https://www.cyclingabout.com/?p=28341 '15 Extra Stiff Gravel Bikes Built for Loaded Touring and Bikepacking', Alee Denham, published 2025-12-08, modified 2026-01-30 (retrieved 2026-12-02); data from TOUR"
+
+datasets:
+
+  - id: BM-FS-TOUR-AGG-BY-MATERIAL
+    method: METHOD-TOUR-AGG-CA
+    source: SRC-CA-STIFF-FEEL
+    status: literature
+    confidence: medium
+    second_hand: true
+    population: ">1,500 road and gravel bikes, roughly the same size (TOUR data, summarised by CyclingAbout)"
+    steering_stiffness_n_per_mm:
+      aluminium: {mean: 105, low: 69, high: 145}
+      carbon:    {mean: 97,  low: 63, high: 131}
+      steel:     {mean: 88,  low: 69, high: 115}
+      titanium:  {mean: 86,  low: 75, high: 106}
+    bb_stiffness_n_per_mm:
+      aluminium: {mean: 63, low: 45, high: 87}
+      carbon:    {mean: 62, low: 39, high: 84}
+      steel:     {mean: 53, low: 42, high: 77}
+      titanium:  {mean: 53, low: 44, high: 68}
+    by_size_note: "Aluminium 50 cm / 56 cm: steering 101 / 105, BB 66 / 63; carbon 50 / 56 cm: steering 95 / 97, BB 62 / 62 (N/mm)."
+    notes: "Road and gravel pooled; sample sizes per material not given. Vertical compliance not reported. WARNING: the TOUR protocol behind these values is not named (see METHOD-TOUR-AGG-CA). Do NOT use these values to set targets, and do NOT compare them with TOUR 2024 frame+fork lateral values (BM-FS-TOUR-GRAVEL-STIFF-2025) or any other dataset. Use them only for relative comparison between materials within this dataset."
+
+  - id: BM-FS-TOUR-GRAVEL-STIFF-2025
+    method: METHOD-TOUR-2024
+    source: SRC-CA-GRAVEL-STIFF
+    status: literature
+    confidence: medium
+    second_hand: true
+    selection_bias: "The 15 STIFFEST gravel bikes in TOUR's data (chosen for loaded touring) - not a representative sample; skews toward aluminium."
+    columns: [bike, material, frame_fork_lateral_n_per_mm, bb_n_per_mm]
+    rows:
+      - ["Focus Atlas", aluminium, 12.5, 87]
+      - ["Stevens Gavere", aluminium, 11.4, 77]
+      - ["Scott Speedster Gravel", aluminium, 11.0, 70]
+      - ["KOGA Colmaro", aluminium, 10.9, 71]
+      - ["Canyon Grizl AL", aluminium, 10.6, 87]
+      - ["Bulls Grinder", aluminium, 10.5, 94]
+      - ["Trek Checkpoint ALR", aluminium, 10.2, 62]
+      - ["3T Primo2", carbon, 10.0, 67]
+      - ["Fuji Jari Carbon", carbon, 9.9, 71]
+      - ["Rose Backroad AL", aluminium, 9.8, 76]
+      - ["Rose Backroad Carbon", carbon, 9.8, 60]
+      - ["Carver Gravel", aluminium, 9.8, 69]
+      - ["Rondo Ruut AL", aluminium, 9.7, 69]
+      - ["VSF GX-500", steel, 9.5, 74]
+      - ["Ridley Kanzo Adventure Alu", aluminium, 9.5, 67]
+    notes: "Frame sizes not given. BB method assumed TOUR's current BB test (not described). Only one steel gravel bike; no titanium."
+
+  - id: BM-FS-TOUR-GRAVEL-OLD-PROTOCOL
+    method: METHOD-TOUR-2018
+    source: SRC-CA-GRAVEL-STIFF
+    status: literature
+    confidence: low
+    second_hand: true
+    columns: [bike, material, test_year, lateral_as_reported, bb_n_per_mm]
+    rows:
+      - ["Focus Atlas", aluminium, null, "143 N per degree", 88]
+      - ["Cube Nuroad", aluminium, 2020, "136 N per degree", 77]
+      - ["Centurion Crossfire", aluminium, 2016, "132 N per degree", 75]
+      - ["Merida Silex", aluminium, 2020, "127 N per degree", 77]
+      - ["Corratec All Road Travel", aluminium, 2023, "122 N per degree", 73]
+    notes: "CyclingAbout writes 'N per degree'; TOUR's earlier steering unit is Nm/deg (METHOD-TOUR-2018), so these are probably Nm/deg. Unit not confirmed - do not use quantitatively. Not comparable with BM-FS-TOUR-GRAVEL-STIFF-2025."
+
+  - id: BM-FS-RINARD-1995
+    method: METHOD-RINARD-1995
+    source: "https://www.sheldonbrown.com/rinard/rinard_frametest.html (retrieved 2026-12-02)"
+    status: literature
+    confidence: medium
+    load_n: 211.3
+    front_lever_mm: 230
+    notes: "Deflection under the stated load (not stiffness). Sizes are c-t in cm as listed (a size label, not converted). 'db' = double butted. The brand/model/material fields are NORMALIZED labels (spelling fixed, footnotes and tube diameters dropped, material class added in some rows, e.g. row 18 'lugged steel' for the page's 'lugged True Temper'). The page's original cell text is kept character-for-character in each row's `verbatim` field (footnote links shown as '(n)'; row 14 keeps the page's own mis-encoded quotation marks). Use `verbatim` when quoting. Generated by runs/R-002/scripts/rinard_rows.py."
+    rows:
+      - {"n": 1, "brand": "Cannondale", "model": "2.8 road", "material": "aluminum", "size_ct_cm": 50.0, "front_defl_mm": 4.32, "rear_defl_mm": 4.83, "front_defl_in": 0.17, "rear_defl_in": 0.19, "verbatim": {"brand": "Cannondale", "model": "2.8 road", "material": "aluminum"}}
+      - {"n": 2, "brand": "Eddy Merckx", "model": "753R", "material": "lugged steel", "size_ct_cm": 51.0, "front_defl_mm": 11.18, "rear_defl_mm": 4.32, "front_defl_in": 0.44, "rear_defl_in": 0.17, "verbatim": {"brand": "Eddy Merckx", "model": "753R", "material": "lugged steel"}}
+      - {"n": 3, "brand": "Litespeed", "model": "Ultimate", "material": "titanium", "size_ct_cm": 52.0, "front_defl_mm": 6.86, "rear_defl_mm": 5.08, "front_defl_in": 0.27, "rear_defl_in": 0.2, "verbatim": {"brand": "Litespeed", "model": "Ultimate", "material": "titanium"}}
+      - {"n": 4, "brand": "J. Durso", "model": "TIG", "material": "AerMet100", "size_ct_cm": 52.0, "front_defl_mm": 11.94, "rear_defl_mm": 4.83, "front_defl_in": 0.47, "rear_defl_in": 0.19, "verbatim": {"brand": "J. Durso", "model": "TIG", "material": "AerMet100 (1)"}}
+      - {"n": 5, "brand": "Cannondale", "model": "track", "material": "welded aluminum", "size_ct_cm": 52.5, "front_defl_mm": 3.56, "rear_defl_mm": 3.05, "front_defl_in": 0.14, "rear_defl_in": 0.12, "verbatim": {"brand": "Cannonade", "model": "track", "material": "welded aluminum"}}
+      - {"n": 6, "brand": "Pinarello", "model": "Gavia TSX", "material": "lugged steel", "size_ct_cm": 52.5, "front_defl_mm": 9.4, "rear_defl_mm": 3.81, "front_defl_in": 0.37, "rear_defl_in": 0.15, "verbatim": {"brand": "Pinarello", "model": "Gavia TSX", "material": "lugged steel"}}
+      - {"n": 7, "brand": "Holland", "model": "#50", "material": "db Ti", "size_ct_cm": 53.0, "front_defl_mm": 10.16, "rear_defl_mm": 4.57, "front_defl_in": 0.4, "rear_defl_in": 0.18, "verbatim": {"brand": "Holland", "model": "#50", "material": "db Ti 31.8/31.8/34.9 (2)"}}
+      - {"n": 8, "brand": "Cannondale", "model": "3.0 road", "material": "aluminum", "size_ct_cm": 53.5, "front_defl_mm": 3.81, "rear_defl_mm": 4.06, "front_defl_in": 0.15, "rear_defl_in": 0.16, "verbatim": {"brand": "Cannondale", "model": "3.0 road", "material": "aluminum"}}
+      - {"n": 9, "brand": "DeRosa", "model": "SLX", "material": "lugged steel", "size_ct_cm": 53.5, "front_defl_mm": 10.16, "rear_defl_mm": 3.81, "front_defl_in": 0.4, "rear_defl_in": 0.15, "verbatim": {"brand": "DeRosa", "model": "SLX", "material": "lugged steel"}}
+      - {"n": 10, "brand": "LeMond", "model": "V-2 Boomerang", "material": "carbon", "size_ct_cm": 54.0, "front_defl_mm": 5.08, "rear_defl_mm": 5.08, "front_defl_in": 0.2, "rear_defl_in": 0.2, "verbatim": {"brand": "LeMond", "model": "V-2 Boomerang", "material": "carbon"}}
+      - {"n": 11, "brand": "Bob Jackson", "model": "531 C", "material": "lugged steel", "size_ct_cm": 54.0, "front_defl_mm": 9.65, "rear_defl_mm": 3.56, "front_defl_in": 0.38, "rear_defl_in": 0.14, "verbatim": {"brand": "Bob Jackson", "model": "531 C", "material": "lugged steel"}}
+      - {"n": 12, "brand": "Richard Sachs", "model": "-", "material": "lugged steel", "size_ct_cm": 54.0, "front_defl_mm": 9.65, "rear_defl_mm": 4.06, "front_defl_in": 0.38, "rear_defl_in": 0.16, "verbatim": {"brand": "Richard Sachs", "model": "", "material": "lugged steel"}}
+      - {"n": 13, "brand": "Casati", "model": "Gold Line", "material": "lugged steel", "size_ct_cm": 54.0, "front_defl_mm": 11.18, "rear_defl_mm": 3.81, "front_defl_in": 0.44, "rear_defl_in": 0.15, "verbatim": {"brand": "Casati", "model": "Gold Line", "material": "lugged steel"}}
+      - {"n": 14, "brand": "Trek", "model": "5200", "material": "carbon", "size_ct_cm": 54.0, "front_defl_mm": 8.89, "rear_defl_mm": 6.1, "front_defl_in": 0.35, "rear_defl_in": 0.24, "verbatim": {"brand": "Trek", "model": "5200", "material": "carbon tubes & lugs ì56 cmî"}}
+      - {"n": 15, "brand": "Holland", "model": "#69", "material": "Ti", "size_ct_cm": 54.5, "front_defl_mm": 9.4, "rear_defl_mm": 4.57, "front_defl_in": 0.37, "rear_defl_in": 0.18, "verbatim": {"brand": "Holland", "model": "#69", "material": "Ti 31.8/31.8/34.9 (2)"}}
+      - {"n": 16, "brand": "Specialized", "model": "Allez Comp", "material": "lugged steel OS", "size_ct_cm": 55.5, "front_defl_mm": 11.18, "rear_defl_mm": 4.57, "front_defl_in": 0.44, "rear_defl_in": 0.18, "verbatim": {"brand": "Specialized", "model": "Allez Comp", "material": "lugged steel OS"}}
+      - {"n": 17, "brand": "Kestrel", "model": "KM40 (650c whls)", "material": "carbon", "size_ct_cm": 55.5, "front_defl_mm": 11.68, "rear_defl_mm": 4.57, "front_defl_in": 0.46, "rear_defl_in": 0.18, "verbatim": {"brand": "Kestrel", "model": "KM40 (650c whls)", "material": "carbon"}}
+      - {"n": 18, "brand": "Masi", "model": "3-V", "material": "lugged steel", "size_ct_cm": 56.0, "front_defl_mm": 9.65, "rear_defl_mm": 3.05, "front_defl_in": 0.38, "rear_defl_in": 0.12, "verbatim": {"brand": "Masi", "model": "3-V", "material": "lugged True Temper (3)"}}
+      - {"n": 19, "brand": "Holland", "model": "SL/SP", "material": "lugged steel", "size_ct_cm": 56.0, "front_defl_mm": 9.65, "rear_defl_mm": 3.3, "front_defl_in": 0.38, "rear_defl_in": 0.13, "verbatim": {"brand": "Holland", "model": "SL/SP", "material": "lugged steel (4)"}}
+      - {"n": 20, "brand": "Paramount", "model": "OS (Waterford)", "material": "steel", "size_ct_cm": 56.0, "front_defl_mm": 9.4, "rear_defl_mm": 3.56, "front_defl_in": 0.37, "rear_defl_in": 0.14, "verbatim": {"brand": "Paramount", "model": "OS (Waterford)", "material": "steel"}}
+      - {"n": 21, "brand": "Litespeed", "model": "Classic", "material": "Ti", "size_ct_cm": 56.0, "front_defl_mm": 9.65, "rear_defl_mm": 4.83, "front_defl_in": 0.38, "rear_defl_in": 0.19, "verbatim": {"brand": "Litespeed", "model": "Classic", "material": "Ti (5)"}}
+      - {"n": 22, "brand": "Serotta", "model": "Colorado Legend", "material": "Ti", "size_ct_cm": 56.0, "front_defl_mm": 9.4, "rear_defl_mm": 5.33, "front_defl_in": 0.37, "rear_defl_in": 0.21, "verbatim": {"brand": "Serotta", "model": "Colorado Legend", "material": "Ti (6)"}}
+      - {"n": 23, "brand": "Kestrel", "model": "200 SC (700c whls)", "material": "carbon", "size_ct_cm": 56.0, "front_defl_mm": 10.41, "rear_defl_mm": 4.57, "front_defl_in": 0.41, "rear_defl_in": 0.18, "verbatim": {"brand": "Kestrel", "model": "200 SC", "material": "carbon (700c whls)"}}
+      - {"n": 24, "brand": "Tomasso", "model": "SLX", "material": "lugged steel", "size_ct_cm": 56.0, "front_defl_mm": 11.18, "rear_defl_mm": 4.32, "front_defl_in": 0.44, "rear_defl_in": 0.17, "verbatim": {"brand": "Tomasso", "model": "SLX", "material": "lugged steel"}}
+      - {"n": 25, "brand": "Holland", "model": "#3792", "material": "Genius fillet brazed steel", "size_ct_cm": 56.0, "front_defl_mm": 11.18, "rear_defl_mm": 4.57, "front_defl_in": 0.44, "rear_defl_in": 0.18, "verbatim": {"brand": "Holland", "model": "#3792", "material": "Genius fillet brazed"}}
+      - {"n": 26, "brand": "Holland", "model": "#80", "material": "db Ti", "size_ct_cm": 56.0, "front_defl_mm": 11.43, "rear_defl_mm": 5.08, "front_defl_in": 0.45, "rear_defl_in": 0.2, "verbatim": {"brand": "Holland", "model": "#80", "material": "db Ti 31.8/31.8/34.9 (2)"}}
+      - {"n": 27, "brand": "Holland", "model": "#60", "material": "db Ti", "size_ct_cm": 56.0, "front_defl_mm": 11.43, "rear_defl_mm": 5.59, "front_defl_in": 0.45, "rear_defl_in": 0.22, "verbatim": {"brand": "Holland", "model": "#60", "material": "db Ti 31.8/31.8/34.9 (2)(7)"}}
+      - {"n": 28, "brand": "Trek", "model": "2300", "material": "lugged Al w/3 main carbon", "size_ct_cm": 56.5, "front_defl_mm": 9.91, "rear_defl_mm": 4.57, "front_defl_in": 0.39, "rear_defl_in": 0.18, "verbatim": {"brand": "Trek", "model": "2300", "material": "lugged Al w/3 main carbon"}}
+      - {"n": 29, "brand": "Pinarello", "model": "X142", "material": "Columbus Air steel", "size_ct_cm": 56.5, "front_defl_mm": 17.78, "rear_defl_mm": 4.06, "front_defl_in": 0.7, "rear_defl_in": 0.16, "verbatim": {"brand": "Pinarello", "model": "X142", "material": "Columbus \"Air\" (8)"}}
+      - {"n": 30, "brand": "Tomasso", "model": "Aelle", "material": "lugged steel", "size_ct_cm": 57.0, "front_defl_mm": 9.65, "rear_defl_mm": 3.56, "front_defl_in": 0.38, "rear_defl_in": 0.14, "verbatim": {"brand": "Tomasso", "model": "Aelle", "material": "lugged steel"}}
+      - {"n": 31, "brand": "Eddy Merckx", "model": "TSX", "material": "lugged steel", "size_ct_cm": 57.0, "front_defl_mm": 9.91, "rear_defl_mm": 3.56, "front_defl_in": 0.39, "rear_defl_in": 0.14, "verbatim": {"brand": "Eddy Merckx", "model": "TSX", "material": "lugged steel"}}
+      - {"n": 32, "brand": "Giubilato", "model": "Aelle", "material": "lugged steel", "size_ct_cm": 57.0, "front_defl_mm": 10.41, "rear_defl_mm": 3.56, "front_defl_in": 0.41, "rear_defl_in": 0.14, "verbatim": {"brand": "Giubilato", "model": "Aelle", "material": "lugged steel"}}
+      - {"n": 33, "brand": "Hedgehog", "model": "EL OS", "material": "lugged steel", "size_ct_cm": 57.0, "front_defl_mm": 10.16, "rear_defl_mm": 4.32, "front_defl_in": 0.4, "rear_defl_in": 0.17, "verbatim": {"brand": "Hedgehog", "model": "EL OS", "material": "lugged steel"}}
+      - {"n": 34, "brand": "Litespeed", "model": "custom", "material": "Ti", "size_ct_cm": 57.0, "front_defl_mm": 11.18, "rear_defl_mm": 5.84, "front_defl_in": 0.44, "rear_defl_in": 0.23, "verbatim": {"brand": "Litespeed", "model": "custom", "material": "Ti 31.8/31.8/31.8 (2)"}}
+      - {"n": 35, "brand": "Behringer", "model": "lugged", "material": "Columbus Record?", "size_ct_cm": 57.0, "front_defl_mm": 15.24, "rear_defl_mm": 4.57, "front_defl_in": 0.6, "rear_defl_in": 0.18, "verbatim": {"brand": "Behringer", "model": "lugged.", "material": "Columbus Record?"}}
+      - {"n": 36, "brand": "Medici", "model": "531", "material": "lugged steel", "size_ct_cm": 57.5, "front_defl_mm": 10.92, "rear_defl_mm": 4.06, "front_defl_in": 0.43, "rear_defl_in": 0.16, "verbatim": {"brand": "Medici", "model": "531", "material": "lugged steel"}}
+      - {"n": 37, "brand": "Holland", "model": "#1994", "material": "Logic Ti", "size_ct_cm": 58.0, "front_defl_mm": 7.37, "rear_defl_mm": 3.05, "front_defl_in": 0.29, "rear_defl_in": 0.12, "verbatim": {"brand": "Holland", "model": "#1994", "material": "Logic >31.8/31.8/34.9 (2)"}}
+      - {"n": 38, "brand": "Holland", "model": "Herrick track", "material": "TIG steel", "size_ct_cm": 58.0, "front_defl_mm": 7.87, "rear_defl_mm": 2.54, "front_defl_in": 0.31, "rear_defl_in": 0.1, "verbatim": {"brand": "Holland", "model": "\"Herrick\" track", "material": "TIG steel (9)"}}
+      - {"n": 39, "brand": "Holland", "model": "#64", "material": "db Ti", "size_ct_cm": 58.0, "front_defl_mm": 8.13, "rear_defl_mm": 4.83, "front_defl_in": 0.32, "rear_defl_in": 0.19, "verbatim": {"brand": "Holland", "model": "#64", "material": "db Ti 34.9/34.9/38.1 (2)"}}
+      - {"n": 40, "brand": "Kestrel", "model": "200 SC (700c whls)", "material": "carbon", "size_ct_cm": 58.0, "front_defl_mm": 10.41, "rear_defl_mm": 4.32, "front_defl_in": 0.41, "rear_defl_in": 0.17, "verbatim": {"brand": "Kestrel", "model": "200 SC", "material": "carbon (700c whls)"}}
+      - {"n": 41, "brand": "Litespeed", "model": "custom", "material": "Ti", "size_ct_cm": 58.0, "front_defl_mm": 10.67, "rear_defl_mm": 5.59, "front_defl_in": 0.42, "rear_defl_in": 0.22, "verbatim": {"brand": "Litespeed", "model": "custom", "material": "Ti 31.8/31.8/31.8 (2)"}}
+      - {"n": 42, "brand": "Tesch", "model": "S-22", "material": "oversized fillet brazed steel", "size_ct_cm": 58.0, "front_defl_mm": 7.87, "rear_defl_mm": 3.05, "front_defl_in": 0.31, "rear_defl_in": 0.12, "verbatim": {"brand": "Tesch", "model": "S-22", "material": "oversized fillet brazed (6)"}}
+      - {"n": 43, "brand": "Eddy Merckx", "model": "653", "material": "lugged steel", "size_ct_cm": 58.0, "front_defl_mm": 12.19, "rear_defl_mm": 5.08, "front_defl_in": 0.48, "rear_defl_in": 0.2, "verbatim": {"brand": "Eddy Merckx", "model": "653", "material": "lugged steel"}}
+      - {"n": 44, "brand": "Schwinn", "model": "mid 80s", "material": "Tange #2 lugged steel", "size_ct_cm": 58.5, "front_defl_mm": 10.41, "rear_defl_mm": 4.32, "front_defl_in": 0.41, "rear_defl_in": 0.17, "verbatim": {"brand": "Schwinn", "model": "mid '80s", "material": "Tange #2 lugged"}}
+      - {"n": 45, "brand": "Eddy Merckx", "model": "-", "material": "lugged steel", "size_ct_cm": 59.0, "front_defl_mm": 10.16, "rear_defl_mm": 3.56, "front_defl_in": 0.4, "rear_defl_in": 0.14, "verbatim": {"brand": "Eddy Merckx", "model": "", "material": "lugged steel (10)"}}
+      - {"n": 46, "brand": "Holland", "model": "#63", "material": "db Ti", "size_ct_cm": 59.0, "front_defl_mm": 9.65, "rear_defl_mm": 4.83, "front_defl_in": 0.38, "rear_defl_in": 0.19, "verbatim": {"brand": "Holland", "model": "#63", "material": "db Ti 34.9/34.9/38.1 (2)"}}
+      - {"n": 47, "brand": "Hedgehog", "model": "EL OS", "material": "lugged steel", "size_ct_cm": 59.0, "front_defl_mm": 11.18, "rear_defl_mm": 4.32, "front_defl_in": 0.44, "rear_defl_in": 0.17, "verbatim": {"brand": "Hedgehog", "model": "EL OS", "material": "lugged steel"}}
+      - {"n": 48, "brand": "Guerciotti", "model": "SL", "material": "lugged steel", "size_ct_cm": 59.0, "front_defl_mm": 11.43, "rear_defl_mm": 4.06, "front_defl_in": 0.45, "rear_defl_in": 0.16, "verbatim": {"brand": "Guerciotti", "model": "SL", "material": "lugged steel"}}
+      - {"n": 49, "brand": "Serotta", "model": "Colorado LT", "material": "lugged steel", "size_ct_cm": 59.5, "front_defl_mm": 7.87, "rear_defl_mm": 3.56, "front_defl_in": 0.31, "rear_defl_in": 0.14, "verbatim": {"brand": "Serotta", "model": "Colorado LT", "material": "lugged steel (6)"}}
+      - {"n": 50, "brand": "Pinarello", "model": "(SL?)", "material": "lugged steel", "size_ct_cm": 59.5, "front_defl_mm": 11.43, "rear_defl_mm": 4.06, "front_defl_in": 0.45, "rear_defl_in": 0.16, "verbatim": {"brand": "Pinarello", "model": "(SL?)", "material": "lugged steel"}}
+      - {"n": 51, "brand": "Holland", "model": "#4092", "material": "Genius fillet brazed steel", "size_ct_cm": 60.0, "front_defl_mm": 11.68, "rear_defl_mm": 4.32, "front_defl_in": 0.46, "rear_defl_in": 0.17, "verbatim": {"brand": "Holland", "model": "#4092", "material": "Genius fillet brazed"}}
+      - {"n": 52, "brand": "Holland", "model": "#3992", "material": "Genius fillet brazed steel", "size_ct_cm": 60.0, "front_defl_mm": 11.68, "rear_defl_mm": 4.32, "front_defl_in": 0.46, "rear_defl_in": 0.17, "verbatim": {"brand": "Holland", "model": "#3992", "material": "Genius fillet brazed"}}
+      - {"n": 53, "brand": "Rigi", "model": "(twin seat tubes)", "material": "lugged", "size_ct_cm": 60.0, "front_defl_mm": 12.45, "rear_defl_mm": 4.32, "front_defl_in": 0.49, "rear_defl_in": 0.17, "verbatim": {"brand": "Rigi", "model": "(twin seat tubes)", "material": "lugged"}}
+      - {"n": 54, "brand": "Holland", "model": "#66", "material": "db Ti", "size_ct_cm": 60.0, "front_defl_mm": 12.19, "rear_defl_mm": 4.83, "front_defl_in": 0.48, "rear_defl_in": 0.19, "verbatim": {"brand": "Holland", "model": "#66", "material": "db Ti 34.9/34.9/38.1 (2)"}}
+      - {"n": 55, "brand": "Eddy Merckx", "model": "-", "material": "lugged steel", "size_ct_cm": 60.5, "front_defl_mm": 9.91, "rear_defl_mm": 3.56, "front_defl_in": 0.39, "rear_defl_in": 0.14, "verbatim": {"brand": "Eddy Merckx", "model": "(10)", "material": "lugged steel"}}
+      - {"n": 56, "brand": "Holland", "model": "#62", "material": "Ti", "size_ct_cm": 60.5, "front_defl_mm": 8.89, "rear_defl_mm": 5.59, "front_defl_in": 0.35, "rear_defl_in": 0.22, "verbatim": {"brand": "Holland", "model": "#62", "material": "Ti 34.9/34.9/34.9 (2)"}}
+      - {"n": 57, "brand": "Holland", "model": "#17", "material": "db Ti", "size_ct_cm": 60.5, "front_defl_mm": 10.92, "rear_defl_mm": 5.08, "front_defl_in": 0.43, "rear_defl_in": 0.2, "verbatim": {"brand": "Holland", "model": "#17", "material": "db Ti 31.8/31.8/34.9 (2)"}}
+      - {"n": 58, "brand": "Holland", "model": "#15", "material": "Ti", "size_ct_cm": 62.0, "front_defl_mm": 9.4, "rear_defl_mm": 5.59, "front_defl_in": 0.37, "rear_defl_in": 0.22, "verbatim": {"brand": "Holland", "model": "#15", "material": "Ti 34.9/34.9/38.1 (2)"}}
+      - {"n": 59, "brand": "Centurion", "model": "Ironman", "material": "Tange #1 lugged steel", "size_ct_cm": 62.0, "front_defl_mm": 11.68, "rear_defl_mm": 4.57, "front_defl_in": 0.46, "rear_defl_in": 0.18, "verbatim": {"brand": "Centurion", "model": "Ironman", "material": "Tange #1 lugged"}}
+      - {"n": 60, "brand": "Richard Sachs", "model": "-", "material": "lugged steel", "size_ct_cm": 62.5, "front_defl_mm": 12.45, "rear_defl_mm": 3.81, "front_defl_in": 0.49, "rear_defl_in": 0.15, "verbatim": {"brand": "Richard Sachs", "model": "", "material": "lugged steel"}}
+      - {"n": 61, "brand": "Klein", "model": "Stage", "material": "welded aluminum", "size_ct_cm": 63.5, "front_defl_mm": 6.86, "rear_defl_mm": 3.05, "front_defl_in": 0.27, "rear_defl_in": 0.12, "verbatim": {"brand": "Klein", "model": "Stage", "material": "welded aluminum"}}
+      - {"n": 62, "brand": "Merlin", "model": "custom", "material": "titanium", "size_ct_cm": 67.0, "front_defl_mm": 10.67, "rear_defl_mm": 4.57, "front_defl_in": 0.42, "rear_defl_in": 0.18, "verbatim": {"brand": "Merlin", "model": "(11)", "material": "titanium 34.9/34.9/38.1"}}
+
+  - id: BM-FS-CN-SILVERSTONE-2026
+    method: METHOD-CN-SILVERSTONE-2026
+    source: "https://www.cyclingnews.com/bikes/stiffness-testing-colnago-y1rs-vs-cervelo-s5-specialized-tarmac-vs-allez-sprint-steel-vs-carbon-budget-vs-expensive-and-much-more/ (retrieved 2026-12-02)"
+    status: literature
+    confidence: low
+    rows: []
+    notes: "Method recorded only. Per-bike N/mm values are in chart images and were not extracted (gap). Text gives Specialized Aethos repeatability only (BB error 0.48 N/mm, 0.58 % of mean; seatpost error 34.67 N/mm, 3.9 % of mean); the 'range' figures quoted alongside are unclear and not recorded."
+
+gaps:
+  - "No numeric titanium GRAVEL frame stiffness found: TOUR's 2024 titanium gravel group test (https://www.tour-magazin.de/en/gravel-bike/titan-gravel-bikes-five-durable-off-road-racers-put-to-the-test/, 2024-03-23) has values only in an image table."
+  - "Only one steel gravel frame value (VSF GX-500, BM-FS-TOUR-GRAVEL-STIFF-2025)."
+  - "Vertical compliance at the saddle: methods recorded (TOUR, Cyclingnews) but no per-bike numeric values extracted for gravel frames."
+  - "TOUR load magnitudes for BB and steering tests are not published in the method articles read."
+  - "All datasets are magazine/independent protocols. To the researcher's knowledge ISO 4210 / EN safety standards define fatigue and strength tests, not stiffness tests (not verified in this run)."

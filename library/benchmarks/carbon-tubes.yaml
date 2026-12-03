@@ -1,0 +1,217 @@
+# Commercial carbon bicycle tubes with published layups - validation cases for our
+# laminate/tube calculations (secondary benchmark per R-002 addendum 1).
+# Run R-002 (benchmark-researcher), all sources retrieved 2026-12-02.
+#
+# Units: mm, g, MPa. Original imperial values in notes / *_in fields.
+# Conversions: 1 in = 25.4 mm; 1 lb = 453.6 g; 1 psi = 0.006894757 MPa. Conversions were
+# done by runs/R-002/scripts/unit_conversions.py and rounded as shown.
+#
+# Layup sequences are listed INSIDE -> OUTSIDE (Rock West lists 'Inside' first and
+# 'Outside' last, matching our glossary convention). Angles in degrees from tube axis.
+#
+# Rock West CLT properties: the pages give "Engineering Properties" computed by Rock West
+# with Classical Lamination Theory, "for reference only", not guaranteed, and with NO
+# units shown. Page is set to "Units: Imperial", so psi is assumed. X = along tube,
+# Y = around perimeter. These are the maker's calculated values, NOT test data: useful
+# as a cross-check of our CLT code, not as validation against reality. "Yield strength"
+# values are the maker's CLT strength estimates (basis not stated, probably first-ply).
+#
+# Weight units: Rock West pages do not label units; weight / linear density pairs are
+# consistent with lb and lb/ft (Imperial setting), so lb is assumed.
+#
+# Fiber: Tenax UTS50 (Teijin, standard modulus) where stated; resin Eporite EHM32.
+# Fiber/resin properties and cured ply thickness are NOT on these pages (gap).
+# Pages describe "each layer is about 0.006 inches thick" (generic text, SRC on 45277).
+
+schema_version: 0
+run: R-002
+retrieved: 2026-12-02
+maker: Rock West Composites (USA)
+
+common:
+  status: datasheet
+  confidence: medium
+  fiber: Tenax UTS50 (standard modulus carbon)
+  resin: Eporite EHM32
+  resin_tg_range_c: "225-249 F as stated (107-121 C), temperature rating 238 F (114 C); stated on 45265 and 45246 pages"
+  outer_twill: "Pages state the product does NOT have the outer 0/90 twill ply shown in the generic diagram, except 45246 which lists a fabric 0/90 outer ply."
+  confidence_notes: "Dimensions high; layup tables medium (read via a web-fetch summariser - verifier should re-read layup tabs directly); CLT values low (units assumed)."
+
+tubes:
+
+  - id: BM-RWC-45265
+    url: "https://www.rockwestcomposites.com/45265.html (retrieved 2026-12-02)"
+    segment: Down/Top Tube
+    id_mm: 34.925
+    od_mm: 37.973
+    wall_mm: 1.524
+    length_mm: 2082.8
+    mass_g: 553.4
+    imperial: {id_in: 1.375, od_in: 1.495, wall_in: 0.060, length_in: 82, weight_lb: 1.22, linear_density_lb_per_ft: 0.179}
+    layup_rev: NC
+    layup: [45, -45, 45, -45, 45, -45, 45, -45, 0, 0, 0]
+    n_plies: 11
+    clt_maker_mpa: {Ex: 41100, Ey: 24318, Gxy: 24925, Xt: 133, Xc: 142, Yt: 137, Yc: 168, S: 145, nu_xy: 0.606, nu_yx: 0.358}
+    clt_maker_psi: {Ex: 5961000, Ey: 3527000, Gxy: 3615000, Xt: 19240, Xc: 20650, Yt: 19870, Yc: 24370, S: 20970}
+    notes: "Same nominal ID/OD family as 45277/45242 but strictly alternating +/-45 per the fetched layup tab. Verify."
+
+  - id: BM-RWC-45277
+    url: "https://www.rockwestcomposites.com/45277 (retrieved 2026-12-02)"
+    segment: Down/Top Tube
+    id_mm: 41.275
+    od_mm: 44.323
+    wall_mm: 1.524
+    length_mm: 2032.0
+    mass_g: null
+    imperial: {id_in: 1.625, od_in: 1.745, wall_in: 0.060, length_in: 80, weight_lb: "0 (not given)"}
+    layup_rev: NC
+    layup: [45, -45, 45, -45, -45, 45, -45, 45, 0, 0, 0]
+    n_plies: 11
+    maker_tensile_modulus_mpa: 41258
+    notes: "Page field 'Tensile Modulus (Stiffness), msi 5.984' - this is a laminate axial modulus (consistent with Ex of similar layups), not a fiber modulus. Fiber listed only as 'Standard Modulus Carbon'; resin not stated on this page."
+
+  - id: BM-RWC-45242
+    url: "https://www.rockwestcomposites.com/45242.html (retrieved 2026-12-02)"
+    segment: Down/Top Tube
+    id_mm: 38.1
+    od_mm: 41.148
+    wall_mm: 1.524
+    length_mm: 1219.2
+    mass_g: 352.0
+    imperial: {id_in: 1.5, od_in: 1.62, wall_in: 0.060, length_in: 48, weight_lb: 0.776, linear_density_lb_per_ft: 0.194}
+    layup_rev: D
+    layup: [45, 45, -45, -45, 45, 45, -45, -45, 0, 0, 0]
+    n_plies: 11
+    clt_maker_mpa: {Ex: 40493, Ey: 23739, Gxy: 23670, Xt: 131, Xc: 143, Yt: 132, Yc: 165, S: 129, nu_xy: 0.584, nu_yx: 0.342}
+    clt_maker_psi: {Ex: 5873000, Ey: 3443000, Gxy: 3433000, Xt: 18990, Xc: 20680, Yt: 19190, Yc: 23930, S: 18680}
+    notes: "+/-45 plies in pairs. Good case for checking stacking-sequence-insensitive A-matrix results against 45265."
+
+  - id: BM-RWC-45274
+    url: "https://www.rockwestcomposites.com/45274.html (retrieved 2026-12-02)"
+    segment: Down Tube
+    id_mm: 41.275
+    od_mm: 45.085
+    wall_mm: 1.905
+    length_mm: 2032.0
+    mass_g: 799.2
+    imperial: {id_in: 1.625, od_in: 1.775, wall_in: 0.075, length_in: 80, weight_lb: 1.762, linear_density_lb_per_ft: 0.264}
+    layup_rev: A
+    layup: [45, -45, 45, -45, -45, 45, -45, 45, 0, 0, 0, 0, 0]
+    n_plies: 13
+    clt_maker_mpa: {Ex: 47429, Ey: 20284, Gxy: 20284, Xt: 144, Xc: 154, Yt: 106, Yc: 146, S: 112, nu_xy: 0.6, nu_yx: 0.257}
+    clt_maker_psi: {Ex: 6879000, Ey: 2942000, Gxy: 2942000, Xt: 20900, Xc: 22300, Yt: 15410, Yc: 21200, S: 16290}
+    notes: "Ey and Gxy are identical on the page (2942000) - possibly a page error. Verify before using as a CLT check."
+
+  - id: BM-RWC-45276
+    url: "https://www.rockwestcomposites.com/45276 (retrieved 2026-12-02)"
+    segment: Down Tube
+    id_mm: 50.8
+    od_mm: 54.61
+    wall_mm: 1.905
+    length_mm: 2032.0
+    mass_g: null
+    imperial: {id_in: 2.000, od_in: 2.150, wall_in: 0.075, length_in: 80, weight_lb: "0 (not given)"}
+    layup_rev: NC
+    layup: [45, -45, 45, -45, -45, 45, -45, 45, 0, 0, 0, 0, 0]
+    n_plies: 13
+    maker_tensile_modulus_mpa: 47429
+    notes: "'Tensile Modulus (Stiffness), msi 6.879' - same as 45274 Ex (same layup). Built to order."
+
+  - id: BM-RWC-45203
+    url: "https://www.rockwestcomposites.com/45203.html (retrieved 2026-12-02)"
+    segment: Down Tube
+    id_mm: 47.625
+    od_mm: 50.673
+    wall_mm: 1.524
+    length_mm: 2032.0
+    mass_g: 728.0
+    imperial: {id_in: 1.875, od_in: 1.995, wall_in: 0.060, length_in: 80, weight_lb: 1.605, linear_density_lb_per_ft: 0.241}
+    layup_rev: A
+    layup: [0, 45, -45, 90, 45, -45, 45, -45, 0, 0, 0]
+    n_plies: 11
+    clt_maker_mpa: {Ex: 66727, Ey: 32054, Gxy: 22746, Xt: 327, Xc: 381, Yt: 152, Yc: 201, S: 154, nu_xy: 0.423, nu_yx: 0.203}
+    clt_maker_psi: {Ex: 9678000, Ey: 4649000, Gxy: 3299000, Xt: 47480, Xc: 55320, Yt: 22000, Yc: 29220, S: 22300}
+    notes: "Only main-tube case with a 90 deg (hoop) ply. The group page (45203-group.html) shows the same CLT values but an EMPTY layup table. CAUTION (VER-001 F8): the page also states that Rock West 'cannot supply theoretical values' for this tube, yet it shows the CLT values recorded above - treat clt_maker_* for this tube as doubtful."
+
+  - id: BM-RWC-45245
+    url: "https://www.rockwestcomposites.com/45245-group.html (retrieved 2026-12-02)"
+    segment: Top Tube
+    id_mm: 28.575
+    od_mm: 31.699
+    wall_mm: 1.575
+    length_mm: 1244.6
+    mass_g: 280.3
+    imperial: {id_in: 1.125, od_in: 1.248, wall_in: 0.062, length_in: 49, weight_lb: 0.618, linear_density_lb_per_ft: 0.151}
+    layup: null
+    clt_maker_mpa: {Ex: 91907, Ey: 15968, Gxy: 15134, Xt: 386, Xc: 416, Yt: 74, Yc: 158, S: 83, nu_xy: 0.517, nu_yx: 0.09}
+    clt_maker_psi: {Ex: 13330000, Ey: 2316000, Gxy: 2195000, Xt: 56020, Xc: 60290, Yt: 10800, Yc: 22850, S: 12070}
+    confidence: low
+    notes: "GAP: layup table empty on the page. Kept for dimensions/mass and maker CLT only; NOT usable as a layup validation case until the layup is obtained."
+
+  - id: BM-RWC-46679
+    url: "https://www.rockwestcomposites.com/46679.html (retrieved 2026-12-02)"
+    segment: Seat Tube
+    id_mm: 27.229
+    od_mm: 29.997
+    wall_mm: 1.397
+    length_mm: 1066.8
+    mass_g: 202.3
+    imperial: {id_in: 1.072, od_in: 1.181, wall_in: 0.055, length_in: 42, weight_lb: 0.446, linear_density_lb_per_ft: 0.127}
+    layup_rev: NC
+    layup: ["(0/90) 120 E-glass scrim", 0, 0, 45, -45, 90, 90, 0, 0, 0]
+    n_plies: 10
+    clt_maker_mpa: {Ex: 93976, Ey: 40748, Gxy: 14058, Xt: 587, Xc: 678, Yt: 203, Yc: 279, S: 103, nu_xy: 0.214, nu_yx: 0.093}
+    clt_maker_psi: {Ex: 13630000, Ey: 5910000, Gxy: 2039000, Xt: 85070, Xc: 98380, Yt: 29480, Yc: 40430, S: 14910}
+    notes: "Inner ply is an E-glass scrim (style 120). Includes two hoop plies. Thin-wall 30 mm OD seat-tube case."
+
+  - id: BM-RWC-45234
+    url: "https://www.rockwestcomposites.com/45234.html (retrieved 2026-12-02)"
+    segment: Chainstay
+    id_mm: 19.939
+    od_mm: 22.377
+    wall_mm: 1.219
+    length_mm: 1371.6
+    mass_g: 169.2
+    imperial: {id_in: 0.785, od_in: 0.881, wall_in: 0.048, length_in: 54, weight_lb: 0.373, linear_density_lb_per_ft: 0.083}
+    layup_rev: NC
+    layup: [0, 0, 30, -30, -30, 30, 0, 0, 0]
+    n_plies: 9
+    clt_maker_mpa: {Ex: 108730, Ey: 13362, Gxy: 17906, Xt: 615, Xc: 590, Yt: 89, Yc: 127, S: 143, nu_xy: 0.806, nu_yx: 0.099}
+    clt_maker_psi: {Ex: 15770000, Ey: 1938000, Gxy: 2597000, Xt: 89170, Xc: 85630, Yt: 12910, Yc: 18460, S: 20790}
+    notes: "Nine plies in a 1.219 mm wall implies a thinner cured ply than the generic '0.006 in' statement; tube-analyst should check ply thickness assumptions with this case."
+
+  - id: BM-RWC-45231-DL
+    url: "https://www.rockwestcomposites.com/45231-dl.html (retrieved 2026-12-02)"
+    segment: Seatstay
+    id_mm: 10.541
+    od_mm: 12.979
+    wall_mm: 1.219
+    length_mm: 1371.6
+    mass_g: null
+    imperial: {id_in: 0.415, od_in: 0.511, wall_in: 0.048, length_in: 54}
+    layup_rev: NC
+    layup: [0, 0, 30, -30, -30, 30, 0, 0, 0]
+    n_plies: 9
+    notes: "'Globally Sourced' variant; fiber and resin not stated on this page; no CLT values. INCONSISTENCY (VER-001 F8): the layup table lists only 0 and +/-30 plies (no +/-45 or 90), while the page's generic text describes +/-45 and 90 plies. The layup table is recorded as given; the generic text is assumed to be boilerplate. Confirm with Rock West before using as a validation case."
+
+  - id: BM-RWC-45246
+    url: "https://www.rockwestcomposites.com/45246.html (retrieved 2026-12-02)"
+    segment: Seatstay
+    id_mm: 11.684
+    od_mm: 14.122
+    wall_mm: 1.219
+    length_mm: 1600.2
+    mass_g: 120.2
+    imperial: {id_in: 0.46, od_in: 0.556, wall_in: 0.048, length_in: 63, weight_lb: 0.265, linear_density_lb_per_ft: 0.051}
+    layup_rev: A
+    layup: [30, -30, 0, 0, 30, -30, "(0/90)f 3K 2x2 twill"]
+    n_plies: 7
+    clt_maker_mpa: {Ex: 83220, Ey: 19388, Gxy: 16175, Xt: 491, Xc: 449, Yt: 84, Yc: 118, S: 152, nu_xy: 0.594, nu_yx: 0.138}
+    clt_maker_psi: {Ex: 12070000, Ey: 2812000, Gxy: 2346000, Xt: 71160, Xc: 65090, Yt: 12210, Yc: 17100, S: 22100}
+    notes: "Only case with a woven outer ply - useful for checking our twill ply model. Finish: cello-wrap gloss."
+
+gaps:
+  - "No measured (test) stiffness or strength of any of these tubes was found; only maker CLT estimates. They validate our CLT code against Rock West's CLT, not against reality."
+  - "Ply properties used by Rock West (UTS50/EHM32 lamina E1, E2, G12, ply thickness, Vf) are not published on the pages."
+  - "No other commercial carbon bicycle tube supplier with published layups was found in this run (e.g. Dragonplate, Carbon Fiber Tubes UK not checked)."
+  - "Layup tables were read through a summarising fetch tool; three near-identical down/top tubes (45265, 45277, 45242) show three different +/-45 orderings. Verifier should re-read the layup tabs directly."
