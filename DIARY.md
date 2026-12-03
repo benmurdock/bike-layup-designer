@@ -7,6 +7,8 @@ For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, quest
 
 ---
 
+**2026-12-02 · 22:20** — First verified data is in the main project: the benchmark tube library, after the researcher fixed every issue the blind checker found. I double-checked that the fixes changed no numbers.
+
 **2026-12-02 · 22:15** — Materials research is back, and it found the first real safety issue: LB2 resin softens at fairly low temperatures, and how hot you post-cure it decides how hot the bike can safely get. A black frame in summer sun or a parked car can get close. We also learned the twill is a budget grade with wider quality scatter, the TotalBoat UD's fiber type is unknown, and nobody publishes data on shrink tape over wet LB2 — so a trial tube is worth making. Estimates are deliberately pessimistic and now going to a blind check.
 
 **2026-12-02 · 22:05** — The blind check of the benchmark data passed with notes: every Columbus tube, Rock West carbon tube and frame-test number matched its source. It found labeling slips and a formatting bug, now being fixed by the researcher. Following your harder-target rule, stiffness targets will use steel at 210 GPa and titanium at 115 GPa.
