@@ -16,6 +16,7 @@ Shared vocabulary for every agent and every document. Add terms by proposing the
 | Mass | g | 1 lb = 453.6 g |
 | Areal weight | g/m² (gsm) | 1 oz/yd² = 33.9 g/m² |
 | Density | g/mm³ | 1 g/cm³ = 0.001 g/mm³ (added after R-002) |
+| Acceleration | m/s² | Exception to mm-based units, for readability (added after R-003) |
 | Temperature | °C | |
 
 ## Axes and angles

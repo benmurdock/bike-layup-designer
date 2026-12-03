@@ -29,7 +29,7 @@ Ranges:
 
 ## ID prefixes
 
-`MAT-` material property · `BM-` benchmark tube or frame · `LC-` load case · `REQ-` requirement · `DES-` design · `TEST-` test · `VER-` verification report · `REV-` review · `D-` decision · `Q-` open question · `R-` run.
+`MAT-` material property · `BM-` benchmark tube or frame · `LC-` load case · `GEO-` geometry · `REQ-` requirement · `DES-` design · `TEST-` test · `VER-` verification report · `REV-` review · `D-` decision · `Q-` open question · `R-` run.
 
 ## Rules
 
