@@ -1,0 +1,7 @@
+run: R-007
+role: chief-engineer
+gate: G1
+branch: run/R-007-chief-engineer
+worktree: /home/claude/worktrees/R-007
+launched: 2026-12-03T12:10-05:00
+status: running
