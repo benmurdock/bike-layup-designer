@@ -6,4 +6,7 @@ branch: run/V-006-verifier
 worktree: /home/claude/worktrees/V-006
 model: sonnet
 launched: 2026-12-03T12:20-05:00
-status: running
+completed: 2026-12-03T12:40-05:00
+status: complete
+result: PASS WITH NOTES (HTP mix ratio discrepancy; HTP rows unresolved)
+result_commit: 3e262df
