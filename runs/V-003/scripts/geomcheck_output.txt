@@ -1,0 +1,4 @@
+trail (ground, R cos a - o)/sin a = 65.92778839890782
+wheelbase 1034.6242925840859 front axle x 606.3148250258728 z 103.09393899555143
+BB height 275
+ETT = reach-ish: horizontal STT->HTT 559.0771703500147

@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Loads blind check running. **Decision needed from you: the resin heat problem** (see 22:40). **Five new questions for you** (Q-10 to Q-14) — the post-cure temperature one matters most.
+**Right now:** Loads specialist adding four tougher load cases. **Waiting on you:** can you post-cure at 80 °C, and will the bike ever ride on a car rack in summer sun? **Five new questions for you** (Q-10 to Q-14) — the post-cure temperature one matters most.
 
 ---
+
+**2026-12-02 · 22:55** — Loads passed their blind check: a separately written frame model matched all 120 checked numbers to within 1%. The checker found four tougher tests we hadn't included and a test setup we'd read the easy way; per your rule they're all going in, which may roughly double some rear-triangle loads. On heat: you asked if heat damage is permanent — mostly no if the frame isn't loaded while hot, so we'll likely size for riding temperature and just require it to survive a hot car unloaded, with the 80 °C post-cure mandatory.
 
 **2026-12-02 · 22:40** — Materials data passed its blind check and is merged. But the checker made the heat problem worse: a car interior hits ~70 °C, and even with its best post-cure LB2 keeps under half its strength at that temperature and has no safety margin. You need to choose: a higher-temperature resin, LB2 with strict heat rules, or testing at temperature. Also: the fiber content of shrink-tape layup is still a guess until you make a test panel.
 

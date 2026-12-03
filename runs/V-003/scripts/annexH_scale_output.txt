@@ -1,0 +1,7 @@
+3700 N down at BB, rear pinned/front roller; reactions RA/FA (base):
+HT 0 408 0 224959 DTx0.5
+TT 0 1772 0 8944 HTx0.5
+DT 2464 0 0 45319 HTx0.5
+ST 1893 0 0 8901 STx2.0
+SS 0 1162 28 558 HTx0.5
+CS 616 0 24 1107 HTx0.5

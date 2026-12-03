@@ -4,11 +4,18 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 
 ---
 
+### D-018 · 2026-12-02 · Load basis additions from VER-003
+- **Decided by:** CTO, applying owner rule D-014
+- **What:** Add to the design basis: TBIS MTB fork fatigue ±700 N; TBIS MTB static energy absorption 92.3 J; TBIS Annex H rear-triangle fatigue 3700 N / 100 000 cycles (possibly ~2× current rear-triangle fatigue loads); EFBe 2500 N static pedal overload. Pedalling case enveloped over both plausible rear-axle restraints (up to 2.2× on some tubes).
+- **Why:** Each is a public, more demanding value or reading; D-014 says take it.
+- **Status:** Active; implemented in R-003 rework-1.
+
 ### D-017 · 2026-12-02 · Design temperature — OPEN, owner decision required
 - **Raised by:** R-001 escalation 1; VER-002 escalation 1
 - **Facts:** Parked-car interiors reach ~70 °C (black surfaces > 90 °C). With LB2's best datasheet post-cure (4 h at 80 °C), estimated wet Tg ≈ 84 °C, operating limit (wet Tg − 28 °C) ≈ 56 °C, and estimated matrix-property retention at 70 °C ≈ 0.42. Room-temperature-only and 40 °C post-cures are barred outright.
 - **Options:** (a) switch to a laminating epoxy with a higher Tg; (b) keep LB2 with a mandatory 80 °C post-cure plus storage/colour rules and a 56 °C design temperature; (c) keep LB2 and design/test at 70 °C with heavy knockdowns.
 - **Also open:** resin moisture uptake 1.5 % assumed; 2–3 % is common and would lower wet Tg further.
+- **Owner input 2026-12-02 22:50:** won't ride the bike while it's hot from a car; asked whether heat damage is permanent. CTO proposal: split into a riding design temperature and an unloaded survival temperature, with the 80 °C post-cure mandatory. Owner unsure whether 80 °C post-cure is possible yet; car-rack use not yet answered.
 - **Status:** Awaiting owner.
 
 ### D-016 · 2026-12-02 · Metal moduli for stiffness targets

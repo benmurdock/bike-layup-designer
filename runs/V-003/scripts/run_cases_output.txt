@@ -1,0 +1,51 @@
+
+== DB-HFAT
+tube  N+   N-   |T|   M   drivers
+HT      495     257        0   222768  forward|DTx0.5
+TT       63     121        0   197884  forward|DTx0.5
+DT     1302     677        0   340331  forward|DTx2.0
+ST      334     643        0   108989  forward|STx2.0
+SS      109      57      308     4369  forward|DTx0.5
+CS      593     308      892    26904  forward|CSx2.0
+HFAT fwd reactions {'RAC': array([-1250. ,    -0. ,   -32.7]), 'FA': array([ 0. ,  0. , 32.7])}
+HFAT rwd reactions {'RAC': array([650.,   0.,  17.]), 'FA': array([  0.,  -0., -17.])}
+
+== DB-VFAT
+tube  N+   N-   |T|   M   drivers
+HT      146       0        0    63753  down|STx0.5
+TT        0     278        0    96770  down|TTx2.0
+DT      460       0        0    36925  down|STx0.5
+ST        0     555        0   122448  down|STx2.0
+SS        0     623      565    16400  down|SSx2.0
+CS      312       0       93     6354  down|TTx0.5
+VFAT reactions {'RAC': array([   0. ,   -0. , 1136.7]), 'FA': array([ -0. ,   0. , 163.3])}
+
+== R-SADDLE
+tube  N+   N-   |T|   M   drivers
+HT        0      34        0    61891  down|STx0.5
+TT        0     407        0    40833  down|TTx2.0
+DT      594       0        0    14625  down|DTx2.0
+ST        0     595        0    51548  down|STx2.0
+SS        0     638      245     7125  down|SSx2.0
+CS      330       0       41     2790  down|CSx2.0
+SADDLE reactions {'RAC': array([  -0. ,    0. , 1180.7]), 'FA': array([  0. ,   0. , 319.3])}
+
+== DB-PEDAL ra=pin
+tube  N+   N-   |T|   M   drivers
+HT        0     207   100842   136078  L/in|DTx0.5
+TT        0     793    49709   114480  L/in|DTx0.5
+DT     1042       0   143212   205017  R/in|DTx2.0
+ST      882       0    47107   141302  R/in|DTx0.5
+SS        0    1013     2200    14076  L/in|SSx2.0
+CS      338    2026    22573    43712  R/in|DTx0.5
+{'FA': array([ -75.8, -211.5,  685.7]), 'RAC': array([ 75.8,  41.8, 603.1])} rod N 2126.5464036460326
+
+== DB-PEDAL ra=vert
+tube  N+   N-   |T|   M   drivers
+HT        0     183    45498   139716  L/in|DTx0.5
+TT        0     796    65658    60796  L/in|DTx0.5
+DT     1107       0   120038   253814  L/in|TTx0.5
+ST      849       0    53423   129990  R/in|DTx0.5
+SS        0     978     1299    22535  L/in|SSx2.0
+CS      205    1819    19469    28332  R/in|DTx0.5
+{'FA': array([   0. , -169.7,  687.7]), 'RAC': array([  0. ,  -0. , 601.2])} rod N 2126.5463929853067

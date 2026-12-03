@@ -1,0 +1,132 @@
+| Item ID | Claimed | Verifier | Diff | Tolerance | Result |
+|---|---|---|---|---|---|
+| HFAT.HT.N+ | 495 | 495 | -0 (-0.1%) | 10% or floor 15 | PASS |
+| HFAT.HT.N- | 257 | 257 | +0 (+0.1%) | 10% or floor 15 | PASS |
+| HFAT.HT.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| HFAT.HT.M | 222767 | 222768 | +1 (+0.0%) | 10% or floor 150 | PASS |
+| HFAT.TT.N+ | 63 | 63 | -0 (-0.2%) | 10% or floor 15 | PASS |
+| HFAT.TT.N- | 121 | 121 | -0 (-0.1%) | 10% or floor 15 | PASS |
+| HFAT.TT.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| HFAT.TT.M | 197883 | 197884 | +1 (+0.0%) | 10% or floor 150 | PASS |
+| HFAT.DT.N+ | 1302 | 1302 | -0 (-0.0%) | 10% or floor 15 | PASS |
+| HFAT.DT.N- | 677 | 677 | -0 (-0.0%) | 10% or floor 15 | PASS |
+| HFAT.DT.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| HFAT.DT.M | 340331 | 340331 | -0 (-0.0%) | 10% or floor 150 | PASS |
+| HFAT.ST.N+ | 334 | 334 | +0 (+0.1%) | 10% or floor 15 | PASS |
+| HFAT.ST.N- | 643 | 643 | -0 (-0.0%) | 10% or floor 15 | PASS |
+| HFAT.ST.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| HFAT.ST.M | 108982 | 108989 | +7 (+0.0%) | 10% or floor 150 | PASS |
+| HFAT.SS.N+ | 109 | 109 | +0 (+0.3%) | 10% or floor 15 | PASS |
+| HFAT.SS.N- | 57 | 57 | -0 (-0.3%) | 10% or floor 15 | PASS |
+| HFAT.SS.|T| | 315 | 308 | -7 (-2.4%) | 10% or floor 150 | PASS |
+| HFAT.SS.M | 4370 | 4369 | -1 (-0.0%) | 10% or floor 150 | PASS |
+| HFAT.CS.N+ | 593 | 593 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| HFAT.CS.N- | 308 | 308 | +0 (+0.2%) | 10% or floor 15 | PASS |
+| HFAT.CS.|T| | 886 | 892 | +6 (+0.6%) | 10% or floor 150 | PASS |
+| HFAT.CS.M | 26925 | 26904 | -21 (-0.1%) | 10% or floor 150 | PASS |
+| VFAT.HT.N+ | 146 | 146 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| VFAT.HT.N- | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| VFAT.HT.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| VFAT.HT.M | 63753 | 63753 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| VFAT.TT.N+ | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| VFAT.TT.N- | 278 | 278 | -0 (-0.1%) | 10% or floor 15 | PASS |
+| VFAT.TT.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| VFAT.TT.M | 96770 | 96770 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| VFAT.DT.N+ | 460 | 460 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| VFAT.DT.N- | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| VFAT.DT.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| VFAT.DT.M | 36925 | 36925 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| VFAT.ST.N+ | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| VFAT.ST.N- | 555 | 555 | -0 (-0.1%) | 10% or floor 15 | PASS |
+| VFAT.ST.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| VFAT.ST.M | 122450 | 122448 | -2 (-0.0%) | 10% or floor 150 | PASS |
+| VFAT.SS.N+ | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| VFAT.SS.N- | 623 | 623 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| VFAT.SS.|T| | 561 | 565 | +4 (+0.7%) | 10% or floor 150 | PASS |
+| VFAT.SS.M | 16400 | 16400 | -0 (-0.0%) | 10% or floor 150 | PASS |
+| VFAT.CS.N+ | 312 | 312 | +0 (+0.1%) | 10% or floor 15 | PASS |
+| VFAT.CS.N- | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| VFAT.CS.|T| | 80 | 93 | +13 (+15.8%) | 10% or floor 150 | PASS |
+| VFAT.CS.M | 6358 | 6354 | -4 (-0.1%) | 10% or floor 150 | PASS |
+| SADDLE.HT.N+ | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| SADDLE.HT.N- | 34 | 34 | -0 (-1.2%) | 10% or floor 15 | PASS |
+| SADDLE.HT.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| SADDLE.HT.M | 61891 | 61891 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| SADDLE.TT.N+ | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| SADDLE.TT.N- | 407 | 407 | -0 (-0.1%) | 10% or floor 15 | PASS |
+| SADDLE.TT.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| SADDLE.TT.M | 40833 | 40833 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| SADDLE.DT.N+ | 594 | 594 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| SADDLE.DT.N- | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| SADDLE.DT.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| SADDLE.DT.M | 14622 | 14625 | +3 (+0.0%) | 10% or floor 150 | PASS |
+| SADDLE.ST.N+ | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| SADDLE.ST.N- | 595 | 595 | -0 (-0.0%) | 10% or floor 15 | PASS |
+| SADDLE.ST.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| SADDLE.ST.M | 51550 | 51548 | -2 (-0.0%) | 10% or floor 150 | PASS |
+| SADDLE.SS.N+ | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| SADDLE.SS.N- | 638 | 638 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| SADDLE.SS.|T| | 241 | 245 | +4 (+1.6%) | 10% or floor 150 | PASS |
+| SADDLE.SS.M | 7124 | 7125 | +1 (+0.0%) | 10% or floor 150 | PASS |
+| SADDLE.CS.N+ | 330 | 330 | +0 (+0.1%) | 10% or floor 15 | PASS |
+| SADDLE.CS.N- | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| SADDLE.CS.|T| | 29 | 41 | +12 (+41.0%) | 10% or floor 150 | PASS |
+| SADDLE.CS.M | 2792 | 2790 | -2 (-0.1%) | 10% or floor 150 | PASS |
+| FORK.HT.N+ | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| FORK.HT.N- | 791 | 791 | +0 (+0.1%) | 10% or floor 15 | PASS |
+| FORK.HT.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| FORK.HT.M | 356427 | 356428 | +1 (+0.0%) | 10% or floor 150 | PASS |
+| FORK.TT.N+ | 193 | 193 | +0 (+0.2%) | 10% or floor 15 | PASS |
+| FORK.TT.N- | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| FORK.TT.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| FORK.TT.M | 316612 | 316615 | +3 (+0.0%) | 10% or floor 150 | PASS |
+| FORK.DT.N+ | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| FORK.DT.N- | 2083 | 2083 | -0 (-0.0%) | 10% or floor 15 | PASS |
+| FORK.DT.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| FORK.DT.M | 544529 | 544529 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| FORK.ST.N+ | 1029 | 1029 | -0 (-0.0%) | 10% or floor 15 | PASS |
+| FORK.ST.N- | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| FORK.ST.|T| | 0 | 0 | +0 (+0.0%) | 10% or floor 150 | PASS |
+| FORK.ST.M | 174371 | 174382 | +11 (+0.0%) | 10% or floor 150 | PASS |
+| FORK.SS.N+ | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| FORK.SS.N- | 175 | 175 | -0 (-0.1%) | 10% or floor 15 | PASS |
+| FORK.SS.|T| | 504 | 492 | -12 (-2.4%) | 10% or floor 150 | PASS |
+| FORK.SS.M | 6992 | 6991 | -1 (-0.0%) | 10% or floor 150 | PASS |
+| FORK.CS.N+ | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| FORK.CS.N- | 949 | 949 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| FORK.CS.|T| | 1418 | 1427 | +9 (+0.6%) | 10% or floor 150 | PASS |
+| FORK.CS.M | 43081 | 43046 | -35 (-0.1%) | 10% or floor 150 | PASS |
+| PEDAL.HT.N+ | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| PEDAL.HT.N- | 183 | 183 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| PEDAL.HT.|T| | 45500 | 45498 | -2 (-0.0%) | 10% or floor 150 | PASS |
+| PEDAL.HT.M | 139717 | 139716 | -1 (-0.0%) | 10% or floor 150 | PASS |
+| PEDAL.TT.N+ | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| PEDAL.TT.N- | 796 | 796 | -0 (-0.0%) | 10% or floor 15 | PASS |
+| PEDAL.TT.|T| | 65660 | 65658 | -2 (-0.0%) | 10% or floor 150 | PASS |
+| PEDAL.TT.M | 60794 | 60796 | +2 (+0.0%) | 10% or floor 150 | PASS |
+| PEDAL.DT.N+ | 1107 | 1107 | -0 (-0.0%) | 10% or floor 15 | PASS |
+| PEDAL.DT.N- | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| PEDAL.DT.|T| | 120035 | 120038 | +3 (+0.0%) | 10% or floor 150 | PASS |
+| PEDAL.DT.M | 253816 | 253814 | -2 (-0.0%) | 10% or floor 150 | PASS |
+| PEDAL.ST.N+ | 849 | 849 | +0 (+0.1%) | 10% or floor 15 | PASS |
+| PEDAL.ST.N- | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| PEDAL.ST.|T| | 53412 | 53423 | +11 (+0.0%) | 10% or floor 150 | PASS |
+| PEDAL.ST.M | 129987 | 129990 | +3 (+0.0%) | 10% or floor 150 | PASS |
+| PEDAL.SS.N+ | 0 | 0 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| PEDAL.SS.N- | 979 | 978 | -1 (-0.1%) | 10% or floor 15 | PASS |
+| PEDAL.SS.|T| | 1291 | 1299 | +8 (+0.6%) | 10% or floor 150 | PASS |
+| PEDAL.SS.M | 22501 | 22535 | +34 (+0.1%) | 10% or floor 150 | PASS |
+| PEDAL.CS.N+ | 205 | 205 | +0 (+0.2%) | 10% or floor 15 | PASS |
+| PEDAL.CS.N- | 1819 | 1819 | +0 (+0.0%) | 10% or floor 15 | PASS |
+| PEDAL.CS.|T| | 19499 | 19469 | -30 (-0.2%) | 10% or floor 150 | PASS |
+| PEDAL.CS.M | 28379 | 28332 | -47 (-0.2%) | 10% or floor 150 | PASS |
+
+worst rel diff above floor 0.00%
+
+Sensitivity: pedal with rear axle pinned (x,y,z fixed)
+HT [0, 207, 100842, 136078] claimed [0, 183, 45500, 139717]
+TT [0, 793, 49709, 114480] claimed [0, 796, 65660, 60794]
+DT [1042, 0, 143212, 205017] claimed [1107, 0, 120035, 253816]
+ST [882, 0, 47107, 141302] claimed [849, 0, 53412, 129987]
+SS [0, 1013, 2200, 14076] claimed [0, 979, 1291, 22501]
+CS [338, 2026, 22573, 43712] claimed [205, 1819, 19499, 28379]

@@ -1,0 +1,7 @@
+R-FORK-CURB (2000 N rearward at front axle, ISO horizontal rig)
+HT 0 791 0 356428 rearward|DTx0.5
+TT 193 0 0 316615 rearward|DTx0.5
+DT 0 2083 0 544529 rearward|DTx2.0
+ST 1029 0 0 174382 rearward|STx2.0
+SS 0 175 492 6991 rearward|DTx0.5
+CS 0 949 1427 43046 rearward|CSx2.0
