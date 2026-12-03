@@ -73,6 +73,24 @@ def test_run_build_end_to_end(path):
     lib = LoadLibrary(LIB)
     assert out["design_basis"]["pedal_force"][0] >= lib.value("LC-ISO-RACE-PEDAL-F")
     assert out["design_basis"]["hfat_forward"][0] >= lib.value("LC-ASTM-C2-HFAT-FTEN")
+    # rework-1: governing impact energy is the most demanding candidate (TBIS MTB S2)
+    assert out["design_basis"]["impact_energy_Nmm"][0] == pytest.approx(lib.value("LC-TBIS-MTB-FMASS-S2-E"))
+    assert out["design_basis"]["fork_fatigue"][0] == lib.value("LC-TBIS-MTB-FORK-FAT-S2")
+    for c in ("DB-REAR-TRI (fatigue peak)", "DB-PEDAL-OVERLOAD (static)",
+              "DB-FORK-REACTION (fatigue peak)", "DB-IMPACT-ENERGY (impact screening, governing)"):
+        assert c in out["envelopes"]
+    assert "DB-REAR-TRI (fatigue peak)" in out["ranges"]
+    # pedalling envelope covers both rear-restraint readings
+    tags = {t for (c, t) in out["infos"] if c == "DB-PEDAL (fatigue peak)"}
+    assert any(t.endswith("/link") for t in tags) and any(t.endswith("/pinned") for t in tags)
     # every tube group sees load in the pedalling case
     env = out["envelopes"]["DB-PEDAL (fatigue peak)"]
     assert all(e.moment > 0 for e in env.values())
+
+
+def test_cycle_group_pairs_only_alternating_pedals():
+    from frame.run_build import cycle_group
+    assert cycle_group("L/out/link") == cycle_group("R/out/link")
+    assert cycle_group("L/out/link") != cycle_group("L/out/pinned")
+    assert cycle_group("L/out/link") != cycle_group("R/in/link")
+    assert cycle_group("forward") == cycle_group("rearward") == "all"

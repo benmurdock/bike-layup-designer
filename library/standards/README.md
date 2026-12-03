@@ -88,9 +88,11 @@ the maximum. Records marked missing cannot be selected. Result:
 | Horizontal fatigue, forward | `LC-TBIS-MTB-HFAT-S2-FFWD` | `LC-TBIS-RACE-HFAT-S1-N` | Covers ASTM C2 and C3 and ISO mountain |
 | Horizontal fatigue, rearward | `LC-TBIS-RACE-HFAT-S2-F` (equal to `LC-TBIS-MTB-HFAT-S2-FRWD`) | as above | |
 | Vertical fatigue | `LC-TBIS-RACE-VFAT-S2-F` | `LC-TBIS-RACE-VFAT-S1-N` | Minimum 0 N (larger swing than ASTM's 120 N) |
-| Falling mass | `LC-ISO-MTB-FMASS-DROP`, striker `LC-ISO-RACE-FMASS-MASS` | — | Equal to `LC-ASTM-C3-FMASS-DROP` |
+| Falling mass | `LC-ISO-MTB-FMASS-DROP`, striker `LC-ISO-RACE-FMASS-MASS` | — | Equal to `LC-ASTM-C3-FMASS-DROP`. As an energy (79.4 J), it is exceeded by the TBIS mountain static energy-absorption requirement `LC-TBIS-MTB-FMASS-S2-E` (92.3 J), which governs the impact screening (rework-1). |
+| Rear-triangle fatigue (TBIS Annex H) | `LC-TBIS-REAR-TRI-FAT-F` | `LC-TBIS-REAR-TRI-FAT-N` | Adopted under D-014 (rework-1). Applicability to rigid composite frames is uncertain: the annex is written for suspension frames and refers to a "composite sample". |
+| Static pedal overload (EFBe) | `LC-EFBE-GRAVITY-PEDAL-MAX` | static | Adopted under D-014 (rework-1), even though it comes from a gravity-MTB test programme. |
 | Falling frame | `LC-ISO-MTB-FFRAME-DROP`; masses `LC-ISO-RACE-FFRAME-M1/M2`, M3 from `LC-TBIS-RACE-FFRAME-S2-M3` | — | Physical test only (see loads-method) |
-| Fork reactions into the head tube | `LC-ISO-MTB-FORK-STATIC`, `LC-ISO-MTB-FORK-FAT` (higher than racing); torsion `LC-ISO-RACE-FORK-TORSION` | — | These are fork tests, but their reactions load the head tube, down tube and top tube. In the frame model, the fork static force acting rearward at the front axle is covered by the larger kerb-strike case `LC-RIDE-FORK-CURB` (same point, horizontal). The ±650 N fatigue amplitude lies inside the horizontal-fatigue design basis. Head-tube bearing loads under fork tests are a G3 (joint) item. |
+| Fork reactions into the head tube | `LC-ISO-MTB-FORK-STATIC`; fatigue `LC-TBIS-MTB-FORK-FAT-S2` (±700 N, above ISO mountain ±650 N); torsion `LC-ISO-RACE-FORK-TORSION` | `LC-TBIS-MTB-FORK-FAT-S2-N` | These are fork tests, but their reactions load the head tube, down tube and top tube. The fork static force acting rearward at the front axle is covered by the larger kerb-strike case `LC-RIDE-FORK-CURB`. The fatigue amplitude is mapped as DB-FORK-REACTION, because its rearward component exceeds the 650 N horizontal basis. Head-tube bearing loads are a G3 item. |
 | Rear brake mount | `LC-ISO-MTB-BRAKEMOUNT-FRWD`, `LC-ISO-MTB-BRAKEMOUNT-FFWD`; arm `LC-ISO-RACE-BRAKEMOUNT-ARM`; cycles `LC-ISO-RACE-BRAKEMOUNT-N1/N2` | Stage 1 at 100 °C | TBIS values; ISO not confirmed. Mount and lug design are joint/fitting items (G3). |
 
 Where D-014 was applied:
@@ -98,6 +100,9 @@ Where D-014 was applied:
 - Force: TBIS Stage 2 instead of ISO.
 - Cycles: TBIS Stage 1 instead of ISO.
 - Fatigue minimum: 0 N instead of ASTM's 120 N.
+- Impact energy: TBIS mountain static energy instead of the 360 mm drop energy (rework-1).
+- Lab-only tests (TBIS Annex H rear triangle, EFBe static pedal overload) are adopted, despite uncertain applicability (rework-1, D-018).
+- Pedalling fixture: both readings of the rear-axle restraint are enveloped (rework-1).
 
 Combining the highest force with the highest cycle count asks for more than any single
 standard does.

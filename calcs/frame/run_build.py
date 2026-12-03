@@ -58,7 +58,10 @@ DESIGN_BASIS = {
     "fframe_drop": ["LC-ISO-RACE-FFRAME-DROP", "LC-ISO-MTB-FFRAME-DROP", "LC-ASTM-C3-FFRAME-DROP"],
     "fframe_m3": ["LC-ISO-RACE-FFRAME-M3", "LC-TBIS-RACE-FFRAME-S2-M3"],
     "fork_static": ["LC-ISO-RACE-FORK-STATIC", "LC-ISO-MTB-FORK-STATIC"],
-    "fork_fatigue": ["LC-ISO-RACE-FORK-FAT", "LC-ISO-MTB-FORK-FAT"],
+    "fork_fatigue": ["LC-ISO-RACE-FORK-FAT", "LC-ISO-MTB-FORK-FAT", "LC-TBIS-MTB-FORK-FAT-S2"],
+    "rear_triangle_force": ["LC-TBIS-REAR-TRI-FAT-F"],
+    "rear_triangle_cycles": ["LC-TBIS-REAR-TRI-FAT-N"],
+    "pedal_overload": ["LC-EFBE-GRAVITY-PEDAL-MAX"],
     "brake_mount_rearward": ["LC-ISO-RACE-BRAKEMOUNT-FRWD", "LC-ISO-MTB-BRAKEMOUNT-FRWD"],
     "brake_mount_forward": ["LC-ISO-RACE-BRAKEMOUNT-FFWD", "LC-ISO-MTB-BRAKEMOUNT-FFWD"],
 }
@@ -94,8 +97,26 @@ def conflicts(lib: LoadLibrary):
     return out
 
 
+# Impact energy candidates (N*mm): falling-mass drop energies (striker mass x g x each
+# drop-height record) and static energy-absorption requirements.
+FMASS_STRIKER = "LC-ISO-RACE-FMASS-MASS"
+FMASS_DROPS = ["LC-ISO-RACE-FMASS-DROP", "LC-ISO-MTB-FMASS-DROP", "LC-ASTM-C2-FMASS-DROP",
+               "LC-ASTM-C3-FMASS-DROP"]
+STATIC_ENERGIES = ["LC-TBIS-RACE-FMASS-S2-E", "LC-TBIS-MTB-FMASS-S2-E"]
+
+
+def impact_energies(lib: LoadLibrary) -> list[tuple[float, str]]:
+    m = lib.value(FMASS_STRIKER) / 1000.0
+    out = [(setups.kg_to_N(m) * lib.value(rid), f"{FMASS_STRIKER} x g x {rid}") for rid in FMASS_DROPS]
+    out += [(lib.value(rid), rid) for rid in STATIC_ENERGIES]
+    return out
+
+
 def design_basis(lib: LoadLibrary) -> dict[str, tuple[float, str, list[str]]]:
     out = {}
+    en = impact_energies(lib)
+    e, src = max(en)
+    out["impact_energy_Nmm"] = (e, src, [s for _, s in en])
     for name, ids in DESIGN_BASIS.items():
         vals = []
         for rid in ids:
@@ -139,9 +160,11 @@ class Envelope:
 
 @dataclass
 class RangeEnvelope:
-    """Fatigue ranges: for one stiffness variant, all sub-cases of a fatigue case plus the
-    unloaded state are treated as states visited within one load cycle; the range of each
-    stress resultant is the largest difference between any two states (conservative)."""
+    """Fatigue ranges: for one stiffness variant and one *cycle group*, all sub-cases in
+    the group plus the unloaded state are treated as states visited within one load
+    cycle; the range of each stress resultant is the largest difference between any two
+    states. Sub-cases that describe alternative fixtures or force senses (different
+    groups, see cycle_group) are never paired; the envelope is the max over groups."""
     n_range: float = 0.0
     t_range: float = 0.0
     m_range: float = 0.0
@@ -155,6 +178,16 @@ class RangeEnvelope:
             self.t_range = max(self.t_range, abs(a[1] - b[1]))
             self.m_range = max(self.m_range, float(np.linalg.norm(a[2] - b[2])),
                                float(np.linalg.norm(a[3] - b[3])))
+
+
+def cycle_group(tag: str) -> str:
+    """Sub-cases visited within one fatigue cycle share a group. Tags of the form
+    'L/<rest>' or 'R/<rest>' (alternating pedals) group by <rest> (same tilt sense and
+    fixture reading); all other tags of a case form one group (e.g. forward/rearward)."""
+    parts = tag.split("/")
+    if len(parts) > 1 and parts[0] in ("L", "R"):
+        return "/".join(parts[1:])
+    return "all"
 
 
 def stiffness_variants(base_sections, factors):
@@ -196,14 +229,24 @@ def run(build_path, geometry_path, library_path):
     v = {k: x[0] for k, x in db.items()}
     cases = {}  # name -> list of (subtag, callable(frame, fp) -> info)
 
+    def pedal_rig(force, angle, side, out, rear):
+        return lambda fr, fp: setups.iso_pedalling(
+            fr, fp, force, lib.value("LC-ISO-RACE-PEDAL-CRANK"), angle,
+            lib.value("LC-ISO-RACE-PEDAL-Q"), lib.value("LC-ISO-RACE-PEDAL-TILT"),
+            lib.value("LC-ISO-RACE-PEDAL-RC"), lib.value("LC-ISO-RACE-PEDAL-TIE"),
+            side=side, tilt_outward=out, rear_restraint=rear)
+
+    iso_angle = lib.value("LC-ISO-RACE-PEDAL-ANGLE")
     cases["DB-PEDAL (fatigue peak)"] = [
-        (f"{side}/{'out' if out else 'in'}",
-         (lambda side, out: lambda fr, fp: setups.iso_pedalling(
-             fr, fp, v["pedal_force"], lib.value("LC-ISO-RACE-PEDAL-CRANK"),
-             lib.value("LC-ISO-RACE-PEDAL-ANGLE"), lib.value("LC-ISO-RACE-PEDAL-Q"),
-             lib.value("LC-ISO-RACE-PEDAL-TILT"), lib.value("LC-ISO-RACE-PEDAL-RC"),
-             lib.value("LC-ISO-RACE-PEDAL-TIE"), side=side, tilt_outward=out))(side, out))
+        (f"{side}/{'out' if out else 'in'}/{rear}", pedal_rig(v["pedal_force"], iso_angle, side, out, rear))
+        for rear in setups.REAR_RESTRAINTS for side in ("L", "R") for out in (True, False)]
+    cases["DB-PEDAL-OVERLOAD (static)"] = [
+        (f"{ang:g}deg/{side}/{'out' if out else 'in'}/{rear}",
+         pedal_rig(v["pedal_overload"], ang, side, out, rear))
+        for ang in (lib.value("LC-EFBE-GRAVITY-PEDAL-MAX-ANGLE"), iso_angle) for rear in setups.REAR_RESTRAINTS
         for side in ("L", "R") for out in (True, False)]
+    cases["DB-REAR-TRI (fatigue peak)"] = [
+        ("down", lambda fr, fp: setups.rear_triangle_fatigue(fr, fp, v["rear_triangle_force"]))]
     cases["DB-HFAT (fatigue peak)"] = [
         ("forward", lambda fr, fp: setups.iso_horizontal(fr, fp, v["hfat_forward"])),
         ("rearward", lambda fr, fp: setups.iso_horizontal(fr, fp, -v["hfat_rearward"]))]
@@ -214,6 +257,12 @@ def run(build_path, geometry_path, library_path):
     cases["DB-FMASS (impact screening)"] = [
         ("energy-equivalent", lambda fr, fp: setups.falling_mass_screening(
             fr, fp, lib.value("LC-ISO-RACE-FMASS-MASS") / 1000.0, v["fmass_drop"]))]
+    cases["DB-IMPACT-ENERGY (impact screening, governing)"] = [
+        ("design-basis-energy", lambda fr, fp: setups.impact_energy_screening(
+            fr, fp, v["impact_energy_Nmm"]))]
+    cases["DB-FORK-REACTION (fatigue peak)"] = [
+        (sense, (lambda sgn: lambda fr, fp: setups.fork_reaction(fr, fp, sgn * v["fork_fatigue"]))(sgn))
+        for sense, sgn in (("forward", 1.0), ("rearward", -1.0))]
     cases["R-SPRINT (static)"] = [
         (side, (lambda side: lambda fr, fp: setups.standing_sprint(
             fr, fp, sprint_force, W_r, crank, lib.value("LC-ISO-RACE-PEDAL-Q"),
@@ -256,7 +305,7 @@ def run(build_path, geometry_path, library_path):
                 for mf in res.member_forces.values():
                     if mf.group in TUBE_GROUPS:
                         envelopes[cname][mf.group].update(mf, f"{tag}|{vname}")
-                        states.setdefault(mf.name, (mf.group, []))[1].append(
+                        states.setdefault((mf.name, cycle_group(tag)), (mf.group, []))[1].append(
                             (mf.N, mf.T, np.array([mf.My_i, mf.Mz_i]), np.array([mf.My_j, mf.Mz_j])))
             if cname in ranges:
                 for _, (grp, st) in states.items():

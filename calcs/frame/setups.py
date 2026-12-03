@@ -42,10 +42,20 @@ def supports_rear_pin_front_roller(fr: Frame) -> None:
     fr.fix(_node(fr, "FA"), ("uz",))
 
 
-def supports_pedalling(fr: Frame) -> None:
+REAR_RESTRAINTS = ("link", "pinned")
+
+
+def supports_pedalling(fr: Frame, rear: str = "link") -> None:
+    """Pedalling-rig supports. Front axle: ux, uy, uz, rx, rz fixed (hub free about its
+    axle). Rear axle, two readings of the public fixture text:
+    - "link":   uz only (stiff vertical link with a ball joint at its lower end);
+    - "pinned": ux, uy, uz fixed, rotations free (axle held at a point).
+    Callers should envelope both."""
+    if rear not in REAR_RESTRAINTS:
+        raise ValueError(rear)
     fr.clear_supports()
     fr.fix(_node(fr, "FA"), ("ux", "uy", "uz", "rx", "rz"))
-    fr.fix(_node(fr, "RA"), ("uz",))
+    fr.fix(_node(fr, "RA"), ("uz",) if rear == "link" else ("ux", "uy", "uz"))
 
 
 def supports_rear_clamped(fr: Frame) -> None:
@@ -86,7 +96,7 @@ def crank_drive_loads(fr: Frame, fp: FramePoints, pedal_point, pedal_force,
 
 def iso_pedalling(fr: Frame, fp: FramePoints, force, crank_length, crank_angle_deg,
                   pedal_offset, tilt_deg, arm_height, tie_offset, side="L",
-                  tilt_outward=True) -> float:
+                  tilt_outward=True, rear_restraint="link") -> float:
     """ISO 4210-6 style pedalling test on one pedal. Returns tie-rod tension (N).
 
     side: 'L' (+Y) or 'R' (-Y) pedal. The crank is inclined `crank_angle_deg` forward and
@@ -95,7 +105,7 @@ def iso_pedalling(fr: Frame, fp: FramePoints, force, crank_length, crank_angle_d
     run both. Tie rod: from a vertical arm of height `arm_height` on the spindle to the
     rear axle, `tie_offset` from the centreline on the drive (right, -Y) side.
     """
-    supports_pedalling(fr)
+    supports_pedalling(fr, rear_restraint)
     fr.clear_loads()
     sy = 1.0 if side == "L" else -1.0
     th = math.radians(crank_angle_deg)
@@ -127,6 +137,26 @@ def iso_vertical(fr: Frame, fp: FramePoints, force, extension_height, load_offse
     fr.clear_loads()
     pt = fp.points["ST_TOP"] + extension_height * fp.seat_up + np.array([-load_offset_rear, 0.0, 0.0])
     fr.add_offset_load(_node(fr, "ST_TOP"), pt, (0.0, 0.0, -force))
+
+
+def rear_triangle_fatigue(fr: Frame, fp: FramePoints, force) -> None:
+    """TBIS 4210-6 Annex H: vertical downward force at the BB; rear axle in a rigid
+    pivoted mount (rotation about the axle free), front axle on a roller."""
+    supports_rear_pin_front_roller(fr)
+    fr.clear_loads()
+    fr.add_load(_node(fr, "BB"), (0.0, 0.0, -force))
+
+
+def fork_reaction(fr: Frame, fp: FramePoints, force) -> None:
+    """Fork-test force carried into the frame: force at the front axle in the wheel plane,
+    perpendicular to the steering axis (+ = forward/up, - = rearward/down), as in the fork
+    bending tests. Supports: rear pin + front roller (the roller takes the vertical
+    component as a ground contact would)."""
+    supports_rear_pin_front_roller(fr)
+    fr.clear_loads()
+    hta = math.atan2(-fp.steer_down[2], fp.steer_down[0])
+    n = np.array([math.sin(hta), 0.0, math.cos(hta)])
+    fr.add_load(_node(fr, "FA"), force * n)
 
 
 # --------------------------------------------------------------------- riding cases
@@ -261,10 +291,17 @@ def energy_equivalent_force(energy_Nmm: float, stiffness_N_per_mm: float) -> flo
 def falling_mass_screening(fr: Frame, fp: FramePoints, mass_kg, drop_mm) -> dict:
     """Quasi-static screening of the falling-mass impact: rear axle clamped, energy
     m*g*h delivered rearward at the front axle; force from energy_equivalent_force."""
+    return impact_energy_screening(fr, fp, kg_to_N(mass_kg) * drop_mm)
+
+
+def impact_energy_screening(fr: Frame, fp: FramePoints, energy_Nmm) -> dict:
+    """Rearward load at the front axle (rear axle clamped) that stores `energy_Nmm`
+    elastically in the model: F = sqrt(2 E k). Used for the falling-mass drop energy and
+    for a static energy-absorption requirement (applied at the same point/direction)."""
     supports_rear_clamped(fr)
     fr.clear_loads()
     k = stiffness_at(fr, _node(fr, "FA"), (-1.0, 0.0, 0.0))
-    E = kg_to_N(mass_kg) * drop_mm
+    E = float(energy_Nmm)
     F = energy_equivalent_force(E, k)
     fr.add_load(_node(fr, "FA"), (-F, 0.0, 0.0))
     return {"energy_Nmm": E, "stiffness": k, "force": F}

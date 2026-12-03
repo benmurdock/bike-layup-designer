@@ -149,3 +149,66 @@ def test_stiffness_at_cantilever():
     fr.add_member("M", "A", "B", s)
     fr.fix("A", ("ux", "uy", "uz", "rx", "ry", "rz"))
     assert setups.stiffness_at(fr, "B", (0, 0, 1)) == pytest.approx(3 * s.EIy / 500**3, rel=1e-9)
+
+
+# ------------------------------------------------------------- R-003 rework-1 cases
+def test_rear_triangle_fatigue_lever_rule_hand_value(model):
+    """3700 N down at the BB (x = 0); wheel reactions by the lever rule about the axles.
+    Synthetic frame: x_RA = -sqrt(420^2-70^2) = -414.13, x_FA = +sqrt(600^2-70^2) = 595.90
+    -> R_front = 3700 * 414.13 / 1010.03 = 1517.1 N, R_rear = 2182.9 N."""
+    fr, fp = model
+    setups.rear_triangle_fatigue(fr, fp, 3700.0)
+    res = fr.solve()
+    assert res.reactions["FA"][2] == pytest.approx(1517.1, abs=0.2)
+    assert res.reactions["RA"][2] == pytest.approx(2182.9, abs=0.2)
+    assert np.allclose(equilibrium_residual(fr, res), 0, atol=1e-3)
+
+
+@pytest.mark.parametrize("rear", ["link", "pinned"])
+def test_pedalling_both_rear_restraints_solve_and_balance(model, rear):
+    fr, fp = model
+    setups.iso_pedalling(fr, fp, 1000.0, 175.0, 45.0, 150.0, 7.5, 75.0, 50.0, side="L",
+                         rear_restraint=rear)
+    res = fr.solve()
+    assert np.allclose(equilibrium_residual(fr, res), 0, atol=1e-2)
+    fixed = fr.supports[fr.alias["RA"]]
+    assert len(fixed) == (1 if rear == "link" else 3)
+
+
+def test_pedalling_restraint_readings_differ(model):
+    fr, fp = model
+    out = {}
+    for rear in setups.REAR_RESTRAINTS:
+        setups.iso_pedalling(fr, fp, 1000.0, 175.0, 45.0, 150.0, 7.5, 75.0, 50.0, side="R",
+                             rear_restraint=rear)
+        out[rear] = fr.solve().member_forces["DT"].M_max
+    assert out["link"] != pytest.approx(out["pinned"], rel=1e-3)
+    with pytest.raises(ValueError):
+        setups.supports_pedalling(fr, "bogus")
+
+
+def test_impact_energy_screening_hand_relation(model):
+    """F = sqrt(2 E k) with k the model stiffness at the front axle (rear clamped);
+    the applied force then stores exactly E: F * delta / 2 = E."""
+    fr, fp = model
+    info = setups.impact_energy_screening(fr, fp, 92300.0)
+    res = fr.solve()
+    delta = -res.displacements[fr.alias["FA"]][0]
+    assert 0.5 * info["force"] * delta == pytest.approx(92300.0, rel=1e-9)
+    assert info["force"] == pytest.approx(math.sqrt(2 * 92300.0 * info["stiffness"]))
+
+
+def test_drop_energy_hand_value():
+    # 22.5 kg * 9.80665 m/s^2 * 360 mm = 79433.87 N*mm (79.4 J)
+    assert setups.kg_to_N(22.5) * 360.0 == pytest.approx(79433.865, rel=1e-9)
+
+
+def test_fork_reaction_horizontal_component_hand_value(model):
+    """700 N perpendicular to a 72 deg steering axis: horizontal part 700 sin72 = 665.7 N
+    goes to the rear pin, vertical part 700 cos72 = 216.3 N to the front roller."""
+    fr, fp = model
+    setups.fork_reaction(fr, fp, -700.0)
+    res = fr.solve()
+    assert res.reactions["RA"][0] == pytest.approx(665.74, abs=0.05)
+    rz = res.reactions["RA"][2] + res.reactions["FA"][2]
+    assert rz == pytest.approx(216.31, abs=0.05)
