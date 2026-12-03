@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Three specialists working: an oven design for your post-cure, the riding vs. parked-car temperature numbers, and a blind check of the four tougher load tests. Nothing waiting on you.
+**Right now:** Temperature numbers still being worked out. **Waiting on you:** the oven design came back pricier (~$1,000–1,400) and slower (19-hour cycle) than hoped — choose a direction (see 11:00).
 
 ---
+
+**2026-12-03 · 11:00** — Oven design is back. A heat gun isn't safe for hours of unattended switching, so it uses ceramic heat bulbs behind a baffle, a programmable controller and two independent safety cut-outs. Catch: LB2's full-strength post-cure is a stepped 40/60/80 °C cycle, about 19 hours with someone home, and the parts list estimates $1,000–1,400. Also, PLA/PETG lug molds can't go in the oven. Asking you which way to go before refining it.
 
 **2026-12-03 · 10:35** — Corrected load tests passed their re-check (within 1%) and are merged. The project now has verified materials, benchmarks and loads, plus 92 passing tests. Biggest effect: twisting loads on the main tubes went up 30–80%, so expect more ±45° plies. Still waiting on the temperature numbers and the oven design before writing per-tube requirements.
 
