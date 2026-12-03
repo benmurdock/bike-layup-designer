@@ -71,3 +71,7 @@ Availability:
 ---
 ## CTO check (2026-12-03 ~12:20 ET)
 `pytest calcs` on branch: 90 passed. Merge into main conflicts only on `decisions/DECISIONS.md` (seed copy); main's version will be kept. Sent to V-006 for datasheet verification. Per D-020 the "no ≤100 °C resin reaches 60 °C" finding is recorded as a scenario outcome. Open question on per-resin MOL margin and moisture → tool requirements.
+
+---
+## Rework-1 (commit 2c8c442) — summary of agent's report
+HTP-286 mix ratio corrected to 100:21.3; "ROW MAPPING UNCONFIRMED - human to check TDS PDF" on seven HTP-286 records (viscosity, pot life, four thermal rows, tensile 62 MPa; flexural covered in note); `oven_headroom_c` renamed `oven_rating_minus_postcure_c_margin_not_subtracted`; EL160 note states TMA max used as onset (overstated, orientation only). Left in place: four HTP-286 thermal records still `confidence: high` despite the flag — tracked under G1 item 13. 90 tests passed on branch; 134 on main after merge.
