@@ -12,8 +12,8 @@
 | `tube-analyst` | Laminate → tube stiffness, strength, buckling; layup proposals | inherit |
 | `joints-specialist` | Bonded coped joints and forged-carbon lugs | inherit |
 | `test-engineer` | Weight-plate test plans with pass/fail limits | inherit |
-| `verifier` | Blind, independent re-derivation of key results | different model from authors |
-| `safety-reviewer` | Adversarial review of each gate package | different model from authors |
+| `verifier` | Blind, independent re-derivation of key results | sonnet (differs from authors; D-013) |
+| `safety-reviewer` | Adversarial review of each gate package | sonnet (D-013) |
 | `software-architect` | Turns `calcs/` into the designer tool (later phase) | inherit |
 
 Specialists do not talk to each other. All handoffs go through repository files; the CTO coordinates.

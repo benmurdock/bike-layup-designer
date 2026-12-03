@@ -1,0 +1,10 @@
+run: V-001
+role: verifier
+checks: R-002 @ b062026
+gate: G1
+branch: run/V-001-verifier
+worktree: /home/claude/worktrees/V-001
+attempt_1: failed before starting work (model fable needs usage credits)
+attempt_2_launched: 2026-12-02T21:50-05:00
+model: sonnet
+status: running

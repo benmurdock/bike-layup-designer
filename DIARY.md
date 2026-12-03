@@ -7,6 +7,8 @@ For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, quest
 
 ---
 
+**2026-12-02 · 21:45** — Benchmark research is back: a detailed Columbus tube table (steel and titanium), Columbus gravel tubesets, Rene Herse × Kaisei all-road sets with "who should ride these" guidance, 11 Rock West carbon tubes with published layups, and magazine frame-stiffness data. Sources disagree on how stiff titanium and steel are; that's being settled. A blind checker is now verifying it all against the original sources.
+
 **2026-12-02 · 21:35** — You described the build process: tubes wound on a mandrel and squeezed with heat-shrink tape; bought carbon fork; steel T47 BB shell wrapped in fiberglass then carbon; LB2 tack-glue then forged-carbon lugs in 3D-printed molds; a dial indicator for testing. The materials specialist is now checking that shrink-tape heat and LB2 resin play well together.
 
 **2026-12-02 · 21:30** — GitHub is connected and the repo is pushed. You answered: 5'8" rider, any endurance gravel geometry, no bikepacking, and benchmark against frame builders' metal tubes. I passed those to the specialists mid-run. The team will pick the test standard and explain it in plain words for you to approve.

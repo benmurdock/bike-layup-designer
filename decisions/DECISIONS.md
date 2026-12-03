@@ -4,6 +4,12 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 
 ---
 
+### D-013 · 2026-12-02 · Verifier and safety reviewer run on Sonnet
+- **Decided by:** CTO
+- **Why:** The planned model (Fable) requires usage credits not available on this account; V-001's first attempt failed before doing any work. Sonnet still differs from the specialists' model (Opus), preserving some independence.
+- **Alternative:** Enable usage credits and switch back to Fable for gate-critical verifications — owner's call.
+- **Status:** Active.
+
 ### D-012 · 2026-12-02 · Dial indicator will be purchased
 - **Decided by:** Owner. Enables accurate weight-plate stiffness tests (G4).
 - **Status:** Active.
