@@ -9,8 +9,10 @@
 # Material grade references point to IDs in library/benchmarks/metal-grades.yaml.
 #
 # Status: Columbus tube-specification page rows are `datasheet` (manufacturer, this exact
-# tube). Retailer listings of Columbus/Kaisei sets are `datasheet` only for what they quote
-# from the maker's code; anything we inferred by matching codes is flagged in notes.
+# tube). Tubesets and tubes known only from a RETAILER listing (Metal-Guru: Columbus sets,
+# Tange) are `literature` (per VER-001 finding F3), because the retailer, not the maker,
+# states them. Rene Herse x Kaisei sets stay `datasheet` (Rene Herse specifies and sells
+# its own Kaisei-made sets). Anything we inferred by matching codes is flagged in notes.
 #
 # Generality rule: no rider- or build-specific numbers here. Rider-weight / use guidance
 # quoted from suppliers is recorded as the supplier's general statement under `guidance`.
@@ -130,7 +132,7 @@ tubesets:
     use_stated: "optimized for gravel frames (retailer text)"
     rider_weight_guidance: none stated
     source: SRC-MG-XCR-GRAVEL
-    status: datasheet
+    status: literature
     confidence: medium
     notes: "Retailer listing with Columbus set codes; walls quoted; butt lengths NOT in the listing. Where an equivalent row exists on the Columbus tube-spec page it is linked under `matches`; the match is by OD/length/wall and is our inference."
     tubes:
@@ -147,7 +149,7 @@ tubesets:
     use_stated: "Life family: road-race, gravel, urban and mtb; top tube custom butting 'accommodates a wide range of frame sizes'"
     rider_weight_guidance: none stated
     source: SRC-MG-LIFE-GRAVEL
-    status: datasheet
+    status: literature
     confidence: medium
     notes: "Butt lengths not stated in the listing."
     tubes:
@@ -164,7 +166,7 @@ tubesets:
     use_stated: "All-Purpose Hi-Resistance tubes family ... off road and training"
     rider_weight_guidance: none stated
     source: SRC-MG-ZONA-GRAVEL-CX
-    status: datasheet
+    status: literature
     confidence: low
     notes: "Listing gives ODs and lengths only (wall only for HT). GAP: walls and butts for TT/DT/ST/CS/SS not stated; the Columbus public table has no Zona 31.7 x 560/600 TT or 35 x 670 DT, so walls cannot be matched."
     tubes:
@@ -178,15 +180,15 @@ tubesets:
   - id: BM-SET-COL-ZONA-650B-GRAVEL
     name: Columbus Zona 650B Gravel Tube Set (sold by Metal-Guru)
     source: SRC-MG-ZONA-650B
-    status: datasheet
+    status: literature
     confidence: low
     notes: "Same as BM-SET-COL-ZONA-GRAVEL-CX except DT code ZONL12670001 (35 x 670) and 27.5 MTN S-bend stays (ZON114OV425133, ZON615560133). Walls not stated."
   - id: BM-SET-COL-ZONA-ADVENTURE
     name: Columbus Zona Adventure Gravel / Monster CX Tube Set (sold by Metal-Guru)
     source: SRC-MG-ZONA-ADV
-    status: datasheet
+    status: literature
     confidence: low
-    notes: "Differs from the Gravel/CX set by a 42 x 670 DT (ZONH12670; likely BM-COL-TZ420D670C157 - inference) and 24 x 440 29in S-bend CS (ZON114OV44029). Retailer: 'the larger down tube adds stability'. Walls not stated."
+    notes: "Differs from the Gravel/CX set by a 42 x 670 DT (ZONH12670; likely BM-COL-TZ420D670C157 - inference) and 24 x 440 29in S-bend CS (ZON114OV44029). Retailer says, in our paraphrase (not a quotation; VER-001 F7), that the larger down tube adds stability. Walls not stated."
 
   - id: BM-SET-KAISEI-RH-SUPERLIGHT
     name: Rene Herse x Kaisei Superlight tubeset
@@ -196,7 +198,7 @@ tubesets:
     confidence: medium
     use_stated: "custom-drawn dimensions for modern allroad and randonneur bikes (Kaisei family statement on SRC-RH-KAISEI-OS)"
     guidance:
-      - "'ultra-thinwall tubes for the lightest, most flexible frame' (SRC-RH-KAISEI-SUPERLIGHT)"
+      - "'ultra-thinwall tubes for the lightest, most flexible frame' - this wording is the link text describing the Superlight set as it appears on the Oversize tubeset page (SRC-RH-KAISEI-OS), not on the Superlight product page (attribution corrected per VER-001 F6)"
       - "'A very strong rider probably would find the superlight tubeset too flexible'; 'taller or significantly heavier riders may need a stiffer tubeset'; suits smaller frames even more because shorter tubes are stiffer; not for bikes that commonly carry heavy loads (SRC-RH-BLOG-SUPERLIGHT)"
       - "Reference rider in that article: author 181 cm, 70 kg, 58 cm frame, rides this tubeset (SRC-RH-BLOG-SUPERLIGHT). Anecdotal - one rider, not a rating."
     notes: "Main tubes 'ultra-thin 0.7-0.4-0.7 mm walls', heat treated. Butt lengths and lengths in mm NOT published ('long or short' belly options)."
@@ -289,7 +291,7 @@ other_tubes:
     wall: [0.8, 0.5, 0.8]
     butt_profile: [80, 50, 340, 50, 130]
     mass_g: 402
-    status: datasheet
+    status: literature
     confidence: medium
     source: "SRC-MG-TANGE; product https://metal-guru.com/collections/tubing-steel/products/tange-down-tube-38-1-x-650 (retrieved 2026-12-02)"
     notes: "Retailer table; units not stated but butt profile sums to 650, consistent with mm. The same retailer page shows identical data for a 19 x 0.9 wishbone seat stay - a listing error, so that stay is NOT recorded."

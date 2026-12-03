@@ -105,7 +105,7 @@ datasets:
       steel:     {mean: 53, low: 42, high: 77}
       titanium:  {mean: 53, low: 44, high: 68}
     by_size_note: "Aluminium 50 cm / 56 cm: steering 101 / 105, BB 66 / 63; carbon 50 / 56 cm: steering 95 / 97, BB 62 / 62 (N/mm)."
-    notes: "Road and gravel pooled; sample sizes per material not given. Vertical compliance not reported."
+    notes: "Road and gravel pooled; sample sizes per material not given. Vertical compliance not reported. WARNING: the TOUR protocol behind these values is not named (see METHOD-TOUR-AGG-CA). Do NOT use these values to set targets, and do NOT compare them with TOUR 2024 frame+fork lateral values (BM-FS-TOUR-GRAVEL-STIFF-2025) or any other dataset. Use them only for relative comparison between materials within this dataset."
 
   - id: BM-FS-TOUR-GRAVEL-STIFF-2025
     method: METHOD-TOUR-2024
@@ -155,70 +155,70 @@ datasets:
     confidence: medium
     load_n: 211.3
     front_lever_mm: 230
-    notes: "Deflection under the stated load (not stiffness). Sizes are c-t in cm as listed (a size label, not converted). 'db' = double butted. Material column as written by Rinard."
-    rows:  # [n, brand, model, material_as_listed, size_ct_cm, front_defl_mm, rear_defl_mm]  (converted from inches x 25.4)
-      - [1, "Cannondale", "2.8 road", "aluminum", 50.0, 4.32, 4.83]  # orig in: 0.17 / 0.19
-      - [2, "Eddy Merckx", "753R", "lugged steel", 51.0, 11.18, 4.32]  # orig in: 0.44 / 0.17
-      - [3, "Litespeed", "Ultimate", "titanium", 52.0, 6.86, 5.08]  # orig in: 0.27 / 0.20
-      - [4, "J. Durso", "TIG", "AerMet100", 52.0, 11.94, 4.83]  # orig in: 0.47 / 0.19
-      - [5, "Cannondale", "track", "welded aluminum", 52.5, 3.56, 3.05]  # orig in: 0.14 / 0.12
-      - [6, "Pinarello", "Gavia TSX", "lugged steel", 52.5, 9.4, 3.81]  # orig in: 0.37 / 0.15
-      - [7, "Holland", "#50", "db Ti", 53.0, 10.16, 4.57]  # orig in: 0.40 / 0.18
-      - [8, "Cannondale", "3.0 road", "aluminum", 53.5, 3.81, 4.06]  # orig in: 0.15 / 0.16
-      - [9, "DeRosa", "SLX", "lugged steel", 53.5, 10.16, 3.81]  # orig in: 0.40 / 0.15
-      - [10, "LeMond", "V-2 Boomerang", "carbon", 54.0, 5.08, 5.08]  # orig in: 0.20 / 0.20
-      - [11, "Bob Jackson", "531 C", "lugged steel", 54.0, 9.65, 3.56]  # orig in: 0.38 / 0.14
-      - [12, "Richard Sachs", "-", "lugged steel", 54.0, 9.65, 4.06]  # orig in: 0.38 / 0.16
-      - [13, "Casati", "Gold Line", "lugged steel", 54.0, 11.18, 3.81]  # orig in: 0.44 / 0.15
-      - [14, "Trek", "5200", "carbon", 54.0, 8.89, 6.1]  # orig in: 0.35 / 0.24
-      - [15, "Holland", "#69", "Ti", 54.5, 9.4, 4.57]  # orig in: 0.37 / 0.18
-      - [16, "Specialized", "Allez Comp", "lugged steel OS", 55.5, 11.18, 4.57]  # orig in: 0.44 / 0.18
-      - [17, "Kestrel", "KM40 (650c whls)", "carbon", 55.5, 11.68, 4.57]  # orig in: 0.46 / 0.18
-      - [18, "Masi", "3-V", "lugged steel", 56.0, 9.65, 3.05]  # orig in: 0.38 / 0.12
-      - [19, "Holland", "SL/SP", "lugged steel", 56.0, 9.65, 3.3]  # orig in: 0.38 / 0.13
-      - [20, "Paramount", "OS (Waterford)", "steel", 56.0, 9.4, 3.56]  # orig in: 0.37 / 0.14
-      - [21, "Litespeed", "Classic", "Ti", 56.0, 9.65, 4.83]  # orig in: 0.38 / 0.19
-      - [22, "Serotta", "Colorado Legend", "Ti", 56.0, 9.4, 5.33]  # orig in: 0.37 / 0.21
-      - [23, "Kestrel", "200 SC (700c whls)", "carbon", 56.0, 10.41, 4.57]  # orig in: 0.41 / 0.18
-      - [24, "Tomasso", "SLX", "lugged steel", 56.0, 11.18, 4.32]  # orig in: 0.44 / 0.17
-      - [25, "Holland", "#3792", "Genius fillet brazed steel", 56.0, 11.18, 4.57]  # orig in: 0.44 / 0.18
-      - [26, "Holland", "#80", "db Ti", 56.0, 11.43, 5.08]  # orig in: 0.45 / 0.20
-      - [27, "Holland", "#60", "db Ti", 56.0, 11.43, 5.59]  # orig in: 0.45 / 0.22
-      - [28, "Trek", "2300", "lugged Al w/3 main carbon", 56.5, 9.91, 4.57]  # orig in: 0.39 / 0.18
-      - [29, "Pinarello", "X142", "Columbus Air steel", 56.5, 17.78, 4.06]  # orig in: 0.70 / 0.16
-      - [30, "Tomasso", "Aelle", "lugged steel", 57.0, 9.65, 3.56]  # orig in: 0.38 / 0.14
-      - [31, "Eddy Merckx", "TSX", "lugged steel", 57.0, 9.91, 3.56]  # orig in: 0.39 / 0.14
-      - [32, "Giubilato", "Aelle", "lugged steel", 57.0, 10.41, 3.56]  # orig in: 0.41 / 0.14
-      - [33, "Hedgehog", "EL OS", "lugged steel", 57.0, 10.16, 4.32]  # orig in: 0.40 / 0.17
-      - [34, "Litespeed", "custom", "Ti", 57.0, 11.18, 5.84]  # orig in: 0.44 / 0.23
-      - [35, "Behringer", "lugged", "Columbus Record?", 57.0, 15.24, 4.57]  # orig in: 0.60 / 0.18
-      - [36, "Medici", "531", "lugged steel", 57.5, 10.92, 4.06]  # orig in: 0.43 / 0.16
-      - [37, "Holland", "#1994", "Logic Ti", 58.0, 7.37, 3.05]  # orig in: 0.29 / 0.12
-      - [38, "Holland", "Herrick track", "TIG steel", 58.0, 7.87, 2.54]  # orig in: 0.31 / 0.10
-      - [39, "Holland", "#64", "db Ti", 58.0, 8.13, 4.83]  # orig in: 0.32 / 0.19
-      - [40, "Kestrel", "200 SC (700c whls)", "carbon", 58.0, 10.41, 4.32]  # orig in: 0.41 / 0.17
-      - [41, "Litespeed", "custom", "Ti", 58.0, 10.67, 5.59]  # orig in: 0.42 / 0.22
-      - [42, "Tesch", "S-22", "oversized fillet brazed steel", 58.0, 7.87, 3.05]  # orig in: 0.31 / 0.12
-      - [43, "Eddy Merckx", "653", "lugged steel", 58.0, 12.19, 5.08]  # orig in: 0.48 / 0.20
-      - [44, "Schwinn", "mid 80s", "Tange #2 lugged steel", 58.5, 10.41, 4.32]  # orig in: 0.41 / 0.17
-      - [45, "Eddy Merckx", "-", "lugged steel", 59.0, 10.16, 3.56]  # orig in: 0.40 / 0.14
-      - [46, "Holland", "#63", "db Ti", 59.0, 9.65, 4.83]  # orig in: 0.38 / 0.19
-      - [47, "Hedgehog", "EL OS", "lugged steel", 59.0, 11.18, 4.32]  # orig in: 0.44 / 0.17
-      - [48, "Guerciotti", "SL", "lugged steel", 59.0, 11.43, 4.06]  # orig in: 0.45 / 0.16
-      - [49, "Serotta", "Colorado LT", "lugged steel", 59.5, 7.87, 3.56]  # orig in: 0.31 / 0.14
-      - [50, "Pinarello", "(SL?)", "lugged steel", 59.5, 11.43, 4.06]  # orig in: 0.45 / 0.16
-      - [51, "Holland", "#4092", "Genius fillet brazed steel", 60.0, 11.68, 4.32]  # orig in: 0.46 / 0.17
-      - [52, "Holland", "#3992", "Genius fillet brazed steel", 60.0, 11.68, 4.32]  # orig in: 0.46 / 0.17
-      - [53, "Rigi", "(twin seat tubes)", "lugged", 60.0, 12.45, 4.32]  # orig in: 0.49 / 0.17
-      - [54, "Holland", "#66", "db Ti", 60.0, 12.19, 4.83]  # orig in: 0.48 / 0.19
-      - [55, "Eddy Merckx", "-", "lugged steel", 60.5, 9.91, 3.56]  # orig in: 0.39 / 0.14
-      - [56, "Holland", "#62", "Ti", 60.5, 8.89, 5.59]  # orig in: 0.35 / 0.22
-      - [57, "Holland", "#17", "db Ti", 60.5, 10.92, 5.08]  # orig in: 0.43 / 0.20
-      - [58, "Holland", "#15", "Ti", 62.0, 9.4, 5.59]  # orig in: 0.37 / 0.22
-      - [59, "Centurion", "Ironman", "Tange #1 lugged steel", 62.0, 11.68, 4.57]  # orig in: 0.46 / 0.18
-      - [60, "Richard Sachs", "-", "lugged steel", 62.5, 12.45, 3.81]  # orig in: 0.49 / 0.15
-      - [61, "Klein", "Stage", "welded aluminum", 63.5, 6.86, 3.05]  # orig in: 0.27 / 0.12
-      - [62, "Merlin", "custom", "titanium", 67.0, 10.67, 4.57]  # orig in: 0.42 / 0.18
+    notes: "Deflection under the stated load (not stiffness). Sizes are c-t in cm as listed (a size label, not converted). 'db' = double butted. The brand/model/material fields are NORMALIZED labels (spelling fixed, footnotes and tube diameters dropped, material class added in some rows, e.g. row 18 'lugged steel' for the page's 'lugged True Temper'). The page's original cell text is kept character-for-character in each row's `verbatim` field (footnote links shown as '(n)'; row 14 keeps the page's own mis-encoded quotation marks). Use `verbatim` when quoting. Generated by runs/R-002/scripts/rinard_rows.py."
+    rows:
+      - {"n": 1, "brand": "Cannondale", "model": "2.8 road", "material": "aluminum", "size_ct_cm": 50.0, "front_defl_mm": 4.32, "rear_defl_mm": 4.83, "front_defl_in": 0.17, "rear_defl_in": 0.19, "verbatim": {"brand": "Cannondale", "model": "2.8 road", "material": "aluminum"}}
+      - {"n": 2, "brand": "Eddy Merckx", "model": "753R", "material": "lugged steel", "size_ct_cm": 51.0, "front_defl_mm": 11.18, "rear_defl_mm": 4.32, "front_defl_in": 0.44, "rear_defl_in": 0.17, "verbatim": {"brand": "Eddy Merckx", "model": "753R", "material": "lugged steel"}}
+      - {"n": 3, "brand": "Litespeed", "model": "Ultimate", "material": "titanium", "size_ct_cm": 52.0, "front_defl_mm": 6.86, "rear_defl_mm": 5.08, "front_defl_in": 0.27, "rear_defl_in": 0.2, "verbatim": {"brand": "Litespeed", "model": "Ultimate", "material": "titanium"}}
+      - {"n": 4, "brand": "J. Durso", "model": "TIG", "material": "AerMet100", "size_ct_cm": 52.0, "front_defl_mm": 11.94, "rear_defl_mm": 4.83, "front_defl_in": 0.47, "rear_defl_in": 0.19, "verbatim": {"brand": "J. Durso", "model": "TIG", "material": "AerMet100 (1)"}}
+      - {"n": 5, "brand": "Cannondale", "model": "track", "material": "welded aluminum", "size_ct_cm": 52.5, "front_defl_mm": 3.56, "rear_defl_mm": 3.05, "front_defl_in": 0.14, "rear_defl_in": 0.12, "verbatim": {"brand": "Cannonade", "model": "track", "material": "welded aluminum"}}
+      - {"n": 6, "brand": "Pinarello", "model": "Gavia TSX", "material": "lugged steel", "size_ct_cm": 52.5, "front_defl_mm": 9.4, "rear_defl_mm": 3.81, "front_defl_in": 0.37, "rear_defl_in": 0.15, "verbatim": {"brand": "Pinarello", "model": "Gavia TSX", "material": "lugged steel"}}
+      - {"n": 7, "brand": "Holland", "model": "#50", "material": "db Ti", "size_ct_cm": 53.0, "front_defl_mm": 10.16, "rear_defl_mm": 4.57, "front_defl_in": 0.4, "rear_defl_in": 0.18, "verbatim": {"brand": "Holland", "model": "#50", "material": "db Ti 31.8/31.8/34.9 (2)"}}
+      - {"n": 8, "brand": "Cannondale", "model": "3.0 road", "material": "aluminum", "size_ct_cm": 53.5, "front_defl_mm": 3.81, "rear_defl_mm": 4.06, "front_defl_in": 0.15, "rear_defl_in": 0.16, "verbatim": {"brand": "Cannondale", "model": "3.0 road", "material": "aluminum"}}
+      - {"n": 9, "brand": "DeRosa", "model": "SLX", "material": "lugged steel", "size_ct_cm": 53.5, "front_defl_mm": 10.16, "rear_defl_mm": 3.81, "front_defl_in": 0.4, "rear_defl_in": 0.15, "verbatim": {"brand": "DeRosa", "model": "SLX", "material": "lugged steel"}}
+      - {"n": 10, "brand": "LeMond", "model": "V-2 Boomerang", "material": "carbon", "size_ct_cm": 54.0, "front_defl_mm": 5.08, "rear_defl_mm": 5.08, "front_defl_in": 0.2, "rear_defl_in": 0.2, "verbatim": {"brand": "LeMond", "model": "V-2 Boomerang", "material": "carbon"}}
+      - {"n": 11, "brand": "Bob Jackson", "model": "531 C", "material": "lugged steel", "size_ct_cm": 54.0, "front_defl_mm": 9.65, "rear_defl_mm": 3.56, "front_defl_in": 0.38, "rear_defl_in": 0.14, "verbatim": {"brand": "Bob Jackson", "model": "531 C", "material": "lugged steel"}}
+      - {"n": 12, "brand": "Richard Sachs", "model": "-", "material": "lugged steel", "size_ct_cm": 54.0, "front_defl_mm": 9.65, "rear_defl_mm": 4.06, "front_defl_in": 0.38, "rear_defl_in": 0.16, "verbatim": {"brand": "Richard Sachs", "model": "", "material": "lugged steel"}}
+      - {"n": 13, "brand": "Casati", "model": "Gold Line", "material": "lugged steel", "size_ct_cm": 54.0, "front_defl_mm": 11.18, "rear_defl_mm": 3.81, "front_defl_in": 0.44, "rear_defl_in": 0.15, "verbatim": {"brand": "Casati", "model": "Gold Line", "material": "lugged steel"}}
+      - {"n": 14, "brand": "Trek", "model": "5200", "material": "carbon", "size_ct_cm": 54.0, "front_defl_mm": 8.89, "rear_defl_mm": 6.1, "front_defl_in": 0.35, "rear_defl_in": 0.24, "verbatim": {"brand": "Trek", "model": "5200", "material": "carbon tubes & lugs ì56 cmî"}}
+      - {"n": 15, "brand": "Holland", "model": "#69", "material": "Ti", "size_ct_cm": 54.5, "front_defl_mm": 9.4, "rear_defl_mm": 4.57, "front_defl_in": 0.37, "rear_defl_in": 0.18, "verbatim": {"brand": "Holland", "model": "#69", "material": "Ti 31.8/31.8/34.9 (2)"}}
+      - {"n": 16, "brand": "Specialized", "model": "Allez Comp", "material": "lugged steel OS", "size_ct_cm": 55.5, "front_defl_mm": 11.18, "rear_defl_mm": 4.57, "front_defl_in": 0.44, "rear_defl_in": 0.18, "verbatim": {"brand": "Specialized", "model": "Allez Comp", "material": "lugged steel OS"}}
+      - {"n": 17, "brand": "Kestrel", "model": "KM40 (650c whls)", "material": "carbon", "size_ct_cm": 55.5, "front_defl_mm": 11.68, "rear_defl_mm": 4.57, "front_defl_in": 0.46, "rear_defl_in": 0.18, "verbatim": {"brand": "Kestrel", "model": "KM40 (650c whls)", "material": "carbon"}}
+      - {"n": 18, "brand": "Masi", "model": "3-V", "material": "lugged steel", "size_ct_cm": 56.0, "front_defl_mm": 9.65, "rear_defl_mm": 3.05, "front_defl_in": 0.38, "rear_defl_in": 0.12, "verbatim": {"brand": "Masi", "model": "3-V", "material": "lugged True Temper (3)"}}
+      - {"n": 19, "brand": "Holland", "model": "SL/SP", "material": "lugged steel", "size_ct_cm": 56.0, "front_defl_mm": 9.65, "rear_defl_mm": 3.3, "front_defl_in": 0.38, "rear_defl_in": 0.13, "verbatim": {"brand": "Holland", "model": "SL/SP", "material": "lugged steel (4)"}}
+      - {"n": 20, "brand": "Paramount", "model": "OS (Waterford)", "material": "steel", "size_ct_cm": 56.0, "front_defl_mm": 9.4, "rear_defl_mm": 3.56, "front_defl_in": 0.37, "rear_defl_in": 0.14, "verbatim": {"brand": "Paramount", "model": "OS (Waterford)", "material": "steel"}}
+      - {"n": 21, "brand": "Litespeed", "model": "Classic", "material": "Ti", "size_ct_cm": 56.0, "front_defl_mm": 9.65, "rear_defl_mm": 4.83, "front_defl_in": 0.38, "rear_defl_in": 0.19, "verbatim": {"brand": "Litespeed", "model": "Classic", "material": "Ti (5)"}}
+      - {"n": 22, "brand": "Serotta", "model": "Colorado Legend", "material": "Ti", "size_ct_cm": 56.0, "front_defl_mm": 9.4, "rear_defl_mm": 5.33, "front_defl_in": 0.37, "rear_defl_in": 0.21, "verbatim": {"brand": "Serotta", "model": "Colorado Legend", "material": "Ti (6)"}}
+      - {"n": 23, "brand": "Kestrel", "model": "200 SC (700c whls)", "material": "carbon", "size_ct_cm": 56.0, "front_defl_mm": 10.41, "rear_defl_mm": 4.57, "front_defl_in": 0.41, "rear_defl_in": 0.18, "verbatim": {"brand": "Kestrel", "model": "200 SC", "material": "carbon (700c whls)"}}
+      - {"n": 24, "brand": "Tomasso", "model": "SLX", "material": "lugged steel", "size_ct_cm": 56.0, "front_defl_mm": 11.18, "rear_defl_mm": 4.32, "front_defl_in": 0.44, "rear_defl_in": 0.17, "verbatim": {"brand": "Tomasso", "model": "SLX", "material": "lugged steel"}}
+      - {"n": 25, "brand": "Holland", "model": "#3792", "material": "Genius fillet brazed steel", "size_ct_cm": 56.0, "front_defl_mm": 11.18, "rear_defl_mm": 4.57, "front_defl_in": 0.44, "rear_defl_in": 0.18, "verbatim": {"brand": "Holland", "model": "#3792", "material": "Genius fillet brazed"}}
+      - {"n": 26, "brand": "Holland", "model": "#80", "material": "db Ti", "size_ct_cm": 56.0, "front_defl_mm": 11.43, "rear_defl_mm": 5.08, "front_defl_in": 0.45, "rear_defl_in": 0.2, "verbatim": {"brand": "Holland", "model": "#80", "material": "db Ti 31.8/31.8/34.9 (2)"}}
+      - {"n": 27, "brand": "Holland", "model": "#60", "material": "db Ti", "size_ct_cm": 56.0, "front_defl_mm": 11.43, "rear_defl_mm": 5.59, "front_defl_in": 0.45, "rear_defl_in": 0.22, "verbatim": {"brand": "Holland", "model": "#60", "material": "db Ti 31.8/31.8/34.9 (2)(7)"}}
+      - {"n": 28, "brand": "Trek", "model": "2300", "material": "lugged Al w/3 main carbon", "size_ct_cm": 56.5, "front_defl_mm": 9.91, "rear_defl_mm": 4.57, "front_defl_in": 0.39, "rear_defl_in": 0.18, "verbatim": {"brand": "Trek", "model": "2300", "material": "lugged Al w/3 main carbon"}}
+      - {"n": 29, "brand": "Pinarello", "model": "X142", "material": "Columbus Air steel", "size_ct_cm": 56.5, "front_defl_mm": 17.78, "rear_defl_mm": 4.06, "front_defl_in": 0.7, "rear_defl_in": 0.16, "verbatim": {"brand": "Pinarello", "model": "X142", "material": "Columbus \"Air\" (8)"}}
+      - {"n": 30, "brand": "Tomasso", "model": "Aelle", "material": "lugged steel", "size_ct_cm": 57.0, "front_defl_mm": 9.65, "rear_defl_mm": 3.56, "front_defl_in": 0.38, "rear_defl_in": 0.14, "verbatim": {"brand": "Tomasso", "model": "Aelle", "material": "lugged steel"}}
+      - {"n": 31, "brand": "Eddy Merckx", "model": "TSX", "material": "lugged steel", "size_ct_cm": 57.0, "front_defl_mm": 9.91, "rear_defl_mm": 3.56, "front_defl_in": 0.39, "rear_defl_in": 0.14, "verbatim": {"brand": "Eddy Merckx", "model": "TSX", "material": "lugged steel"}}
+      - {"n": 32, "brand": "Giubilato", "model": "Aelle", "material": "lugged steel", "size_ct_cm": 57.0, "front_defl_mm": 10.41, "rear_defl_mm": 3.56, "front_defl_in": 0.41, "rear_defl_in": 0.14, "verbatim": {"brand": "Giubilato", "model": "Aelle", "material": "lugged steel"}}
+      - {"n": 33, "brand": "Hedgehog", "model": "EL OS", "material": "lugged steel", "size_ct_cm": 57.0, "front_defl_mm": 10.16, "rear_defl_mm": 4.32, "front_defl_in": 0.4, "rear_defl_in": 0.17, "verbatim": {"brand": "Hedgehog", "model": "EL OS", "material": "lugged steel"}}
+      - {"n": 34, "brand": "Litespeed", "model": "custom", "material": "Ti", "size_ct_cm": 57.0, "front_defl_mm": 11.18, "rear_defl_mm": 5.84, "front_defl_in": 0.44, "rear_defl_in": 0.23, "verbatim": {"brand": "Litespeed", "model": "custom", "material": "Ti 31.8/31.8/31.8 (2)"}}
+      - {"n": 35, "brand": "Behringer", "model": "lugged", "material": "Columbus Record?", "size_ct_cm": 57.0, "front_defl_mm": 15.24, "rear_defl_mm": 4.57, "front_defl_in": 0.6, "rear_defl_in": 0.18, "verbatim": {"brand": "Behringer", "model": "lugged.", "material": "Columbus Record?"}}
+      - {"n": 36, "brand": "Medici", "model": "531", "material": "lugged steel", "size_ct_cm": 57.5, "front_defl_mm": 10.92, "rear_defl_mm": 4.06, "front_defl_in": 0.43, "rear_defl_in": 0.16, "verbatim": {"brand": "Medici", "model": "531", "material": "lugged steel"}}
+      - {"n": 37, "brand": "Holland", "model": "#1994", "material": "Logic Ti", "size_ct_cm": 58.0, "front_defl_mm": 7.37, "rear_defl_mm": 3.05, "front_defl_in": 0.29, "rear_defl_in": 0.12, "verbatim": {"brand": "Holland", "model": "#1994", "material": "Logic >31.8/31.8/34.9 (2)"}}
+      - {"n": 38, "brand": "Holland", "model": "Herrick track", "material": "TIG steel", "size_ct_cm": 58.0, "front_defl_mm": 7.87, "rear_defl_mm": 2.54, "front_defl_in": 0.31, "rear_defl_in": 0.1, "verbatim": {"brand": "Holland", "model": "\"Herrick\" track", "material": "TIG steel (9)"}}
+      - {"n": 39, "brand": "Holland", "model": "#64", "material": "db Ti", "size_ct_cm": 58.0, "front_defl_mm": 8.13, "rear_defl_mm": 4.83, "front_defl_in": 0.32, "rear_defl_in": 0.19, "verbatim": {"brand": "Holland", "model": "#64", "material": "db Ti 34.9/34.9/38.1 (2)"}}
+      - {"n": 40, "brand": "Kestrel", "model": "200 SC (700c whls)", "material": "carbon", "size_ct_cm": 58.0, "front_defl_mm": 10.41, "rear_defl_mm": 4.32, "front_defl_in": 0.41, "rear_defl_in": 0.17, "verbatim": {"brand": "Kestrel", "model": "200 SC", "material": "carbon (700c whls)"}}
+      - {"n": 41, "brand": "Litespeed", "model": "custom", "material": "Ti", "size_ct_cm": 58.0, "front_defl_mm": 10.67, "rear_defl_mm": 5.59, "front_defl_in": 0.42, "rear_defl_in": 0.22, "verbatim": {"brand": "Litespeed", "model": "custom", "material": "Ti 31.8/31.8/31.8 (2)"}}
+      - {"n": 42, "brand": "Tesch", "model": "S-22", "material": "oversized fillet brazed steel", "size_ct_cm": 58.0, "front_defl_mm": 7.87, "rear_defl_mm": 3.05, "front_defl_in": 0.31, "rear_defl_in": 0.12, "verbatim": {"brand": "Tesch", "model": "S-22", "material": "oversized fillet brazed (6)"}}
+      - {"n": 43, "brand": "Eddy Merckx", "model": "653", "material": "lugged steel", "size_ct_cm": 58.0, "front_defl_mm": 12.19, "rear_defl_mm": 5.08, "front_defl_in": 0.48, "rear_defl_in": 0.2, "verbatim": {"brand": "Eddy Merckx", "model": "653", "material": "lugged steel"}}
+      - {"n": 44, "brand": "Schwinn", "model": "mid 80s", "material": "Tange #2 lugged steel", "size_ct_cm": 58.5, "front_defl_mm": 10.41, "rear_defl_mm": 4.32, "front_defl_in": 0.41, "rear_defl_in": 0.17, "verbatim": {"brand": "Schwinn", "model": "mid '80s", "material": "Tange #2 lugged"}}
+      - {"n": 45, "brand": "Eddy Merckx", "model": "-", "material": "lugged steel", "size_ct_cm": 59.0, "front_defl_mm": 10.16, "rear_defl_mm": 3.56, "front_defl_in": 0.4, "rear_defl_in": 0.14, "verbatim": {"brand": "Eddy Merckx", "model": "", "material": "lugged steel (10)"}}
+      - {"n": 46, "brand": "Holland", "model": "#63", "material": "db Ti", "size_ct_cm": 59.0, "front_defl_mm": 9.65, "rear_defl_mm": 4.83, "front_defl_in": 0.38, "rear_defl_in": 0.19, "verbatim": {"brand": "Holland", "model": "#63", "material": "db Ti 34.9/34.9/38.1 (2)"}}
+      - {"n": 47, "brand": "Hedgehog", "model": "EL OS", "material": "lugged steel", "size_ct_cm": 59.0, "front_defl_mm": 11.18, "rear_defl_mm": 4.32, "front_defl_in": 0.44, "rear_defl_in": 0.17, "verbatim": {"brand": "Hedgehog", "model": "EL OS", "material": "lugged steel"}}
+      - {"n": 48, "brand": "Guerciotti", "model": "SL", "material": "lugged steel", "size_ct_cm": 59.0, "front_defl_mm": 11.43, "rear_defl_mm": 4.06, "front_defl_in": 0.45, "rear_defl_in": 0.16, "verbatim": {"brand": "Guerciotti", "model": "SL", "material": "lugged steel"}}
+      - {"n": 49, "brand": "Serotta", "model": "Colorado LT", "material": "lugged steel", "size_ct_cm": 59.5, "front_defl_mm": 7.87, "rear_defl_mm": 3.56, "front_defl_in": 0.31, "rear_defl_in": 0.14, "verbatim": {"brand": "Serotta", "model": "Colorado LT", "material": "lugged steel (6)"}}
+      - {"n": 50, "brand": "Pinarello", "model": "(SL?)", "material": "lugged steel", "size_ct_cm": 59.5, "front_defl_mm": 11.43, "rear_defl_mm": 4.06, "front_defl_in": 0.45, "rear_defl_in": 0.16, "verbatim": {"brand": "Pinarello", "model": "(SL?)", "material": "lugged steel"}}
+      - {"n": 51, "brand": "Holland", "model": "#4092", "material": "Genius fillet brazed steel", "size_ct_cm": 60.0, "front_defl_mm": 11.68, "rear_defl_mm": 4.32, "front_defl_in": 0.46, "rear_defl_in": 0.17, "verbatim": {"brand": "Holland", "model": "#4092", "material": "Genius fillet brazed"}}
+      - {"n": 52, "brand": "Holland", "model": "#3992", "material": "Genius fillet brazed steel", "size_ct_cm": 60.0, "front_defl_mm": 11.68, "rear_defl_mm": 4.32, "front_defl_in": 0.46, "rear_defl_in": 0.17, "verbatim": {"brand": "Holland", "model": "#3992", "material": "Genius fillet brazed"}}
+      - {"n": 53, "brand": "Rigi", "model": "(twin seat tubes)", "material": "lugged", "size_ct_cm": 60.0, "front_defl_mm": 12.45, "rear_defl_mm": 4.32, "front_defl_in": 0.49, "rear_defl_in": 0.17, "verbatim": {"brand": "Rigi", "model": "(twin seat tubes)", "material": "lugged"}}
+      - {"n": 54, "brand": "Holland", "model": "#66", "material": "db Ti", "size_ct_cm": 60.0, "front_defl_mm": 12.19, "rear_defl_mm": 4.83, "front_defl_in": 0.48, "rear_defl_in": 0.19, "verbatim": {"brand": "Holland", "model": "#66", "material": "db Ti 34.9/34.9/38.1 (2)"}}
+      - {"n": 55, "brand": "Eddy Merckx", "model": "-", "material": "lugged steel", "size_ct_cm": 60.5, "front_defl_mm": 9.91, "rear_defl_mm": 3.56, "front_defl_in": 0.39, "rear_defl_in": 0.14, "verbatim": {"brand": "Eddy Merckx", "model": "(10)", "material": "lugged steel"}}
+      - {"n": 56, "brand": "Holland", "model": "#62", "material": "Ti", "size_ct_cm": 60.5, "front_defl_mm": 8.89, "rear_defl_mm": 5.59, "front_defl_in": 0.35, "rear_defl_in": 0.22, "verbatim": {"brand": "Holland", "model": "#62", "material": "Ti 34.9/34.9/34.9 (2)"}}
+      - {"n": 57, "brand": "Holland", "model": "#17", "material": "db Ti", "size_ct_cm": 60.5, "front_defl_mm": 10.92, "rear_defl_mm": 5.08, "front_defl_in": 0.43, "rear_defl_in": 0.2, "verbatim": {"brand": "Holland", "model": "#17", "material": "db Ti 31.8/31.8/34.9 (2)"}}
+      - {"n": 58, "brand": "Holland", "model": "#15", "material": "Ti", "size_ct_cm": 62.0, "front_defl_mm": 9.4, "rear_defl_mm": 5.59, "front_defl_in": 0.37, "rear_defl_in": 0.22, "verbatim": {"brand": "Holland", "model": "#15", "material": "Ti 34.9/34.9/38.1 (2)"}}
+      - {"n": 59, "brand": "Centurion", "model": "Ironman", "material": "Tange #1 lugged steel", "size_ct_cm": 62.0, "front_defl_mm": 11.68, "rear_defl_mm": 4.57, "front_defl_in": 0.46, "rear_defl_in": 0.18, "verbatim": {"brand": "Centurion", "model": "Ironman", "material": "Tange #1 lugged"}}
+      - {"n": 60, "brand": "Richard Sachs", "model": "-", "material": "lugged steel", "size_ct_cm": 62.5, "front_defl_mm": 12.45, "rear_defl_mm": 3.81, "front_defl_in": 0.49, "rear_defl_in": 0.15, "verbatim": {"brand": "Richard Sachs", "model": "", "material": "lugged steel"}}
+      - {"n": 61, "brand": "Klein", "model": "Stage", "material": "welded aluminum", "size_ct_cm": 63.5, "front_defl_mm": 6.86, "rear_defl_mm": 3.05, "front_defl_in": 0.27, "rear_defl_in": 0.12, "verbatim": {"brand": "Klein", "model": "Stage", "material": "welded aluminum"}}
+      - {"n": 62, "brand": "Merlin", "model": "custom", "material": "titanium", "size_ct_cm": 67.0, "front_defl_mm": 10.67, "rear_defl_mm": 4.57, "front_defl_in": 0.42, "rear_defl_in": 0.18, "verbatim": {"brand": "Merlin", "model": "(11)", "material": "titanium 34.9/34.9/38.1"}}
 
   - id: BM-FS-CN-SILVERSTONE-2026
     method: METHOD-CN-SILVERSTONE-2026

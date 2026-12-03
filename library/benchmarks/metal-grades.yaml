@@ -146,9 +146,9 @@ grades:
         value: 207000
         units: MPa
         status: datasheet
-        confidence: medium
+        confidence: low
         source: SRC-REYNOLDS-ALLOYS-EXTRACT
-        notes: "Table lists 'Stiffness 207 GPa' for 953, 853, 931, 725, 921, 631, 525. Converted 207 GPa -> 207000 MPa. Single nominal value; no test basis given. Compare MAT-STEEL-4130-E-LIT (190 GPa) - see conflict note at end of file."
+        notes: "Table lists 'Stiffness 207 GPa' for 953, 853, 931, 725, 921, 631, 525. Converted 207 GPa -> 207000 MPa. Single nominal value from a marketing comparison table, applied across all grades; no test basis given (confidence lowered to low per VER-001 F3). Compare MAT-STEEL-4130-E-LIT (190 GPa) - see conflict note at end of file."
 
   - grade: Reynolds 853 (heat-treated air-hardening CrMo)
     records:

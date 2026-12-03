@@ -4,8 +4,7 @@
 #
 # Units: mm, g, MPa. Original imperial values in notes / *_in fields.
 # Conversions: 1 in = 25.4 mm; 1 lb = 453.6 g; 1 psi = 0.006894757 MPa. Conversions were
-# done by a throwaway script (not committed - see R-002 report, open question on where
-# conversion scripts should live) and rounded as shown.
+# done by runs/R-002/scripts/unit_conversions.py and rounded as shown.
 #
 # Layup sequences are listed INSIDE -> OUTSIDE (Rock West lists 'Inside' first and
 # 'Outside' last, matching our glossary convention). Angles in degrees from tube axis.
@@ -132,7 +131,7 @@ tubes:
     n_plies: 11
     clt_maker_mpa: {Ex: 66727, Ey: 32054, Gxy: 22746, Xt: 327, Xc: 381, Yt: 152, Yc: 201, S: 154, nu_xy: 0.423, nu_yx: 0.203}
     clt_maker_psi: {Ex: 9678000, Ey: 4649000, Gxy: 3299000, Xt: 47480, Xc: 55320, Yt: 22000, Yc: 29220, S: 22300}
-    notes: "Only main-tube case with a 90 deg (hoop) ply. The group page (45203-group.html) shows the same CLT values but an EMPTY layup table."
+    notes: "Only main-tube case with a 90 deg (hoop) ply. The group page (45203-group.html) shows the same CLT values but an EMPTY layup table. CAUTION (VER-001 F8): the page also states that Rock West 'cannot supply theoretical values' for this tube, yet it shows the CLT values recorded above - treat clt_maker_* for this tube as doubtful."
 
   - id: BM-RWC-45245
     url: "https://www.rockwestcomposites.com/45245-group.html (retrieved 2026-12-02)"
@@ -145,7 +144,7 @@ tubes:
     imperial: {id_in: 1.125, od_in: 1.248, wall_in: 0.062, length_in: 49, weight_lb: 0.618, linear_density_lb_per_ft: 0.151}
     layup: null
     clt_maker_mpa: {Ex: 91907, Ey: 15968, Gxy: 15134, Xt: 386, Xc: 416, Yt: 74, Yc: 158, S: 83, nu_xy: 0.517, nu_yx: 0.09}
-    clt_maker_psi: {Ex: 1.333e7, Ey: 2316000, Gxy: 2195000, Xt: 56020, Xc: 60290, Yt: 10800, Yc: 22850, S: 12070}
+    clt_maker_psi: {Ex: 13330000, Ey: 2316000, Gxy: 2195000, Xt: 56020, Xc: 60290, Yt: 10800, Yc: 22850, S: 12070}
     confidence: low
     notes: "GAP: layup table empty on the page. Kept for dimensions/mass and maker CLT only; NOT usable as a layup validation case until the layup is obtained."
 
@@ -162,7 +161,7 @@ tubes:
     layup: ["(0/90) 120 E-glass scrim", 0, 0, 45, -45, 90, 90, 0, 0, 0]
     n_plies: 10
     clt_maker_mpa: {Ex: 93976, Ey: 40748, Gxy: 14058, Xt: 587, Xc: 678, Yt: 203, Yc: 279, S: 103, nu_xy: 0.214, nu_yx: 0.093}
-    clt_maker_psi: {Ex: 1.363e7, Ey: 5910000, Gxy: 2039000, Xt: 85070, Xc: 98380, Yt: 29480, Yc: 40430, S: 14910}
+    clt_maker_psi: {Ex: 13630000, Ey: 5910000, Gxy: 2039000, Xt: 85070, Xc: 98380, Yt: 29480, Yc: 40430, S: 14910}
     notes: "Inner ply is an E-glass scrim (style 120). Includes two hoop plies. Thin-wall 30 mm OD seat-tube case."
 
   - id: BM-RWC-45234
@@ -178,7 +177,7 @@ tubes:
     layup: [0, 0, 30, -30, -30, 30, 0, 0, 0]
     n_plies: 9
     clt_maker_mpa: {Ex: 108730, Ey: 13362, Gxy: 17906, Xt: 615, Xc: 590, Yt: 89, Yc: 127, S: 143, nu_xy: 0.806, nu_yx: 0.099}
-    clt_maker_psi: {Ex: 1.577e7, Ey: 1938000, Gxy: 2597000, Xt: 89170, Xc: 85630, Yt: 12910, Yc: 18460, S: 20790}
+    clt_maker_psi: {Ex: 15770000, Ey: 1938000, Gxy: 2597000, Xt: 89170, Xc: 85630, Yt: 12910, Yc: 18460, S: 20790}
     notes: "Nine plies in a 1.219 mm wall implies a thinner cured ply than the generic '0.006 in' statement; tube-analyst should check ply thickness assumptions with this case."
 
   - id: BM-RWC-45231-DL
@@ -193,7 +192,7 @@ tubes:
     layup_rev: NC
     layup: [0, 0, 30, -30, -30, 30, 0, 0, 0]
     n_plies: 9
-    notes: "'Globally Sourced' variant; fiber and resin not stated on this page; no CLT values."
+    notes: "'Globally Sourced' variant; fiber and resin not stated on this page; no CLT values. INCONSISTENCY (VER-001 F8): the layup table lists only 0 and +/-30 plies (no +/-45 or 90), while the page's generic text describes +/-45 and 90 plies. The layup table is recorded as given; the generic text is assumed to be boilerplate. Confirm with Rock West before using as a validation case."
 
   - id: BM-RWC-45246
     url: "https://www.rockwestcomposites.com/45246.html (retrieved 2026-12-02)"
@@ -208,7 +207,7 @@ tubes:
     layup: [30, -30, 0, 0, 30, -30, "(0/90)f 3K 2x2 twill"]
     n_plies: 7
     clt_maker_mpa: {Ex: 83220, Ey: 19388, Gxy: 16175, Xt: 491, Xc: 449, Yt: 84, Yc: 118, S: 152, nu_xy: 0.594, nu_yx: 0.138}
-    clt_maker_psi: {Ex: 1.207e7, Ey: 2812000, Gxy: 2346000, Xt: 71160, Xc: 65090, Yt: 12210, Yc: 17100, S: 22100}
+    clt_maker_psi: {Ex: 12070000, Ey: 2812000, Gxy: 2346000, Xt: 71160, Xc: 65090, Yt: 12210, Yc: 17100, S: 22100}
     notes: "Only case with a woven outer ply - useful for checking our twill ply model. Finish: cello-wrap gloss."
 
 gaps:
