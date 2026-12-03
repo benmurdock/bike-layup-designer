@@ -4,6 +4,18 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 
 ---
 
+### D-015 · 2026-12-02 · Fork steerer: straight 1-1/8"
+- **Decided by:** Owner. No other fork specifics needed; typical published values for that fork type are used, cited. Answers Q-02b.
+- **Status:** Active.
+
+### D-014 · 2026-12-02 · When in doubt, pick the harder-to-reach target
+- **Decided by:** Owner
+- **What:** Where sources or options disagree, use the value that makes the design harder to pass: higher stiffness targets (e.g. steel E = 207 GPa rather than 190 GPa; Ti E = 115 GPa if a titanium tube is used as a benchmark), higher loads, more severe test categories, lower material properties.
+- **Why:** The owner is not concerned about tubes being somewhat stiffer or heavier than necessary; a ~15 % increase is acceptable.
+- **CTO caveat (to be checked at G2/G3, not a reason to deviate now):** a much stiffer tube draws more load into the joints and creates a bigger stiffness step at the lug edge. The joints specialist must design lugs for the tubes actually chosen, not for the benchmark.
+- **Resolves:** R-002 escalation 1 (modulus conflict) for target-setting purposes.
+- **Status:** Active.
+
 ### D-013 · 2026-12-02 · Verifier and safety reviewer run on Sonnet
 - **Decided by:** CTO
 - **Why:** The planned model (Fable) requires usage credits not available on this account; V-001's first attempt failed before doing any work. Sonnet still differs from the specialists' model (Opus), preserving some independence.

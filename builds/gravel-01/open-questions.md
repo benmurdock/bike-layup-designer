@@ -6,7 +6,6 @@ Questions for the owner. Answered items are kept at the bottom with the decision
 
 | ID | Question | Why it matters | Needed by |
 |---|---|---|---|
-| Q-02b | Which carbon fork did you buy (make/model)? Its steerer (straight 1⅛" or tapered 1⅛–1.5") and axle-to-crown length set the head tube and its loads. | Head tube design and loads | G1 |
 | Q-03b | Head tube and rear dropouts: bought parts (which?) or made by you? Rear axle type (e.g. 12 mm thru-axle) and brake mount (e.g. flat-mount disc)? | Highest-load fittings after the BB | G3 |
 | Q-07b | Chopped fiber for the forged-carbon lugs: what fiber and length, and where from? (Molds will be 3D printed — answered.) | Lug strength varies widely with fiber length and content | G3 |
 
@@ -24,3 +23,5 @@ Questions for the owner. Answered items are kept at the bottom with the decision
 | Q-07 | Lugs molded in 3D-printed molds. | D-011 |
 | Q-08 | Tubes tacked together with LB2 laminating epoxy before lugs are added. | D-011 |
 | Q-09 | Owner will buy a dial indicator. | D-012 |
+| Q-02b | Straight 1-1/8" steerer; no other fork specifics needed. | D-015 |
+| — | When sources disagree, use the harder-to-reach target. | D-014 |

@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Phase 1 research is running (materials, benchmark tubes, load cases). Three small open questions remain for you: fork model, head tube/dropout parts, and the chopped fiber for the lugs.
+**Right now:** Phase 1 research is running (materials, benchmark tubes, load cases). Two small open questions remain for you (head tube/dropout parts, chopped fiber for the lugs); neither blocks G1.
 
 ---
+
+**2026-12-02 · 21:55** — New rule from you: when sources disagree, aim for the harder target (stiffer, stronger, higher loads). That settles the steel/titanium stiffness disagreement. Fork has a straight 1-1/8" steerer. Verifier switched to a different AI model after a billing hiccup.
 
 **2026-12-02 · 21:45** — Benchmark research is back: a detailed Columbus tube table (steel and titanium), Columbus gravel tubesets, Rene Herse × Kaisei all-road sets with "who should ride these" guidance, 11 Rock West carbon tubes with published layups, and magazine frame-stiffness data. Sources disagree on how stiff titanium and steel are; that's being settled. A blind checker is now verifying it all against the original sources.
 
