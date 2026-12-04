@@ -4,4 +4,8 @@ gate: G2
 branch: run/R-008-tube-analyst (based on run/R-007 @ a37abd0)
 worktree: /home/claude/worktrees/R-008
 launched: 2026-12-03T21:20-05:00
-status: running
+completed: 2026-12-03T21:40-05:00
+status: complete
+result_commit: 7065459
+tests: 202 passed, 7 xfailed (re-run by CTO)
+verification: V-007 (pending)
