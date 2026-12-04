@@ -46,20 +46,52 @@ def main():
                                                        ("E1", "E2", "G12", "eps1t", "eps1c", "eps2t", "gamma12")))
     L += ["", "3. Tubes (typical lengths, mm):"] + [f"  {t['id']} {t['label']:<10} {t['typicalLength']}" for t in b["tubes"]]
     L += ["", f"4. Steel benchmarks from {b['benchmarkSource']} ({len(b['benchmarks'])} used, "
-          f"{len(b['benchmarksSkipped'])} skipped). EI, GJ in N*m^2; EA kN; g/m; My, Ty N*m; Ny kN.",
-          f"  {'id':<32}{'tube':<5}{'disc':<6}{'OD':>6}{'wall':>6}{'sy':>6}{'EI':>8}{'GJ':>8}{'EA':>8}{'g/m':>7}"
-          f"{'My':>8}{'Ty':>8}{'Ny':>8}"]
-    fmt = lambda v, s: f"{v / s:>8.1f}" if v is not None else f"{'-':>8}"
-    for e in sorted(b["benchmarks"], key=lambda e: (e["tube"], e["od"], e["wall"])):
-        L.append(f"  {e['id']:<32}{e['tube']:<5}{str(e['discipline'] or '-'):<6}{e['od']:>6.1f}{e['wall']:>6.2f}"
-                 f"{str(e['yield'] or '-'):>6}{fmt(e['EI'], 1e6)}{fmt(e['GJ'], 1e6)}{fmt(e['EA'], 1e3)}"
-                 f"{e['massPerMetre']:>7.0f}{fmt(e['My'], 1e3)}{fmt(e['Ty'], 1e3)}{fmt(e['Ny'], 1e3)}")
+          f"{len(b['benchmarksSkipped'])} skipped). EI, GJ in N*m^2; EA kN; g/m; My, Ty N*m; Ny kN; est = yield 0.95xUTS.",
+          f"  {'id':<38}{'types':<7}{'disc':<11}{'era':<5}{'OD':>6}{'wall':>6}{'sy':>7}{'est':>4}{'EI':>8}{'GJ':>8}"
+          f"{'EA':>8}{'g/m':>6}{'My':>7}{'Ty':>7}{'Ny':>6}"]
+    fmt = lambda v, s, w=8: f"{v / s:>{w}.1f}" if v is not None else f"{'-':>{w}}"
+    for e in sorted(b["benchmarks"], key=lambda e: (e["tube"], e["era"], e["od"] or 0, e["wall"])):
+        L.append(f"  {e['id']:<38}{'/'.join(e['tubeTypes']):<7}{'/'.join(e['disciplines']):<11}{e['era'][:4]:<5}"
+                 f"{(e['od'] or 0):>6.1f}{e['wall']:>6.2f}{fmt(e['yield'], 1, 7)}{'y' if e['yieldEstimated'] else '':>4}"
+                 f"{fmt(e['EI'], 1e6)}{fmt(e['GJ'], 1e6)}{fmt(e['EA'], 1e3)}{e['massPerMetre']:>6.0f}"
+                 f"{fmt(e['My'], 1e3, 7)}{fmt(e['Ty'], 1e3, 7)}{fmt(e['Ny'], 1e3, 6)}")
+    L += ["  skipped: " + "; ".join(f"{s['id']} ({s['reason']})" for s in b["benchmarksSkipped"])]
+    est = [e["id"] for e in b["benchmarks"] if e["yieldEstimated"]]
+    none = [e["id"] for e in b["benchmarks"] if e["yield"] is None]
+    L += [f"  yield estimated (0.95 x UTS): {len(est)}; no yield or UTS (stiffness/mass only): {len(none)}"]
+    L += ["  ellipse sections (OD shown as 0; dims major x minor x wall; EI about the larger axis, EIlateral shown): "
+          + "; ".join(f"{e['id']} {e['dims']['major']}x{e['dims']['minor']}x{e['dims']['wall']} EIlat "
+                      f"{e['EIlateral'] / 1e6:.1f}" for e in b["benchmarks"] if e["section"] == "ellipse")]
+    L += [f"  availabilityUnconfirmed: {sum(e['availabilityUnconfirmed'] for e in b['benchmarks'])}; "
+          f"yieldLowConfidence: {sum(e['yieldLowConfidence'] for e in b['benchmarks'])}; discipline overrides: "
+          + ", ".join(e["id"] for e in b["benchmarks"] if e.get("disciplineOverride"))]
+    L += ["", "4b. Coverage per tube type (benchmarks listed under each type; current road / current MTB / "
+          "historical / gravel-only; with strength)"]
+    for tt in ("TT", "DT", "ST", "HT", "CS", "SS"):
+        es = [e for e in b["benchmarks"] if tt in e["tubeTypes"]]
+        cr = sum(1 for e in es if e["era"] == "current" and "road" in e["disciplines"])
+        cm = sum(1 for e in es if e["era"] == "current" and "mtb" in e["disciplines"])
+        hi = sum(1 for e in es if e["era"] == "historical")
+        gr = sum(1 for e in es if e["disciplines"] == ["gravel"])
+        crs = sum(1 for e in es if e["era"] == "current" and "road" in e["disciplines"] and e["My"] is not None)
+        cms = sum(1 for e in es if e["era"] == "current" and "mtb" in e["disciplines"] and e["My"] is not None)
+        L.append(f"  {tt}: total {len(es)}; current road {cr} (with strength {crs}); current MTB {cm} "
+                 f"(with strength {cms}); historical {hi}; gravel-only {gr}")
+    L += ["", "4c. Road-MTB bands (middle; road median / MTB median; n road / n MTB). Units as section 4."]
+    sc = {"EI": 1e6, "GJ": 1e6, "EA": 1e3, "massPerMetre": 1, "My": 1e3, "Ty": 1e3, "Ny": 1e3}
+    for tt in ("TT", "DT", "ST", "HT", "CS", "SS"):
+        parts = []
+        for m, v in b["bands"][tt].items():
+            parts.append(f"{m} {v['middle'] / sc[m]:.1f} ({v['roadMedian'] / sc[m]:.1f}/{v['mtbMedian'] / sc[m]:.1f}; "
+                         f"{v['nRoad']}/{v['nMtb']})" if v["available"] else f"{m} none")
+        L.append(f"  {tt}: " + "; ".join(parts))
     # 5. Sensitivity of one example design to post-cure, condition and case
     d0 = {"tube": "DT", "mandrelOD": 38,
           "plies": make_vectors.P("TW0", "UD45", "UD-45", "UD0", "UD0", "UD0", "UD0", "UD-45", "UD45", "TW0")}
     L += ["", "5. Sensitivity, example DT design (test vector V07 layup, mandrel 38, DF 1.5): "
           "EI, GJ N*m^2; Mcap, Tcap N*m; NcapC kN; g/m; OD mm",
-          f"  {'pc':<5}{'cond':<5}{'case':<8}{'OD':>7}{'EI':>8}{'GJ':>8}{'g/m':>7}{'Mcap':>8}{'Tcap':>8}{'NcapC':>8}"]
+          f"  {'pc':<5}{'cond':<5}{'case':<8}{'OD':>7}{'EI':>8}{'GJ':>8}{'g/m':>7}{'Mcap':>8}{'Tcap':>8}{'NcapC':>8}"
+          f"  Tcap governed by"]
     for pc in ("PC40", "PC60", "PC80"):
         for cond in ("RT", "HOT"):
             for case in ("low", "nominal", "high"):
@@ -69,7 +101,8 @@ def main():
                     L.append(f"  {pc:<5}{cond:<5}{case:<8} unavailable"); continue
                 c, s = r["capacities"], r["stiffness"]
                 L.append(f"  {pc:<5}{cond:<5}{case:<8}{r['section']['OD']:>7.2f}{s['EI'] / 1e6:>8.0f}{s['GJ'] / 1e6:>8.0f}"
-                         f"{r['mass']['massPerMetre']:>7.0f}{c['Mcap'] / 1e3:>8.0f}{c['Tcap'] / 1e3:>8.0f}{c['NcapC'] / 1e3:>8.1f}")
+                         f"{r['mass']['massPerMetre']:>7.0f}{c['Mcap'] / 1e3:>8.0f}{c['Tcap'] / 1e3:>8.0f}{c['NcapC'] / 1e3:>8.1f}"
+                         f"  {r['governing']['Tcap']['mode']}")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "bundle-summary.txt").write_text("\n".join(L) + "\n")
     print("\n".join(L))
