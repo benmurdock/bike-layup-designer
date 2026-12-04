@@ -7,7 +7,7 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 ### D-028 · 2026-12-04 · Frame summary view
 - **Decided by:** Owner — a button after TT…SS to pick saved tube layups, set a length for each, and total the weight.
 - **What (CTO detail):** one row per tube with saved-design selector, length (default typical), count (CS/SS ×2); per-tube and total weight; steel band-middle and road/MTB median weights for the same lengths; tubes-only disclaimer; summary saved in the db. Build: R-011 rework-2.
-- **Status:** In progress.
+- **Status:** Done — published 2026-12-04 (version 1796417036-93ae).
 
 ### D-027 · 2026-12-04 · Clickable source links on benchmark marks
 - **Decided by:** Owner — wants to click from a benchmark's note to its source to investigate personally.
