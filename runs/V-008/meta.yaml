@@ -1,0 +1,9 @@
+run: V-008
+role: verifier
+checks: R-009 @ 0050780
+gate: G2
+branch: run/V-008-verifier
+worktree: /home/claude/worktrees/V-008
+model: sonnet
+launched: 2026-12-04T00:15-05:00
+status: running

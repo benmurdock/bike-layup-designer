@@ -1,4 +1,4 @@
-# Tube comparison method (v1.1) — the contract between the Python reference and the web app
+# Tube comparison method (v1.2) — the contract between the Python reference and the web app
 
 Owner spec (D-023): pick a tube, pick a diameter and a layup schedule, see how it compares with **steel road and mountain-bike tubes** sold to framebuilders. No standards-based load cases. Post-cure is a toggle with a note. Lugs/joints out of scope.
 
@@ -37,6 +37,8 @@ Laminate mid-plane strains from unit membrane loads per unit width {Nx, Nθ, Nx�
 - **Torque T:** γ = T·R/GJ; strain state from a·{0,0,Nxθ} scaled so γxθ matches. Check both signs.
 - **Axial force N:** εx = N/EA; strain state from a·{Nx,0,0} scaled. Tension and compression separately.
 - For each ply, transform {εx, εθ, γxθ} to ply axes {ε1, ε2, γ12}; failure index = max(ε1/ε1t or |ε1|/ε1c by sign, ε2/ε2t or |ε2|/ε2c by sign, |γ12|/γ12). The load that brings the worst ply to index 1 is the strength capacity.
+- **Bending stiffness of the wall (for torsional buckling, v1.2):** D = Σ Q̄k·(zk,top³ − zk,bot³)/3, with the wall treated as a flat laminate about its own mid-plane, z from −t/2 (inside, ply 1) to +t/2 (outside).
+- **Torsional buckling (long cylinder, v1.2, D-025):** critical shear flow Nxθ,cr = kT · 12^(3/4)/(3√2) · D22^(3/4) · (1/a11)^(1/4) / Rm^(3/2), with kT = 0.67 (torsion knock-down); Tcr = Nxθ,cr · 2π·Rm². Uses the worst of low/nominal/high like the other buckling checks. Tcap = min(Tstrength, Tcr) ÷ designFactor.
 - **Local buckling (compression side), simplified orthotropic:** critical axial strain εcr = γk · 0.6 · (t/Rm) · √(Eθ/Ex), with knock-down γk = 1 − 0.901·(1 − e^(−φ)), φ = √(Rm/t)/16 (axial) and γk = 1 − 0.731·(1 − e^(−φ)) (bending). Buckling capacities: Mcr = εcr,bend·EI/R; Ncr = εcr,axial·EA.
 - **Buckling uses the worst of the low, nominal and high property cases** (thinner walls buckle sooner, so `low` is not conservative for buckling); strength uses the selected case (v1.1, D-024).
 - **Reported carbon capacities** = min(strength, buckling where applicable) ÷ designFactor:
@@ -47,6 +49,12 @@ Laminate mid-plane strains from unit membrane loads per unit width {Nx, Nθ, Nx�
 - Same section formulas with the steel record's OD and wall; E, G from D-016 target moduli (steel 210 GPa / 81 GPa; titanium 115 / 45) or the record.
 - Yield capacities: My = σy·I/R; Ty = (σy/√3)·J/R; Ny = σy·Area. (Local buckling is far above yield for steel bicycle tubes; noted, not computed.)
 - Mass per metre from density (`MAT-STEEL-4130-DENSITY-LIT`, 7.8e-3 g/mm³, unless the grade records its own). Target moduli from `library/benchmarks/target-moduli.yaml` (D-016).
+
+## Steel yield when the maker gives none (v1.2, D-025)
+If a benchmark has no yield strength but has an ultimate strength, use σy = 0.95·UTS and flag `yieldEstimated: true` (0.95 is the highest yield/UTS ratio in the Columbus data; a higher benchmark is the harder target, D-014). With neither, the tube contributes stiffness and mass only (no strength marks).
+
+## Road–MTB band (v1.2, D-025)
+For each tube type and metric: road median and MTB median over benchmarks with `era: current` in that discipline that have the metric; **band middle = mean of the two medians**; the band spans the two medians. Ratios shown are carbon ÷ band middle. Historical (`era: historical`), gravel-only and unclassified tubes are drawn as marks (historical faded) but do not set the band. A tube tagged both road and MTB counts in both. If either discipline has no current tube with the metric, no band is drawn for that metric.
 
 ## Comparison shown to the owner
 For the selected tube: EI, GJ, EA, mass per metre, Mcap, Tcap, Ncap,c of the carbon design, placed on one horizontal scale per metric among the **road** and **mountain** steel benchmarks for that tube type, plus ratios to the middle of the road–MTB band. The steel values are yield capacities (no factor); the carbon values include `designFactor` and the chosen property case — shown in the UI.

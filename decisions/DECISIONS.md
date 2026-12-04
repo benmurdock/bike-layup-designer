@@ -4,6 +4,11 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 
 ---
 
+### D-025 · 2026-12-04 · Benchmark rules and method v1.2 (from R-009 / R-011 escalations)
+- **Decided by:** CTO (applying D-014 and D-023)
+- **What:** (1) Road–MTB band from **current** tubes only; historical (1990s) tubes shown faded, outside the band; band middle = mean of road and MTB medians. (2) Missing steel yield: σy = 0.95 × UTS when UTS is known (harder target), flagged as estimated; otherwise no strength marks. (3) Torsional buckling added to the carbon torque capacity (long-cylinder, knock-down 0.67). (4) Seatstay road/MTB overlap accepted (same Columbus tubes sold with different bends). (5) Rock West stiffness depends on stacking order, so their published values are not pure membrane values — they remain a loose sanity check only, not a validation target.
+- **Status:** Active.
+
 ### D-024 · 2026-12-03 · Comparison method v1.1 (from R-010 escalations)
 - **Decided by:** CTO
 - **What:** (E1) condition default stays Room per D-020/D-023, but the UI always shows the hot-day result too; (E2) buckling uses the worst of low/nominal/high cases; (E3) add a visible damage knock-down input, default 1.0 (none), with a note — owner may set it; (E4) stiffness summed ply by ply (thick walls); (E5) schemas, tie rule and labels fixed by reference to docs/compare-engine.md; (E6) D-016 moduli get a library record.
