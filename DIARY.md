@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Building the core of the tool — the calculator that takes a layup and tube diameter and checks it against requirements and benchmarks. Per-tube requirements drafted, awaiting check.
+**Right now:** Calculator built; blind check running. **Decision needed from you:** how strength requirements should be set (see 21:55), and how you want to use the tool (web page or on your computer).
 
 ---
+
+**2026-12-03 · 21:55** — The core calculator exists: describe a tube as a mandrel size plus a ply list and it reports wall, diameter, weight, stiffness vs the steel benchmark, and pass/fail margins for every load — whole frame in a third of a second. Running an example layup showed the real issue: our strength requirements are wrongly calibrated. Proven steel tubes would be stressed 2–3× past yield by our impact cases, because the standards' impact tests allow permanent bending and we treated them as must-not-yield loads. Proposed fix: judge carbon tubes against what the proven steel tube can carry. Your call.
 
 **2026-12-03 · 21:15** — Course correction from you: ovens are out of scope; back to the core product. Oven work archived. Honest status: we have verified inputs (materials, benchmarks, loads, heat) and draft per-tube requirements, but not yet the calculator that evaluates a layup and diameter — that's now being built. Draft requirements show the loads we chose are tough: even the benchmark steel tubes would yield under some of them, and with today's pessimistic material guesses no reasonable carbon tube passes the hot scenarios. The tool will let you see and adjust those assumptions.
 
