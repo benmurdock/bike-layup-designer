@@ -35,7 +35,7 @@ common:
   resin: Eporite EHM32
   resin_tg_range_c: "225-249 F as stated (107-121 C), temperature rating 238 F (114 C); stated on 45265 and 45246 pages"
   outer_twill: "Pages state the product does NOT have the outer 0/90 twill ply shown in the generic diagram, except 45246 which lists a fabric 0/90 outer ply."
-  confidence_notes: "Dimensions high; layup tables medium (read via a web-fetch summariser - verifier should re-read layup tabs directly); CLT values low (units assumed)."
+  confidence_notes: "Dimensions high; layup tables medium (read via a web-fetch summariser; re-read in R-009 with verbatim-table prompts, all tables confirmed - see r009_reread); CLT values low (units assumed, method and lamina properties unpublished, and order-dependent - see r009_reread.finding_order_dependence)."
 
 tubes:
 
@@ -134,7 +134,7 @@ tubes:
     notes: "Only main-tube case with a 90 deg (hoop) ply. The group page (45203-group.html) shows the same CLT values but an EMPTY layup table. CAUTION (VER-001 F8): the page also states that Rock West 'cannot supply theoretical values' for this tube, yet it shows the CLT values recorded above - treat clt_maker_* for this tube as doubtful."
 
   - id: BM-RWC-45245
-    url: "https://www.rockwestcomposites.com/45245-group.html (retrieved 2026-12-02)"
+    url: "https://www.rockwestcomposites.com/45245.html (retrieved 2026-12-03; layup tab). Group page https://www.rockwestcomposites.com/45245-group.html (retrieved 2026-12-02 and 2026-12-03) shows an EMPTY layup table."
     segment: Top Tube
     id_mm: 28.575
     od_mm: 31.699
@@ -142,11 +142,13 @@ tubes:
     length_mm: 1244.6
     mass_g: 280.3
     imperial: {id_in: 1.125, od_in: 1.248, wall_in: 0.062, length_in: 49, weight_lb: 0.618, linear_density_lb_per_ft: 0.151}
-    layup: null
+    layup_rev: B
+    layup: [0, 45, -45, 45, -45, 0, 0, 0, 0, 0, 0]
+    n_plies: 11
     clt_maker_mpa: {Ex: 91907, Ey: 15968, Gxy: 15134, Xt: 386, Xc: 416, Yt: 74, Yc: 158, S: 83, nu_xy: 0.517, nu_yx: 0.09}
     clt_maker_psi: {Ex: 13330000, Ey: 2316000, Gxy: 2195000, Xt: 56020, Xc: 60290, Yt: 10800, Yc: 22850, S: 12070}
-    confidence: low
-    notes: "GAP: layup table empty on the page. Kept for dimensions/mass and maker CLT only; NOT usable as a layup validation case until the layup is obtained."
+    confidence: medium
+    notes: "R-009: layup FOUND on the non-group product page 45245.html ('45245 Rev B'), read twice with different fetch prompts, same 11 rows both times: ply 1 'Inside' 0, then 45, -45, 45, -45, then six 0 plies, ply 11 'Outside'. Previously null because only the group page (empty table) had been read. Same dimensions, weight and CLT values on both pages. Layup confidence medium (summarising fetch, two consistent reads)."
 
   - id: BM-RWC-46679
     url: "https://www.rockwestcomposites.com/46679.html (retrieved 2026-12-02)"
@@ -208,10 +210,48 @@ tubes:
     n_plies: 7
     clt_maker_mpa: {Ex: 83220, Ey: 19388, Gxy: 16175, Xt: 491, Xc: 449, Yt: 84, Yc: 118, S: 152, nu_xy: 0.594, nu_yx: 0.138}
     clt_maker_psi: {Ex: 12070000, Ey: 2812000, Gxy: 2346000, Xt: 71160, Xc: 65090, Yt: 12210, Yc: 17100, S: 22100}
-    notes: "Only case with a woven outer ply - useful for checking our twill ply model. Finish: cello-wrap gloss."
+    notes: "Only case with a woven outer ply - useful for checking our twill ply model. Finish: cello-wrap gloss. R-009 re-read: layup table ply 7 (Outside) reads just '0/90'; the page's Pattern field reads '3k 2X2 Twill Weave' and its text says fabric tubes have 'an outer ply of woven material (denoted below as 0°/90°)', which confirms the outer ply is the 3K 2x2 twill. Recorded layup unchanged."
 
 gaps:
   - "No measured (test) stiffness or strength of any of these tubes was found; only maker CLT estimates. They validate our CLT code against Rock West's CLT, not against reality."
   - "Ply properties used by Rock West (UTS50/EHM32 lamina E1, E2, G12, ply thickness, Vf) are not published on the pages."
   - "No other commercial carbon bicycle tube supplier with published layups was found in this run (e.g. Dragonplate, Carbon Fiber Tubes UK not checked)."
-  - "Layup tables were read through a summarising fetch tool; three near-identical down/top tubes (45265, 45277, 45242) show three different +/-45 orderings. Verifier should re-read the layup tabs directly."
+  - "Layup tables were read through a summarising fetch tool; three near-identical down/top tubes (45265, 45277, 45242) show three different +/-45 orderings. R-009 re-read every layup tab with prompts asking for the table cell by cell: all three orderings are confirmed as printed (they are genuinely different SKUs/revisions)."
+  - "Raw page HTML and the per-SKU layup diagram images (e.g. .../hi-res/45265/45265-DIAGRAM.png) could not be read (image fetch returned a server error). No per-ply thickness, areal weight or ply material is shown in any layup table; the only thickness statement is the generic 'In general each layer is about 0.006 inches thick'."
+  - "Rock West's Technical Specs page (https://www.rockwestcomposites.com/technical-specs, retrieved 2026-12-03) gives no lamina properties, no Vf and no CLT method; it does not list Tenax UTS50 or Eporite EHM32 data sheets."
+
+r009_reread:
+  run: R-009
+  retrieved: 2026-12-03
+  method: "Each product page fetched with a prompt asking for the Layup Orientation table copied row by row (ply #, orientation, location, any material/thickness column) and the Engineering Properties copied field by field. 45245 read twice with different prompts. Tool caveat as before: WebFetch returns a small model's rendering, not raw HTML."
+  results:
+    - {id: BM-RWC-45265, layup: confirmed, rev: NC, change: none}
+    - {id: BM-RWC-45277, layup: confirmed, rev: NC, change: none, note: "Still no resin named, weight field 0.000000."}
+    - {id: BM-RWC-45242, layup: confirmed, rev: D, change: none}
+    - {id: BM-RWC-45274, layup: confirmed, rev: A, change: none, note: "Ey = Gxy = 2942000 still printed (page oddity remains)."}
+    - {id: BM-RWC-45276, layup: confirmed, rev: NC, change: none}
+    - {id: BM-RWC-45203, layup: confirmed, rev: A, change: none, note: "45203-group.html layup table still empty."}
+    - {id: BM-RWC-45245, layup: "NEW - found on 45245.html (Rev B)", change: "layup null -> [0, 45, -45, 45, -45, 0, 0, 0, 0, 0, 0]; confidence low -> medium"}
+    - {id: BM-RWC-46679, layup: confirmed, rev: NC, change: none}
+    - {id: BM-RWC-45234, layup: confirmed, rev: NC, change: none}
+    - {id: BM-RWC-45231-DL, layup: confirmed, rev: NC, change: none, note: "Page bullets describing 45 and 90 deg fibres are the generic fibre-angle explainer, not a layup statement."}
+    - {id: BM-RWC-45246, layup: confirmed, rev: A, change: "none to values; outer ply identity confirmed by Pattern field '3k 2X2 Twill Weave'"}
+  no_ply_thickness_found: "No table shows ply thickness, areal weight, Vf or per-ply material. Nothing in the layups could be confirmed beyond the angle sequence."
+  maker_cte_raw:
+    units_note: "Printed with no units; page set to Imperial, so probably 1/degF. Recorded raw, not converted, not used by the tool."
+    values: {BM-RWC-45265: [-3.99e-07, 2.61e-06], BM-RWC-45242: [-3.65e-07, 2.69e-06], BM-RWC-45274: [-6.50e-07, 3.84e-06], BM-RWC-45203: [-4.48e-08, 2.11e-06], BM-RWC-45245: [-6.07e-07, 6.50e-06], BM-RWC-46679: [5.99e-09, 2.00e-06], BM-RWC-45234: [-9.82e-07, 8.74e-06], BM-RWC-45246: [-4.82e-07, 5.44e-06]}
+    order: "[CTEX, CTEY]"
+  finding_order_dependence: >
+    45265 and 45242 have the same ply set (8 x +/-45 then 3 x 0, same wall, fibre and resin)
+    in different stacking orders. Membrane CLT (A matrix), which docs/comparison-method.md uses,
+    cannot depend on stacking order, yet Rock West's values differ: ratios 45242/45265 are
+    Ex 0.985, Ey 0.976, Gxy 0.950 (runs/R-009/scripts/rwc_order_check.py). So the maker's
+    'Avg' values are not pure membrane (A-matrix) moduli: they include some stacking-order
+    effect (for example a flexural/D-matrix term, or different ply thickness per revision -
+    45242 is Rev D, 45265 Rev NC). 45274 and 45276 (same layup, different diameters) give the
+    same Ex, so diameter is not an input. Together with unpublished lamina properties, this
+    means an exact match to Rock West's numbers should NOT be expected from membrane CLT; a
+    match within a few percent on Ex is the best these cases can support. This is a
+    benchmark-data observation, not a calculation result; the script uses assumed generic
+    lamina properties only to show the order effect and records no number.
+
