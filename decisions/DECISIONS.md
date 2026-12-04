@@ -4,6 +4,13 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 
 ---
 
+### D-023 · 2026-12-03 · Product spec: a web page comparing carbon tube designs with steel road and MTB tubes
+- **Decided by:** Owner — "A web page is good. I pick a tube, a diameter and layup schedule and see how it compares against benchmarks of metal tubes from frame builder sites. Forget ISO standards… save multiple designs for each tube… If heat treating is important, make a note and a toggle. I don't care about lugs… We're targeting steel benchmarks. Show road tubes and mountain tubes so I can target something in the middle. Use the other carbon tubes to validate the internal composite strength model, but I don't need to see those in the tool."
+- **What:** Method contract `docs/comparison-method.md`: stiffness (EI, GJ, EA), weight, and strength capacities (bending, torsion, compression; first-ply failure and local buckling, ÷ a visible design factor) of the carbon tube vs yield capacities of steel road and MTB benchmark tubes. Post-cure and room/hot are toggles. Saved designs per tube in the page's database. Python reference (R-010) and independent JavaScript engine (R-011) checked against each other by test vectors.
+- **Supersedes:** standards-based load cases as the tool's basis (R-003 library kept as reference only); R-007 per-tube requirements (archived unmerged, branch `run/R-007-chief-engineer`) and the requirement-check parts of R-008. D-020's scenario inputs are reduced to the post-cure and room/hot toggles.
+- **CTO note:** this also fixes the calibration problem found in R-007/R-008 (standards impact cases would have yielded the proven steel tubes 2–3×).
+- **Status:** Active.
+
 ### D-022 · 2026-12-03 · Ovens are out of scope; focus on the tube evaluator
 - **Decided by:** Owner — "Ovens are outside the scope. We are supposed to be focused on identifying a carbon layup... Cancel any work related to ovens."
 - **What:** All oven work stops. R-005 (oven guide) is archived unmerged on branch `run/R-005-test-engineer`; D-021 is withdrawn. Post-cure remains an analysis input (D-020). Priority is the core tool: evaluate candidate layups and tube diameters against requirements and benchmarks (R-008 onward).
