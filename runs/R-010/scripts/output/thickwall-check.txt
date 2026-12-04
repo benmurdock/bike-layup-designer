@@ -1,0 +1,51 @@
+Contract smeared EI/GJ vs ply-by-ply EI/GJ (ratio = smeared / ply-by-ply)
+
+id      Rm/t  EI ratio  GJ ratio  description
+V01    10.51     1.000     1.000  TT twill-only, all defaults
+V02    34.01     1.000     1.000  DT single UD 0 ply (thin, buckling)
+V03    12.96     1.000     1.000  ST twill 45 only
+V04     8.06     1.000     1.000  HT thick twill
+V05     5.13     1.002     1.000  CS UD 0 with twill skins
+V06     5.70     1.002     1.000  SS small, twill + UD
+V07     3.94     1.006     0.996  DT symmetric balanced, PC80 RT low, DF 1.5
+V08     4.86     1.004     0.997  same as V07, nominal
+V09     5.66     1.003     0.998  same as V07, high
+V10     3.94     1.006     0.996  same as V07, HOT
+V11     3.94     1.006     0.996  same as V07, PC60 RT
+V12     3.94     1.006     0.996  same as V07, PC60 HOT
+V13     3.94     1.006     0.996  same as V07, PC40 RT
+V14     5.66     1.003     0.998  same as V07, PC40 RT high
+V15     3.94     1.006     0.996  same as V07, DF 1.0
+V16     3.94     1.006     0.996  same as V07, DF 2.5
+V17     5.66     1.003     0.998  PC80 HOT high
+V18     4.86     1.004     0.997  PC60 HOT nominal
+V19     6.78     1.000     1.000  TT [±15]2 UD
+V20     6.78     1.000     1.000  TT [±30]2 UD
+V21     8.88     1.000     1.000  DT [±60] UD
+V22     8.88     1.002     1.000  DT hoop-heavy [90/0/90]
+V23     6.78     1.000     1.000  ST [±45]2 UD (torsion tube)
+V24    11.85     1.000     1.000  HT twill 30 warp
+V25     4.04     1.000     1.053  CS [0/±10] UD
+V26     3.43     0.842     1.126  SS UD 75 / -75
+V27     8.88     1.000     1.000  TT unbalanced [+30]3
+V28     8.88     1.000     1.000  TT unbalanced [-30]3
+V29    10.58     0.980     1.020  DT unbalanced [+45/0/0/+20]
+V30     9.28     1.032     1.000  DT unsymmetric [TW0/UD0/UD0/UD90]
+V31     5.65     0.942     1.083  CS unbalanced twill 20
+V32     4.69     0.910     1.108  SS unbalanced UD 60 + 0
+V33     5.06     1.061     0.924  TT DF 1.25, explicit length
+V34    10.80     1.010     0.933  ST DF 3, PC40 nominal
+V35     7.51     1.042     0.885  HT 1-1/8 steerer, thick UD+TW, HOT low
+V36    33.88     1.009     0.982  DT big thin twill (buckling)
+V37     2.47     1.007     1.000  TT thick, Rm/t < 10 warning
+V38     6.41     1.003     0.995  CS high case, PC60 RT
+V39     5.06     1.002     1.000  SS nominal PC80 HOT DF 2
+V40     4.96     0.998     1.006  ST twill-UD mix, PC40 RT low DF 1
+V41     8.63     0.993     1.028  DT fractional angles
+V42    13.07     1.000     1.000  TT single UD 90 (hoop only)
+V43    11.58     1.000     1.000  HT PC60 RT nominal DF 1.5 twill/UD
+V45    67.52     1.000     1.000  large thin UD 0 (local buckling governs bending and compression)
+V46   180.72     1.000     1.000  large thin twill, high case, HOT (buckling)
+V44     8.04     0.964     1.075  CS PC80 HOT high, unbalanced
+
+Largest |ratio - 1|: 0.158 (V26)

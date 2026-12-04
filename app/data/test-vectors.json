@@ -1,0 +1,5638 @@
+{
+ "schema": "compare-test-vectors/1",
+ "contract": "docs/comparison-method.md (v1)",
+ "generatedBy": "python3 -m calcs.compare.make_vectors (reference: calcs/compare/engine.py)",
+ "bundle": "app/data/bundle.json",
+ "tolerance": {
+  "numbersRel": 0.001,
+  "labels": "exact (ply number, material, angle, mode, failureMode, side)"
+ },
+ "notes": "Booleans and governing labels must match exactly. warnings are informative only. Ply numbers are 1-based from the inside. Infinite values are written as null.",
+ "vectors": [
+  {
+   "id": "V01",
+   "description": "TT twill-only, all defaults",
+   "design": {
+    "tube": "TT",
+    "mandrelOD": 30,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 561.7
+    },
+    "laminate": {
+     "t": 1.4981273408239701,
+     "Ex": 32465.70973125614,
+     "Etheta": 32465.709731256153,
+     "Gxtheta": 1544.6622830086924,
+     "nuxtheta": 0.03647283012046268,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 30.0,
+     "OD": 32.99625468164794,
+     "R": 16.49812734082397,
+     "Rm": 15.749063670411985
+    },
+    "stiffness": {
+     "EI": 598231207.7111402,
+     "GJ": 56925611.0967135,
+     "EA": 4812915.518008745
+    },
+    "mass": {
+     "massPerMetre": 184.12168170196904,
+     "length": 561.7,
+     "mass": 103.42114861199602
+    },
+    "strength": {
+     "M": 92171.80762974489,
+     "T": 27863.736490752948,
+     "Nc": 12234.0972847753,
+     "Nt": 24301.578322472895
+    },
+    "buckling": {
+     "epsCrAxial": 0.047642072851594434,
+     "epsCrBending": 0.04942185360043545,
+     "Mcr": 1792063.7024998895,
+     "Ncr": 229297.271737542
+    },
+    "capacities": {
+     "Mcap": 61447.87175316326,
+     "Tcap": 18575.824327168633,
+     "NcapC": 8156.064856516867,
+     "NcapT": 16201.05221498193
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [],
+   "fragileTie": false
+  },
+  {
+   "id": "V02",
+   "description": "DT single UD 0 ply (thin, buckling)",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 40,
+    "plies": [
+     {
+      "material": "UD",
+      "angle": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 0.596816479400749,
+     "Ex": 57692.24999999999,
+     "Etheta": 4134.397250839073,
+     "Gxtheta": 1544.6622830086924,
+     "nuxtheta": 0.3167,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 40.0,
+     "OD": 41.1936329588015,
+     "R": 20.59681647940075,
+     "Rm": 20.298408239700375
+    },
+    "stiffness": {
+     "EI": 904873676.3358861,
+     "GJ": 48454488.73023529,
+     "EA": 4391371.04865567
+    },
+    "mass": {
+     "massPerMetre": 94.53753047298974,
+     "length": 632.4,
+     "mass": 59.78553427111871
+    },
+    "strength": {
+     "M": 121954.05895020966,
+     "T": 18997.664787206348,
+     "Nc": 12190.135659049487,
+     "Nt": 21681.05655553299
+    },
+    "buckling": {
+     "epsCrAxial": 0.003422852720210488,
+     "epsCrBending": 0.0036680804123229156,
+     "Mcr": 161148.6615474693,
+     "Ncr": 15031.016339344644
+    },
+    "capacities": {
+     "Mcap": 81302.70596680643,
+     "Tcap": 12665.109858137565,
+     "NcapC": 8126.757106032991,
+     "NcapT": 14454.037703688658
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [],
+   "fragileTie": false
+  },
+  {
+   "id": "V03",
+   "description": "ST twill 45 only",
+   "design": {
+    "tube": "ST",
+    "mandrelOD": 28,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 45.0
+     },
+     {
+      "material": "TW",
+      "angle": 45.0
+     },
+     {
+      "material": "TW",
+      "angle": 45.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 540.0
+    },
+    "laminate": {
+     "t": 1.1235955056179776,
+     "Ex": 5659.731496713387,
+     "Etheta": 5659.731496713387,
+     "Gxtheta": 15661.630863725999,
+     "nuxtheta": 0.832028773852549,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 28.0,
+     "OD": 30.247191011235955,
+     "R": 15.123595505617978,
+     "Rm": 14.561797752808989
+    },
+    "stiffness": {
+     "EI": 61779817.029500596,
+     "GJ": 341914696.73303133,
+     "EA": 581836.1286506691
+    },
+    "mass": {
+     "massPerMetre": 127.68105204350583,
+     "length": 540.0,
+     "mass": 68.94776810349315
+    },
+    "strength": {
+     "M": 18006.34547182035,
+     "T": 114936.08563552304,
+     "Nc": 2564.688938754816,
+     "Nt": 2564.688938754816
+    },
+    "buckling": {
+     "epsCrAxial": 0.03789181079176846,
+     "epsCrBending": 0.039477562773754846,
+     "Mcr": 161265.6596129678,
+     "Ncr": 22046.82449864621
+    },
+    "capacities": {
+     "Mcap": 12004.2303145469,
+     "Tcap": 76624.0570903487,
+     "NcapC": 1709.792625836544,
+     "NcapT": 1709.792625836544
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 45.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 45.0,
+      "failureMode": "eps2-compression",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 45.0,
+      "failureMode": "gamma12",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 45.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [],
+   "fragileTie": false
+  },
+  {
+   "id": "V04",
+   "description": "HT thick twill",
+   "design": {
+    "tube": "HT",
+    "mandrelOD": 34,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 125.0
+    },
+    "laminate": {
+     "t": 2.247191011235955,
+     "Ex": 32465.709731256145,
+     "Etheta": 32465.709731256145,
+     "Gxtheta": 1544.6622830086924,
+     "nuxtheta": 0.03647283012046269,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 34.0,
+     "OD": 38.49438202247191,
+     "R": 19.247191011235955,
+     "Rm": 18.123595505617978
+    },
+    "stiffness": {
+     "EI": 1369663471.2860708,
+     "GJ": 130332435.17689113,
+     "EA": 8307859.045770866
+    },
+    "mass": {
+     "massPerMetre": 317.82335948483774,
+     "length": 125.0,
+     "mass": 39.72791993560472
+    },
+    "strength": {
+     "M": 180888.187933203,
+     "T": 54682.88983880173,
+     "Nc": 21118.001222720937,
+     "Nt": 41948.396255331645
+    },
+    "buckling": {
+     "epsCrAxial": 0.06349415312253807,
+     "epsCrBending": 0.06555101786693163,
+     "Mcr": 4664724.043396472,
+     "Ncr": 527500.4743726384
+    },
+    "capacities": {
+     "Mcap": 120592.12528880201,
+     "Tcap": 36455.25989253449,
+     "NcapC": 14078.667481813958,
+     "NcapT": 27965.59750355443
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 8.06 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V05",
+   "description": "CS UD 0 with twill skins",
+   "design": {
+    "tube": "CS",
+    "mandrelOD": 18,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 436.6
+    },
+    "laminate": {
+     "t": 1.942696629213483,
+     "Ex": 48132.28046520499,
+     "Etheta": 15060.126810036538,
+     "Gxtheta": 1544.6622830086924,
+     "nuxtheta": 0.08397715335405558,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 18.0,
+     "OD": 21.885393258426966,
+     "R": 10.942696629213483,
+     "Rm": 9.971348314606741
+    },
+    "stiffness": {
+     "EI": 294005026.0569775,
+     "GJ": 18870432.498767618,
+     "EA": 5858348.195461717
+    },
+    "mass": {
+     "massPerMetre": 151.16816382766967,
+     "length": 436.6,
+     "mass": 66.00002032716058
+    },
+    "strength": {
+     "M": 68295.8141791078,
+     "T": 13925.91689369838,
+     "Nc": 14891.514609635049,
+     "Nt": 28923.80924784146
+    },
+    "buckling": {
+     "epsCrAxial": 0.05760960952417062,
+     "epsCrBending": 0.05907724147637684,
+     "Mcr": 1587269.2543871556,
+     "Ncr": 337497.15199717914
+    },
+    "capacities": {
+     "Mcap": 45530.54278607186,
+     "Tcap": 9283.944595798921,
+     "NcapC": 9927.676406423367,
+     "NcapT": 19282.53949856097
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 5.13 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V06",
+   "description": "SS small, twill + UD",
+   "design": {
+    "tube": "SS",
+    "mandrelOD": 14,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 523.1
+    },
+    "laminate": {
+     "t": 1.345880149812734,
+     "Ex": 43783.73646123323,
+     "Etheta": 19904.5030654633,
+     "Gxtheta": 1544.6622830086924,
+     "nuxtheta": 0.06242468045270883,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 14.0,
+     "OD": 16.691760299625468,
+     "R": 8.345880149812734,
+     "Rm": 7.672940074906367
+    },
+    "stiffness": {
+     "EI": 84271793.03757825,
+     "GJ": 5946110.165445445,
+     "EA": 2840932.2944567017
+    },
+    "mass": {
+     "massPerMetre": 80.58786652069669,
+     "length": 523.1,
+     "mass": 42.15551297697644
+    },
+    "strength": {
+     "M": 25666.92146846318,
+     "T": 5753.433685002457,
+     "Nc": 7221.452763879584,
+     "Nt": 14026.2376064559
+    },
+    "buckling": {
+     "epsCrAxial": 0.062096941116085415,
+     "epsCrBending": 0.06376926213261218,
+     "Mcr": 643904.5330310849,
+     "Ncr": 176413.20540366325
+    },
+    "capacities": {
+     "Mcap": 17111.280978975454,
+     "Tcap": 3835.622456668305,
+     "NcapC": 4814.301842586389,
+     "NcapT": 9350.825070970599
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 5.70 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V07",
+   "description": "DT symmetric balanced, PC80 RT low, DF 1.5",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 38,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "postcure": "PC80",
+    "condition": "RT",
+    "case": "low",
+    "designFactor": 1.5,
+    "length": 650
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 650
+    },
+    "laminate": {
+     "t": 5.523595505617977,
+     "Ex": 33598.91472605799,
+     "Etheta": 12543.512173093579,
+     "Gxtheta": 7320.713139756348,
+     "nuxtheta": 0.5095052472530309,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 38.0,
+     "OD": 49.04719101123595,
+     "R": 24.523595505617976,
+     "Rm": 21.761797752808988
+    },
+    "stiffness": {
+     "EI": 6105488508.6161375,
+     "GJ": 2660593671.7945647,
+     "EA": 25375917.590407148
+    },
+    "mass": {
+     "massPerMetre": 938.03296636967,
+     "length": 650.0,
+     "mass": 609.7214281402855
+    },
+    "strength": {
+     "M": 632848.8060965833,
+     "T": 602327.6632955791,
+     "Nc": 64503.82171260829,
+     "Nt": 125285.86137001273
+    },
+    "buckling": {
+     "epsCrAxial": 0.08327038458846509,
+     "epsCrBending": 0.08511595579459769,
+     "Mcr": 21190795.2031237,
+     "Ncr": 2113062.4170383993
+    },
+    "capacities": {
+     "Mcap": 421899.2040643888,
+     "Tcap": 401551.7755303861,
+     "NcapC": 43002.54780840553,
+     "NcapT": 83523.90758000848
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 3.94 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V08",
+   "description": "same as V07, nominal",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 38,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "case": "nominal"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "nominal",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 4.36073329390893,
+     "Ex": 47354.411058536294,
+     "Etheta": 17167.77219586248,
+     "Gxtheta": 10273.329027559474,
+     "nuxtheta": 0.5196540577064621,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 38.0,
+     "OD": 46.72146658781786,
+     "R": 23.36073329390893,
+     "Rm": 21.180366646954464
+    },
+    "stiffness": {
+     "EI": 6229430721.501208,
+     "GJ": 2702894620.6198363,
+     "EA": 27481049.06515188
+    },
+    "mass": {
+     "massPerMetre": 766.263931374254,
+     "length": 632.4,
+     "mass": 484.5853102010782
+    },
+    "strength": {
+     "M": 1103368.978973551,
+     "T": 957483.9856659392,
+     "Nc": 113708.30559921621,
+     "Nt": 196116.0183714447
+    },
+    "buckling": {
+     "epsCrAxial": 0.06575623205379463,
+     "epsCrBending": 0.06738328955373607,
+     "Mcr": 17968594.083958097,
+     "Ncr": 1807050.2394098432
+    },
+    "capacities": {
+     "Mcap": 735579.3193157007,
+     "Tcap": 638322.6571106261,
+     "NcapC": 75805.53706614414,
+     "NcapT": 130744.0122476298
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 4.86 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V09",
+   "description": "same as V07, high",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 38,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "case": "high"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "high",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 3.682397003745318,
+     "Ex": 60093.76378761958,
+     "Etheta": 21394.49767156697,
+     "Gxtheta": 13073.81649244815,
+     "nuxtheta": 0.5270085312328998,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 38.0,
+     "OD": 45.36479400749064,
+     "R": 22.68239700374532,
+     "Rm": 20.84119850187266
+    },
+    "stiffness": {
+     "EI": 6342410295.676171,
+     "GJ": 2759670990.771492,
+     "EA": 28977610.62589021
+    },
+    "mass": {
+     "massPerMetre": 667.0846359620974,
+     "length": 632.4,
+     "mass": 421.8643237824304
+    },
+    "strength": {
+     "M": 1823531.869360863,
+     "T": 1586888.1910882364,
+     "Nc": 188977.6935997889,
+     "Nt": 258386.1399054854
+    },
+    "buckling": {
+     "epsCrAxial": 0.055380846012391655,
+     "epsCrBending": 0.05686655338909992,
+     "Mcr": 15900921.478232304,
+     "Ncr": 1604804.5918794698
+    },
+    "capacities": {
+     "Mcap": 1215687.912907242,
+     "Tcap": 1057925.460725491,
+     "NcapC": 125985.12906652594,
+     "NcapT": 172257.42660365693
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 5.66 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V10",
+   "description": "same as V07, HOT",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 38,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "condition": "HOT"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "HOT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 5.523595505617977,
+     "Ex": 31968.010943789443,
+     "Etheta": 10656.69700816768,
+     "Gxtheta": 6614.233731475492,
+     "nuxtheta": 0.5535033856051312,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 38.0,
+     "OD": 49.04719101123595,
+     "R": 24.523595505617976,
+     "Rm": 21.761797752808988
+    },
+    "stiffness": {
+     "EI": 5809125831.949781,
+     "GJ": 2403835264.9233217,
+     "EA": 24144161.138921738
+    },
+    "mass": {
+     "massPerMetre": 938.03296636967,
+     "length": 632.4,
+     "mass": 593.2120479321793
+    },
+    "strength": {
+     "M": 253526.48713275287,
+     "T": 228938.97558251064,
+     "Nc": 25840.970493889436,
+     "Nt": 46686.201324022906
+    },
+    "buckling": {
+     "epsCrAxial": 0.07868593664556676,
+     "epsCrBending": 0.08042989999722334,
+     "Mcr": 19052157.732253134,
+     "Ncr": 1899805.9337375509
+    },
+    "capacities": {
+     "Mcap": 169017.65808850192,
+     "Tcap": 152625.98372167375,
+     "NcapC": 17227.31366259296,
+     "NcapT": 31124.13421601527
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps2-compression",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 3.94 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V11",
+   "description": "same as V07, PC60 RT",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 38,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "postcure": "PC60"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC60",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 5.523595505617977,
+     "Ex": 33754.2194515913,
+     "Etheta": 12716.040409838315,
+     "Gxtheta": 7388.352281872791,
+     "nuxtheta": 0.5059232575732358,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 38.0,
+     "OD": 49.04719101123595,
+     "R": 24.523595505617976,
+     "Rm": 21.761797752808988
+    },
+    "stiffness": {
+     "EI": 6133709992.101793,
+     "GJ": 2685176013.7119546,
+     "EA": 25493213.043211684
+    },
+    "mass": {
+     "massPerMetre": 938.03296636967,
+     "length": 632.4,
+     "mass": 593.2120479321793
+    },
+    "strength": {
+     "M": 629320.302499639,
+     "T": 600432.4303618942,
+     "Nc": 64144.17504070659,
+     "Nt": 125653.27108691302
+    },
+    "buckling": {
+     "epsCrAxial": 0.08364799436535422,
+     "epsCrBending": 0.08550193476222404,
+     "Mcr": 21385284.69346786,
+     "Ncr": 2132456.1409933455
+    },
+    "capacities": {
+     "Mcap": 419546.86833309266,
+     "Tcap": 400288.28690792946,
+     "NcapC": 42762.78336047106,
+     "NcapT": 83768.84739127535
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 3.94 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V12",
+   "description": "same as V07, PC60 HOT",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 38,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "postcure": "PC60",
+    "condition": "HOT"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC60",
+     "condition": "HOT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 5.523595505617977,
+     "Ex": 31637.01618767415,
+     "Etheta": 10253.24779823118,
+     "Gxtheta": 6472.212130056907,
+     "nuxtheta": 0.5642213899345776,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 38.0,
+     "OD": 49.04719101123595,
+     "R": 24.523595505617976,
+     "Rm": 21.761797752808988
+    },
+    "stiffness": {
+     "EI": 5748978511.82498,
+     "GJ": 2352219832.5496125,
+     "EA": 23894174.02706052
+    },
+    "mass": {
+     "massPerMetre": 938.03296636967,
+     "length": 632.4,
+     "mass": 593.2120479321793
+    },
+    "strength": {
+     "M": 173131.39693633196,
+     "T": 154234.69076648782,
+     "Nc": 17646.611091388557,
+     "Nt": 31276.04058654123
+    },
+    "buckling": {
+     "epsCrAxial": 0.07758478943300737,
+     "epsCrBending": 0.07930434740213502,
+     "Mcr": 18591033.64368954,
+     "Ncr": 1853824.4605651242
+    },
+    "capacities": {
+     "Mcap": 115420.93129088798,
+     "Tcap": 102823.12717765855,
+     "NcapC": 11764.407394259038,
+     "NcapT": 20850.69372436082
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps2-compression",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 3.94 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V13",
+   "description": "same as V07, PC40 RT",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 38,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "postcure": "PC40"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC40",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 5.523595505617977,
+     "Ex": 33899.544361800734,
+     "Etheta": 12876.55924424338,
+     "Gxtheta": 7451.676923217414,
+     "nuxtheta": 0.5026506337986173,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 38.0,
+     "OD": 49.04719101123595,
+     "R": 24.523595505617976,
+     "Rm": 21.761797752808988
+    },
+    "stiffness": {
+     "EI": 6160117975.113555,
+     "GJ": 2708190320.7628894,
+     "EA": 25602971.14032212
+    },
+    "mass": {
+     "massPerMetre": 938.03296636967,
+     "length": 632.4,
+     "mass": 593.2120479321793
+    },
+    "strength": {
+     "M": 635427.8343326054,
+     "T": 608006.783525459,
+     "Nc": 64766.69204739526,
+     "Nt": 122471.91512210846
+    },
+    "buckling": {
+     "epsCrAxial": 0.08399367860341508,
+     "epsCrBending": 0.0858552806062608,
+     "Mcr": 21566114.03902366,
+     "Ncr": 2150487.7292527277
+    },
+    "capacities": {
+     "Mcap": 423618.5562217369,
+     "Tcap": 405337.85568363935,
+     "NcapC": 43177.79469826351,
+     "NcapT": 81647.94341473897
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 3.94 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V14",
+   "description": "same as V07, PC40 RT high",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 38,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "postcure": "PC40",
+    "case": "high"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC40",
+     "condition": "RT",
+     "case": "high",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 3.682397003745318,
+     "Ex": 60486.849305609445,
+     "Etheta": 21832.338098307016,
+     "Gxtheta": 13254.903008023135,
+     "nuxtheta": 0.5203647846644717,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 38.0,
+     "OD": 45.36479400749064,
+     "R": 22.68239700374532,
+     "Rm": 20.84119850187266
+    },
+    "stiffness": {
+     "EI": 6383897289.987114,
+     "GJ": 2797895422.3397985,
+     "EA": 29167159.064281307
+    },
+    "mass": {
+     "massPerMetre": 667.0846359620974,
+     "length": 632.4,
+     "mass": 421.8643237824304
+    },
+    "strength": {
+     "M": 1856336.8866628464,
+     "T": 1503114.6967348272,
+     "Nc": 192377.36903864096,
+     "Nt": 233773.8446335313
+    },
+    "buckling": {
+     "epsCrAxial": 0.05576258319313369,
+     "epsCrBending": 0.05725853147055454,
+     "Mcr": 16115253.772480847,
+     "Ncr": 1626436.1338293497
+    },
+    "capacities": {
+     "Mcap": 1237557.9244418975,
+     "Tcap": 1002076.4644898848,
+     "NcapC": 128251.57935909397,
+     "NcapT": 155849.22975568753
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 5.66 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V15",
+   "description": "same as V07, DF 1.0",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 38,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "designFactor": 1.0
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.0,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 5.523595505617977,
+     "Ex": 33598.91472605799,
+     "Etheta": 12543.512173093579,
+     "Gxtheta": 7320.713139756348,
+     "nuxtheta": 0.5095052472530309,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 38.0,
+     "OD": 49.04719101123595,
+     "R": 24.523595505617976,
+     "Rm": 21.761797752808988
+    },
+    "stiffness": {
+     "EI": 6105488508.6161375,
+     "GJ": 2660593671.7945647,
+     "EA": 25375917.590407148
+    },
+    "mass": {
+     "massPerMetre": 938.03296636967,
+     "length": 632.4,
+     "mass": 593.2120479321793
+    },
+    "strength": {
+     "M": 632848.8060965833,
+     "T": 602327.6632955791,
+     "Nc": 64503.82171260829,
+     "Nt": 125285.86137001273
+    },
+    "buckling": {
+     "epsCrAxial": 0.08327038458846509,
+     "epsCrBending": 0.08511595579459769,
+     "Mcr": 21190795.2031237,
+     "Ncr": 2113062.4170383993
+    },
+    "capacities": {
+     "Mcap": 632848.8060965833,
+     "Tcap": 602327.6632955791,
+     "NcapC": 64503.82171260829,
+     "NcapT": 125285.86137001273
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 3.94 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V16",
+   "description": "same as V07, DF 2.5",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 38,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "designFactor": 2.5
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 2.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 5.523595505617977,
+     "Ex": 33598.91472605799,
+     "Etheta": 12543.512173093579,
+     "Gxtheta": 7320.713139756348,
+     "nuxtheta": 0.5095052472530309,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 38.0,
+     "OD": 49.04719101123595,
+     "R": 24.523595505617976,
+     "Rm": 21.761797752808988
+    },
+    "stiffness": {
+     "EI": 6105488508.6161375,
+     "GJ": 2660593671.7945647,
+     "EA": 25375917.590407148
+    },
+    "mass": {
+     "massPerMetre": 938.03296636967,
+     "length": 632.4,
+     "mass": 593.2120479321793
+    },
+    "strength": {
+     "M": 632848.8060965833,
+     "T": 602327.6632955791,
+     "Nc": 64503.82171260829,
+     "Nt": 125285.86137001273
+    },
+    "buckling": {
+     "epsCrAxial": 0.08327038458846509,
+     "epsCrBending": 0.08511595579459769,
+     "Mcr": 21190795.2031237,
+     "Ncr": 2113062.4170383993
+    },
+    "capacities": {
+     "Mcap": 253139.5224386333,
+     "Tcap": 240931.06531823165,
+     "NcapC": 25801.528685043315,
+     "NcapT": 50114.344548005094
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 3.94 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V17",
+   "description": "PC80 HOT high",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 38,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "condition": "HOT",
+    "case": "high"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "HOT",
+     "case": "high",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 3.682397003745318,
+     "Ex": 57850.08289619061,
+     "Etheta": 18681.521201519423,
+     "Gxtheta": 12048.163171659266,
+     "nuxtheta": 0.5701989924843726,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 38.0,
+     "OD": 45.36479400749064,
+     "R": 22.68239700374532,
+     "Rm": 20.84119850187266
+    },
+    "stiffness": {
+     "EI": 6105607940.671362,
+     "GJ": 2543172180.527024,
+     "EA": 27895692.850356013
+    },
+    "mass": {
+     "massPerMetre": 667.0846359620974,
+     "length": 632.4,
+     "mass": 421.8643237824304
+    },
+    "strength": {
+     "M": 747566.7607013136,
+     "T": 622768.7749938401,
+     "Nc": 77472.42843565717,
+     "Nt": 160772.58286447322
+    },
+    "buckling": {
+     "epsCrAxial": 0.05274452279316801,
+     "epsCrBending": 0.05415950526882815,
+     "Mcr": 14578560.871568745,
+     "Ncr": 1471345.0073768166
+    },
+    "capacities": {
+     "Mcap": 498377.8404675424,
+     "Tcap": 415179.18332922674,
+     "NcapC": 51648.28562377145,
+     "NcapT": 107181.72190964881
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps2-compression",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 5.66 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V18",
+   "description": "PC60 HOT nominal",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 38,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "postcure": "PC60",
+    "condition": "HOT",
+    "case": "nominal"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC60",
+     "condition": "HOT",
+     "case": "nominal",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 4.36073329390893,
+     "Ex": 45019.124381488975,
+     "Etheta": 14355.966760724961,
+     "Gxtheta": 9230.804336937676,
+     "nuxtheta": 0.5727491402935297,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 38.0,
+     "OD": 46.72146658781786,
+     "R": 23.36073329390893,
+     "Rm": 21.180366646954464
+    },
+    "stiffness": {
+     "EI": 5922225832.99508,
+     "GJ": 2428608226.1525874,
+     "EA": 26125818.8697261
+    },
+    "mass": {
+     "massPerMetre": 766.263931374254,
+     "length": 632.4,
+     "mass": 484.5853102010782
+    },
+    "strength": {
+     "M": 305917.7679874826,
+     "T": 250903.77463194457,
+     "Nc": 31526.526224174948,
+     "Nt": 63757.634340158154
+    },
+    "buckling": {
+     "epsCrAxial": 0.06167055665639172,
+     "epsCrBending": 0.06319651911803728,
+     "Mcr": 16021074.910940116,
+     "Ncr": 1611193.7928000712
+    },
+    "capacities": {
+     "Mcap": 203945.17865832173,
+     "Tcap": 167269.18308796306,
+     "NcapC": 21017.684149449964,
+     "NcapT": 42505.089560105436
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps2-compression",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 4.86 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V19",
+   "description": "TT [±15]2 UD",
+   "design": {
+    "tube": "TT",
+    "mandrelOD": 30,
+    "plies": [
+     {
+      "material": "UD",
+      "angle": 15.0
+     },
+     {
+      "material": "UD",
+      "angle": -15.0
+     },
+     {
+      "material": "UD",
+      "angle": 15.0
+     },
+     {
+      "material": "UD",
+      "angle": -15.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 561.7
+    },
+    "laminate": {
+     "t": 2.387265917602996,
+     "Ex": 46260.873753422995,
+     "Etheta": 4012.380979587974,
+     "Gxtheta": 4885.782381663947,
+     "nuxtheta": 1.050279516788638,
+     "balanced": true,
+     "symmetric": false
+    },
+    "section": {
+     "ID": 30.0,
+     "OD": 34.77453183520599,
+     "R": 17.387265917602996,
+     "Rm": 16.193632958801498
+    },
+    "stiffness": {
+     "EI": 1481325787.8769963,
+     "GJ": 312896616.4578061,
+     "EA": 11236700.069817185
+    },
+    "mass": {
+     "massPerMetre": 301.6800236221288,
+     "length": 561.7,
+     "mass": 169.45366926854973
+    },
+    "strength": {
+     "M": 274150.7146673951,
+     "T": 167805.1337244662,
+     "Nc": 36158.37328954629,
+     "Nt": 64310.33732301011
+    },
+    "buckling": {
+     "epsCrAxial": 0.022523828269113276,
+     "epsCrBending": 0.02318907799238406,
+     "Mcr": 1975617.0630848093,
+     "Ncr": 253093.50268409544
+    },
+    "capacities": {
+     "Mcap": 182767.14311159673,
+     "Tcap": 111870.08914964413,
+     "NcapC": 24105.58219303086,
+     "NcapT": 42873.558215340076
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 15.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 15.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 15.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 15.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 6.78 < 10; thin-wall membrane model is approximate",
+    "unsymmetric layup: B != 0; membrane model ignores bending-extension coupling"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V20",
+   "description": "TT [±30]2 UD",
+   "design": {
+    "tube": "TT",
+    "mandrelOD": 30,
+    "plies": [
+     {
+      "material": "UD",
+      "angle": 30.0
+     },
+     {
+      "material": "UD",
+      "angle": -30.0
+     },
+     {
+      "material": "UD",
+      "angle": -30.0
+     },
+     {
+      "material": "UD",
+      "angle": 30.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 561.7
+    },
+    "laminate": {
+     "t": 2.387265917602996,
+     "Ex": 17733.855770246988,
+     "Etheta": 3909.306304386963,
+     "Gxtheta": 11568.022578974462,
+     "nuxtheta": 1.4870401628358703,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 30.0,
+     "OD": 34.77453183520599,
+     "R": 17.387265917602996,
+     "Rm": 16.193632958801498
+    },
+    "stiffness": {
+     "EI": 567858229.6343756,
+     "GJ": 740842477.481752,
+     "EA": 4307528.202640521
+    },
+    "mass": {
+     "massPerMetre": 301.6800236221288,
+     "length": 561.7,
+     "mass": 169.45366926854973
+    },
+    "strength": {
+     "M": 122450.76475187155,
+     "T": 273150.7187192386,
+     "Nc": 16150.315226645544,
+     "Nt": 16150.315226645544
+    },
+    "buckling": {
+     "epsCrAxial": 0.035908420766299964,
+     "epsCrBending": 0.036968989453490204,
+     "Mcr": 1207386.198722436,
+     "Ncr": 154676.53516311967
+    },
+    "capacities": {
+     "Mcap": 81633.84316791437,
+     "Tcap": 182100.47914615905,
+     "NcapC": 10766.876817763696,
+     "NcapT": 10766.876817763696
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 30.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 30.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 30.0,
+      "failureMode": "gamma12",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 30.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 6.78 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V21",
+   "description": "DT [±60] UD",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 40,
+    "plies": [
+     {
+      "material": "UD",
+      "angle": 60.0
+     },
+     {
+      "material": "UD",
+      "angle": -60.0
+     },
+     {
+      "material": "UD",
+      "angle": -60.0
+     },
+     {
+      "material": "UD",
+      "angle": 60.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 2.387265917602996,
+     "Ex": 3909.306304386961,
+     "Etheta": 17733.85577024697,
+     "Gxtheta": 11568.022578974467,
+     "nuxtheta": 0.32780775702507714,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 40.0,
+     "OD": 44.77453183520599,
+     "R": 22.387265917602996,
+     "Rm": 21.193632958801498
+    },
+    "stiffness": {
+     "EI": 279989658.5305475,
+     "GJ": 1657033979.7247672,
+     "EA": 1242755.7315193128
+    },
+    "mass": {
+     "massPerMetre": 394.8277516179528,
+     "length": 632.4,
+     "mass": 249.68907012319335
+    },
+    "strength": {
+     "M": 82444.77659314885,
+     "T": 474502.08466753294,
+     "Nc": 8727.427421320313,
+     "Nt": 8192.340359711694
+    },
+    "buckling": {
+     "epsCrAxial": 0.12190896655707371,
+     "epsCrBending": 0.12606682074702605,
+     "Mcr": 1576673.3741808725,
+     "Ncr": 151503.06691239958
+    },
+    "capacities": {
+     "Mcap": 54963.18439543257,
+     "Tcap": 316334.7231116886,
+     "NcapC": 5818.284947546876,
+     "NcapT": 5461.560239807796
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 60.0,
+      "failureMode": "eps2-tension",
+      "side": "tension"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 60.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 60.0,
+      "failureMode": "gamma12",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 60.0,
+      "failureMode": "eps2-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 8.88 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V22",
+   "description": "DT hoop-heavy [90/0/90]",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 40,
+    "plies": [
+     {
+      "material": "UD",
+      "angle": 90.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 90.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 2.387265917602996,
+     "Ex": 31081.267563520283,
+     "Etheta": 31081.267563520276,
+     "Gxtheta": 1544.6622830086924,
+     "nuxtheta": 0.04235596357112716,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 40.0,
+     "OD": 44.77453183520599,
+     "R": 22.387265917602996,
+     "Rm": 21.193632958801498
+    },
+    "stiffness": {
+     "EI": 2226081256.933204,
+     "GJ": 221261488.09536204,
+     "EA": 9880633.646973168
+    },
+    "mass": {
+     "massPerMetre": 394.8277516179528,
+     "length": 632.4,
+     "mass": 249.68907012319335
+    },
+    "strength": {
+     "M": 276024.962480024,
+     "T": 79812.529526644,
+     "Nc": 27427.940663507357,
+     "Nt": 43512.56820006176
+    },
+    "buckling": {
+     "epsCrAxial": 0.05723792926703339,
+     "epsCrBending": 0.05919009874847765,
+     "Mcr": 5885576.644551662,
+     "Ncr": 565547.0097989204
+    },
+    "capacities": {
+     "Mcap": 184016.64165334936,
+     "Tcap": 53208.35301776266,
+     "NcapC": 18285.293775671573,
+     "NcapT": 29008.378800041173
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 90.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 90.0,
+      "failureMode": "eps2-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 8.88 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V23",
+   "description": "ST [±45]2 UD (torsion tube)",
+   "design": {
+    "tube": "ST",
+    "mandrelOD": 30,
+    "plies": [
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 540.0
+    },
+    "laminate": {
+     "t": 2.387265917602996,
+     "Ex": 5641.648328684707,
+     "Etheta": 5641.648328684702,
+     "Gxtheta": 14909.142677629718,
+     "nuxtheta": 0.82617533642885,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 30.0,
+     "OD": 34.77453183520599,
+     "R": 17.387265917602996,
+     "Rm": 16.193632958801498
+    },
+    "stiffness": {
+     "EI": 180651995.46291408,
+     "GJ": 954815407.993725,
+     "EA": 1370348.3100365081
+    },
+    "mass": {
+     "massPerMetre": 301.6800236221288,
+     "length": 540.0,
+     "mass": 162.90721275594953
+    },
+    "strength": {
+     "M": 45944.68708873715,
+     "T": 304878.30588101695,
+     "Nc": 6059.751288416151,
+     "Nt": 6059.751288416151
+    },
+    "buckling": {
+     "epsCrAxial": 0.07648002858198226,
+     "epsCrBending": 0.07873889493640543,
+     "Mcr": 818089.4315537878,
+     "Ncr": 104804.27791886323
+    },
+    "capacities": {
+     "Mcap": 30629.791392491432,
+     "Tcap": 203252.20392067797,
+     "NcapC": 4039.834192277434,
+     "NcapT": 4039.834192277434
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "gamma12",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 6.78 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V24",
+   "description": "HT twill 30 warp",
+   "design": {
+    "tube": "HT",
+    "mandrelOD": 34,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 30.0
+     },
+     {
+      "material": "TW",
+      "angle": -30.0
+     },
+     {
+      "material": "TW",
+      "angle": 30.0
+     },
+     {
+      "material": "TW",
+      "angle": -30.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 125.0
+    },
+    "laminate": {
+     "t": 1.4981273408239701,
+     "Ex": 15597.978494227305,
+     "Etheta": 15597.978494227302,
+     "Gxtheta": 12132.38871854667,
+     "nuxtheta": 0.5370784683657918,
+     "balanced": true,
+     "symmetric": false
+    },
+    "section": {
+     "ID": 34.0,
+     "OD": 36.99625468164794,
+     "R": 18.49812734082397,
+     "Rm": 17.749063670411985
+    },
+    "stiffness": {
+     "EI": 411212296.2697275,
+     "GJ": 639696666.595213,
+     "EA": 2605987.70793104
+    },
+    "mass": {
+     "massPerMetre": 207.50360275520364,
+     "length": 125.0,
+     "mass": 25.937950344400456
+    },
+    "strength": {
+     "M": 91772.26169464554,
+     "T": 203006.23557710717,
+     "Nc": 10758.345066784117,
+     "Nt": 15809.276545721628
+    },
+    "buckling": {
+     "epsCrAxial": 0.041811459432582514,
+     "epsCrBending": 0.043477900236867775,
+     "Mcr": 966511.196727017,
+     "Ncr": 108960.14933196736
+    },
+    "capacities": {
+     "Mcap": 61181.50779643036,
+     "Tcap": 135337.4903847381,
+     "NcapC": 7172.230044522745,
+     "NcapT": 10539.517697147752
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 30.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 30.0,
+      "failureMode": "eps2-compression",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 30.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 30.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "unsymmetric layup: B != 0; membrane model ignores bending-extension coupling"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V25",
+   "description": "CS [0/±10] UD",
+   "design": {
+    "tube": "CS",
+    "mandrelOD": 18,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 10.0
+     },
+     {
+      "material": "UD",
+      "angle": -10.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "condition": "HOT"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "HOT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 436.6
+    },
+    "laminate": {
+     "t": 2.539513108614232,
+     "Ex": 47561.18207872532,
+     "Etheta": 10537.604930130932,
+     "Gxtheta": 1429.924696472167,
+     "nuxtheta": 0.12998898785242666,
+     "balanced": true,
+     "symmetric": false
+    },
+    "section": {
+     "ID": 18.0,
+     "OD": 23.079026217228463,
+     "R": 11.539513108614232,
+     "Rm": 10.269756554307115
+    },
+    "stiffness": {
+     "EI": 417274858.4903527,
+     "GJ": 25090697.888233617,
+     "EA": 7793689.795182995
+    },
+    "mass": {
+     "massPerMetre": 203.5223327627753,
+     "length": 436.6,
+     "mass": 88.8578504842277
+    },
+    "strength": {
+     "M": 38701.82393839017,
+     "T": 14848.163770417717,
+     "Nc": 8341.416662896128,
+     "Nt": 39130.777698265505
+    },
+    "buckling": {
+     "epsCrAxial": 0.0624053784838227,
+     "epsCrBending": 0.06380759008520652,
+     "Mcr": 2307315.990961458,
+     "Ncr": 486368.1614539014
+    },
+    "capacities": {
+     "Mcap": 25801.21595892678,
+     "Tcap": 9898.775846945146,
+     "NcapC": 5560.944441930752,
+     "NcapT": 26087.185132177005
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 10.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 4.04 < 10; thin-wall membrane model is approximate",
+    "unsymmetric layup: B != 0; membrane model ignores bending-extension coupling"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V26",
+   "description": "SS UD 75 / -75",
+   "design": {
+    "tube": "SS",
+    "mandrelOD": 14,
+    "plies": [
+     {
+      "material": "UD",
+      "angle": 75.0
+     },
+     {
+      "material": "UD",
+      "angle": -75.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 523.1
+    },
+    "laminate": {
+     "t": 2.387265917602996,
+     "Ex": 30950.315210395864,
+     "Etheta": 27373.97845469985,
+     "Gxtheta": 3215.22233233632,
+     "nuxtheta": 0.10807779955329747,
+     "balanced": true,
+     "symmetric": false
+    },
+    "section": {
+     "ID": 14.0,
+     "OD": 18.77453183520599,
+     "R": 9.387265917602996,
+     "Rm": 8.193632958801498
+    },
+    "stiffness": {
+     "EI": 130396361.35552017,
+     "GJ": 27092020.888035588,
+     "EA": 3803840.0608855267
+    },
+    "mass": {
+     "massPerMetre": 152.64365882881094,
+     "length": 523.1,
+     "mass": 79.847897933351
+    },
+    "strength": {
+     "M": 38559.798580847535,
+     "T": 23306.045259495284,
+     "Nc": 10559.191162340214,
+     "Nt": 18094.547305118867
+    },
+    "buckling": {
+     "epsCrAxial": 0.1482079866565186,
+     "epsCrBending": 0.1512638086044419,
+     "Mcr": 2101170.9287802475,
+     "Ncr": 563759.4769872531
+    },
+    "capacities": {
+     "Mcap": 25706.53238723169,
+     "Tcap": 15537.36350633019,
+     "NcapC": 7039.460774893476,
+     "NcapT": 12063.031536745912
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 3,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 3,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 3,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 75.0,
+      "failureMode": "eps2-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 3.43 < 10; thin-wall membrane model is approximate",
+    "unsymmetric layup: B != 0; membrane model ignores bending-extension coupling"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V27",
+   "description": "TT unbalanced [+30]3",
+   "design": {
+    "tube": "TT",
+    "mandrelOD": 30,
+    "plies": [
+     {
+      "material": "UD",
+      "angle": 30.0
+     },
+     {
+      "material": "UD",
+      "angle": 30.0
+     },
+     {
+      "material": "UD",
+      "angle": 30.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 561.7
+    },
+    "laminate": {
+     "t": 1.7904494382022471,
+     "Ex": 6935.0873278408735,
+     "Etheta": 3899.17925646365,
+     "Gxtheta": 2743.583459429973,
+     "nuxtheta": 0.5285607574867743,
+     "balanced": false,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 30.0,
+     "OD": 33.5808988764045,
+     "R": 16.79044943820225,
+     "Rm": 15.895224719101124
+    },
+    "stiffness": {
+     "EI": 157159007.960974,
+     "GJ": 124347058.47500618,
+     "EA": 1240110.9315786061
+    },
+    "mass": {
+     "massPerMetre": 222.09061028509797,
+     "length": 561.7,
+     "mass": 124.74829579713953
+    },
+    "strength": {
+     "M": 38879.81893708274,
+     "T": 55490.68657121752,
+     "Nc": 5151.192883585138,
+     "Nt": 5151.192883585138
+    },
+    "buckling": {
+     "epsCrAxial": 0.04291850121243255,
+     "epsCrBending": 0.04438228911198006,
+     "Mcr": 415419.2866336248,
+     "Ncr": 53223.702520507264
+    },
+    "capacities": {
+     "Mcap": 25919.879291388494,
+     "Tcap": 36993.79104747835,
+     "NcapC": 3434.1285890567583,
+     "NcapT": 3434.1285890567583
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 30.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 30.0,
+      "failureMode": "eps2-tension",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 30.0,
+      "failureMode": "gamma12",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 30.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 8.88 < 10; thin-wall membrane model is approximate",
+    "unbalanced layup: shear-extension coupling (A16/A26 != 0) included in strain states"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V28",
+   "description": "TT unbalanced [-30]3",
+   "design": {
+    "tube": "TT",
+    "mandrelOD": 30,
+    "plies": [
+     {
+      "material": "UD",
+      "angle": -30.0
+     },
+     {
+      "material": "UD",
+      "angle": -30.0
+     },
+     {
+      "material": "UD",
+      "angle": -30.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 561.7
+    },
+    "laminate": {
+     "t": 1.7904494382022471,
+     "Ex": 6935.0873278408735,
+     "Etheta": 3899.17925646365,
+     "Gxtheta": 2743.583459429973,
+     "nuxtheta": 0.5285607574867743,
+     "balanced": false,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 30.0,
+     "OD": 33.5808988764045,
+     "R": 16.79044943820225,
+     "Rm": 15.895224719101124
+    },
+    "stiffness": {
+     "EI": 157159007.960974,
+     "GJ": 124347058.47500618,
+     "EA": 1240110.9315786061
+    },
+    "mass": {
+     "massPerMetre": 222.09061028509797,
+     "length": 561.7,
+     "mass": 124.74829579713953
+    },
+    "strength": {
+     "M": 38879.81893708274,
+     "T": 55490.68657121752,
+     "Nc": 5151.192883585138,
+     "Nt": 5151.192883585138
+    },
+    "buckling": {
+     "epsCrAxial": 0.04291850121243255,
+     "epsCrBending": 0.04438228911198006,
+     "Mcr": 415419.2866336248,
+     "Ncr": 53223.702520507264
+    },
+    "capacities": {
+     "Mcap": 25919.879291388494,
+     "Tcap": 36993.79104747835,
+     "NcapC": 3434.1285890567583,
+     "NcapT": 3434.1285890567583
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": -30.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": -30.0,
+      "failureMode": "eps2-tension",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": -30.0,
+      "failureMode": "gamma12",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": -30.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 8.88 < 10; thin-wall membrane model is approximate",
+    "unbalanced layup: shear-extension coupling (A16/A26 != 0) included in strain states"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V29",
+   "description": "DT unbalanced [+45/0/0/+20]",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 38,
+    "plies": [
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 20.0
+     }
+    ],
+    "case": "nominal"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "nominal",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 1.8846836191602603,
+     "Ex": 51318.65641123268,
+     "Etheta": 6768.865408382431,
+     "Gxtheta": 5167.401849642297,
+     "nuxtheta": 0.2651091221979374,
+     "balanced": false,
+     "symmetric": false
+    },
+    "section": {
+     "ID": 38.0,
+     "OD": 41.76936723832052,
+     "R": 20.88468361916026,
+     "Rm": 19.942341809580128
+    },
+    "stiffness": {
+     "EI": 2415242365.346459,
+     "GJ": 486393399.1574252,
+     "EA": 12119082.93305211
+    },
+    "mass": {
+     "massPerMetre": 311.8171484571335,
+     "length": 632.4,
+     "mass": 197.19316468429122
+    },
+    "strength": {
+     "M": 478510.7489524133,
+     "T": 180066.2741840663,
+     "Nc": 50145.11572926806,
+     "Nt": 82900.19557453178
+    },
+    "buckling": {
+     "epsCrAxial": 0.017180111249388213,
+     "epsCrBending": 0.017824179850399552,
+     "Mcr": 2061305.5523017144,
+     "Ncr": 208207.19303039723
+    },
+    "capacities": {
+     "Mcap": 319007.16596827557,
+     "Tcap": 120044.18278937753,
+     "NcapC": 33430.07715284537,
+     "NcapT": 55266.797049687855
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "eps2-tension",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 20.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "unbalanced layup: shear-extension coupling (A16/A26 != 0) included in strain states",
+    "unsymmetric layup: B != 0; membrane model ignores bending-extension coupling"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V30",
+   "description": "DT unsymmetric [TW0/UD0/UD0/UD90]",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 38,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 90.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 2.1649812734082396,
+     "Ex": 38739.849144132924,
+     "Etheta": 23895.640180639188,
+     "Gxtheta": 1544.6622830086924,
+     "nuxtheta": 0.05412982802647222,
+     "balanced": true,
+     "symmetric": false
+    },
+    "section": {
+     "ID": 38.0,
+     "OD": 42.32996254681648,
+     "R": 21.16498127340824,
+     "Rm": 20.082490636704122
+    },
+    "stiffness": {
+     "EI": 2140300003.211757,
+     "GJ": 170679068.83087477,
+     "EA": 10583017.41722567
+    },
+    "mass": {
+     "massPerMetre": 339.29165762342575,
+     "length": 632.4,
+     "mass": 214.56804428105443
+    },
+    "strength": {
+     "M": 257051.68481967042,
+     "T": 65122.142534304025,
+     "Nc": 26901.295932652814,
+     "Nt": 46605.742463747876
+    },
+    "buckling": {
+     "epsCrAxial": 0.04286683130690995,
+     "epsCrBending": 0.044363754496842996,
+     "Mcr": 4486266.378670336,
+     "Ncr": 453660.4223423026
+    },
+    "capacities": {
+     "Mcap": 171367.7898797803,
+     "Tcap": 43414.76168953602,
+     "NcapC": 17934.19728843521,
+     "NcapT": 31070.494975831916
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 90.0,
+      "failureMode": "eps2-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 9.28 < 10; thin-wall membrane model is approximate",
+    "unsymmetric layup: B != 0; membrane model ignores bending-extension coupling"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V31",
+   "description": "CS unbalanced twill 20",
+   "design": {
+    "tube": "CS",
+    "mandrelOD": 20,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 20.0
+     },
+     {
+      "material": "TW",
+      "angle": 20.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 436.6
+    },
+    "laminate": {
+     "t": 1.9426966292134829,
+     "Ex": 41423.27008608665,
+     "Etheta": 10287.03419141803,
+     "Gxtheta": 2975.5127791612003,
+     "nuxtheta": 0.49403993491551207,
+     "balanced": false,
+     "symmetric": false
+    },
+    "section": {
+     "ID": 20.0,
+     "OD": 23.885393258426966,
+     "R": 11.942696629213483,
+     "Rm": 10.971348314606741
+    },
+    "stiffness": {
+     "EI": 336488456.933827,
+     "GJ": 48341219.877912514,
+     "EA": 5547396.888767241
+    },
+    "mass": {
+     "massPerMetre": 166.32841689056067,
+     "length": 436.6,
+     "mass": 72.61898681441879
+    },
+    "strength": {
+     "M": 78212.50118103383,
+     "T": 32687.48518260532,
+     "Nc": 15399.181685948242,
+     "Nt": 25324.44290904079
+    },
+    "buckling": {
+     "epsCrAxial": 0.04636016393950833,
+     "epsCrBending": 0.04760245202853428,
+     "Mcr": 1341210.9615316342,
+     "Ncr": 257178.22920076773
+    },
+    "capacities": {
+     "Mcap": 52141.66745402256,
+     "Tcap": 21791.656788403547,
+     "NcapC": 10266.121123965495,
+     "NcapT": 16882.961939360528
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 3,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 3,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 3,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 20.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 5.65 < 10; thin-wall membrane model is approximate",
+    "unbalanced layup: shear-extension coupling (A16/A26 != 0) included in strain states",
+    "unsymmetric layup: B != 0; membrane model ignores bending-extension coupling"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V32",
+   "description": "SS unbalanced UD 60 + 0",
+   "design": {
+    "tube": "SS",
+    "mandrelOD": 15,
+    "plies": [
+     {
+      "material": "UD",
+      "angle": 60.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     }
+    ],
+    "postcure": "PC60",
+    "condition": "HOT"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC60",
+     "condition": "HOT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 523.1
+    },
+    "laminate": {
+     "t": 1.7904494382022471,
+     "Ex": 38150.715172818534,
+     "Etheta": 2822.4249792380424,
+     "Gxtheta": 947.755514826789,
+     "nuxtheta": 0.32947810215378603,
+     "balanced": false,
+     "symmetric": false
+    },
+    "section": {
+     "ID": 15.0,
+     "OD": 18.580898876404493,
+     "R": 9.290449438202247,
+     "Rm": 8.395224719101122
+    },
+    "stiffness": {
+     "EI": 128416875.83925009,
+     "GJ": 6380368.059794076,
+     "EA": 3603105.169734217
+    },
+    "mass": {
+     "massPerMetre": 117.29941628979651,
+     "length": 523.1,
+     "mass": 61.35932466119256
+    },
+    "strength": {
+     "M": 11113.316532861558,
+     "T": 4243.606084673502,
+     "Nc": 2896.91162816373,
+     "Nt": 18148.4171245894
+    },
+    "buckling": {
+     "epsCrAxial": 0.03083554260049151,
+     "epsCrBending": 0.03158448487474692,
+     "Mcr": 436575.3131305886,
+     "Ncr": 111103.70295539065
+    },
+    "capacities": {
+     "Mcap": 7408.877688574372,
+     "Tcap": 2829.070723115668,
+     "NcapC": 1931.2744187758199,
+     "NcapT": 12098.944749726266
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 60.0,
+      "failureMode": "eps2-tension",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 4.69 < 10; thin-wall membrane model is approximate",
+    "unbalanced layup: shear-extension coupling (A16/A26 != 0) included in strain states",
+    "unsymmetric layup: B != 0; membrane model ignores bending-extension coupling"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V33",
+   "description": "TT DF 1.25, explicit length",
+   "design": {
+    "tube": "TT",
+    "mandrelOD": 28.6,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "designFactor": 1.25,
+    "length": 570
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.25,
+     "length": 570
+    },
+    "laminate": {
+     "t": 3.136329588014981,
+     "Ex": 34122.96725424276,
+     "Etheta": 15004.604321413748,
+     "Gxtheta": 6630.953066106041,
+     "nuxtheta": 0.39553749198319266,
+     "balanced": true,
+     "symmetric": false
+    },
+    "section": {
+     "ID": 28.6,
+     "OD": 34.87265917602996,
+     "R": 17.43632958801498,
+     "Rm": 15.868164794007491
+    },
+    "stiffness": {
+     "EI": 1356498554.2765293,
+     "GJ": 527203755.7947112,
+     "EA": 10670261.303928005
+    },
+    "mass": {
+     "massPerMetre": 388.3737437233224,
+     "length": 570.0,
+     "mass": 221.37303392229376
+    },
+    "strength": {
+     "M": 197755.22032200912,
+     "T": 167865.64593750195,
+     "Nc": 27123.063838909326,
+     "Nt": 52681.16408965238
+    },
+    "buckling": {
+     "epsCrAxial": 0.0693461908303764,
+     "epsCrBending": 0.07109945334986846,
+     "Mcr": 5531342.200897679,
+     "Ncr": 739941.9765921723
+    },
+    "capacities": {
+     "Mcap": 158204.1762576073,
+     "Tcap": 134292.51675000155,
+     "NcapC": 21698.45107112746,
+     "NcapT": 42144.93127172191
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 45.0,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 5.06 < 10; thin-wall membrane model is approximate",
+    "unsymmetric layup: B != 0; membrane model ignores bending-extension coupling"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V34",
+   "description": "ST DF 3, PC40 nominal",
+   "design": {
+    "tube": "ST",
+    "mandrelOD": 31.6,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 45.0
+     }
+    ],
+    "designFactor": 3,
+    "postcure": "PC40",
+    "case": "nominal"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC40",
+     "condition": "RT",
+     "case": "nominal",
+     "designFactor": 3,
+     "length": 540.0
+    },
+    "laminate": {
+     "t": 1.5337078651685394,
+     "Ex": 62786.09166931581,
+     "Etheta": 16619.60175036427,
+     "Gxtheta": 5948.138489201442,
+     "nuxtheta": 0.31989504490266013,
+     "balanced": true,
+     "symmetric": false
+    },
+    "section": {
+     "ID": 31.6,
+     "OD": 34.66741573033708,
+     "R": 17.33370786516854,
+     "Rm": 16.566853932584273
+    },
+    "stiffness": {
+     "EI": 1378496378.1326377,
+     "GJ": 261188016.19890285,
+     "EA": 10023652.590086464
+    },
+    "mass": {
+     "massPerMetre": 210.79876972846057,
+     "length": 540.0,
+     "mass": 113.8313356533687
+    },
+    "strength": {
+     "M": 328949.5000470779,
+     "T": 144013.91192349716,
+     "Nc": 41461.124828451764,
+     "Nt": 73506.39121027561
+    },
+    "buckling": {
+     "epsCrAxial": 0.02379675864230369,
+     "epsCrBending": 0.024698887121715436,
+     "Mcr": 1964226.390915959,
+     "Ncr": 238530.44140058983
+    },
+    "capacities": {
+     "Mcap": 109649.83334902597,
+     "Tcap": 48004.63730783239,
+     "NcapC": 13820.374942817254,
+     "NcapT": 24502.130403425206
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "TW",
+      "angle": 45.0,
+      "failureMode": "eps2-compression",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "TW",
+      "angle": 45.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "unsymmetric layup: B != 0; membrane model ignores bending-extension coupling"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V35",
+   "description": "HT 1-1/8 steerer, thick UD+TW, HOT low",
+   "design": {
+    "tube": "HT",
+    "mandrelOD": 44,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 90.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 90.0
+     },
+     {
+      "material": "TW",
+      "angle": 45.0
+     }
+    ],
+    "condition": "HOT"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "HOT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 125.0
+    },
+    "laminate": {
+     "t": 3.136329588014981,
+     "Ex": 27898.62187849345,
+     "Etheta": 27898.621878493454,
+     "Gxtheta": 2408.4000843490016,
+     "nuxtheta": 0.08388969805533948,
+     "balanced": true,
+     "symmetric": false
+    },
+    "section": {
+     "ID": 44.0,
+     "OD": 50.27265917602996,
+     "R": 25.13632958801498,
+     "Rm": 23.56816479400749
+    },
+    "stiffness": {
+     "EI": 3614515522.641815,
+     "GJ": 624059462.6877973,
+     "EA": 12957167.723106883
+    },
+    "mass": {
+     "massPerMetre": 576.8314428643675,
+     "length": 125.0,
+     "mass": 72.10393035804594
+    },
+    "strength": {
+     "M": 153902.23656151645,
+     "T": 53143.579798397135,
+     "Nc": 13867.77477546833,
+     "Nt": 47460.0237689486
+    },
+    "buckling": {
+     "epsCrAxial": 0.06851747067296107,
+     "epsCrBending": 0.07065472142251958,
+     "Mcr": 10159899.695594253,
+     "Ncr": 887792.3594726137
+    },
+    "capacities": {
+     "Mcap": 102601.49104101096,
+     "Tcap": 35429.053198931426,
+     "NcapC": 9245.183183645553,
+     "NcapT": 31640.015845965736
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 6,
+      "material": "TW",
+      "angle": 45.0,
+      "failureMode": "eps2-compression",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 3,
+      "material": "UD",
+      "angle": 90.0,
+      "failureMode": "eps2-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 7.51 < 10; thin-wall membrane model is approximate",
+    "unsymmetric layup: B != 0; membrane model ignores bending-extension coupling"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V36",
+   "description": "DT big thin twill (buckling)",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 50,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 45.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 0.7490636704119851,
+     "Ex": 22779.932290371205,
+     "Etheta": 22779.9322903712,
+     "Gxtheta": 8603.146573367345,
+     "nuxtheta": 0.32393026761224564,
+     "balanced": true,
+     "symmetric": false
+    },
+    "section": {
+     "ID": 50.0,
+     "OD": 51.49812734082397,
+     "R": 25.749063670411985,
+     "Rm": 25.374531835205993
+    },
+    "stiffness": {
+     "EI": 876011396.8666495,
+     "GJ": 661674876.9152069,
+     "EA": 2720502.126521977
+    },
+    "mass": {
+     "massPerMetre": 148.32632503339352,
+     "length": 632.4,
+     "mass": 93.80156795111805
+    },
+    "strength": {
+     "M": 86479.26829635781,
+     "T": 130640.2163496514,
+     "Nc": 6915.327633483608,
+     "Nt": 13736.4753768794
+    },
+    "buckling": {
+     "epsCrAxial": 0.012845663782151455,
+     "epsCrBending": 0.013763873846230656,
+     "Mcr": 468262.0893973635,
+     "Ncr": 34946.655635929375
+    },
+    "capacities": {
+     "Mcap": 57652.84553090521,
+     "Tcap": 87093.47756643426,
+     "NcapC": 4610.218422322406,
+     "NcapT": 9157.650251252933
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "TW",
+      "angle": 45.0,
+      "failureMode": "eps2-compression",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "unsymmetric layup: B != 0; membrane model ignores bending-extension coupling"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V37",
+   "description": "TT thick, Rm/t < 10 warning",
+   "design": {
+    "tube": "TT",
+    "mandrelOD": 10,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 561.7
+    },
+    "laminate": {
+     "t": 2.539513108614232,
+     "Ex": 50427.85256889912,
+     "Etheta": 12492.575176820788,
+     "Gxtheta": 1544.6622830086924,
+     "nuxtheta": 0.10216151687063262,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 10.0,
+     "OD": 15.079026217228463,
+     "R": 7.539513108614232,
+     "Rm": 6.269756554307116
+    },
+    "stiffness": {
+     "EI": 103223766.9706316,
+     "GJ": 6323721.968202537,
+     "EA": 5044887.428895919
+    },
+    "mass": {
+     "massPerMetre": 124.25177491204673,
+     "length": 561.7,
+     "mass": 69.79222196809665
+    },
+    "strength": {
+     "M": 34801.67078368005,
+     "T": 6773.229182680367,
+     "Nc": 12823.753786018659,
+     "Nt": 24907.59456449799
+    },
+    "buckling": {
+     "epsCrAxial": 0.11076595830504592,
+     "epsCrBending": 0.1126893624827564,
+     "Mcr": 1542834.4410859568,
+     "Ncr": 558801.7906027356
+    },
+    "capacities": {
+     "Mcap": 23201.113855786698,
+     "Tcap": 4515.486121786911,
+     "NcapC": 8549.169190679106,
+     "NcapT": 16605.06304299866
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 2.47 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V38",
+   "description": "CS high case, PC60 RT",
+   "design": {
+    "tube": "CS",
+    "mandrelOD": 20,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 45.0
+     }
+    ],
+    "postcure": "PC60",
+    "case": "high"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC60",
+     "condition": "RT",
+     "case": "high",
+     "designFactor": 1.5,
+     "length": 436.6
+    },
+    "laminate": {
+     "t": 1.6930087390761546,
+     "Ex": 77812.65259631905,
+     "Etheta": 12811.34869287783,
+     "Gxtheta": 9674.387382953051,
+     "nuxtheta": 0.6565871204087846,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 20.0,
+     "OD": 23.386017478152308,
+     "R": 11.693008739076154,
+     "Rm": 10.846504369538078
+    },
+    "stiffness": {
+     "EI": 531331892.29804575,
+     "GJ": 132120172.83811109,
+     "EA": 8977989.316011809
+    },
+    "mass": {
+     "massPerMetre": 159.6160779173628,
+     "length": 436.6,
+     "mass": 69.6883796187206
+    },
+    "strength": {
+     "M": 296259.1939338374,
+     "T": 143767.9927658305,
+     "Nc": 58534.41885102191,
+     "Nt": 68957.92014818007
+    },
+    "buckling": {
+     "epsCrAxial": 0.03299109352670501,
+     "epsCrBending": 0.033936324973703906,
+     "Mcr": 1542071.1784522417,
+     "Ncr": 296193.68520630396
+    },
+    "capacities": {
+     "Mcap": 197506.12928922495,
+     "Tcap": 95845.32851055368,
+     "NcapC": 39022.945900681276,
+     "NcapT": 45971.94676545338
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 45.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 6.41 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V39",
+   "description": "SS nominal PC80 HOT DF 2",
+   "design": {
+    "tube": "SS",
+    "mandrelOD": 14,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "condition": "HOT",
+    "case": "nominal",
+    "designFactor": 2
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "HOT",
+     "case": "nominal",
+     "designFactor": 2,
+     "length": 523.1
+    },
+    "laminate": {
+     "t": 1.5337078651685394,
+     "Ex": 66577.47902667407,
+     "Etheta": 18166.0829870105,
+     "Gxtheta": 878.4794885903614,
+     "nuxtheta": 0.0435335038637336,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 14.0,
+     "OD": 17.06741573033708,
+     "R": 8.53370786516854,
+     "Rm": 7.76685393258427
+    },
+    "stiffness": {
+     "EI": 151763895.93395618,
+     "GJ": 4005002.0407990455,
+     "EA": 4983047.1580016315
+    },
+    "mass": {
+     "massPerMetre": 98.82644347031,
+     "length": 523.1,
+     "mass": 51.69611257931916
+    },
+    "strength": {
+     "M": 31016.212703308604,
+     "T": 4723.743308064031,
+     "Nc": 8690.666177337758,
+     "Nt": 44463.215406804586
+    },
+    "buckling": {
+     "epsCrAxial": 0.0545730730895142,
+     "epsCrBending": 0.05595349757683283,
+     "Mcr": 995079.854801617,
+     "Ncr": 271940.19676211907
+    },
+    "capacities": {
+     "Mcap": 15508.106351654302,
+     "Tcap": 2361.8716540320156,
+     "NcapC": 4345.333088668879,
+     "NcapT": 22231.607703402293
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 5.06 < 10; thin-wall membrane model is approximate"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V40",
+   "description": "ST twill-UD mix, PC40 RT low DF 1",
+   "design": {
+    "tube": "ST",
+    "mandrelOD": 28,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": -45.0
+     },
+     {
+      "material": "UD",
+      "angle": 45.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "postcure": "PC40",
+    "designFactor": 1
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC40",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1,
+     "length": 540.0
+    },
+    "laminate": {
+     "t": 3.136329588014981,
+     "Ex": 34400.72313185689,
+     "Etheta": 15328.198992037482,
+     "Gxtheta": 6765.6543189151325,
+     "nuxtheta": 0.3924359299350031,
+     "balanced": true,
+     "symmetric": false
+    },
+    "section": {
+     "ID": 28.0,
+     "OD": 34.27265917602996,
+     "R": 17.13632958801498,
+     "Rm": 15.56816479400749
+    },
+    "stiffness": {
+     "EI": 1291920192.1807413,
+     "GJ": 508168702.9902557,
+     "EA": 10553744.004031194
+    },
+    "mass": {
+     "massPerMetre": 381.03123596458033,
+     "length": 540.0,
+     "mass": 205.75686742087336
+    },
+    "strength": {
+     "M": 190712.53065337028,
+     "T": 163268.9106824831,
+     "Nc": 26697.33462221654,
+     "Nt": 51935.75372347239
+    },
+    "buckling": {
+     "epsCrAxial": 0.07123601599584657,
+     "epsCrBending": 0.07301900094711002,
+     "Mcr": 5504954.9118390605,
+     "Ncr": 751806.6766872361
+    },
+    "capacities": {
+     "Mcap": 190712.53065337028,
+     "Tcap": 163268.9106824831,
+     "NcapC": 26697.33462221654,
+     "NcapT": 51935.75372347239
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 3,
+      "material": "UD",
+      "angle": -45.0,
+      "failureMode": "eps1-compression",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 4.96 < 10; thin-wall membrane model is approximate",
+    "unsymmetric layup: B != 0; membrane model ignores bending-extension coupling"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V41",
+   "description": "DT fractional angles",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 41.3,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 7.5
+     },
+     {
+      "material": "UD",
+      "angle": 22.5
+     },
+     {
+      "material": "UD",
+      "angle": -22.5
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": -7.5
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 2.539513108614232,
+     "Ex": 41702.7677406475,
+     "Etheta": 12309.932968196941,
+     "Gxtheta": 4964.4122533970085,
+     "nuxtheta": 0.3666052226800728,
+     "balanced": true,
+     "symmetric": false
+    },
+    "section": {
+     "ID": 41.3,
+     "OD": 46.379026217228464,
+     "R": 23.189513108614232,
+     "Rm": 21.919756554307114
+    },
+    "stiffness": {
+     "EI": 3515825137.094734,
+     "GJ": 837067002.3602283,
+     "EA": 14585822.798642702
+    },
+    "mass": {
+     "massPerMetre": 434.3978325030233,
+     "length": 632.4,
+     "mass": 274.71318927491194
+    },
+    "strength": {
+     "M": 394575.91160403454,
+     "T": 283414.4504333038,
+     "Nc": 37959.97038560937,
+     "Nt": 72013.05594597026
+    },
+    "buckling": {
+     "epsCrAxial": 0.032058746577250656,
+     "epsCrBending": 0.03313575745931776,
+     "Mcr": 5023802.287977642,
+     "Ncr": 467603.1967223713
+    },
+    "capacities": {
+     "Mcap": 263050.607736023,
+     "Tcap": 188942.96695553584,
+     "NcapC": 25306.64692373958,
+     "NcapT": 48008.70396398017
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 7.5,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 22.5,
+      "failureMode": "eps1-compression",
+      "side": "negative"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 7.5,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 4,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 8.63 < 10; thin-wall membrane model is approximate",
+    "unsymmetric layup: B != 0; membrane model ignores bending-extension coupling"
+   ],
+   "fragileTie": false
+  },
+  {
+   "id": "V42",
+   "description": "TT single UD 90 (hoop only)",
+   "design": {
+    "tube": "TT",
+    "mandrelOD": 30,
+    "plies": [
+     {
+      "material": "UD",
+      "angle": 90.0
+     },
+     {
+      "material": "UD",
+      "angle": 90.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 561.7
+    },
+    "laminate": {
+     "t": 1.193632958801498,
+     "Ex": 4134.397250839073,
+     "Etheta": 57692.24999999998,
+     "Gxtheta": 1544.6622830086924,
+     "nuxtheta": 0.022695658590897994,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 30.0,
+     "OD": 32.387265917602996,
+     "R": 16.193632958801498,
+     "Rm": 15.596816479400749
+    },
+    "stiffness": {
+     "EI": 58908261.57575878,
+     "GJ": 44017719.7753398,
+     "EA": 483613.9677817846
+    },
+    "mass": {
+     "massPerMetre": 145.2808019023995,
+     "length": 561.7,
+     "mass": 81.6042264285778
+    },
+    "strength": {
+     "M": 16019.975046755739,
+     "T": 21950.759631151584,
+     "Nc": 2953.2542099039597,
+     "Nt": 2129.7506321422784
+    },
+    "buckling": {
+     "epsCrAxial": 0.14027654600869977,
+     "epsCrBending": 0.14617332274444542,
+     "Mcr": 531740.8609627332,
+     "Ncr": 67839.69700199136
+    },
+    "capacities": {
+     "Mcap": 10679.983364503825,
+     "Tcap": 14633.839754101056,
+     "NcapC": 1968.836139935973,
+     "NcapT": 1419.833754761519
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 90.0,
+      "failureMode": "eps2-tension",
+      "side": "tension"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 90.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 90.0,
+      "failureMode": "eps2-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 90.0,
+      "failureMode": "eps2-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [],
+   "fragileTie": false
+  },
+  {
+   "id": "V43",
+   "description": "HT PC60 RT nominal DF 1.5 twill/UD",
+   "design": {
+    "tube": "HT",
+    "mandrelOD": 34,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "postcure": "PC60",
+    "case": "nominal",
+    "length": 150
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC60",
+     "condition": "RT",
+     "case": "nominal",
+     "designFactor": 1.5,
+     "length": 150
+    },
+    "laminate": {
+     "t": 1.5337078651685394,
+     "Ex": 68044.60123280119,
+     "Etheta": 20626.75606840366,
+     "Gxtheta": 2085.707937510252,
+     "nuxtheta": 0.07930886099769263,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 34.0,
+     "OD": 37.06741573033708,
+     "R": 18.53370786516854,
+     "Rm": 17.76685393258427
+    },
+    "stiffness": {
+     "EI": 1842154741.2836978,
+     "GJ": 112931715.26929036,
+     "EA": 11650021.269445762
+    },
+    "mass": {
+     "massPerMetre": 226.06772330911747,
+     "length": 150.0,
+     "mass": 33.91015849636762
+    },
+    "strength": {
+     "M": 408208.8640884257,
+     "T": 61664.36112856605,
+     "Nc": 47845.96897262093,
+     "Nt": 102678.61821667492
+    },
+    "buckling": {
+     "epsCrAxial": 0.023593456352775617,
+     "epsCrBending": 0.02452240402267351,
+     "Mcr": 2437400.1773784636,
+     "Ncr": 274864.2683295762
+    },
+    "capacities": {
+     "Mcap": 272139.24272561714,
+     "Tcap": 41109.5740857107,
+     "NcapC": 31897.312648413954,
+     "NcapT": 68452.41214444995
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [],
+   "fragileTie": false
+  },
+  {
+   "id": "V45",
+   "description": "large thin UD 0 (local buckling governs bending and compression)",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 80,
+    "plies": [
+     {
+      "material": "UD",
+      "angle": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "RT",
+     "case": "low",
+     "designFactor": 1.5,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 0.596816479400749,
+     "Ex": 57692.24999999999,
+     "Etheta": 4134.397250839073,
+     "Gxtheta": 1544.6622830086924,
+     "nuxtheta": 0.3167,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 80.0,
+     "OD": 81.1936329588015,
+     "R": 40.59681647940075,
+     "Rm": 40.29840823970038
+    },
+    "stiffness": {
+     "EI": 7079386862.346144,
+     "GJ": 379089457.35669315,
+     "EA": 8718184.261592094
+    },
+    "mass": {
+     "massPerMetre": 187.6852584688131,
+     "length": 632.4,
+     "mass": 118.6921574556774
+    },
+    "strength": {
+     "M": 484074.35063393513,
+     "T": 75407.75866412668,
+     "Nc": 24201.063328941884,
+     "Nt": 43043.37846718744
+    },
+    "buckling": {
+     "epsCrAxial": 0.00151792779631103,
+     "epsCrBending": 0.0016803498978335398,
+     "Mcr": 293024.1339712813,
+     "Ncr": 13233.57422403199
+    },
+    "capacities": {
+     "Mcap": 195349.42264752087,
+     "Tcap": 50271.839109417786,
+     "NcapC": 8822.382816021327,
+     "NcapT": 28695.585644791627
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "local-buckling"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "local-buckling"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [],
+   "fragileTie": false
+  },
+  {
+   "id": "V46",
+   "description": "large thin twill, high case, HOT (buckling)",
+   "design": {
+    "tube": "DT",
+    "mandrelOD": 90,
+    "plies": [
+     {
+      "material": "TW",
+      "angle": 0.0
+     }
+    ],
+    "case": "high",
+    "condition": "HOT",
+    "designFactor": 1.2
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "HOT",
+     "case": "high",
+     "designFactor": 1.2,
+     "length": 632.4
+    },
+    "laminate": {
+     "t": 0.24968789013732834,
+     "Ex": 52945.86671885891,
+     "Etheta": 52945.8667188589,
+     "Gxtheta": 1100.6358672730921,
+     "nuxtheta": 0.01770523132464052,
+     "balanced": true,
+     "symmetric": true
+    },
+    "section": {
+     "ID": 90.0,
+     "OD": 90.49937578027466,
+     "R": 45.24968789013733,
+     "Rm": 45.12484394506866
+    },
+    "stiffness": {
+     "EI": 3816189018.929821,
+     "GJ": 158661469.56592488,
+     "EA": 3748220.4256835836
+    },
+    "mass": {
+     "massPerMetre": 97.93565500446721,
+     "length": 632.4,
+     "mass": 61.93450822482506
+    },
+    "strength": {
+     "M": 277150.4394111172,
+     "T": 43637.87658850909,
+     "Nc": 12317.608741213657,
+     "Nt": 44684.6339942763
+    },
+    "buckling": {
+     "epsCrAxial": 0.0016197710462858453,
+     "epsCrBending": 0.0019405616539901291,
+     "Mcr": 163659.69401807836,
+     "Ncr": 6071.258920619474
+    },
+    "capacities": {
+     "Mcap": 136383.07834839865,
+     "Tcap": 36364.89715709091,
+     "NcapC": 5059.382433849562,
+     "NcapT": 37237.19499523025
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "local-buckling"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "local-buckling"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "TW",
+      "angle": 0.0,
+      "failureMode": "eps1-tension",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [],
+   "fragileTie": false
+  },
+  {
+   "id": "V44",
+   "description": "CS PC80 HOT high, unbalanced",
+   "design": {
+    "tube": "CS",
+    "mandrelOD": 18,
+    "plies": [
+     {
+      "material": "UD",
+      "angle": 15.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     },
+     {
+      "material": "UD",
+      "angle": 0.0
+     }
+    ],
+    "condition": "HOT",
+    "case": "high"
+   },
+   "expected": {
+    "resolvedInputs": {
+     "postcure": "PC80",
+     "condition": "HOT",
+     "case": "high",
+     "designFactor": 1.5,
+     "length": 436.6
+    },
+    "laminate": {
+     "t": 1.1936329588014982,
+     "Ex": 79885.94713120765,
+     "Etheta": 3205.230595582131,
+     "Gxtheta": 2559.8855318487094,
+     "nuxtheta": 0.5206187253813254,
+     "balanced": false,
+     "symmetric": false
+    },
+    "section": {
+     "ID": 18.0,
+     "OD": 20.387265917602996,
+     "R": 10.193632958801498,
+     "Rm": 9.596816479400749
+    },
+    "stiffness": {
+     "EI": 265796351.5192581,
+     "GJ": 17034491.274286196,
+     "EA": 5749740.559995709
+    },
+    "mass": {
+     "massPerMetre": 99.56934074567337,
+     "length": 436.6,
+     "mass": 43.471974169561
+    },
+    "strength": {
+     "M": 72415.25099183133,
+     "T": 20797.345247899626,
+     "Nc": 15968.28465410129,
+     "Nt": 25511.33306712947
+    },
+    "buckling": {
+     "epsCrAxial": 0.012760915611310656,
+     "epsCrBending": 0.013173613430707021,
+     "Mcr": 343498.57409607054,
+     "Ncr": 73371.95407303532
+    },
+    "capacities": {
+     "Mcap": 48276.83399455422,
+     "Tcap": 13864.896831933083,
+     "NcapC": 10645.523102734192,
+     "NcapT": 17007.555378086316
+    },
+    "governing": {
+     "Mcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "Tcap": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "gamma12",
+      "side": "positive"
+     },
+     "NcapC": {
+      "mode": "strength",
+      "ply": 2,
+      "material": "UD",
+      "angle": 0.0,
+      "failureMode": "eps1-compression",
+      "side": "compression"
+     },
+     "NcapT": {
+      "mode": "strength",
+      "ply": 1,
+      "material": "UD",
+      "angle": 15.0,
+      "failureMode": "gamma12",
+      "side": "tension"
+     }
+    }
+   },
+   "warnings": [
+    "thick wall: Rm/t = 8.04 < 10; thin-wall membrane model is approximate",
+    "unbalanced layup: shear-extension coupling (A16/A26 != 0) included in strain states",
+    "unsymmetric layup: B != 0; membrane model ignores bending-extension coupling"
+   ],
+   "fragileTie": false
+  }
+ ]
+}
