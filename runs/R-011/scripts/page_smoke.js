@@ -79,14 +79,24 @@ function mkFetch(useSample) {
 }
 function mkLocalStorage() { const m = {}; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, _m: m }; }
 function mkDb() {
+  // Mirrors the real db path grammar: collection paths have an odd number of segments,
+  // document paths an even number; a wrong parity throws TypeError like the platform.
   const docs = {}; const log = [];
-  return { docs, log, collection(p) {
+  const segs = (p) => p.split("/").length;
+  const mkCol = (p) => {
+    if (segs(p) % 2 !== 1) throw new TypeError("collection path needs an odd segment count: " + p);
     log.push("collection " + p);
     return {
       get: async () => ({ docs: Object.keys(docs).map((id) => ({ id, data: () => JSON.parse(JSON.stringify(docs[id])) })) }),
       doc: (id) => ({ set: async (d) => { log.push("set " + id); docs[id] = d; }, delete: async () => { log.push("delete " + id); delete docs[id]; } })
     };
-  } };
+  };
+  return { docs, log,
+    collection: mkCol,
+    doc(p) {
+      if (segs(p) % 2 !== 0) throw new TypeError("document path needs an even segment count: " + p);
+      return { collection: (sub) => mkCol(p + "/" + sub) };
+    } };
 }
 
 async function run(label, withDb, useSample) {
@@ -181,7 +191,7 @@ async function run(label, withDb, useSample) {
   $("copy-json").click(); await new Promise((r) => setTimeout(r, 20));
   check("copy status", /Copied 2 designs/.test($("transfer-status").textContent));
   if (withDb) {
-    check("db path", db.log[0] === "collection data/users/user123/designs");
+    check("db path", db.log[0] === "collection data/users/user123/tube-designer/designs");
     check("db has 2 docs", Object.keys(db.docs).length === 2);
     check("no local notice", $("store-notice").classList.contains("hidden"));
     console.log(label, "db log:", db.log.join("; "));

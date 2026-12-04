@@ -618,7 +618,7 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
           const user = await withTimeout(cl.use("user"), 10000, "User");
           const uid = user && typeof user.id === "function" ? await withTimeout(user.id(), 10000, "User id") : null;
           if (uid !== null && uid !== undefined && String(uid).length) {
-            return remoteStore(db.collection("data/users/" + String(uid) + "/designs"));
+            return remoteStore(db.doc("data/users/" + String(uid) + "/tube-designer").collection("designs"));
           }
         }
       } catch (e) { /* fall back to this browser */ }
