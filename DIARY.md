@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Steel road/MTB list collected (64 tubes); being blind-checked while the data file and both calculators are updated so the page can draw the road–MTB band and check twisting buckle.
+**Right now:** Page being updated to show the road–MTB band on every scale (all six tubes now have one), the twisting-buckle check and a realistic 4-ply starting example. Republish when its calculator matches all 59 test cases.
 
 ---
+
+**2026-12-04 · 16:05** — Steel tube list verified and merged; oval steel chainstays now included (I spot-checked one independently — exact match), so every tube type has a road–MTB target band. Thin spots, shown on the page: the head-tube and chainstay-strength bands each rest on a single modern MTB tube.
 
 **2026-12-04 · 15:10** — Overnight a usage limit stopped the data update halfway and the steel-list check before it read any source; both restarted. You asked why the example top tube wall is 3.14 mm: six plies, four of them the heavy 9.4 oz UD, at the pessimistic 30% fiber content. A 4-ply twill/UD/UD/twill tube is about 1.5–1.9 mm and roughly matches steel top-tube stiffness, but at the pessimistic settings has about half the steel's bending strength. Measuring your real ply thickness on a test panel would settle which is right.
 
