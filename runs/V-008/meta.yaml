@@ -7,3 +7,5 @@ worktree: /home/claude/worktrees/V-008
 model: sonnet
 launched: 2026-12-04T00:15-05:00
 status: running
+attempt_1: 2026-12-04 ~00:30 — INCOMPLETE (usage limit; no web sources read; offline YAML checks only; commit 4d21283)
+attempt_2_launched: 2026-12-04T15:10-05:00

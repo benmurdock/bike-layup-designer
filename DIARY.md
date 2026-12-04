@@ -7,6 +7,8 @@ For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, quest
 
 ---
 
+**2026-12-04 · 15:10** — Overnight a usage limit stopped the data update halfway and the steel-list check before it read any source; both restarted. You asked why the example top tube wall is 3.14 mm: six plies, four of them the heavy 9.4 oz UD, at the pessimistic 30% fiber content. A 4-ply twill/UD/UD/twill tube is about 1.5–1.9 mm and roughly matches steel top-tube stiffness, but at the pessimistic settings has about half the steel's bending strength. Measuring your real ply thickness on a test panel would settle which is right.
+
 **2026-12-04 · 00:20** — Steel benchmark list is in: 64 tubes from Columbus, Reynolds, Dedacciai, Tange, Kaisei, Velospec and framebuilder shops, each tagged road or MTB from the maker's own label. Some modern MTB tubes are scarce, so 1990s tubes fill gaps — they'll show faded and won't set the target band. Where a maker gives no yield strength, we assume a high one (harder target). Next page update adds the road–MTB band and a twisting-buckle check.
 
 **2026-12-03 · 23:10** — First version of the tool is published: pick a tube, set mandrel size and plies, see stiffness, weight and strength against steel tubes, with room vs hot-day pointers and saved designs per tube. Its calculator matches the separately written Python one on all 7,432 test values. I caught one bug before publishing (designs would have saved only to your browser). Not yet: road vs MTB labels on the steel tubes (data still coming), and a twisting-buckle check.
