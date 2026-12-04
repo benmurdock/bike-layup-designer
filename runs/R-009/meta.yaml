@@ -7,4 +7,4 @@ launched: 2026-12-03T22:20-05:00
 completed: 2026-12-04T00:05-05:00
 status: complete
 result_commit: 0050780
-verification: V-008 (pending)
+verification: V-008 PASS WITH NOTES (f7a5963); overrides applied in R-010 generator; merged
