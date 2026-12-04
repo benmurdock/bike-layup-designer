@@ -4,6 +4,12 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 
 ---
 
+### D-026 · 2026-12-04 · Butted steel benchmarks are compared at their thinnest (centre) wall
+- **Decided by:** Owner — "We should be comparing against the thinner wall."
+- **Check:** all 63 bundle benchmarks verified against their source records (incl. `ref:` rows): 38 are butted; 0 use a wall thicker than the thinnest listed (CTO script, 2026-12-04).
+- **Note:** butts put extra material at the joints, where bending is highest; carbon end reinforcement (local plies) is a possible future feature.
+- **Status:** Active (already implemented by contract v1.0+).
+
 ### D-025 · 2026-12-04 · Benchmark rules and method v1.2 (from R-009 / R-011 escalations)
 - **Decided by:** CTO (applying D-014 and D-023)
 - **What:** (1) Road–MTB band from **current** tubes only; historical (1990s) tubes shown faded, outside the band; band middle = mean of road and MTB medians. (2) Missing steel yield: σy = 0.95 × UTS when UTS is known (harder target), flagged as estimated; otherwise no strength marks. (3) Torsional buckling added to the carbon torque capacity (long-cylinder, knock-down 0.67). (4) Seatstay road/MTB overlap accepted (same Columbus tubes sold with different bends). (5) Rock West stiffness depends on stacking order, so their published values are not pure membrane values — they remain a loose sanity check only, not a validation target.
