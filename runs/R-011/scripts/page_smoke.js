@@ -147,12 +147,12 @@ async function run(label, withDb, useSample) {
   check("sample notice " + (useSample ? "shown" : "hidden"), $("data-notice").classList.contains("hidden") === !useSample);
   check("hollow pointer shown (other condition)", !ids.get("metric-EI").all().find((e) => e.classList.contains("other")).classList.contains("hidden"));
   check("legend names other condition", /hot day/.test($("legend-ptr2").textContent));
-  check("detail mentions Hot day", /Hot day: /.test(ids.get("metric-Mcap").children[3].textContent));
+  check("detail mentions Hot day", /Hot day: /.test(ids.get("metric-detail-Mcap").textContent));
   check("knock-down field filled", $("damage-knockdown").value == 1);
   check("example name is the 4-ply layup", /twill ±45, 2 × 0° UD/.test($("sum-line1").textContent));
   // ---- D-027: pinned benchmark notes with source links ----
   {
-    const metric = ids.get("metric-EI"), detail = metric.children[3];
+    const metric = ids.get("metric-EI"), detail = ids.get("metric-detail-EI");
     const marks = () => metric.all().filter((e) => e.classList.contains("mark"));
     const markFor = (re) => marks().find((e) => re.test(e.attrs["aria-label"] || ""));
     check("marks focusable", marks().length > 0 && marks().every((e) => e.attrs.tabindex === "0" && e.attrs.role === "button"));
@@ -209,14 +209,46 @@ async function run(label, withDb, useSample) {
     marks()[0].click();
     const mm = ids.get("metric-Mcap").all().filter((e) => e.classList.contains("mark"));
     mm[0].click();
-    check("one pin at a time", !detail.classList.contains("pinned") && ids.get("metric-Mcap").children[3].classList.contains("pinned"));
+    check("one pin at a time", !detail.classList.contains("pinned") && ids.get("metric-detail-Mcap").classList.contains("pinned"));
     check("hint not repeated after first pin", (() => { mm[1].dispatch("pointermove", { pointerType: "mouse" }); return true; })());
     docListeners.keydown.forEach((f) => f({ key: "Escape" }));
   }
-  const eiHead = ids.get("metric-EI").children[0].textContent;
+  // ---- D-029: collapsible metric panels ----
+  {
+    const KEYS = ["EI", "GJ", "EA", "massPerMetre", "Mcap", "Tcap", "NcapC"];
+    const head = (k) => ids.get("metric-head-" + k), wrap = (k) => ids.get("metric-" + k);
+    const isC = (k) => wrap(k).classList.contains("collapsed") && head(k).attrs["aria-expanded"] === "false";
+    check("headers are buttons with aria-expanded, all expanded by default", KEYS.every((k) => head(k).tagName === "BUTTON" &&
+      head(k).attrs.type === "button" && head(k).attrs["aria-expanded"] === "true" && head(k).attrs["aria-controls"] === "metric-body-" + k));
+    // Pin a bending-strength mark, then collapse that graph: the note closes.
+    const mk = ids.get("metric-Mcap").all().filter((e) => e.classList.contains("mark"));
+    mk[0].click();
+    check("pinned before collapse", ids.get("metric-detail-Mcap").classList.contains("pinned"));
+    head("Mcap").click();
+    check("collapse one", isC("Mcap") && !isC("EI"));
+    check("collapse closes its pinned note", !ids.get("metric-detail-Mcap").classList.contains("pinned"));
+    check("collapsed row keeps value, ratio and hot-day value",
+      /N·m/.test(head("Mcap").textContent) && /band middle|no road–MTB band/.test(head("Mcap").textContent) && /Hot day/.test(ids.get("metric-other-Mcap").textContent));
+    check("collapsed set stored", JSON.stringify(JSON.parse(ls._m["tube-layup-designer/collapsed-metrics/v1"])) === '["Mcap"]');
+    // Survives a tube switch and an edit
+    ids.get("tube-DT").click(); ids.get("tube-TT").click();
+    check("collapse survives tube switch", isC("Mcap"));
+    // Hide all / show all
+    $("metrics-hide-all").click();
+    check("hide all", KEYS.every(isC));
+    check("sticky summary still filled", /OD /.test($("sum-line1").textContent));
+    $("metrics-show-all").click();
+    check("show all", KEYS.every((k) => !isC(k)));
+    // Toggle again expands
+    head("GJ").click(); head("GJ").click();
+    check("toggle twice expands", !isC("GJ"));
+    // Leave GJ collapsed for the reload check
+    head("GJ").click();
+  }
+  const eiHead = ids.get("metric-head-EI").textContent;
   if (!useSample) {
     check("band ratio with tube counts in readout", /band middle \(2R\/3M\)/.test(eiHead));
-    check("detail shows tube counts", /band from 2 road \/ 3 MTB current tubes/.test(ids.get("metric-EI").children[3].textContent));
+    check("detail shows tube counts", /band from 2 road \/ 3 MTB current tubes/.test(ids.get("metric-detail-EI").textContent));
     check("faded historical marks drawn", ids.get("metric-EI").all().some((e) => e.classList.contains("hist")));
     check("footer keeps ovalisation, drops torsional buckling as uncovered", /ovalisation of the tube under bending/.test(html) && !/fatigue, torsional buckling/.test(html));
     // Chainstay: oval tubes shown as "oval AxB", thin strength band flagged.
@@ -224,11 +256,11 @@ async function run(label, withDb, useSample) {
     const bt = $("bench-table").textContent;
     check("oval section text", /oval 30×17/.test(bt));
     check("flags shown in table", /still sold\? not confirmed|generic 4130|0.95 × ultimate/.test(bt));
-    check("CS strength band marked thin", /thin: one tube sets one end/.test(ids.get("metric-Mcap").children[3].textContent));
+    check("CS strength band marked thin", /thin: one tube sets one end/.test(ids.get("metric-detail-Mcap").textContent));
     const csEI = ids.get("metric-EI");
     const ov = csEI.all().find((e) => e.classList.contains("mark") && e.classList.contains("road"));
-    console.log(label, "CS EI detail:", csEI.children[3].textContent);
-    console.log(label, "CS M head:", ids.get("metric-Mcap").children[0].textContent);
+    console.log(label, "CS EI detail:", ids.get("metric-detail-EI").textContent);
+    console.log(label, "CS M head:", ids.get("metric-head-Mcap").textContent);
     ids.get("tube-TT").click();
   }
   check("no result error", $("result-error").classList.contains("hidden"));
@@ -239,8 +271,8 @@ async function run(label, withDb, useSample) {
   console.log(label, "basis:", $("basis").textContent);
   console.log(label, "pc note:", $("pc-note").textContent);
   console.log(label, "summary:", $("sum-line1").textContent, "|", $("sum-line2").textContent);
-  console.log(label, "EI detail:", ids.get("metric-EI").children[3].textContent);
-  console.log(label, "M detail:", ids.get("metric-Mcap").children[3].textContent);
+  console.log(label, "EI detail:", ids.get("metric-detail-EI").textContent);
+  console.log(label, "M detail:", ids.get("metric-detail-Mcap").textContent);
   // Edit: stepper, add preset, move, duplicate, delete ply, angle input
   const od0 = Number($("mandrel-od").value);
   $("od-plus").click();
@@ -264,13 +296,13 @@ async function run(label, withDb, useSample) {
   check("PC40 forced room", /tube at room temperature \(/.test($("basis").textContent));
   check("HOT disabled after PC40", ids.get("condition-HOT").disabled === true);
   check("PC40: hollow pointer hidden", ids.get("metric-EI").all().find((e) => e.classList.contains("other")).classList.contains("hidden"));
-  check("PC40: detail says not available", /not available/.test(ids.get("metric-EI").children[3].textContent));
+  check("PC40: detail says not available", /not available/.test(ids.get("metric-detail-EI").textContent));
   check("RT-only disabled", ids.get("postcure-RT-ONLY").disabled === true);
   ids.get("postcure-PC80").checked = true; ids.get("postcure-PC80").dispatch("change");
   check("HOT enabled again", ids.get("condition-HOT").disabled === false);
-  const kd = $("damage-knockdown"); const m0 = ids.get("metric-Mcap").children[0].textContent;
+  const kd = $("damage-knockdown"); const m0 = ids.get("metric-head-Mcap").textContent;
   kd.value = "0.6"; kd.dispatch("input");
-  check("knock-down changes strength readout", ids.get("metric-Mcap").children[0].textContent !== m0 && /0.6 for hidden damage/.test($("basis").textContent));
+  check("knock-down changes strength readout", ids.get("metric-head-Mcap").textContent !== m0 && /0.6 for hidden damage/.test($("basis").textContent));
   kd.value = "1.4"; kd.dispatch("input"); check("knock-down > 1 flagged", kd.attrs["aria-invalid"] === "true");
   // Save, save as, switch tube, delete
   $("design-name").value = "My TT"; $("design-name").dispatch("input");
@@ -374,6 +406,9 @@ async function reloadCheck(label, withDb, useSample, db, ls, ssId) {
   check("frame restored after reload: SS design", selOpt && selOpt.attrs.value === ssId);
   check("frame restored after reload: SS length", ids.get("frame-length-SS").value == 480);
   check("frame restored after reload: total shown", / g$/.test(ids.get("frame-total").textContent));
+  ids.get("tube-TT").click();
+  check("collapsed graph remembered after reload", ids.get("metric-GJ").classList.contains("collapsed") &&
+    ids.get("metric-head-GJ").attrs["aria-expanded"] === "false" && !ids.get("metric-EI").classList.contains("collapsed"));
   return errors;
 }
 
