@@ -69,9 +69,10 @@ const document = {
   createTextNode: (t) => new Text(t),
   get activeElement() { return active; }
 };
-function mkFetch() {
+function mkFetch(useSample) {
   return async (url) => {
     const p = path.join(APP, url);
+    if (useSample && /bundle\.json$/.test(url)) return { ok: false, status: 404, json: async () => { throw new Error("404"); } };
     if (!fs.existsSync(p)) return { ok: false, status: 404, json: async () => { throw new Error("404"); } };
     return { ok: true, status: 200, json: async () => JSON.parse(fs.readFileSync(p, "utf8")) };
   };
@@ -88,12 +89,12 @@ function mkDb() {
   } };
 }
 
-async function run(label, withDb) {
+async function run(label, withDb, useSample) {
   const errors = [];
   const ls = mkLocalStorage();
   const db = withDb ? mkDb() : null;
   const win = {
-    addEventListener() {}, fetch: mkFetch(), localStorage: ls,
+    addEventListener() {}, fetch: mkFetch(useSample), localStorage: ls,
     navigator: { clipboard: { writeText: async () => {} } },
     claude: withDb ? { use: async (n) => (n === "db" ? db : { id: async () => "user123" }) } : undefined
   };
@@ -111,12 +112,18 @@ async function run(label, withDb) {
   const check = (name, cond) => { if (!cond) errors.push(new Error(label + ": " + name)); };
   check("app shown", !$("app").classList.contains("hidden"));
   check("no load error", $("load-error").classList.contains("hidden"));
-  check("sample notice shown", !$("data-notice").classList.contains("hidden"));
+  check("sample notice " + (useSample ? "shown" : "hidden"), $("data-notice").classList.contains("hidden") === !useSample);
+  check("hollow pointer shown (other condition)", !ids.get("metric-EI").all().find((e) => e.classList.contains("other")).classList.contains("hidden"));
+  check("legend names other condition", /hot day/.test($("legend-ptr2").textContent));
+  check("detail mentions Hot day", /Hot day: /.test(ids.get("metric-Mcap").children[3].textContent));
+  check("knock-down field filled", $("damage-knockdown").value == 1);
   check("no result error", $("result-error").classList.contains("hidden"));
   check("7 metric rows", $("scales").children.length === 7);
   check("summary has OD", /OD /.test($("sum-line1").textContent));
   check("example tag", /example/.test($("sum-line1").textContent));
   check("basis mentions yield + factor", /yield/.test($("basis").textContent) && /design factor 1.5/.test($("basis").textContent));
+  console.log(label, "basis:", $("basis").textContent);
+  console.log(label, "pc note:", $("pc-note").textContent);
   console.log(label, "summary:", $("sum-line1").textContent, "|", $("sum-line2").textContent);
   console.log(label, "EI detail:", ids.get("metric-EI").children[3].textContent);
   console.log(label, "M detail:", ids.get("metric-Mcap").children[3].textContent);
@@ -134,11 +141,23 @@ async function run(label, withDb) {
   const ang = $("ply-ang-1"); ang.value = "30"; ang.dispatch("input");
   check("notation shows 30", /30/.test($("notation").textContent));
   ang.value = "200"; ang.dispatch("input"); check("invalid angle flagged", ang.attrs["aria-invalid"] === "true");
-  // Post-cure and condition
-  ids.get("postcure-PC40").checked = true; ids.get("postcure-PC40").dispatch("change");
+  // Condition HOT, then PC40 (no hot-day data): condition falls back to RT, HOT disabled, other pointer hidden.
   ids.get("condition-HOT").checked = true; ids.get("condition-HOT").dispatch("change");
+  check("basis says hot day", /tube on a hot day \(/.test($("basis").textContent));
+  check("no error on HOT", $("result-error").classList.contains("hidden"));
+  ids.get("postcure-PC40").checked = true; ids.get("postcure-PC40").dispatch("change");
   check("basis shows 40", /40 °C post-cure/.test($("basis").textContent));
-  check("RT-only disabled", ids.get("postcure-RTONLY").disabled === true);
+  check("PC40 forced room", /tube at room temperature \(/.test($("basis").textContent));
+  check("HOT disabled after PC40", ids.get("condition-HOT").disabled === true);
+  check("PC40: hollow pointer hidden", ids.get("metric-EI").all().find((e) => e.classList.contains("other")).classList.contains("hidden"));
+  check("PC40: detail says not available", /not available/.test(ids.get("metric-EI").children[3].textContent));
+  check("RT-only disabled", ids.get("postcure-RT-ONLY").disabled === true);
+  ids.get("postcure-PC80").checked = true; ids.get("postcure-PC80").dispatch("change");
+  check("HOT enabled again", ids.get("condition-HOT").disabled === false);
+  const kd = $("damage-knockdown"); const m0 = ids.get("metric-Mcap").children[0].textContent;
+  kd.value = "0.6"; kd.dispatch("input");
+  check("knock-down changes strength readout", ids.get("metric-Mcap").children[0].textContent !== m0 && /0.6 for hidden damage/.test($("basis").textContent));
+  kd.value = "1.4"; kd.dispatch("input"); check("knock-down > 1 flagged", kd.attrs["aria-invalid"] === "true");
   // Save, save as, switch tube, delete
   $("design-name").value = "My TT"; $("design-name").dispatch("input");
   $("save-btn").click(); await new Promise((r) => setTimeout(r, 20));
@@ -174,14 +193,19 @@ async function run(label, withDb) {
 }
 
 (async () => {
-  let errs = await run("[local]", false);
-  // Reset DOM ids for a second clean run.
-  ids.clear();
-  for (const m of html.matchAll(/<(\w+)[^>]*\sid="([^"]+)"[^>]*>/g)) {
-    const e = new Element(m[1]); e.attrs.id = m[2]; ids.set(m[2], e);
-    const cls = m[0].match(/class="([^"]+)"/); if (cls) e.className = cls[1];
-  }
-  errs = errs.concat(await run("[db]", true));
+  const reset = () => {
+    ids.clear();
+    for (const m of html.matchAll(/<(\w+)[^>]*\sid="([^"]+)"[^>]*>/g)) {
+      const e = new Element(m[1]); e.attrs.id = m[2]; ids.set(m[2], e);
+      const cls = m[0].match(/class="([^"]+)"/); if (cls) e.className = cls[1];
+    }
+  };
+  let errs = await run("[real bundle, local]", false, false);
+  reset();
+  errs = errs.concat(await run("[real bundle, db]", true, false));
+  reset();
+  errs = errs.concat(await run("[sample bundle, local]", false, true));
+
   if (errs.length) { errs.forEach((e) => console.log("FAIL", e && e.stack ? e.stack.split("\n").slice(0, 3).join(" | ") : e)); process.exit(1); }
   console.log("page smoke: all checks passed");
 })();

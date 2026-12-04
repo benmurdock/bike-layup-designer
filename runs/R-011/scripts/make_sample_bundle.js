@@ -1,6 +1,6 @@
 // Generates app/data/bundle.sample.json — SAMPLE NUMBERS ONLY, for exercising the page
-// before run R-010 delivers the real bundle (app/data/bundle.json).
-// None of these values is a design input. Schema: docs/app.md ("Bundle schema").
+// before run R-010's real bundle (app/data/bundle.json) is copied in.
+// None of these values is a design input. Schema: compare-bundle/1 (docs/compare-engine.md).
 // Usage: node runs/R-011/scripts/make_sample_bundle.js
 "use strict";
 const fs = require("fs");
@@ -8,63 +8,60 @@ const path = require("path");
 
 const out = path.join(__dirname, "..", "..", "..", "app", "data", "bundle.sample.json");
 const r = (x, n = 4) => Number(x.toPrecision(n));
+const SAMPLE_PROV = { status: "assumed", confidence: "low", ids: [],
+  source: "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)" };
 
-// Sample nominal room-temperature ply properties after the best post-cure (invented, plausible).
+// Invented nominal room-temperature ply properties after the best post-cure.
 const base = {
   TW: { E1: 52000, E2: 52000, G12: 3600, nu12: 0.05, t: 0.25, rho: 1.40e-3,
-        e1t: 0.0100, e1c: 0.0075, e2t: 0.0100, e2c: 0.0075, g12: 0.0150 },
+        eps1t: 0.0100, eps1c: 0.0075, eps2t: 0.0100, eps2c: 0.0075, gamma12: 0.0150 },
   UD: { E1: 100000, E2: 7000, G12: 3600, nu12: 0.30, t: 0.32, rho: 1.45e-3,
-        e1t: 0.0120, e1c: 0.0080, e2t: 0.0045, e2c: 0.0150, g12: 0.0160 }
+        eps1t: 0.0120, eps1c: 0.0080, eps2t: 0.0045, eps2c: 0.0150, gamma12: 0.0160 }
 };
-// Sample knock-downs on matrix-dominated values (E2 of UD, G12, e1c, e2t/e2c of UD, g12).
-const matrixFactor = {
-  PC80: { RT: 1.00, HOT: 0.75 },
-  PC60: { RT: 0.97, HOT: 0.62 },
-  PC40: { RT: 0.92, HOT: 0.35 }
-};
-const caseFactor = { low: { mod: 0.92, str: 0.80 }, nominal: { mod: 1, str: 1 }, high: { mod: 1.05, str: 1.10 } };
+// Invented knock-downs on matrix-dominated values; null = unavailable.
+const matrixFactor = { PC80: { RT: 1.00, HOT: 0.55 }, PC60: { RT: 0.97, HOT: 0.45 }, PC40: { RT: 0.92, HOT: null } };
+// Low case: weaker and thicker plies (lower fibre fraction); high: stronger and thinner.
+const caseF = { low: { mod: 0.90, str: 0.80, t: 1.10 }, nominal: { mod: 1, str: 1, t: 1 }, high: { mod: 1.05, str: 1.10, t: 0.95 } };
 
 const plyProps = {};
-for (const mat of Object.keys(base)) {
-  plyProps[mat] = {};
-  for (const pc of Object.keys(matrixFactor)) {
-    plyProps[mat][pc] = {};
-    for (const cond of ["RT", "HOT"]) {
-      plyProps[mat][pc][cond] = {};
-      for (const kase of Object.keys(caseFactor)) {
-        const b = base[mat], f = matrixFactor[pc][cond], c = caseFactor[kase];
-        const fab = mat === "TW";
-        // Fabric: the matrix factor acts on G12, compression and shear only.
-        plyProps[mat][pc][cond][kase] = {
-          E1: r(b.E1 * c.mod),
-          E2: r(b.E2 * c.mod * (fab ? 1 : f)),
-          G12: r(b.G12 * c.mod * f),
-          nu12: b.nu12, t: b.t, rho: b.rho,
-          e1t: r(b.e1t * c.str),
-          e1c: r(b.e1c * c.str * (0.5 + 0.5 * f)),
-          e2t: r(b.e2t * c.str * (fab ? 1 : f)),
-          e2c: r(b.e2c * c.str * (fab ? (0.5 + 0.5 * f) : f)),
-          g12: r(b.g12 * c.str * f),
-          status: "assumed", confidence: "low",
-          source: "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+for (const pc of Object.keys(matrixFactor)) {
+  plyProps[pc] = {};
+  for (const cond of ["RT", "HOT"]) {
+    plyProps[pc][cond] = {};
+    for (const kase of Object.keys(caseF)) {
+      const f = matrixFactor[pc][cond];
+      if (f === null) { plyProps[pc][cond][kase] = { available: false, reason: "SAMPLE: resin has no strength on a hot day after this post-cure" }; continue; }
+      const node = {};
+      for (const mat of Object.keys(base)) {
+        const b = base[mat], c = caseF[kase], fab = mat === "TW";
+        node[mat] = {
+          available: true,
+          E1: r(b.E1 * c.mod), E2: r(b.E2 * c.mod * (fab ? 1 : f)), G12: r(b.G12 * c.mod * f),
+          nu12: b.nu12, t: r(b.t * c.t), rho: b.rho,
+          eps1t: r(b.eps1t * c.str), eps1c: r(b.eps1c * c.str * (0.3 + 0.7 * f)),
+          eps2t: r(b.eps2t * c.str * (fab ? 1 : f)), eps2c: r(b.eps2c * c.str * (fab ? (0.3 + 0.7 * f) : f)),
+          gamma12: r(b.gamma12 * c.str * f),
+          provenance: SAMPLE_PROV
         };
       }
+      plyProps[pc][cond][kase] = node;
     }
   }
 }
 
-// Sample steel tubes. Names are deliberately generic: these are NOT real products.
-const bm = (id, tube, category, OD, wall, sy) => ({
-  id: "SAMPLE-" + id, name: "Sample " + (category === "road" ? "road" : "MTB") + " " + id.split("-").pop(),
-  maker: "sample", tube, category, material: "steel", OD, wall, sy,
-  status: "assumed", confidence: "low",
-  source: "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+// Invented steel tubes. Generic names: these are NOT real products.
+const bm = (id, tube, discipline, od, wall, yieldMPa) => ({
+  id: "SAMPLE-" + id, tube, discipline, family: "Sample " + (discipline || "unclassified") + " " + id.split("-").pop(),
+  material: "steel", od, wall, E: 210000, G: 81000, density: 7.85e-3, yield: yieldMPa,
+  yieldNote: yieldMPa === null ? "SAMPLE: no yield record" : undefined,
+  provenance: SAMPLE_PROV
 });
 const benchmarks = [
   bm("TT-R-A", "TT", "road", 28.6, 0.5, 800), bm("TT-R-B", "TT", "road", 28.6, 0.6, 750), bm("TT-R-C", "TT", "road", 31.8, 0.5, 800),
   bm("TT-M-A", "TT", "mtb", 31.8, 0.7, 750), bm("TT-M-B", "TT", "mtb", 31.8, 0.8, 700),
+  bm("TT-G-A", "TT", "gravel", 31.8, 0.6, 750), bm("TT-U-A", "TT", null, 30.0, 0.6, null),
   bm("DT-R-A", "DT", "road", 31.8, 0.6, 800), bm("DT-R-B", "DT", "road", 34.9, 0.5, 800),
-  bm("DT-M-A", "DT", "mtb", 34.9, 0.8, 750), bm("DT-M-B", "DT", "mtb", 38.1, 0.7, 750),
+  bm("DT-M-A", "DT", "mtb", 34.9, 0.8, 750), bm("DT-M-B", "DT", "mtb", 38.1, 0.7, 750), bm("DT-U-A", "DT", null, 35.0, 0.6, 750),
   bm("ST-R-A", "ST", "road", 28.6, 0.6, 750), bm("ST-R-B", "ST", "road", 28.6, 0.5, 800),
   bm("ST-M-A", "ST", "mtb", 28.6, 0.8, 700), bm("ST-M-B", "ST", "mtb", 31.8, 0.7, 750),
   bm("HT-R-A", "HT", "road", 36.0, 1.0, 700), bm("HT-R-B", "HT", "road", 34.0, 1.1, 700),
@@ -76,46 +73,37 @@ const benchmarks = [
 ];
 
 const bundle = {
-  schema: "tube-bundle/1",
+  schema: "compare-bundle/1",
   sample: true,
   notice: "SAMPLE DATA — invented numbers for testing the page. Not for design.",
-  method: "docs/comparison-method.md v1",
+  method: "docs/comparison-method.md v1.1",
   generated: "2026-12-03",
   generator: "runs/R-011/scripts/make_sample_bundle.js",
   defaults: { postcure: "PC80", condition: "RT", case: "low", designFactor: 1.5 },
-  tubes: [
-    { id: "TT", name: "Top tube", typicalLength: 560 },
-    { id: "DT", name: "Down tube", typicalLength: 640 },
-    { id: "ST", name: "Seat tube", typicalLength: 520 },
-    { id: "HT", name: "Head tube", typicalLength: 150 },
-    { id: "CS", name: "Chainstay", typicalLength: 430 },
-    { id: "SS", name: "Seatstay", typicalLength: 520 }
-  ],
-  materials: [
-    { id: "TW", name: "Twill fabric", short: "Twill", fabric: true, note: "Woven: fibres at the angle and at angle + 90°. Angle = warp direction." },
-    { id: "UD", name: "Unidirectional", short: "UD", fabric: false, note: "All fibres at the ply angle." }
-  ],
-  postcures: [
-    { id: "PC40", label: "40 °C", available: true, tgOnset: 69, note: "Resin softens from about 69 °C (datasheet Tg onset)." },
-    { id: "PC60", label: "60 °C", available: true, tgOnset: 90, note: "Resin softens from about 90 °C (datasheet Tg onset)." },
-    { id: "PC80", label: "80 °C", available: true, tgOnset: 100, note: "Resin softens from about 100 °C (datasheet Tg onset)." },
-    { id: "RTONLY", label: "Room temp only", available: false, reason: "No datasheet basis for a room-temperature-only cure." }
-  ],
-  postcureNote: "Post-cure sets how hot the resin can get before it softens. A hotter post-cure keeps more strength and stiffness on a hot day.",
-  conditions: [
-    { id: "RT", label: "Room", note: "Room temperature, dry." },
-    { id: "HOT", label: "Hot day", note: "Frame at 60 °C with nominal moisture (R-004 heat model)." }
-  ],
-  cases: [
-    { id: "low", label: "Low", note: "Conservative end of each ply property range (default)." },
-    { id: "nominal", label: "Nominal", note: "Best estimate of each ply property." },
-    { id: "high", label: "High", note: "Optimistic end of each range. Not for safety decisions." }
-  ],
-  metals: {
-    steel: { E: 210000, G: 81000, rho: 7.85e-3, source: "D-016; docs/comparison-method.md" }
+  units: { length: "mm", modulus: "MPa", density: "g/mm^3", strain: "mm/mm", EI: "N*mm^2", GJ: "N*mm^2", EA: "N" },
+  materials: {
+    TW: { label: "Twill fabric", id: "SAMPLE-TW", process: "ST" },
+    UD: { label: "Unidirectional", id: "SAMPLE-UD", process: "ST" }
   },
+  postcures: [
+    { id: "PC40", label: "40 °C", available: true, tgOnsetC: 69, hotAvailable: false, note: "SAMPLE: resin softens from about 69 °C; no hot-day strength.", provenance: SAMPLE_PROV },
+    { id: "PC60", label: "60 °C", available: true, tgOnsetC: 90, hotAvailable: true, note: "SAMPLE: resin softens from about 90 °C.", provenance: SAMPLE_PROV },
+    { id: "PC80", label: "80 °C", available: true, tgOnsetC: 100, hotAvailable: true, note: "SAMPLE: resin softens from about 100 °C.", provenance: SAMPLE_PROV },
+    { id: "RT-ONLY", label: "Room temp only", available: false, hotAvailable: false, reason: "No datasheet basis for a room-temperature-only cure." }
+  ],
+  conditions: [
+    { id: "RT", label: "Room", tempC: 23, moisturePct: 0, provenance: { ids: [] } },
+    { id: "HOT", label: "Hot day", tempC: 60, moisturePct: 1.5, provenance: { ids: [] } }
+  ],
+  cases: ["low", "nominal", "high"],
   plyProps,
-  benchmarks
+  tubes: [
+    { id: "TT", label: "Top tube", typicalLength: 560 }, { id: "DT", label: "Down tube", typicalLength: 640 },
+    { id: "ST", label: "Seat tube", typicalLength: 520 }, { id: "HT", label: "Head tube", typicalLength: 150 },
+    { id: "CS", label: "Chainstay", typicalLength: 430 }, { id: "SS", label: "Seatstay", typicalLength: 520 }
+  ],
+  benchmarks,
+  benchmarksSkipped: []
 };
 
 fs.mkdirSync(path.dirname(out), { recursive: true });

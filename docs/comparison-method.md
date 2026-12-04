@@ -12,7 +12,7 @@ Two independent implementations of this document must agree: Python (`calcs/comp
 - `condition`: `RT` (room temperature, dry) or `HOT` (hot day: 60 °C frame, nominal moisture). Default `RT`. **The UI always also shows the other condition's result** (e.g. a secondary pointer), so the hot-day loss is never hidden (v1.1, D-024).
 - `case`: `low` | `nominal` | `high` ply-property set (default `low`).
 - `designFactor`: number ≥ 1 dividing all carbon capacities (default 1.5).
-- `damageKnockdown`: number in (0, 1] multiplying all ply allowable strains (default 1.0 = none), shown in the UI with a note that carbon loses compressive strength after hidden impact damage (v1.1, D-024).
+- `damageKnockdown`: number in (0, 1] multiplying all ply allowable strains (default 1.0 = none), shown in the UI with a note that carbon loses compressive strength after hidden impact damage (v1.1, D-024). It multiplies ply allowable strains only; it does not change buckling.
 - `length` (mm): for tube mass only (default = typical length for the tube).
 
 ## Ply properties (from the bundle)
@@ -46,7 +46,7 @@ Laminate mid-plane strains from unit membrane loads per unit width {Nx, Nθ, Nx�
 ## Steel benchmark (per benchmark tube, centre/thinnest section unless the record says otherwise)
 - Same section formulas with the steel record's OD and wall; E, G from D-016 target moduli (steel 210 GPa / 81 GPa; titanium 115 / 45) or the record.
 - Yield capacities: My = σy·I/R; Ty = (σy/√3)·J/R; Ny = σy·Area. (Local buckling is far above yield for steel bicycle tubes; noted, not computed.)
-- Mass per metre from density (steel 7.85e-3 g/mm³ unless recorded).
+- Mass per metre from density (`MAT-STEEL-4130-DENSITY-LIT`, 7.8e-3 g/mm³, unless the grade records its own). Target moduli from `library/benchmarks/target-moduli.yaml` (D-016).
 
 ## Comparison shown to the owner
 For the selected tube: EI, GJ, EA, mass per metre, Mcap, Tcap, Ncap,c of the carbon design, placed on one horizontal scale per metric among the **road** and **mountain** steel benchmarks for that tube type, plus ratios to the middle of the road–MTB band. The steel values are yield capacities (no factor); the carbon values include `designFactor` and the chosen property case — shown in the UI.

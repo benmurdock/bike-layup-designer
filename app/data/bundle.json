@@ -1,0 +1,3108 @@
+{
+ "schema": "compare-bundle/1.1",
+ "contract": "docs/comparison-method.md (v1.1)",
+ "generatedBy": "python3 -m calcs.compare.make_bundle gravel-01",
+ "build": "gravel-01",
+ "defaults": {
+  "postcure": "PC80",
+  "condition": "RT",
+  "case": "low",
+  "designFactor": 1.5,
+  "damageKnockdown": 1.0
+ },
+ "units": {
+  "length": "mm",
+  "modulus": "MPa",
+  "density": "g/mm^3",
+  "strain": "mm/mm (dimensionless)",
+  "EI": "N*mm^2",
+  "GJ": "N*mm^2",
+  "EA": "N",
+  "massPerMetre": "g/m",
+  "moment": "N*mm",
+  "force": "N"
+ },
+ "materials": {
+  "TW": {
+   "label": "2x2 twill 200 gsm 3k (one fabric ply; angle = warp)",
+   "libraryId": "MAT-ECTW200",
+   "process": "ST"
+  },
+  "UD": {
+   "label": "Unidirectional 9 oz (angle = fibre)",
+   "libraryId": "MAT-TBUD94",
+   "process": "ST"
+  }
+ },
+ "postcures": [
+  {
+   "id": "PC40",
+   "label": "Post-cure +24 h at 40 °C",
+   "available": true,
+   "tgOnsetC": 69,
+   "hotAvailable": false,
+   "note": "LB2 Tg onset 69 °C after +24 h at 40 °C (MAT-LB2-TG-ONSET-PC40); estimated wet Tg at nominal moisture 49.4 °C; HOT matrix retention 0.00",
+   "provenance": {
+    "ids": [
+     "MAT-LB2-TG-ONSET-PC40",
+     "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+     "MAT-HEAT-RIDE-DESIGN-TEMP-REC"
+    ]
+   }
+  },
+  {
+   "id": "PC60",
+   "label": "Post-cure +8 h at 60 °C",
+   "available": true,
+   "tgOnsetC": 90,
+   "hotAvailable": true,
+   "note": "LB2 Tg onset 90 °C after +8 h at 60 °C (MAT-LB2-TG-ONSET-PC60); estimated wet Tg at nominal moisture 65.6 °C; HOT matrix retention 0.29",
+   "provenance": {
+    "ids": [
+     "MAT-LB2-TG-ONSET-PC60",
+     "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+     "MAT-HEAT-RIDE-DESIGN-TEMP-REC"
+    ]
+   }
+  },
+  {
+   "id": "PC80",
+   "label": "Post-cure +4 h at 80 °C",
+   "available": true,
+   "tgOnsetC": 100,
+   "hotAvailable": true,
+   "note": "LB2 Tg onset 100 °C after +4 h at 80 °C (MAT-LB2-TG-ONSET-PC80); estimated wet Tg at nominal moisture 73.4 °C; HOT matrix retention 0.42",
+   "provenance": {
+    "ids": [
+     "MAT-LB2-TG-ONSET-PC80",
+     "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+     "MAT-HEAT-RIDE-DESIGN-TEMP-REC"
+    ]
+   }
+  },
+  {
+   "id": "RT-ONLY",
+   "label": "Room-temperature cure only (no post-cure)",
+   "available": false,
+   "reason": "no datasheet basis: LB2 Tg after room-temperature cure only is not stated (MAT-LB2-TG-ONSET-RT-ONLY); no ply properties may be used for a part that has not been post-cured",
+   "provenance": {
+    "ids": [
+     "MAT-LB2-TG-ONSET-RT-ONLY"
+    ]
+   }
+  }
+ ],
+ "conditions": [
+  {
+   "id": "RT",
+   "label": "Room temperature, dry",
+   "tempC": 23.0,
+   "moisturePct": 0.0,
+   "provenance": {
+    "ids": [
+     "MAT-WL-REF-TEMP"
+    ]
+   }
+  },
+  {
+   "id": "HOT",
+   "label": "Hot day: frame at riding design temperature, nominal moisture",
+   "tempC": 60,
+   "moisturePct": 2.6,
+   "provenance": {
+    "ids": [
+     "MAT-HEAT-RIDE-DESIGN-TEMP-REC",
+     "MAT-HEAT-RESIN-MOISTURE-NOMINAL"
+    ]
+   }
+  }
+ ],
+ "cases": [
+  "low",
+  "nominal",
+  "high"
+ ],
+ "plyProps": {
+  "PC40": {
+   "RT": {
+    "low": {
+     "TW": {
+      "available": true,
+      "E1": 32733.032528235482,
+      "E2": 32733.032528235482,
+      "G12": 1706.9236347900978,
+      "nu12": 0.03933300206442655,
+      "t": 0.37453183520599254,
+      "rho": 0.001242,
+      "eps1t": 0.0050336206875383665,
+      "eps1c": 0.002529655315878328,
+      "eps2t": 0.0050336206875383665,
+      "eps2c": 0.002529655315878328,
+      "gamma12": 0.007187935332666682,
+      "info": {
+       "Xt": 164.7656696999924,
+       "Xc": 82.80328973986911,
+       "Yt": 164.7656696999924,
+       "Yc": 82.80328973986911,
+       "S12": 12.269256704671584,
+       "vf": 0.3,
+       "voidPct": 10.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('TW','ST','low','RTD') on the LB2 PC40 resin column",
+       "ids": [
+        "MAT-ECTW200",
+        "MAT-ECTW200-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC40",
+        "MAT-LB2-TENSILE-STRENGTH-PC40",
+        "MAT-LB2-COMP-STRENGTH-PC40",
+        "MAT-LB2-SHEAR-STRENGTH-PC40",
+        "MAT-LB2-TG-ONSET-PC40",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 57881.24999999999,
+      "E2": 4493.983884646768,
+      "G12": 1706.9236347900978,
+      "nu12": 0.3167,
+      "t": 0.596816479400749,
+      "rho": 0.001242,
+      "eps1t": 0.004921073858114674,
+      "eps1c": 0.002752855349481115,
+      "eps2t": 0.004455896570787549,
+      "eps2c": 0.005977422229105249,
+      "gamma12": 0.007187935332666682,
+      "info": {
+       "Xt": 284.83790624999995,
+       "Xc": 159.33870869715375,
+       "Yt": 20.024727380772042,
+       "Yc": 26.86243916932835,
+       "S12": 12.269256704671584,
+       "vf": 0.3,
+       "voidPct": 10.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('UD','ST','low','RTD') on the LB2 PC40 resin column",
+       "ids": [
+        "MAT-TBUD94",
+        "MAT-TBUD94-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC40",
+        "MAT-LB2-TENSILE-STRENGTH-PC40",
+        "MAT-LB2-COMP-STRENGTH-PC40",
+        "MAT-LB2-SHEAR-STRENGTH-PC40",
+        "MAT-LB2-TG-ONSET-PC40",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     }
+    },
+    "nominal": {
+     "TW": {
+      "available": true,
+      "E1": 44999.44526918452,
+      "E2": 44999.44526918452,
+      "G12": 2183.203852867873,
+      "nu12": 0.036284346566341365,
+      "t": 0.29568302779420463,
+      "rho": 0.0013204,
+      "eps1t": 0.008804243528341115,
+      "eps1c": 0.004778732030149893,
+      "eps2t": 0.008804243528341115,
+      "eps2c": 0.004778732030149893,
+      "gamma12": 0.009679178388831445,
+      "info": {
+       "Xt": 396.18607479015805,
+       "Xc": 215.04029044682915,
+       "Yt": 396.18607479015805,
+       "Yc": 215.04029044682915,
+       "S12": 21.131619551092264,
+       "vf": 0.38,
+       "voidPct": 6.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('TW','ST','nominal','RTD') on the LB2 PC40 resin column",
+       "ids": [
+        "MAT-ECTW200",
+        "MAT-ECTW200-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC40",
+        "MAT-LB2-TENSILE-STRENGTH-PC40",
+        "MAT-LB2-COMP-STRENGTH-PC40",
+        "MAT-LB2-SHEAR-STRENGTH-PC40",
+        "MAT-LB2-TG-ONSET-PC40",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 82347.9,
+      "E2": 5616.800868636704,
+      "G12": 2183.203852867873,
+      "nu12": 0.30782,
+      "t": 0.47117090479006507,
+      "rho": 0.0013204,
+      "eps1t": 0.00912492905101405,
+      "eps1c": 0.0041363289934307395,
+      "eps2t": 0.0061282377868626114,
+      "eps2c": 0.008220806787254722,
+      "gamma12": 0.009679178388831445,
+      "info": {
+       "Xt": 751.4187449999998,
+       "Xc": 340.61800631813514,
+       "Yt": 34.42109132446219,
+       "Yc": 46.174634703546836,
+       "S12": 21.131619551092264,
+       "vf": 0.38,
+       "voidPct": 6.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('UD','ST','nominal','RTD') on the LB2 PC40 resin column",
+       "ids": [
+        "MAT-TBUD94",
+        "MAT-TBUD94-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC40",
+        "MAT-LB2-TENSILE-STRENGTH-PC40",
+        "MAT-LB2-COMP-STRENGTH-PC40",
+        "MAT-LB2-SHEAR-STRENGTH-PC40",
+        "MAT-LB2-TG-ONSET-PC40",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     }
+    },
+    "high": {
+     "TW": {
+      "available": true,
+      "E1": 55335.726105862384,
+      "E2": 55335.726105862384,
+      "G12": 2683.219276323915,
+      "nu12": 0.03582011189981636,
+      "t": 0.24968789013732834,
+      "rho": 0.0013834,
+      "eps1t": 0.011796681166318093,
+      "eps1c": 0.007814697955794791,
+      "eps2t": 0.011796681166318093,
+      "eps2c": 0.007814697955794791,
+      "gamma12": 0.01218567499745633,
+      "info": {
+       "Xt": 652.7779179775632,
+       "Xc": 432.4319856819032,
+       "Yt": 652.7779179775632,
+       "Yc": 432.4319856819032,
+       "S12": 32.6968380481932,
+       "vf": 0.45,
+       "voidPct": 3.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('TW','ST','high','RTD') on the LB2 PC40 resin column",
+       "ids": [
+        "MAT-ECTW200",
+        "MAT-ECTW200-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC40",
+        "MAT-LB2-TENSILE-STRENGTH-PC40",
+        "MAT-LB2-COMP-STRENGTH-PC40",
+        "MAT-LB2-SHEAR-STRENGTH-PC40",
+        "MAT-LB2-TG-ONSET-PC40",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 105268.0,
+      "E2": 6710.9083093042345,
+      "G12": 2683.219276323915,
+      "nu12": 0.30005,
+      "t": 0.3978776529338327,
+      "rho": 0.0013834,
+      "eps1t": 0.011479759993540298,
+      "eps1c": 0.006595684160211208,
+      "eps2t": 0.007915250900278104,
+      "eps2c": 0.010618019500373067,
+      "gamma12": 0.01218567499745633,
+      "info": {
+       "Xt": 1208.451375,
+       "Xc": 694.3144801771134,
+       "Yt": 53.11852303690415,
+       "Yc": 71.25655529340801,
+       "S12": 32.6968380481932,
+       "vf": 0.45,
+       "voidPct": 3.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('UD','ST','high','RTD') on the LB2 PC40 resin column",
+       "ids": [
+        "MAT-TBUD94",
+        "MAT-TBUD94-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC40",
+        "MAT-LB2-TENSILE-STRENGTH-PC40",
+        "MAT-LB2-COMP-STRENGTH-PC40",
+        "MAT-LB2-SHEAR-STRENGTH-PC40",
+        "MAT-LB2-TG-ONSET-PC40",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     }
+    }
+   },
+   "HOT": {
+    "low": {
+     "TW": {
+      "available": false,
+      "reason": "HOT (60 °C, 2.6 % resin moisture) is at or above the estimated wet Tg (49.4 °C) of LB2 after PC40: the resin has no usable stiffness or strength in this model"
+     },
+     "UD": {
+      "available": false,
+      "reason": "HOT (60 °C, 2.6 % resin moisture) is at or above the estimated wet Tg (49.4 °C) of LB2 after PC40: the resin has no usable stiffness or strength in this model"
+     }
+    },
+    "nominal": {
+     "TW": {
+      "available": false,
+      "reason": "HOT (60 °C, 2.6 % resin moisture) is at or above the estimated wet Tg (49.4 °C) of LB2 after PC40: the resin has no usable stiffness or strength in this model"
+     },
+     "UD": {
+      "available": false,
+      "reason": "HOT (60 °C, 2.6 % resin moisture) is at or above the estimated wet Tg (49.4 °C) of LB2 after PC40: the resin has no usable stiffness or strength in this model"
+     }
+    },
+    "high": {
+     "TW": {
+      "available": false,
+      "reason": "HOT (60 °C, 2.6 % resin moisture) is at or above the estimated wet Tg (49.4 °C) of LB2 after PC40: the resin has no usable stiffness or strength in this model"
+     },
+     "UD": {
+      "available": false,
+      "reason": "HOT (60 °C, 2.6 % resin moisture) is at or above the estimated wet Tg (49.4 °C) of LB2 after PC40: the resin has no usable stiffness or strength in this model"
+     }
+    }
+   }
+  },
+  "PC60": {
+   "RT": {
+    "low": {
+     "TW": {
+      "available": true,
+      "E1": 32604.13494574878,
+      "E2": 32604.13494574878,
+      "G12": 1628.451041944816,
+      "nu12": 0.03796488979655583,
+      "t": 0.37453183520599254,
+      "rho": 0.001242,
+      "eps1t": 0.005041196408107456,
+      "eps1c": 0.0025161275250781645,
+      "eps2t": 0.005041196408107456,
+      "eps2c": 0.0025161275250781645,
+      "gamma12": 0.007525130008238934,
+      "info": {
+       "Xt": 164.36384797795955,
+       "Xc": 82.03616136836138,
+       "Yt": 164.36384797795955,
+       "Yc": 82.03616136836138,
+       "S12": 12.254305802686895,
+       "vf": 0.3,
+       "voidPct": 10.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('TW','ST','low','RTD') on the LB2 PC60 resin column",
+       "ids": [
+        "MAT-ECTW200",
+        "MAT-ECTW200-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC60",
+        "MAT-LB2-TENSILE-STRENGTH-PC60",
+        "MAT-LB2-COMP-STRENGTH-PC60",
+        "MAT-LB2-SHEAR-STRENGTH-PC60",
+        "MAT-LB2-TG-ONSET-PC60",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 57789.45,
+      "E2": 4321.2004668365225,
+      "G12": 1628.451041944816,
+      "nu12": 0.3167,
+      "t": 0.596816479400749,
+      "rho": 0.001242,
+      "eps1t": 0.004928891108152093,
+      "eps1c": 0.0027418616089704487,
+      "eps2t": 0.004395372046742225,
+      "eps2c": 0.006029548833351514,
+      "gamma12": 0.007525130008238934,
+      "info": {
+       "Xt": 284.83790624999995,
+       "Xc": 158.4506743585173,
+       "Yt": 18.993283740302704,
+       "Yc": 26.054889233492172,
+       "S12": 12.254305802686895,
+       "vf": 0.3,
+       "voidPct": 10.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('UD','ST','low','RTD') on the LB2 PC60 resin column",
+       "ids": [
+        "MAT-TBUD94",
+        "MAT-TBUD94-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC60",
+        "MAT-LB2-TENSILE-STRENGTH-PC60",
+        "MAT-LB2-COMP-STRENGTH-PC60",
+        "MAT-LB2-SHEAR-STRENGTH-PC60",
+        "MAT-LB2-TG-ONSET-PC60",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     }
+    },
+    "nominal": {
+     "TW": {
+      "available": true,
+      "E1": 44855.03495860643,
+      "E2": 44855.03495860643,
+      "G12": 2085.707937510252,
+      "nu12": 0.0351065022549651,
+      "t": 0.29568302779420463,
+      "rho": 0.0013204,
+      "eps1t": 0.008813599206549753,
+      "eps1c": 0.004731539134091116,
+      "eps2t": 0.008813599206549753,
+      "eps2c": 0.004731539134091116,
+      "gamma12": 0.010120002623920826,
+      "info": {
+       "Xt": 395.3343005209351,
+       "Xc": 212.2333532676714,
+       "Yt": 395.3343005209351,
+       "Yc": 212.2333532676714,
+       "S12": 21.107369800336247,
+       "vf": 0.38,
+       "voidPct": 6.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('TW','ST','nominal','RTD') on the LB2 PC60 resin column",
+       "ids": [
+        "MAT-ECTW200",
+        "MAT-ECTW200-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC60",
+        "MAT-LB2-TENSILE-STRENGTH-PC60",
+        "MAT-LB2-COMP-STRENGTH-PC60",
+        "MAT-LB2-SHEAR-STRENGTH-PC60",
+        "MAT-LB2-TG-ONSET-PC60",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 82257.45999999999,
+      "E2": 5417.688077322523,
+      "G12": 2085.707937510252,
+      "nu12": 0.30782,
+      "t": 0.47117090479006507,
+      "rho": 0.0013204,
+      "eps1t": 0.009134961680071326,
+      "eps1c": 0.004106942628345704,
+      "eps2t": 0.00602718528422003,
+      "eps2c": 0.008268061864250555,
+      "gamma12": 0.010120002623920826,
+      "info": {
+       "Xt": 751.4187449999998,
+       "Xc": 337.8266689734416,
+       "Yt": 32.65340985413262,
+       "Yc": 44.79378018451526,
+       "S12": 21.107369800336247,
+       "vf": 0.38,
+       "voidPct": 6.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('UD','ST','nominal','RTD') on the LB2 PC60 resin column",
+       "ids": [
+        "MAT-TBUD94",
+        "MAT-TBUD94-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC60",
+        "MAT-LB2-TENSILE-STRENGTH-PC60",
+        "MAT-LB2-COMP-STRENGTH-PC60",
+        "MAT-LB2-SHEAR-STRENGTH-PC60",
+        "MAT-LB2-TG-ONSET-PC60",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     }
+    },
+    "high": {
+     "TW": {
+      "available": true,
+      "E1": 55178.28165649886,
+      "E2": 55178.28165649886,
+      "G12": 2567.0194283731284,
+      "nu12": 0.03474384190088431,
+      "t": 0.24968789013732834,
+      "rho": 0.0013834,
+      "eps1t": 0.011806553651067656,
+      "eps1c": 0.007704921829658152,
+      "eps2t": 0.011806553651067656,
+      "eps2c": 0.007704921829658152,
+      "gamma12": 0.012723873725703851,
+      "info": {
+       "Xt": 651.4653427511761,
+       "Xc": 425.14434685818406,
+       "Yt": 651.4653427511761,
+       "Yc": 425.14434685818406,
+       "S12": 32.66243105804817,
+       "vf": 0.45,
+       "voidPct": 3.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('TW','ST','high','RTD') on the LB2 PC60 resin column",
+       "ids": [
+        "MAT-ECTW200",
+        "MAT-ECTW200-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC60",
+        "MAT-LB2-TENSILE-STRENGTH-PC60",
+        "MAT-LB2-COMP-STRENGTH-PC60",
+        "MAT-LB2-SHEAR-STRENGTH-PC60",
+        "MAT-LB2-TG-ONSET-PC60",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 105179.6,
+      "E2": 6491.444498974124,
+      "G12": 2567.0194283731284,
+      "nu12": 0.30005,
+      "t": 0.3978776529338327,
+      "rho": 0.0013834,
+      "eps1t": 0.011489408354852081,
+      "eps1c": 0.006519769270233883,
+      "eps2t": 0.007764321048954055,
+      "eps2c": 0.010651055797924152,
+      "gamma12": 0.012723873725703851,
+      "info": {
+       "Xt": 1208.451375,
+       "Xc": 685.7467239354918,
+       "Yt": 50.4016591615018,
+       "Yc": 69.14073756770118,
+       "S12": 32.66243105804817,
+       "vf": 0.45,
+       "voidPct": 3.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('UD','ST','high','RTD') on the LB2 PC60 resin column",
+       "ids": [
+        "MAT-TBUD94",
+        "MAT-TBUD94-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC60",
+        "MAT-LB2-TENSILE-STRENGTH-PC60",
+        "MAT-LB2-COMP-STRENGTH-PC60",
+        "MAT-LB2-SHEAR-STRENGTH-PC60",
+        "MAT-LB2-TG-ONSET-PC60",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     }
+    }
+   },
+   "HOT": {
+    "low": {
+     "TW": {
+      "available": true,
+      "E1": 30631.943562598608,
+      "E2": 30631.943562598608,
+      "G12": 501.17466324057017,
+      "nu12": 0.014276739842925275,
+      "t": 0.37453183520599254,
+      "rho": 0.001242,
+      "eps1t": 0.005145722017375108,
+      "eps1c": 0.0007385319564260098,
+      "eps2t": 0.005145722017375108,
+      "eps2c": 0.0007385319564260098,
+      "gamma12": 0.00696538465405138,
+      "info": {
+       "Xt": 157.62346642505534,
+       "Xc": 22.62266920841707,
+       "Yt": 157.62346642505534,
+       "Yc": 22.62266920841707,
+       "S12": 3.4908743083352354,
+       "vf": 0.3,
+       "voidPct": 10.0,
+       "matrixRetention": 0.28963864946460716
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('TW','ST','low','HW') on the LB2 PC60 resin column",
+       "ids": [
+        "MAT-ECTW200",
+        "MAT-ECTW200-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC60",
+        "MAT-LB2-TENSILE-STRENGTH-PC60",
+        "MAT-LB2-COMP-STRENGTH-PC60",
+        "MAT-LB2-SHEAR-STRENGTH-PC60",
+        "MAT-LB2-TG-ONSET-PC60",
+        "MAT-HEAT-RIDE-DESIGN-TEMP-REC",
+        "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 56550.43773239617,
+      "E2": 1531.0731221471344,
+      "G12": 501.17466324057017,
+      "nu12": 0.3167,
+      "t": 0.596816479400749,
+      "rho": 0.001242,
+      "eps1t": 0.00503688243047541,
+      "eps1c": 0.0008040041829746037,
+      "eps2t": 0.003453550142797966,
+      "eps2c": 0.004737562375376697,
+      "gamma12": 0.00696538465405138,
+      "info": {
+       "Xt": 284.83790624999995,
+       "Xc": 45.46678848589138,
+       "Yt": 5.287637799625363,
+       "Yc": 7.253554417434794,
+       "S12": 3.4908743083352354,
+       "vf": 0.3,
+       "voidPct": 10.0,
+       "matrixRetention": 0.28963864946460716
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('UD','ST','low','HW') on the LB2 PC60 resin column",
+       "ids": [
+        "MAT-TBUD94",
+        "MAT-TBUD94-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC60",
+        "MAT-LB2-TENSILE-STRENGTH-PC60",
+        "MAT-LB2-COMP-STRENGTH-PC60",
+        "MAT-LB2-SHEAR-STRENGTH-PC60",
+        "MAT-LB2-TG-ONSET-PC60",
+        "MAT-HEAT-RIDE-DESIGN-TEMP-REC",
+        "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     }
+    },
+    "nominal": {
+     "TW": {
+      "available": true,
+      "E1": 42518.19190192331,
+      "E2": 42518.19190192331,
+      "G12": 655.0419584848155,
+      "nu12": 0.013529857890533003,
+      "t": 0.29568302779420463,
+      "rho": 0.0013204,
+      "eps1t": 0.008941845048743052,
+      "eps1c": 0.0013977410789519742,
+      "eps2t": 0.008941845048743052,
+      "eps2c": 0.0013977410789519742,
+      "gamma12": 0.009188285637305345,
+      "info": {
+       "Xt": 380.1910837397199,
+       "Xc": 59.42942342408138,
+       "Yt": 380.1910837397199,
+       "Yc": 59.42942342408138,
+       "S12": 6.018712618978395,
+       "vf": 0.38,
+       "voidPct": 6.0,
+       "matrixRetention": 0.28963864946460716
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('TW','ST','nominal','HW') on the LB2 PC60 resin column",
+       "ids": [
+        "MAT-ECTW200",
+        "MAT-ECTW200-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC60",
+        "MAT-LB2-TENSILE-STRENGTH-PC60",
+        "MAT-LB2-COMP-STRENGTH-PC60",
+        "MAT-LB2-SHEAR-STRENGTH-PC60",
+        "MAT-LB2-TG-ONSET-PC60",
+        "MAT-HEAT-RIDE-DESIGN-TEMP-REC",
+        "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 81036.803469694,
+      "E2": 1984.2535656343036,
+      "G12": 655.0419584848155,
+      "nu12": 0.30782,
+      "t": 0.47117090479006507,
+      "rho": 0.0013204,
+      "eps1t": 0.009272561513127971,
+      "eps1c": 0.001206719160895165,
+      "eps2t": 0.004591811401116367,
+      "eps2c": 0.006299023332300658,
+      "gamma12": 0.009188285637305345,
+      "info": {
+       "Xt": 751.4187449999998,
+       "Xc": 97.78866348457554,
+       "Yt": 9.111318145385399,
+       "Yc": 12.498859507131254,
+       "S12": 6.018712618978395,
+       "vf": 0.38,
+       "voidPct": 6.0,
+       "matrixRetention": 0.28963864946460716
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('UD','ST','nominal','HW') on the LB2 PC60 resin column",
+       "ids": [
+        "MAT-TBUD94",
+        "MAT-TBUD94-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC60",
+        "MAT-LB2-TENSILE-STRENGTH-PC60",
+        "MAT-LB2-COMP-STRENGTH-PC60",
+        "MAT-LB2-SHEAR-STRENGTH-PC60",
+        "MAT-LB2-TG-ONSET-PC60",
+        "MAT-HEAT-RIDE-DESIGN-TEMP-REC",
+        "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     }
+    },
+    "high": {
+     "TW": {
+      "available": true,
+      "E1": 52459.80081271764,
+      "E2": 52459.80081271764,
+      "G12": 823.4552382252463,
+      "nu12": 0.013594309358191014,
+      "t": 0.24968789013732834,
+      "rho": 0.0013834,
+      "eps1t": 0.01194143631096975,
+      "eps1c": 0.0023080250040492466,
+      "eps2t": 0.01194143631096975,
+      "eps2c": 0.0023080250040492466,
+      "gamma12": 0.011325203485756465,
+      "info": {
+       "Xt": 626.4453702912268,
+       "Xc": 121.0785319831953,
+       "Yt": 626.4453702912268,
+       "Yc": 121.0785319831953,
+       "S12": 9.32579813431298,
+       "vf": 0.45,
+       "voidPct": 3.0,
+       "matrixRetention": 0.28963864946460716
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('TW','ST','high','HW') on the LB2 PC60 resin column",
+       "ids": [
+        "MAT-ECTW200",
+        "MAT-ECTW200-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC60",
+        "MAT-LB2-TENSILE-STRENGTH-PC60",
+        "MAT-LB2-COMP-STRENGTH-PC60",
+        "MAT-LB2-SHEAR-STRENGTH-PC60",
+        "MAT-LB2-TG-ONSET-PC60",
+        "MAT-HEAT-RIDE-DESIGN-TEMP-REC",
+        "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 103986.47707564075,
+      "E2": 2420.678606020465,
+      "G12": 823.4552382252463,
+      "nu12": 0.30005,
+      "t": 0.3978776529338327,
+      "rho": 0.0013834,
+      "eps1t": 0.01162123584705116,
+      "eps1c": 0.0019398513458444937,
+      "eps2t": 0.005827628711968401,
+      "eps2c": 0.007994311181802808,
+      "gamma12": 0.011325203485756465,
+      "info": {
+       "Xt": 1208.451375,
+       "Xc": 201.7183075048093,
+       "Yt": 14.106816146892507,
+       "Yc": 19.351658047660237,
+       "S12": 9.32579813431298,
+       "vf": 0.45,
+       "voidPct": 3.0,
+       "matrixRetention": 0.28963864946460716
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('UD','ST','high','HW') on the LB2 PC60 resin column",
+       "ids": [
+        "MAT-TBUD94",
+        "MAT-TBUD94-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC60",
+        "MAT-LB2-TENSILE-STRENGTH-PC60",
+        "MAT-LB2-COMP-STRENGTH-PC60",
+        "MAT-LB2-SHEAR-STRENGTH-PC60",
+        "MAT-LB2-TG-ONSET-PC60",
+        "MAT-HEAT-RIDE-DESIGN-TEMP-REC",
+        "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "PC80": {
+   "RT": {
+    "low": {
+     "TW": {
+      "available": true,
+      "E1": 32465.709731256145,
+      "E2": 32465.709731256145,
+      "G12": 1544.6622830086924,
+      "nu12": 0.036472830120462686,
+      "t": 0.37453183520599254,
+      "rho": 0.001242,
+      "eps1t": 0.005049242653759944,
+      "eps1c": 0.002541930611289211,
+      "eps2t": 0.005049242653759944,
+      "eps2c": 0.002541930611289211,
+      "gamma12": 0.008075442036706492,
+      "info": {
+       "Xt": 163.92724635964782,
+       "Xc": 82.52558138311002,
+       "Yt": 163.92724635964782,
+       "Yc": 82.52558138311002,
+       "S12": 12.473830732723414,
+       "vf": 0.3,
+       "voidPct": 10.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('TW','ST','low','RTD') on the LB2 PC80 resin column",
+       "ids": [
+        "MAT-ECTW200",
+        "MAT-ECTW200-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC80",
+        "MAT-LB2-TENSILE-STRENGTH-PC80",
+        "MAT-LB2-COMP-STRENGTH-PC80",
+        "MAT-LB2-SHEAR-STRENGTH-PC80",
+        "MAT-LB2-TG-ONSET-PC80",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 57692.24999999999,
+      "E2": 4134.397250839073,
+      "G12": 1544.6622830086924,
+      "nu12": 0.3167,
+      "t": 0.596816479400749,
+      "rho": 0.001242,
+      "eps1t": 0.004937195312195312,
+      "eps1c": 0.0027759293222970193,
+      "eps2t": 0.004403823656936354,
+      "eps2c": 0.006106635470951744,
+      "gamma12": 0.008075442036706492,
+      "info": {
+       "Xt": 284.83790624999995,
+       "Xc": 160.14960844429018,
+       "Yt": 18.207156420417736,
+       "Yc": 25.24725690297926,
+       "S12": 12.473830732723414,
+       "vf": 0.3,
+       "voidPct": 10.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('UD','ST','low','RTD') on the LB2 PC80 resin column",
+       "ids": [
+        "MAT-TBUD94",
+        "MAT-TBUD94-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC80",
+        "MAT-LB2-TENSILE-STRENGTH-PC80",
+        "MAT-LB2-COMP-STRENGTH-PC80",
+        "MAT-LB2-SHEAR-STRENGTH-PC80",
+        "MAT-LB2-TG-ONSET-PC80",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     }
+    },
+    "nominal": {
+     "TW": {
+      "available": true,
+      "E1": 44699.16655683299,
+      "E2": 44699.16655683299,
+      "G12": 1981.3150065235866,
+      "nu12": 0.03381619804212917,
+      "t": 0.29568302779420463,
+      "rho": 0.0013204,
+      "eps1t": 0.00882352691529305,
+      "eps1c": 0.004745689811828825,
+      "eps2t": 0.00882352691529305,
+      "eps2c": 0.004745689811828825,
+      "gamma12": 0.010844873585169078,
+      "info": {
+       "Xt": 394.40429920538287,
+       "Xc": 212.12837932600206,
+       "Yt": 394.40429920538287,
+       "Yc": 212.12837932600206,
+       "S12": 21.487110778146743,
+       "vf": 0.38,
+       "voidPct": 6.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('TW','ST','nominal','RTD') on the LB2 PC80 resin column",
+       "ids": [
+        "MAT-ECTW200",
+        "MAT-ECTW200-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC80",
+        "MAT-LB2-TENSILE-STRENGTH-PC80",
+        "MAT-LB2-COMP-STRENGTH-PC80",
+        "MAT-LB2-SHEAR-STRENGTH-PC80",
+        "MAT-LB2-TG-ONSET-PC80",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 82161.7,
+      "E2": 5201.134639406132,
+      "G12": 1981.3150065235866,
+      "nu12": 0.30782,
+      "t": 0.47117090479006507,
+      "rho": 0.0013204,
+      "eps1t": 0.009145608537798023,
+      "eps1c": 0.00413769886766831,
+      "eps2t": 0.0060193215733516355,
+      "eps2c": 0.00834679258171427,
+      "gamma12": 0.010844873585169078,
+      "info": {
+       "Xt": 751.4187449999998,
+       "Xc": 339.96037305570337,
+       "Yt": 31.30730194088381,
+       "Yc": 43.41279202469222,
+       "S12": 21.487110778146743,
+       "vf": 0.38,
+       "voidPct": 6.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('UD','ST','nominal','RTD') on the LB2 PC80 resin column",
+       "ids": [
+        "MAT-TBUD94",
+        "MAT-TBUD94-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC80",
+        "MAT-LB2-TENSILE-STRENGTH-PC80",
+        "MAT-LB2-COMP-STRENGTH-PC80",
+        "MAT-LB2-SHEAR-STRENGTH-PC80",
+        "MAT-LB2-TG-ONSET-PC80",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     }
+    },
+    "high": {
+     "TW": {
+      "available": true,
+      "E1": 55007.50157642513,
+      "E2": 55007.50157642513,
+      "G12": 2442.239519788327,
+      "nu12": 0.033559067127002726,
+      "t": 0.24968789013732834,
+      "rho": 0.0013834,
+      "eps1t": 0.011817024897104457,
+      "eps1c": 0.007675293599504602,
+      "eps2t": 0.011817024897104457,
+      "eps2c": 0.007675293599504602,
+      "gamma12": 0.013615954920572156,
+      "info": {
+       "Xt": 650.0250156561284,
+       "Xc": 422.1987247742751,
+       "Yt": 650.0250156561284,
+       "Yc": 422.1987247742751,
+       "S12": 33.25342320667765,
+       "vf": 0.45,
+       "voidPct": 3.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('TW','ST','high','RTD') on the LB2 PC80 resin column",
+       "ids": [
+        "MAT-ECTW200",
+        "MAT-ECTW200-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC80",
+        "MAT-LB2-TENSILE-STRENGTH-PC80",
+        "MAT-LB2-COMP-STRENGTH-PC80",
+        "MAT-LB2-SHEAR-STRENGTH-PC80",
+        "MAT-LB2-TG-ONSET-PC80",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 105086.0,
+      "E2": 6251.42774830942,
+      "G12": 2442.239519788327,
+      "nu12": 0.30005,
+      "t": 0.3978776529338327,
+      "rho": 0.0013834,
+      "eps1t": 0.011499641959918544,
+      "eps1c": 0.006521507105590884,
+      "eps2t": 0.007731856455012376,
+      "eps2c": 0.010721507617617162,
+      "gamma12": 0.013615954920572156,
+      "info": {
+       "Xt": 1208.451375,
+       "Xc": 685.3190956981236,
+       "Yt": 48.335141988809674,
+       "Yc": 67.02473022448275,
+       "S12": 33.25342320667765,
+       "vf": 0.45,
+       "voidPct": 3.0,
+       "matrixRetention": 1.0
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('UD','ST','high','RTD') on the LB2 PC80 resin column",
+       "ids": [
+        "MAT-TBUD94",
+        "MAT-TBUD94-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC80",
+        "MAT-LB2-TENSILE-STRENGTH-PC80",
+        "MAT-LB2-COMP-STRENGTH-PC80",
+        "MAT-LB2-SHEAR-STRENGTH-PC80",
+        "MAT-LB2-TG-ONSET-PC80",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     }
+    }
+   },
+   "HOT": {
+    "low": {
+     "TW": {
+      "available": true,
+      "E1": 30955.30960425881,
+      "E2": 30955.30960425881,
+      "G12": 674.2596540120771,
+      "nu12": 0.018538041681355793,
+      "t": 0.37453183520599254,
+      "rho": 0.001242,
+      "eps1t": 0.005130198252213897,
+      "eps1c": 0.0010702782484429474,
+      "eps2t": 0.005130198252213897,
+      "eps2c": 0.0010702782484429474,
+      "gamma12": 0.00760709973502865,
+      "info": {
+       "Xt": 158.80687522850863,
+       "Xc": 33.13079454325527,
+       "Yt": 158.80687522850863,
+       "Yc": 33.13079454325527,
+       "S12": 5.129160435375781,
+       "vf": 0.3,
+       "voidPct": 10.0,
+       "matrixRetention": 0.416520320619748
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('TW','ST','low','HW') on the LB2 PC80 resin column",
+       "ids": [
+        "MAT-ECTW200",
+        "MAT-ECTW200-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC80",
+        "MAT-LB2-TENSILE-STRENGTH-PC80",
+        "MAT-LB2-COMP-STRENGTH-PC80",
+        "MAT-LB2-SHEAR-STRENGTH-PC80",
+        "MAT-LB2-TG-ONSET-PC80",
+        "MAT-HEAT-RIDE-DESIGN-TEMP-REC",
+        "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 56731.25896806072,
+      "E2": 2007.9015288514577,
+      "G12": 674.2596540120771,
+      "nu12": 0.3167,
+      "t": 0.596816479400749,
+      "rho": 0.001242,
+      "eps1t": 0.005020828224706975,
+      "eps1c": 0.0011678019110920924,
+      "eps2t": 0.003662839347545976,
+      "eps2c": 0.005079137228597087,
+      "gamma12": 0.00760709973502865,
+      "info": {
+       "Xt": 284.83790624999995,
+       "Xc": 66.25087264156171,
+       "Yt": 7.354620725874841,
+       "Yc": 10.198407406546446,
+       "S12": 5.129160435375781,
+       "vf": 0.3,
+       "voidPct": 10.0,
+       "matrixRetention": 0.416520320619748
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('UD','ST','low','HW') on the LB2 PC80 resin column",
+       "ids": [
+        "MAT-TBUD94",
+        "MAT-TBUD94-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC80",
+        "MAT-LB2-TENSILE-STRENGTH-PC80",
+        "MAT-LB2-COMP-STRENGTH-PC80",
+        "MAT-LB2-SHEAR-STRENGTH-PC80",
+        "MAT-LB2-TG-ONSET-PC80",
+        "MAT-HEAT-RIDE-DESIGN-TEMP-REC",
+        "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     }
+    },
+    "nominal": {
+     "TW": {
+      "available": true,
+      "E1": 42931.173608285,
+      "E2": 42931.173608285,
+      "G12": 878.4794885903614,
+      "nu12": 0.01772656313473146,
+      "t": 0.29568302779420463,
+      "rho": 0.0013204,
+      "eps1t": 0.008922896773193658,
+      "eps1c": 0.002009106630965912,
+      "eps2t": 0.008922896773193658,
+      "eps2c": 0.002009106630965912,
+      "gamma12": 0.010065174751576592,
+      "info": {
+       "Xt": 383.07043045878294,
+       "Xc": 86.25330557155414,
+       "Yt": 383.07043045878294,
+       "Yc": 86.25330557155414,
+       "S12": 8.842049568337622,
+       "vf": 0.38,
+       "voidPct": 6.0,
+       "matrixRetention": 0.416520320619748
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('TW','ST','nominal','HW') on the LB2 PC80 resin column",
+       "ids": [
+        "MAT-ECTW200",
+        "MAT-ECTW200-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC80",
+        "MAT-LB2-TENSILE-STRENGTH-PC80",
+        "MAT-LB2-COMP-STRENGTH-PC80",
+        "MAT-LB2-SHEAR-STRENGTH-PC80",
+        "MAT-LB2-TG-ONSET-PC80",
+        "MAT-HEAT-RIDE-DESIGN-TEMP-REC",
+        "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 81214.9458722376,
+      "E2": 2623.538105070054,
+      "G12": 878.4794885903614,
+      "nu12": 0.30782,
+      "t": 0.47117090479006507,
+      "rho": 0.0013204,
+      "eps1t": 0.00925222244415561,
+      "eps1c": 0.0017440465445691278,
+      "eps2t": 0.004828841743382594,
+      "eps2c": 0.006695993884157196,
+      "gamma12": 0.010065174751576592,
+      "info": {
+       "Xt": 751.4187449999998,
+       "Xc": 141.64264571584474,
+       "Yt": 12.668650317117146,
+       "Yc": 17.56719510640244,
+       "S12": 8.842049568337622,
+       "vf": 0.38,
+       "voidPct": 6.0,
+       "matrixRetention": 0.416520320619748
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('UD','ST','nominal','HW') on the LB2 PC80 resin column",
+       "ids": [
+        "MAT-TBUD94",
+        "MAT-TBUD94-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC80",
+        "MAT-LB2-TENSILE-STRENGTH-PC80",
+        "MAT-LB2-COMP-STRENGTH-PC80",
+        "MAT-LB2-SHEAR-STRENGTH-PC80",
+        "MAT-LB2-TG-ONSET-PC80",
+        "MAT-HEAT-RIDE-DESIGN-TEMP-REC",
+        "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     }
+    },
+    "high": {
+     "TW": {
+      "available": true,
+      "E1": 52945.8667188589,
+      "E2": 52945.8667188589,
+      "G12": 1100.6358672730921,
+      "nu12": 0.017705231324640518,
+      "t": 0.24968789013732834,
+      "rho": 0.0013834,
+      "eps1t": 0.011921559812247946,
+      "eps1c": 0.0032862551670683094,
+      "eps2t": 0.011921559812247946,
+      "eps2c": 0.0032862551670683094,
+      "gamma12": 0.012445367493573528,
+      "info": {
+       "Xt": 631.1973169001843,
+       "Xc": 173.9936280797601,
+       "Yt": 631.1973169001843,
+       "Yc": 173.9936280797601,
+       "S12": 13.697817844821648,
+       "vf": 0.45,
+       "voidPct": 3.0,
+       "matrixRetention": 0.416520320619748
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('TW','ST','high','HW') on the LB2 PC80 resin column",
+       "ids": [
+        "MAT-ECTW200",
+        "MAT-ECTW200-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC80",
+        "MAT-LB2-TENSILE-STRENGTH-PC80",
+        "MAT-LB2-COMP-STRENGTH-PC80",
+        "MAT-LB2-SHEAR-STRENGTH-PC80",
+        "MAT-LB2-TG-ONSET-PC80",
+        "MAT-HEAT-RIDE-DESIGN-TEMP-REC",
+        "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 104160.60122850291,
+      "E2": 3180.2395786848188,
+      "G12": 1100.6358672730921,
+      "nu12": 0.30005,
+      "t": 0.3978776529338327,
+      "rho": 0.0013834,
+      "eps1t": 0.011601808752514332,
+      "eps1c": 0.0027772182914133445,
+      "eps2t": 0.0061647855425468944,
+      "eps2c": 0.00854850261899836,
+      "gamma12": 0.012445367493573528,
+      "info": {
+       "Xt": 1208.451375,
+       "Xc": 289.2767269764096,
+       "Yt": 19.605494976511597,
+       "Yc": 27.186286367429414,
+       "S12": 13.697817844821648,
+       "vf": 0.45,
+       "voidPct": 3.0,
+       "matrixRetention": 0.416520320619748
+      },
+      "provenance": {
+       "status": "estimated",
+       "confidence": "low",
+       "source": "calc: calcs/compare/plyprops.py -> calcs/materials/ply_model.py ply_case('UD','ST','high','HW') on the LB2 PC80 resin column",
+       "ids": [
+        "MAT-TBUD94",
+        "MAT-TBUD94-*",
+        "MAT-WL-VF-SHRINK",
+        "MAT-WL-VOID-SHRINK",
+        "MAT-LB2-TENSILE-MODULUS-PC80",
+        "MAT-LB2-TENSILE-STRENGTH-PC80",
+        "MAT-LB2-COMP-STRENGTH-PC80",
+        "MAT-LB2-SHEAR-STRENGTH-PC80",
+        "MAT-LB2-TG-ONSET-PC80",
+        "MAT-HEAT-RIDE-DESIGN-TEMP-REC",
+        "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+        "MAT-WL-REF-TEMP"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "tubes": [
+  {
+   "id": "TT",
+   "label": "Top tube",
+   "typicalLength": 561.7,
+   "lengthNote": "typical centre-to-centre length (gravel-01 working geometry); used for tube mass only",
+   "provenance": {
+    "status": "estimated",
+    "source": "calc: calcs/compare/make_bundle.py typical_lengths (calcs/frame/geometry.py frame_points, points TT_HT-TT_ST) from builds/gravel-01/requirements/placeholder-geometry.yaml GEO-* records"
+   }
+  },
+  {
+   "id": "DT",
+   "label": "Down tube",
+   "typicalLength": 632.4,
+   "lengthNote": "typical centre-to-centre length (gravel-01 working geometry); used for tube mass only",
+   "provenance": {
+    "status": "estimated",
+    "source": "calc: calcs/compare/make_bundle.py typical_lengths (calcs/frame/geometry.py frame_points, points DT_HT-BB) from builds/gravel-01/requirements/placeholder-geometry.yaml GEO-* records"
+   }
+  },
+  {
+   "id": "ST",
+   "label": "Seat tube",
+   "typicalLength": 540.0,
+   "lengthNote": "typical centre-to-centre length (gravel-01 working geometry); used for tube mass only",
+   "provenance": {
+    "status": "estimated",
+    "source": "calc: calcs/compare/make_bundle.py typical_lengths (calcs/frame/geometry.py frame_points, points TT_ST-BB) from builds/gravel-01/requirements/placeholder-geometry.yaml GEO-* records"
+   }
+  },
+  {
+   "id": "HT",
+   "label": "Head tube",
+   "typicalLength": 125.0,
+   "lengthNote": "typical centre-to-centre length (gravel-01 working geometry); used for tube mass only",
+   "provenance": {
+    "status": "estimated",
+    "source": "calc: calcs/compare/make_bundle.py typical_lengths (calcs/frame/geometry.py frame_points, points HT_TOP-HT_BOT) from builds/gravel-01/requirements/placeholder-geometry.yaml GEO-* records"
+   }
+  },
+  {
+   "id": "CS",
+   "label": "Chainstay",
+   "typicalLength": 436.6,
+   "lengthNote": "typical centre-to-centre length (gravel-01 working geometry); used for tube mass only",
+   "provenance": {
+    "status": "estimated",
+    "source": "calc: calcs/compare/make_bundle.py typical_lengths (calcs/frame/geometry.py frame_points, points RA_L-BB_L) from builds/gravel-01/requirements/placeholder-geometry.yaml GEO-* records"
+   }
+  },
+  {
+   "id": "SS",
+   "label": "Seatstay",
+   "typicalLength": 523.1,
+   "lengthNote": "typical centre-to-centre length (gravel-01 working geometry); used for tube mass only",
+   "provenance": {
+    "status": "estimated",
+    "source": "calc: calcs/compare/make_bundle.py typical_lengths (calcs/frame/geometry.py frame_points, points SS_ST-RA_L) from builds/gravel-01/requirements/placeholder-geometry.yaml GEO-* records"
+   }
+  }
+ ],
+ "benchmarkSource": "library/benchmarks/metal-tubesets.yaml",
+ "benchmarkNote": "Steel tubes only; centre/thinnest section; E, G from MAT-STEEL-TARGET-E/-G (D-016); density MAT-STEEL-4130-DENSITY-LIT; yield capacities unfactored. 'discipline' is set only where the record states it.",
+ "benchmarks": [
+  {
+   "id": "BM-COL-TL317T635C112",
+   "tube": "TT",
+   "discipline": null,
+   "useStated": "Columbus Spirit: 'Top-Performance Road-Race'; Columbus Life: 'Wide range of specifications: road-race, gravel, urban and mtb'",
+   "material": "steel",
+   "od": 31.7,
+   "wall": 0.4,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920,
+   "EI": 1011679864.4264002,
+   "GJ": 780438752.5575087,
+   "EA": 8259875.404818291,
+   "massPerMetre": 306.79537217896507,
+   "My": 279629.10478362266,
+   "Ty": 322887.8778401573,
+   "Ny": 36186.12082110871,
+   "provenance": {
+    "tube": "BM-COL-TL317T635C112",
+    "od": "BM-COL-TL317T635C112",
+    "wall": "BM-COL-TL317T635C112 (centre/thinnest of wall [0.6, 0.4, 0.6])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Spirit/Life"
+  },
+  {
+   "id": "BM-COL-TL317T650C120",
+   "tube": "TT",
+   "discipline": null,
+   "useStated": "Columbus Spirit: 'Top-Performance Road-Race'; Columbus Life: 'Wide range of specifications: road-race, gravel, urban and mtb'",
+   "material": "steel",
+   "od": 31.7,
+   "wall": 0.45,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920,
+   "EI": 1132744090.6750124,
+   "GJ": 873831155.6635809,
+   "EA": 9277515.80513234,
+   "massPerMetre": 344.5934441906298,
+   "My": 313091.35148595803,
+   "Ty": 361526.7521227232,
+   "Ny": 40644.35495581787,
+   "provenance": {
+    "tube": "BM-COL-TL317T650C120",
+    "od": "BM-COL-TL317T650C120",
+    "wall": "BM-COL-TL317T650C120 (centre/thinnest of wall [0.75, 0.45, 0.75])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Spirit/Life"
+  },
+  {
+   "id": "BM-COL-TL350D650C176",
+   "tube": "DT",
+   "discipline": null,
+   "useStated": "Columbus Spirit: 'Top-Performance Road-Race'; Columbus Life: 'Wide range of specifications: road-race, gravel, urban and mtb'",
+   "material": "steel",
+   "od": 35.0,
+   "wall": 0.45,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920,
+   "EI": 1530768500.5125268,
+   "GJ": 1180878557.538235,
+   "EA": 10257221.474154307,
+   "massPerMetre": 380.98251189715995,
+   "My": 383212.79468612914,
+   "Ty": 442496.02033789095,
+   "Ny": 44936.3988391522,
+   "provenance": {
+    "tube": "BM-COL-TL350D650C176",
+    "od": "BM-COL-TL350D650C176",
+    "wall": "BM-COL-TL350D650C176 (centre/thinnest of wall [0.65, 0.45, 0.65])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Spirit/Life"
+  },
+  {
+   "id": "BM-COL-TL380D670C177",
+   "tube": "DT",
+   "discipline": null,
+   "useStated": "Columbus Spirit: 'Top-Performance Road-Race'; Columbus Life: 'Wide range of specifications: road-race, gravel, urban and mtb'",
+   "material": "steel",
+   "od": 38.0,
+   "wall": 0.45,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920,
+   "EI": 1965096516.231695,
+   "GJ": 1515931598.235879,
+   "EA": 11147862.991447028,
+   "massPerMetre": 414.063482539461,
+   "My": 453104.9611361302,
+   "Ty": 523200.54256619944,
+   "Ny": 48838.25691491079,
+   "provenance": {
+    "tube": "BM-COL-TL380D670C177",
+    "od": "BM-COL-TL380D670C177",
+    "wall": "BM-COL-TL380D670C177 (centre/thinnest of wall [0.65, 0.45, 0.65])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Spirit/Life"
+  },
+  {
+   "id": "BM-COL-TL440D670C171",
+   "tube": "DT",
+   "discipline": null,
+   "useStated": "Columbus Spirit: 'Top-Performance Road-Race'; Columbus Life: 'Wide range of specifications: road-race, gravel, urban and mtb'",
+   "material": "steel",
+   "od": 44.0,
+   "wall": 0.45,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920,
+   "EI": 3065508603.488558,
+   "GJ": 2364820922.691173,
+   "EA": 12929146.026032433,
+   "massPerMetre": 480.22542382406175,
+   "My": 610447.6006946912,
+   "Ty": 704884.1731744823,
+   "Ny": 56641.973066427796,
+   "provenance": {
+    "tube": "BM-COL-TL440D670C171",
+    "od": "BM-COL-TL440D670C171",
+    "wall": "BM-COL-TL440D670C171 (centre/thinnest of wall [0.6, 0.45, 0.6])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Spirit/Life"
+  },
+  {
+   "id": "BM-COL-TL317S635C110",
+   "tube": "ST",
+   "discipline": null,
+   "useStated": "Columbus Spirit: 'Top-Performance Road-Race'; Columbus Life: 'Wide range of specifications: road-race, gravel, urban and mtb'",
+   "material": "steel",
+   "od": 31.7,
+   "wall": 0.5,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920,
+   "EI": 1252634845.1828399,
+   "GJ": 966318309.1410478,
+   "EA": 10291857.533160158,
+   "massPerMetre": 382.2689940888058,
+   "My": 346229.24968250346,
+   "Ty": 399791.101011031,
+   "Ny": 45088.137764320694,
+   "provenance": {
+    "tube": "BM-COL-TL317S635C110",
+    "od": "BM-COL-TL317S635C110",
+    "wall": "BM-COL-TL317S635C110 (centre/thinnest of wall [0.8, 0.5])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Spirit/Life"
+  },
+  {
+   "id": "BM-COL-TL286S520C103",
+   "tube": "ST",
+   "discipline": null,
+   "useStated": "Columbus Spirit: 'Top-Performance Road-Race'; Columbus Life: 'Wide range of specifications: road-race, gravel, urban and mtb'",
+   "material": "steel",
+   "od": 28.6,
+   "wall": 0.6,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920,
+   "EI": 1086685569.6724327,
+   "GJ": 838300296.6044481,
+   "EA": 11083538.881864779,
+   "massPerMetre": 411.674301326406,
+   "My": 332917.3240421705,
+   "Ty": 384419.8133072741,
+   "Ny": 48556.45605388379,
+   "provenance": {
+    "tube": "BM-COL-TL286S520C103",
+    "od": "BM-COL-TL286S520C103",
+    "wall": "BM-COL-TL286S520C103 (centre/thinnest of wall [0.8, 0.6, 1.0])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Spirit/Life"
+  },
+  {
+   "id": "BM-COL-TL286S635C104",
+   "tube": "ST",
+   "discipline": null,
+   "useStated": "Columbus Spirit: 'Top-Performance Road-Race'; Columbus Life: 'Wide range of specifications: road-race, gravel, urban and mtb'",
+   "material": "steel",
+   "od": 28.6,
+   "wall": 0.6,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920,
+   "EI": 1086685569.6724327,
+   "GJ": 838300296.6044481,
+   "EA": 11083538.881864779,
+   "massPerMetre": 411.674301326406,
+   "My": 332917.3240421705,
+   "Ty": 384419.8133072741,
+   "Ny": 48556.45605388379,
+   "provenance": {
+    "tube": "BM-COL-TL286S635C104",
+    "od": "BM-COL-TL286S635C104",
+    "wall": "BM-COL-TL286S635C104 (centre/thinnest of wall [0.8, 0.6, 1.0])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Spirit/Life"
+  },
+  {
+   "id": "BM-COL-TL460H600C044",
+   "tube": "HT",
+   "discipline": null,
+   "useStated": "Columbus Spirit: 'Top-Performance Road-Race'; Columbus Life: 'Wide range of specifications: road-race, gravel, urban and mtb'",
+   "material": "steel",
+   "od": 46.0,
+   "wall": 1.1,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920,
+   "EI": 8216208884.068212,
+   "GJ": 6338218281.995478,
+   "EA": 32584284.843768,
+   "massPerMetre": 1210.27343705424,
+   "My": 1564992.1683939449,
+   "Ty": 1807097.2994038009,
+   "Ny": 142750.20026793602,
+   "provenance": {
+    "tube": "BM-COL-TL460H600C044",
+    "od": "BM-COL-TL460H600C044",
+    "wall": "BM-COL-TL460H600C044 (wall_uniform)",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Spirit/Life"
+  },
+  {
+   "id": "BM-COL-TL560H600C045",
+   "tube": "HT",
+   "discipline": null,
+   "useStated": "Columbus Spirit: 'Top-Performance Road-Race'; Columbus Life: 'Wide range of specifications: road-race, gravel, urban and mtb'",
+   "material": "steel",
+   "od": 56.0,
+   "wall": 1.0,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920,
+   "EI": 13724950715.094917,
+   "GJ": 10587819123.073223,
+   "EA": 36285395.14896211,
+   "massPerMetre": 1347.7432483900213,
+   "My": 2147441.2683481844,
+   "Ty": 2479651.5886994717,
+   "Ny": 158964.58827164353,
+   "provenance": {
+    "tube": "BM-COL-TL560H600C045",
+    "od": "BM-COL-TL560H600C045",
+    "wall": "BM-COL-TL560H600C045 (wall_uniform)",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Spirit/Life"
+  },
+  {
+   "id": "BM-COL-TL240C410S172",
+   "tube": "CS",
+   "discipline": null,
+   "useStated": "Columbus Spirit: 'Top-Performance Road-Race'; Columbus Life: 'Wide range of specifications: road-race, gravel, urban and mtb'",
+   "material": "steel",
+   "od": 24.0,
+   "wall": 0.5,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920,
+   "EI": 535364203.71061,
+   "GJ": 412995242.86247057,
+   "EA": 7751879.872732815,
+   "massPerMetre": 287.9269667015045,
+   "My": 195450.42357688936,
+   "Ty": 225686.70933068692,
+   "Ny": 33960.61658530567,
+   "provenance": {
+    "tube": "BM-COL-TL240C410S172",
+    "od": "BM-COL-TL240C410S172",
+    "wall": "BM-COL-TL240C410S172 (centre/thinnest of wall [0.7, 0.5])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Spirit/Life",
+   "sectionNote": "round section at the listed OD; the ovalised end is not modelled"
+  },
+  {
+   "id": "BM-COL-TL222C500S161",
+   "tube": "CS",
+   "discipline": null,
+   "useStated": "Columbus Spirit: 'Top-Performance Road-Race'; Columbus Life: 'Wide range of specifications: road-race, gravel, urban and mtb'",
+   "material": "steel",
+   "od": 22.2,
+   "wall": 0.75,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920,
+   "EI": 611157235.0270954,
+   "GJ": 471464152.7351879,
+   "EA": 10613478.081071422,
+   "massPerMetre": 394.21490015408136,
+   "My": 241211.77873227277,
+   "Ty": 278527.3707655723,
+   "Ny": 46497.142069455746,
+   "provenance": {
+    "tube": "BM-COL-TL222C500S161",
+    "od": "BM-COL-TL222C500S161",
+    "wall": "BM-COL-TL222C500S161 (wall_uniform)",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Spirit/Life",
+   "sectionNote": "round section at the listed OD; the ovalised end is not modelled"
+  },
+  {
+   "id": "BM-COL-TL170V560S127",
+   "tube": "SS",
+   "discipline": null,
+   "useStated": "Columbus Spirit: 'Top-Performance Road-Race'; Columbus Life: 'Wide range of specifications: road-race, gravel, urban and mtb'",
+   "material": "steel",
+   "od": 17.0,
+   "wall": 0.5,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920,
+   "EI": 185395690.83922827,
+   "GJ": 143019532.93311897,
+   "EA": 5442809.272344316,
+   "massPerMetre": 202.1614872585032,
+   "My": 95554.0815529916,
+   "Ty": 110336.34941357432,
+   "Ny": 23844.68824074653,
+   "provenance": {
+    "tube": "BM-COL-TL170V560S127",
+    "od": "BM-COL-TL170V560S127",
+    "wall": "BM-COL-TL170V560S127 (wall_uniform)",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Spirit/Life"
+  },
+  {
+   "id": "BM-COL-TZ286T650C105",
+   "tube": "TT",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 28.6,
+   "wall": 0.5,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 915178113.8264699,
+   "GJ": 705994544.9518481,
+   "EA": 9269269.124416674,
+   "massPerMetre": 344.287138906905,
+   "My": 231613.50866071167,
+   "Ty": 267444.24314643117,
+   "Ny": 33545.92635503177,
+   "provenance": {
+    "tube": "BM-COL-TZ286T650C105",
+    "od": "BM-COL-TZ286T650C105",
+    "wall": "BM-COL-TZ286T650C105 (centre/thinnest of wall [0.8, 0.5, 0.8])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-COL-TZ317T650C106",
+   "tube": "TT",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 31.7,
+   "wall": 0.5,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 1252634845.1828399,
+   "GJ": 966318309.1410478,
+   "EA": 10291857.533160158,
+   "massPerMetre": 382.2689940888058,
+   "My": 286015.46712902456,
+   "Ty": 330262.2138786778,
+   "Ny": 37246.72250096057,
+   "provenance": {
+    "tube": "BM-COL-TZ317T650C106",
+    "od": "BM-COL-TZ317T650C106",
+    "wall": "BM-COL-TZ317T650C106 (centre/thinnest of wall [0.7, 0.5, 0.7])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-COL-TZ350D750C150",
+   "tube": "DT",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 35.0,
+   "wall": 0.5,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 1693548660.1215444,
+   "GJ": 1306451823.5223343,
+   "EA": 11380419.387629027,
+   "massPerMetre": 422.7012915405067,
+   "My": 350230.47120880923,
+   "Ty": 404411.3136616309,
+   "Ny": 41186.27968856219,
+   "provenance": {
+    "tube": "BM-COL-TZ350D750C150",
+    "od": "BM-COL-TZ350D750C150",
+    "wall": "BM-COL-TZ350D750C150 (centre/thinnest of wall [0.8, 0.5, 0.8])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-COL-TZ380D670C151",
+   "tube": "DT",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 38.0,
+   "wall": 0.5,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 2174804329.9864435,
+   "GJ": 1677706197.4181137,
+   "EA": 12370021.07350981,
+   "massPerMetre": 459.4579255875072,
+   "My": 414248.4438069417,
+   "Ty": 478332.90108664264,
+   "Ny": 44767.69531365455,
+   "provenance": {
+    "tube": "BM-COL-TZ380D670C151",
+    "od": "BM-COL-TZ380D670C151",
+    "wall": "BM-COL-TZ380D670C151 (centre/thinnest of wall [0.7, 0.5, 0.7])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-COL-TZ380D750C144",
+   "tube": "DT",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 38.0,
+   "wall": 0.5,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 2174804329.9864435,
+   "GJ": 1677706197.4181137,
+   "EA": 12370021.07350981,
+   "massPerMetre": 459.4579255875072,
+   "My": 414248.4438069417,
+   "Ty": 478332.90108664264,
+   "Ny": 44767.69531365455,
+   "provenance": {
+    "tube": "BM-COL-TZ380D750C144",
+    "od": "BM-COL-TZ380D750C144",
+    "wall": "BM-COL-TZ380D750C144 (centre/thinnest of wall [1.0, 0.5, 0.8])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-COL-TZ420D670C157",
+   "tube": "DT",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 42.0,
+   "wall": 0.5,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 2947518313.045023,
+   "GJ": 2273799841.491875,
+   "EA": 13689489.988017526,
+   "massPerMetre": 508.466770983508,
+   "My": 507962.33966308786,
+   "Ty": 586544.3870853519,
+   "Ny": 49542.91614711104,
+   "provenance": {
+    "tube": "BM-COL-TZ420D670C157",
+    "od": "BM-COL-TZ420D670C157",
+    "wall": "BM-COL-TZ420D670C157 (centre/thinnest of wall [0.7, 0.5, 0.7])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-COL-TZ440D670C161",
+   "tube": "DT",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 44.0,
+   "wall": 0.5,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 3394488407.834511,
+   "GJ": 2618605343.1866226,
+   "EA": 14349224.445271378,
+   "massPerMetre": 532.9711936815083,
+   "My": 558400.6904662831,
+   "Ty": 644785.5779127629,
+   "Ny": 51930.526563839274,
+   "provenance": {
+    "tube": "BM-COL-TZ440D670C161",
+    "od": "BM-COL-TZ440D670C161",
+    "wall": "BM-COL-TZ440D670C161 (centre/thinnest of wall [0.7, 0.5, 0.7])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-COL-TZ440D760C166",
+   "tube": "DT",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 44.0,
+   "wall": 0.6,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 4045596985.5000353,
+   "GJ": 3120889103.100027,
+   "EA": 17179485.266890474,
+   "massPerMetre": 638.0951670559319,
+   "My": 665509.4608181876,
+   "Ty": 768464.1327032465,
+   "Ny": 62173.375251603626,
+   "provenance": {
+    "tube": "BM-COL-TZ440D760C166",
+    "od": "BM-COL-TZ440D760C166",
+    "wall": "BM-COL-TZ440D760C166 (centre/thinnest of wall [0.75, 0.6, 0.75])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-COL-TZ286S635C107",
+   "tube": "ST",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 28.6,
+   "wall": 0.6,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 1086685569.6724327,
+   "GJ": 838300296.6044481,
+   "EA": 11083538.881864779,
+   "massPerMetre": 411.674301326406,
+   "My": 275018.65899135824,
+   "Ty": 317564.1936016611,
+   "Ny": 40111.85500103443,
+   "provenance": {
+    "tube": "BM-COL-TZ286S635C107",
+    "od": "BM-COL-TZ286S635C107",
+    "wall": "BM-COL-TZ286S635C107 (centre/thinnest of wall [0.8, 0.6])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-COL-TZ317S635C108",
+   "tube": "ST",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 31.7,
+   "wall": 0.6,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 1488926344.487928,
+   "GJ": 1148600322.8906872,
+   "EA": 12310644.972356962,
+   "massPerMetre": 457.25252754468715,
+   "My": 339968.1603757925,
+   "Ty": 392561.41781773133,
+   "Ny": 44552.810376149006,
+   "provenance": {
+    "tube": "BM-COL-TZ317S635C108",
+    "od": "BM-COL-TZ317S635C108",
+    "wall": "BM-COL-TZ317S635C108 (centre/thinnest of wall [0.8, 0.6])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-COL-TZ286S640C096",
+   "tube": "ST",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 28.6,
+   "wall": 0.6,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 1086685569.6724327,
+   "GJ": 838300296.6044481,
+   "EA": 11083538.881864779,
+   "massPerMetre": 411.674301326406,
+   "My": 275018.65899135824,
+   "Ty": 317564.1936016611,
+   "Ny": 40111.85500103443,
+   "provenance": {
+    "tube": "BM-COL-TZ286S640C096",
+    "od": "BM-COL-TZ286S640C096",
+    "wall": "BM-COL-TZ286S640C096 (centre/thinnest of wall [0.8, 0.6, 1.2])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-COL-TZ286S550C101",
+   "tube": "ST",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 28.6,
+   "wall": 0.6,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 1086685569.6724327,
+   "GJ": 838300296.6044481,
+   "EA": 11083538.881864779,
+   "massPerMetre": 411.674301326406,
+   "My": 275018.65899135824,
+   "Ty": 317564.1936016611,
+   "Ny": 40111.85500103443,
+   "provenance": {
+    "tube": "BM-COL-TZ286S550C101",
+    "od": "BM-COL-TZ286S550C101",
+    "wall": "BM-COL-TZ286S550C101 (centre/thinnest of wall [0.8, 0.6, 1.2])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-COL-TZ328S560C098",
+   "tube": "ST",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 32.8,
+   "wall": 0.5,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 1389827202.8364284,
+   "GJ": 1072152413.6166732,
+   "EA": 10654711.484649807,
+   "massPerMetre": 395.7464265727071,
+   "My": 306698.2212995603,
+   "Ty": 354144.6012545611,
+   "Ny": 38559.90823016121,
+   "provenance": {
+    "tube": "BM-COL-TZ328S560C098",
+    "od": "BM-COL-TZ328S560C098",
+    "wall": "BM-COL-TZ328S560C098 (centre/thinnest of wall [0.7, 0.5, 0.9])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-COL-TZ360H600C043",
+   "tube": "HT",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 36.0,
+   "wall": 1.1,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 3859929484.064413,
+   "GJ": 2977659887.706833,
+   "EA": 25327205.813975584,
+   "massPerMetre": 940.7247873762359,
+   "My": 776070.4782775011,
+   "Ty": 896128.9990872736,
+   "Ny": 91660.36389819735,
+   "provenance": {
+    "tube": "BM-COL-TZ360H600C043",
+    "od": "BM-COL-TZ360H600C043",
+    "wall": "BM-COL-TZ360H600C043 (wall_uniform)",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-COL-TZ240C425S176",
+   "tube": "CS",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 24.0,
+   "wall": 0.6,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 634400390.2015252,
+   "GJ": 489394586.7268909,
+   "EA": 9262671.77984414,
+   "massPerMetre": 344.04209467992524,
+   "My": 191327.1018068092,
+   "Ty": 220925.50746286448,
+   "Ny": 33522.050250864515,
+   "provenance": {
+    "tube": "BM-COL-TZ240C425S176",
+    "od": "BM-COL-TZ240C425S176",
+    "wall": "BM-COL-TZ240C425S176 (centre/thinnest of wall [0.8, 0.6])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona",
+   "sectionNote": "round section at the listed OD; the ovalised end is not modelled"
+  },
+  {
+   "id": "BM-COL-TZ240C500S158",
+   "tube": "CS",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 24.0,
+   "wall": 0.9,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 916255031.3677692,
+   "GJ": 706825309.9122791,
+   "EA": 13715879.36630768,
+   "massPerMetre": 509.44694789142807,
+   "My": 276330.8824759939,
+   "Ty": 319079.4187658438,
+   "Ny": 49638.42056378018,
+   "provenance": {
+    "tube": "BM-COL-TZ240C500S158",
+    "od": "BM-COL-TZ240C500S158",
+    "wall": "BM-COL-TZ240C500S158 (wall_uniform)",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona",
+   "sectionNote": "round section at the listed OD; the ovalised end is not modelled"
+  },
+  {
+   "id": "BM-COL-TZ222C500S154",
+   "tube": "CS",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 22.2,
+   "wall": 0.75,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 611157235.0270954,
+   "GJ": 471464152.7351879,
+   "EA": 10613478.081071422,
+   "massPerMetre": 394.21490015408136,
+   "My": 199261.90417013835,
+   "Ty": 230087.8280237336,
+   "Ny": 38410.682579115615,
+   "provenance": {
+    "tube": "BM-COL-TZ222C500S154",
+    "od": "BM-COL-TZ222C500S154",
+    "wall": "BM-COL-TZ222C500S154 (wall_uniform)",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona",
+   "sectionNote": "round section at the listed OD; the ovalised end is not modelled"
+  },
+  {
+   "id": "BM-COL-TZ160V560S116",
+   "tube": "SS",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 16.0,
+   "wall": 0.7,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 207185631.40046874,
+   "GJ": 159828915.65179017,
+   "EA": 7065756.037188804,
+   "massPerMetre": 262.44236709558413,
+   "My": 93726.83325259299,
+   "Ty": 108226.42481735146,
+   "Ny": 25571.30756315948,
+   "provenance": {
+    "tube": "BM-COL-TZ160V560S116",
+    "od": "BM-COL-TZ160V560S116",
+    "wall": "BM-COL-TZ160V560S116 (wall_uniform)",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-COL-TZ190V560S117",
+   "tube": "SS",
+   "discipline": null,
+   "useStated": "Columbus Zona: 'Perfect solution for offroad and training purpose'",
+   "material": "steel",
+   "od": 19.0,
+   "wall": 0.6,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 308564139.10841817,
+   "GJ": 238035193.026494,
+   "EA": 7283468.408082571,
+   "massPerMetre": 270.52882658592404,
+   "My": 117548.24346987356,
+   "Ty": 135733.02002019834,
+   "Ny": 26359.21900067978,
+   "provenance": {
+    "tube": "BM-COL-TZ190V560S117",
+    "od": "BM-COL-TZ190V560S117",
+    "wall": "BM-COL-TZ190V560S117 (wall_uniform)",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "datasheet",
+    "confidence": "high",
+    "source": "SRC-COLUMBUS-TUBESPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Zona"
+  },
+  {
+   "id": "BM-SET-COL-ZONA-GRAVEL-CX#HT",
+   "tube": "HT",
+   "discipline": null,
+   "useStated": "All-Purpose Hi-Resistance tubes family ... off road and training",
+   "material": "steel",
+   "od": 36.0,
+   "wall": 1.0,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 760,
+   "EI": 3538650695.0953727,
+   "GJ": 2729816250.502145,
+   "EA": 23090706.00388498,
+   "massPerMetre": 857.6547944300135,
+   "My": 711474.7429292283,
+   "Ty": 821540.2687036195,
+   "Ny": 83566.3645854885,
+   "provenance": {
+    "tube": "BM-SET-COL-ZONA-GRAVEL-CX#HT",
+    "od": "BM-SET-COL-ZONA-GRAVEL-CX#HT",
+    "wall": "BM-SET-COL-ZONA-GRAVEL-CX#HT (wall_uniform)",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": "MAT-COLUMBUS-ZONA-YIELD",
+    "status": "literature",
+    "confidence": "low",
+    "source": "SRC-MG-ZONA-GRAVEL-CX",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "family": "Columbus Zona Gravel/CX Tube Set (sold by Metal-Guru)"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-SUPERLIGHT#TT",
+   "tube": "TT",
+   "discipline": null,
+   "useStated": "custom-drawn dimensions for modern allroad and randonneur bikes (Kaisei family statement on SRC-RH-KAISEI-OS)",
+   "material": "steel",
+   "od": 25.4,
+   "wall": 0.4,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": null,
+   "EI": 515549491.62102664,
+   "GJ": 397709607.8219348,
+   "EA": 6597344.5725385845,
+   "massPerMetre": 245.04422698000457,
+   "My": null,
+   "Ty": null,
+   "Ny": null,
+   "provenance": {
+    "tube": "BM-SET-KAISEI-RH-SUPERLIGHT#TT",
+    "od": "BM-SET-KAISEI-RH-SUPERLIGHT#TT",
+    "wall": "BM-SET-KAISEI-RH-SUPERLIGHT#TT (centre/thinnest of wall [0.7, 0.4, 0.7])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": null,
+    "status": "datasheet",
+    "confidence": "medium",
+    "source": "SRC-RH-KAISEI-SUPERLIGHT",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "yieldNote": "no yield strength recorded (grade unknown); yield capacities not computed",
+   "family": "Rene Herse x Kaisei Superlight tubeset"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-SUPERLIGHT#DT",
+   "tube": "DT",
+   "discipline": null,
+   "useStated": "custom-drawn dimensions for modern allroad and randonneur bikes (Kaisei family statement on SRC-RH-KAISEI-OS)",
+   "material": "steel",
+   "od": 28.6,
+   "wall": 0.4,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": null,
+   "EI": 739901430.0926024,
+   "GJ": 570781103.2142932,
+   "EA": 7441804.6778235035,
+   "massPerMetre": 276.4098880334444,
+   "My": null,
+   "Ty": null,
+   "Ny": null,
+   "provenance": {
+    "tube": "BM-SET-KAISEI-RH-SUPERLIGHT#DT",
+    "od": "BM-SET-KAISEI-RH-SUPERLIGHT#DT",
+    "wall": "BM-SET-KAISEI-RH-SUPERLIGHT#DT (centre/thinnest of wall [0.7, 0.4, 0.7])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": null,
+    "status": "datasheet",
+    "confidence": "medium",
+    "source": "SRC-RH-KAISEI-SUPERLIGHT",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "yieldNote": "no yield strength recorded (grade unknown); yield capacities not computed",
+   "family": "Rene Herse x Kaisei Superlight tubeset"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-MULE#DT",
+   "tube": "DT",
+   "discipline": null,
+   "useStated": "'ideal for riders who find the Superlight tubeset too flexible'; suits front low-rider camping loads (SRC-RH-KAISEI-MULE)",
+   "material": "steel",
+   "od": 31.8,
+   "wall": 0.5,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": null,
+   "EI": 1264715985.0308795,
+   "GJ": 975638045.59525,
+   "EA": 10324844.25602284,
+   "massPerMetre": 383.49421522370545,
+   "My": null,
+   "Ty": null,
+   "Ny": null,
+   "provenance": {
+    "tube": "BM-SET-KAISEI-RH-MULE#DT",
+    "od": "BM-SET-KAISEI-RH-MULE#DT",
+    "wall": "BM-SET-KAISEI-RH-MULE#DT (centre/thinnest of wall [0.7, 0.5, 0.7])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": null,
+    "status": "datasheet",
+    "confidence": "medium",
+    "source": "SRC-RH-KAISEI-MULE",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "yieldNote": "no yield strength recorded (grade unknown); yield capacities not computed",
+   "family": "Rene Herse x Kaisei 'Mule' tubeset (OS down tube)"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-OVERSIZE#TT",
+   "tube": "TT",
+   "discipline": null,
+   "useStated": "'Ultimate performance for tall, heavy and/or very strong riders' (SRC-RH-KAISEI-OS); 'perfect for tall, heavy and/or strong riders' (SRC-RH-BLOG-OVERSIZED). No numeric rider-weight limit.",
+   "material": "steel",
+   "od": 28.6,
+   "wall": 0.4,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": null,
+   "EI": 739901430.0926024,
+   "GJ": 570781103.2142932,
+   "EA": 7441804.6778235035,
+   "massPerMetre": 276.4098880334444,
+   "My": null,
+   "Ty": null,
+   "Ny": null,
+   "provenance": {
+    "tube": "BM-SET-KAISEI-RH-OVERSIZE#TT",
+    "od": "BM-SET-KAISEI-RH-OVERSIZE#TT",
+    "wall": "BM-SET-KAISEI-RH-OVERSIZE#TT (centre/thinnest of wall [0.7, 0.4, 0.7])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": null,
+    "status": "datasheet",
+    "confidence": "medium",
+    "source": "SRC-RH-KAISEI-OS",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "yieldNote": "no yield strength recorded (grade unknown); yield capacities not computed",
+   "family": "Rene Herse x Kaisei Oversize tubeset"
+  },
+  {
+   "id": "BM-TANGE-PRESTIGE-DT-381x650",
+   "tube": "DT",
+   "discipline": null,
+   "useStated": "Retailer table; units not stated but butt profile sums to 650, consistent with mm. The same retailer page shows identical data for a 19 x 0.9 wishbone seat stay - a listing error, so that stay is NOT recorded.",
+   "material": "steel",
+   "od": 38.1,
+   "wall": 0.5,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": null,
+   "EI": 2192247131.768588,
+   "GJ": 1691162073.0786252,
+   "EA": 12403007.79637251,
+   "massPerMetre": 460.6831467224075,
+   "My": null,
+   "Ty": null,
+   "Ny": null,
+   "provenance": {
+    "tube": "BM-TANGE-PRESTIGE-DT-381x650",
+    "od": "BM-TANGE-PRESTIGE-DT-381x650",
+    "wall": "BM-TANGE-PRESTIGE-DT-381x650 (centre/thinnest of wall [0.8, 0.5, 0.8])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": null,
+    "status": "literature",
+    "confidence": "medium",
+    "source": "SRC-MG-TANGE; product https://metal-guru.com/collections/tubing-steel/products/tange-down-tube-38-1-x-650 (retrieved 2026-12-02)",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "yieldNote": "no yield strength recorded (grade unknown); yield capacities not computed",
+   "family": "Tange"
+  },
+  {
+   "id": "BM-VELOSPEC-PRO-TT-318x650",
+   "tube": "TT",
+   "discipline": "mtb",
+   "useStated": "MTB tube - included only as a heavier-duty reference. Taper lengths not given. Other Velospec rows (34.9 x 680 0.8/0.5/0.8; 38.1 x 800 1.0/0.7/0.9; 42 x 850 0.9/0.7/0.9; 44.5 x 850 1.0/0.7/0.9) are MTB down/top tubes; two listings have titles that disagree with their spec rows, so they are not recorded individually.",
+   "material": "steel",
+   "od": 31.8,
+   "wall": 0.6,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": null,
+   "EI": 1503331629.8687043,
+   "GJ": 1159712971.6130004,
+   "EA": 12350229.039792176,
+   "massPerMetre": 458.7227929065665,
+   "My": null,
+   "Ty": null,
+   "Ny": null,
+   "provenance": {
+    "tube": "BM-VELOSPEC-PRO-TT-318x650",
+    "od": "BM-VELOSPEC-PRO-TT-318x650",
+    "wall": "BM-VELOSPEC-PRO-TT-318x650 (centre/thinnest of wall [0.9, 0.6, 0.9])",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yield": null,
+    "status": "datasheet",
+    "confidence": "low",
+    "source": "SRC-MG-VELOSPEC",
+    "computed_by": "calcs/compare/engine.py steel_benchmark"
+   },
+   "yieldNote": "no yield strength recorded (grade unknown); yield capacities not computed",
+   "family": "Velospec (Metal-Guru house brand)"
+  }
+ ],
+ "benchmarksSkipped": [
+  {
+   "id": "BM-COL-TL560H250S059",
+   "reason": "tapered tube: v1 compares round constant-OD sections only"
+  },
+  {
+   "id": "BM-COL-TX317T600C098",
+   "reason": "family XCR: stainless, not characterised for targets (D-016)"
+  },
+  {
+   "id": "BM-COL-TX350T600S104",
+   "reason": "family XCR: stainless, not characterised for targets (D-016)"
+  },
+  {
+   "id": "BM-COL-TX350D670C132",
+   "reason": "family XCR: stainless, not characterised for targets (D-016)"
+  },
+  {
+   "id": "BM-COL-TX380D670C133",
+   "reason": "family XCR: stainless, not characterised for targets (D-016)"
+  },
+  {
+   "id": "BM-COL-TX440D670C139",
+   "reason": "family XCR: stainless, not characterised for targets (D-016)"
+  },
+  {
+   "id": "BM-COL-TX330S650C093",
+   "reason": "family XCR: stainless, not characterised for targets (D-016)"
+  },
+  {
+   "id": "BM-COL-TX286S635C105",
+   "reason": "family XCR: stainless, not characterised for targets (D-016)"
+  },
+  {
+   "id": "BM-COL-TX317S650C106",
+   "reason": "family XCR: stainless, not characterised for targets (D-016)"
+  },
+  {
+   "id": "BM-COL-TX328S550C094",
+   "reason": "family XCR: stainless, not characterised for targets (D-016)"
+  },
+  {
+   "id": "BM-COL-TX328S635C095",
+   "reason": "family XCR: stainless, not characterised for targets (D-016)"
+  },
+  {
+   "id": "BM-COL-TX460H600C040",
+   "reason": "family XCR: stainless, not characterised for targets (D-016)"
+  },
+  {
+   "id": "BM-COL-TX560H250S058",
+   "reason": "family XCR: stainless, not characterised for targets (D-016)"
+  },
+  {
+   "id": "BM-COL-TX240C500S150",
+   "reason": "family XCR: stainless, not characterised for targets (D-016)"
+  },
+  {
+   "id": "BM-COL-TX222C500S151",
+   "reason": "family XCR: stainless, not characterised for targets (D-016)"
+  },
+  {
+   "id": "BM-COL-TX160V560S114",
+   "reason": "family XCR: stainless, not characterised for targets (D-016)"
+  },
+  {
+   "id": "BM-SET-COL-XCR-GRAVEL#DT",
+   "reason": "material MAT-COLUMBUS-XCR-UTS: not a characterised steel (D-016)"
+  },
+  {
+   "id": "BM-SET-COL-XCR-GRAVEL#TT",
+   "reason": "material MAT-COLUMBUS-XCR-UTS: not a characterised steel (D-016)"
+  },
+  {
+   "id": "BM-SET-COL-XCR-GRAVEL#ST",
+   "reason": "material MAT-COLUMBUS-XCR-UTS: not a characterised steel (D-016)"
+  },
+  {
+   "id": "BM-SET-COL-XCR-GRAVEL#HT",
+   "reason": "material MAT-COLUMBUS-XCR-UTS: not a characterised steel (D-016)"
+  },
+  {
+   "id": "BM-SET-COL-XCR-GRAVEL#CS",
+   "reason": "material MAT-COLUMBUS-XCR-UTS: not a characterised steel (D-016)"
+  },
+  {
+   "id": "BM-SET-COL-XCR-GRAVEL#SS",
+   "reason": "material MAT-COLUMBUS-XCR-UTS: not a characterised steel (D-016)"
+  },
+  {
+   "id": "BM-SET-COL-LIFE-GRAVEL#HT",
+   "reason": "same section as an included row"
+  },
+  {
+   "id": "BM-SET-COL-LIFE-GRAVEL#TT",
+   "reason": "same section as an included row"
+  },
+  {
+   "id": "BM-SET-COL-LIFE-GRAVEL#DT",
+   "reason": "same section as an included Columbus row"
+  },
+  {
+   "id": "BM-SET-COL-LIFE-GRAVEL#ST",
+   "reason": "same section as an included Columbus row"
+  },
+  {
+   "id": "BM-SET-COL-LIFE-GRAVEL#CS",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-COL-LIFE-GRAVEL#SS",
+   "reason": "same section as an included Columbus row"
+  },
+  {
+   "id": "BM-SET-COL-ZONA-GRAVEL-CX#TT",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-COL-ZONA-GRAVEL-CX#DT",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-COL-ZONA-GRAVEL-CX#ST",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-COL-ZONA-GRAVEL-CX#CS",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-COL-ZONA-GRAVEL-CX#SS",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-SUPERLIGHT#ST",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-SUPERLIGHT#HT",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-SUPERLIGHT#SS",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-SUPERLIGHT#CS",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-MULE#TT",
+   "reason": "same section as an included row"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-MULE#ST",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-MULE#HT",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-MULE#SS",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-MULE#CS",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-OVERSIZE#DT",
+   "reason": "same section as an included row"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-OVERSIZE#ST",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-OVERSIZE#HT",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-OVERSIZE#SS",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-SET-KAISEI-RH-OVERSIZE#CS",
+   "reason": "OD or wall not stated, or oval without dimensions"
+  },
+  {
+   "id": "BM-COL-TY350T600S127",
+   "reason": "titanium: tool targets steel (D-023)"
+  },
+  {
+   "id": "BM-COL-TY400T600S128",
+   "reason": "titanium: tool targets steel (D-023)"
+  },
+  {
+   "id": "BM-COL-TY400D650C188",
+   "reason": "titanium: tool targets steel (D-023)"
+  },
+  {
+   "id": "BM-COL-TY440D670C183",
+   "reason": "titanium: tool targets steel (D-023)"
+  },
+  {
+   "id": "BM-COL-TY500D670C187",
+   "reason": "titanium: tool targets steel (D-023)"
+  },
+  {
+   "id": "BM-COL-TY317S650C111",
+   "reason": "titanium: tool targets steel (D-023)"
+  },
+  {
+   "id": "BM-COL-TY350S650C112",
+   "reason": "titanium: tool targets steel (D-023)"
+  },
+  {
+   "id": "BM-COL-TY317S620C113",
+   "reason": "titanium: tool targets steel (D-023)"
+  },
+  {
+   "id": "BM-COL-TY464H600C054",
+   "reason": "titanium: tool targets steel (D-023)"
+  },
+  {
+   "id": "BM-COL-TY560H250S060",
+   "reason": "titanium: tool targets steel (D-023)"
+  },
+  {
+   "id": "BM-COL-TY240C500S166",
+   "reason": "titanium: tool targets steel (D-023)"
+  },
+  {
+   "id": "BM-COL-TY240C500S175",
+   "reason": "titanium: tool targets steel (D-023)"
+  },
+  {
+   "id": "BM-COL-TY190V560S129",
+   "reason": "titanium: tool targets steel (D-023)"
+  },
+  {
+   "id": "BM-COL-TY160V560C135",
+   "reason": "titanium: tool targets steel (D-023)"
+  }
+ ]
+}
