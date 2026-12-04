@@ -14,7 +14,7 @@ import argparse
 import json
 from pathlib import Path
 
-from calcs.compare.engine import compare_design
+from calcs.compare.engine import DesignError, compare_design
 from calcs.compare.make_bundle import ROOT, write_json
 
 
@@ -95,6 +95,24 @@ DESIGNS = [
      {"tube": "DT", "mandrelOD": 80, "plies": P("UD0")}),
     ("V46", "large thin twill, high case, HOT (buckling)", {"tube": "DT", "mandrelOD": 90, "plies": P("TW0"),
                                                            "case": "high", "condition": "HOT", "designFactor": 1.2}),
+    # --- v1.1: damage knock-down, buckling from another case, unbalanced ---
+    ("V47", "V07 layup with damageKnockdown 0.7", {"tube": "DT", "mandrelOD": 38, "plies": SYM_DT, "damageKnockdown": 0.7}),
+    ("V48", "V07 layup, HOT, damageKnockdown 0.5, DF 1.2",
+     {"tube": "DT", "mandrelOD": 38, "plies": SYM_DT, "condition": "HOT", "damageKnockdown": 0.5, "designFactor": 1.2}),
+    ("V49", "single twill DT 70: compression governed by buckling (high case), bending by strength",
+     {"tube": "DT", "mandrelOD": 70, "plies": P("TW0")}),
+    ("V50", "single UD 0 DT 60, knock-down 0.7: buckling from the high case still governs (knock-down does not "
+            "change buckling)", {"tube": "DT", "mandrelOD": 60, "plies": P("UD0"), "damageKnockdown": 0.7}),
+    ("V54", "single UD 0 DT 70 HOT: buckling (high case) governs at HOT too",
+     {"tube": "DT", "mandrelOD": 70, "plies": P("UD0"), "condition": "HOT"}),
+    ("V51", "unbalanced [+20/0/0/+20] TT, nominal, knock-down 0.6",
+     {"tube": "TT", "mandrelOD": 30, "plies": P("UD20", "UD0", "UD0", "UD20"), "case": "nominal",
+      "damageKnockdown": 0.6}),
+    ("V52", "unbalanced twill -15 + UD, PC60 HOT high", {"tube": "ST", "mandrelOD": 30,
+                                                       "plies": P("TW-15", "UD0", "UD-15", "TW-15"),
+                                                       "postcure": "PC60", "condition": "HOT", "case": "high"}),
+    ("V53", "PC40 RT selected (HOT unavailable for the other-condition output)",
+     {"tube": "SS", "mandrelOD": 14, "plies": P("TW0", "UD0", "TW0"), "postcure": "PC40"}),
     ("V44", "CS PC80 HOT high, unbalanced", {"tube": "CS", "mandrelOD": 18, "plies": P("UD15", "UD0", "UD0"),
                                               "condition": "HOT", "case": "high"}),
 ]
@@ -102,11 +120,15 @@ DESIGNS = [
 
 def expected(r: dict) -> dict:
     lam = {k: r["laminate"][k] for k in ("t", "Ex", "Etheta", "Gxtheta", "nuxtheta", "balanced", "symmetric")}
-    return {"resolvedInputs": {k: r["inputs"][k] for k in ("postcure", "condition", "case", "designFactor", "length")},
+    bk = r["buckling"]
+    return {"resolvedInputs": {k: r["inputs"][k] for k in ("postcure", "condition", "case", "designFactor",
+                                                           "damageKnockdown", "length")},
             "laminate": lam,
             "section": {k: r["section"][k] for k in ("ID", "OD", "R", "Rm")},
             "stiffness": r["stiffness"], "mass": r["mass"], "strength": r["strength"],
-            "buckling": {k: r["buckling"][k] for k in ("epsCrAxial", "epsCrBending", "Mcr", "Ncr")},
+            "buckling": {"Mcr": bk["Mcr"], "McrCase": bk["McrCase"], "Ncr": bk["Ncr"], "NcrCase": bk["NcrCase"],
+                         "byCase": {c: {k: v[k] for k in ("epsCrAxial", "epsCrBending", "Mcr", "Ncr")}
+                                    for c, v in bk["byCase"].items()}},
             "capacities": r["capacities"], "governing": r["governing"]}
 
 
@@ -114,14 +136,24 @@ def vectors_from_designs(designs, bundle) -> dict:
     out = []
     for vid, desc, d in designs:
         r = compare_design(d, bundle)
-        out.append({"id": vid, "description": desc, "design": d, "expected": expected(r),
-                    "warnings": r["warnings"], "fragileTie": r["diagnostics"]["fragileTie"]})
-    return {"schema": "compare-test-vectors/1", "contract": "docs/comparison-method.md (v1)",
+        other_c = "HOT" if r["inputs"]["condition"] == "RT" else "RT"
+        try:
+            ro = compare_design({**d, "condition": other_c}, bundle)
+            other = {"condition": other_c, "available": True, "expected": expected(ro)}
+            frag_o = ro["diagnostics"]["fragileTie"]
+        except DesignError as ex:
+            other = {"condition": other_c, "available": False, "reason": str(ex)}
+            frag_o = False
+        out.append({"id": vid, "description": desc, "design": d, "expected": expected(r), "otherCondition": other,
+                    "warnings": r["warnings"], "fragileTie": bool(r["diagnostics"]["fragileTie"] or frag_o)})
+    return {"schema": "compare-test-vectors/1.1", "contract": "docs/comparison-method.md (v1.1)",
             "generatedBy": "python3 -m calcs.compare.make_vectors (reference: calcs/compare/engine.py)",
             "bundle": "app/data/bundle.json",
             "tolerance": {"numbersRel": 1e-3, "labels": "exact (ply number, material, angle, mode, failureMode, side)"},
-            "notes": ("Booleans and governing labels must match exactly. warnings are informative only. "
-                      "Ply numbers are 1-based from the inside. Infinite values are written as null."),
+            "notes": ("Booleans, case names and governing labels must match exactly. warnings are informative only. "
+                      "Ply numbers are 1-based from the inside. Infinite values are written as null. "
+                      "otherCondition = the same design evaluated at the other condition (UI shows both, D-024); "
+                      "if that condition is unavailable, available=false and the engine must raise/report it."),
             "vectors": out}
 
 

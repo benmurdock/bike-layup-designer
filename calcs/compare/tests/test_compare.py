@@ -26,11 +26,11 @@ def rel(a, b):
 
 
 def synthetic_bundle(props: dict, length=500.0) -> dict:
-    """Minimal bundle with explicit ply sets under PC80/RT/low."""
+    """Minimal bundle with the same explicit ply sets in every case under PC80/RT."""
     full = {m: {"available": True, **p} for m, p in props.items()}
     return {"defaults": {"postcure": "PC80", "condition": "RT", "case": "low", "designFactor": 1.0},
             "postcures": [{"id": "PC80", "available": True}, {"id": "RT-ONLY", "available": False, "reason": "x"}],
-            "plyProps": {"PC80": {"RT": {"low": full}}},
+            "plyProps": {"PC80": {"RT": {c: full for c in ("low", "nominal", "high")}}},
             "tubes": [{"id": t, "typicalLength": length} for t in ("TT", "DT", "ST", "HT", "CS", "SS")]}
 
 
@@ -245,7 +245,9 @@ def test_bundle_shape_size_and_provenance(bundle):
     assert all(ids[p]["available"] for p in ("PC40", "PC60", "PC80"))
     assert {t["id"] for t in bundle["tubes"]} == {"TT", "DT", "ST", "HT", "CS", "SS"}
     for e in bundle["benchmarks"]:
-        assert e["provenance"]["tube"] == e["id"] and e["provenance"]["E"] == "D-016"
+        assert e["provenance"]["tube"] == e["id"] and e["provenance"]["E"] == "MAT-STEEL-TARGET-E"
+        assert e["provenance"]["density"] == "MAT-STEEL-4130-DENSITY-LIT" and e["density"] == 0.0078
+        assert e["E"] == 210000 and e["G"] == 81000
         for k in ("EI", "GJ", "EA", "massPerMetre", "My", "Ty", "Ny"):
             assert k in e
         assert e["discipline"] in (None, "road", "mtb")
@@ -270,7 +272,127 @@ def test_stored_bundle_and_vectors_are_current(bundle):
     assert tv["vectors"] == fresh["vectors"]
 
 
+def test_vectors_cover_v11_features():
+    tv = json.loads((ROOT / "app/data/test-vectors.json").read_text())
+    V = tv["vectors"]
+    assert any(v["expected"]["resolvedInputs"]["damageKnockdown"] < 1 for v in V)
+    assert any(v["expected"]["governing"]["Mcap"].get("case") == "high"
+               and v["expected"]["resolvedInputs"]["case"] == "low" for v in V)
+    assert any(not v["expected"]["laminate"]["balanced"] for v in V)
+    assert any(v["otherCondition"]["available"] is False for v in V)
+    for v in V:
+        oc = v["otherCondition"]
+        assert oc["condition"] != v["expected"]["resolvedInputs"]["condition"]
+        if oc["available"]:
+            assert oc["expected"]["resolvedInputs"]["condition"] == oc["condition"]
+
+
 def test_vectors_have_no_fragile_ties():
     tv = json.loads((ROOT / "app/data/test-vectors.json").read_text())
     for v in tv["vectors"]:
         assert v["fragileTie"] is False, v["id"]
+
+
+# ------------------------------------------------------------------ v1.1 (D-024)
+def test_ply_by_ply_stiffness_two_isotropic_materials_by_hand():
+    """Same ν, different E: in-laminate Ex,k = E_k exactly, so EI = Σ E_k I_k (hand formula)."""
+    E_a, E_b, nu = 200000.0, 70000.0, 0.3
+    a = iso_props(E_a, E_a / (2 * (1 + nu)), 500, 0.5, 7.8e-3)
+    b_ = iso_props(E_b, E_b / (2 * (1 + nu)), 300, 1.0, 2.7e-3)
+    b = synthetic_bundle({"UD": a, "TW": b_})
+    r = compare_design({"tube": "DT", "mandrelOD": 20, "plies": [{"material": "UD", "angle": 0},
+                                                                   {"material": "TW", "angle": 0}]}, b)
+    ring = lambda di, do: math.pi * (do ** 4 - di ** 4) / 64
+    area = lambda di, do: math.pi * (do ** 2 - di ** 2) / 4
+    EI = E_a * ring(20, 21) + E_b * ring(21, 23)
+    EA = E_a * area(20, 21) + E_b * area(21, 23)
+    GJ = 2 * (E_a / 2.6 * ring(20, 21) + E_b / 2.6 * ring(21, 23))
+    assert rel(r["stiffness"]["EI"], EI) < 1e-12
+    assert rel(r["stiffness"]["EA"], EA) < 1e-12
+    assert rel(r["stiffness"]["GJ"], GJ) < 1e-12
+    # smeared differs (stiff ply inside): Ex_smeared·I > EI here
+    assert r["stiffnessSmeared"]["EI"] > r["stiffness"]["EI"]
+
+
+def test_ply_by_ply_sums_match_A_matrix(bundle):
+    """Σ Ex,k t_k = 1/a11 and Σ G_k t_k = 1/a66 (consistency of the ply moduli with the laminate)."""
+    d = {"tube": "TT", "mandrelOD": 30, "plies": P_(("TW", 0), ("UD", 30), ("UD", 0), ("TW", 45))}
+    r = compare_design(d, bundle)
+    props = bundle["plyProps"]["PC80"]["RT"]["low"]
+    ts = [props[p["material"]]["t"] for p in d["plies"]]
+    lam = r["laminate"]
+    assert rel(sum(e * t for e, t in zip(lam["plyEx"], ts)), lam["Ex"] * lam["t"]) < 1e-10
+    assert rel(sum(g * t for g, t in zip(lam["plyG"], ts)), lam["Gxtheta"] * lam["t"]) < 1e-10
+
+
+def P_(*pairs):
+    return [{"material": m, "angle": a} for m, a in pairs]
+
+
+def test_damage_knockdown_scales_strength_not_buckling(bundle):
+    d = {"tube": "DT", "mandrelOD": 38, "plies": P_(("TW", 0), ("UD", 0), ("UD", 45), ("UD", -45), ("TW", 0))}
+    r1 = compare_design(d, bundle)
+    r2 = compare_design({**d, "damageKnockdown": 0.6}, bundle)
+    for k in ("M", "T", "Nc", "Nt"):
+        assert rel(r2["strength"][k], 0.6 * r1["strength"][k]) < 1e-12
+    assert r2["buckling"]["Mcr"] == r1["buckling"]["Mcr"]
+    assert r2["governing"]["Mcap"] == r1["governing"]["Mcap"]
+    for bad in (0, -0.1, 1.01, True):
+        with pytest.raises(DesignError):
+            compare_design({**d, "damageKnockdown": bad}, bundle)
+
+
+def test_buckling_uses_worst_case(bundle):
+    d = {"tube": "DT", "mandrelOD": 70, "plies": P_(("UD", 0))}
+    r = compare_design(d, bundle)          # case low selected
+    per = {c: compare_design({**d, "case": c}, bundle) for c in ("low", "nominal", "high")}
+    own = {c: per[c]["buckling"]["byCase"][c]["Mcr"] for c in per}
+    assert r["buckling"]["Mcr"] == min(own.values())
+    assert r["buckling"]["McrCase"] == min(own, key=own.get) == "high"
+    assert r["governing"]["Mcap"] == {"mode": "local-buckling", "case": "high"}
+    # strength still from the selected (low) case
+    assert r["strength"] == per["low"]["strength"]
+
+
+# ------------------------------------------------------------------ benchmark adapter
+def _adapter_on(tmp_path, monkeypatch, text):
+    from calcs.compare import make_bundle as mb
+    f = tmp_path / "steel-road-mtb.yaml"
+    f.write_text(text)
+    return mb.benchmarks_from_steel_road_mtb(f)
+
+
+def test_adapter_tolerates_nested_and_aliased_schema(tmp_path, monkeypatch):
+    text = """
+sets:
+  - id: SET-A
+    discipline: road
+    material: MAT-COLUMBUS-ZONA-UTS
+    source: SRC-X
+    tubes:
+      - {id: BM-A-TT, type: "Top tube", od_mm: 31.7, wall: [0.7, 0.5, 0.7]}
+      - {id: BM-A-DT, tube: DT, od: 35, wall_uniform: 0.6, discipline: "MTB / mountain"}
+      - {id: BM-A-ST, type: ST, od: 28.6, wall: null}
+      - {id: BM-A-HT, type: HT, od: [56, 46], wall_uniform: 1.0, shape: tapered}
+  - id: SET-B
+    discipline: mtb
+    material: titanium Ti-3Al-2.5V
+    tubes:
+      - {id: BM-B-TT, type: TT, od: 35, wall: 0.7}
+records:
+  - {id: BM-C-CS, type: chainstay, od: 22.2, wall: 0.8, yield_mpa: 700, category: road}
+"""
+    out, skipped = _adapter_on(tmp_path, monkeypatch, text)
+    got = {e["id"]: e for e in out}
+    assert set(got) == {"BM-A-TT", "BM-A-DT", "BM-C-CS"}
+    assert got["BM-A-TT"]["tube"] == "TT" and got["BM-A-TT"]["wall"] == 0.5
+    assert got["BM-A-TT"]["discipline"] == "road" and got["BM-A-DT"]["discipline"] == "mtb"
+    assert got["BM-A-TT"]["provenance"]["yield"] == "MAT-COLUMBUS-ZONA-YIELD"
+    assert got["BM-C-CS"]["yield"] == 700 and got["BM-C-CS"]["tube"] == "CS"
+    reasons = dict(skipped)
+    assert "wall" in reasons["BM-A-ST"] and "taper" in reasons["BM-A-HT"] and "titanium" in reasons["BM-B-TT"]
+
+
+def test_adapter_raises_only_when_nothing_found(tmp_path, monkeypatch):
+    with pytest.raises(ValueError):
+        _adapter_on(tmp_path, monkeypatch, "notes: nothing here\n")

@@ -4,18 +4,18 @@ REF-EGLASS-WOVEN-SCRIM; equal ply thickness = wall / n_plies; twill = UD 0 + UD 
 Ratio = ours / maker. Maker values are Rock West's own CLT (units assumed psi), not tests.
 Layups are being re-read by a parallel run; results may change when it lands.
 
-tube            segment             Ex     Ey    Gxy   mass      OD   EI N*m2   GJ N*m2    EA kN  layup
-BM-RWC-45265    Down/Top Tube    1.385  1.183  1.155  1.038   37.97    1652.5    1671.3   9933.4  [45, -45, 45, -45, 45, -45, 45, -45, 0, 0, 0]
-BM-RWC-45277    Down/Top Tube    1.380      -      -      -   44.32    2674.1    2704.5  11664.0  [45, -45, 45, -45, -45, 45, -45, 45, 0, 0, 0]
-BM-RWC-45242    Down/Top Tube    1.406  1.212  1.216  1.038   41.15    2122.5    2146.6  10798.7  [45, 45, -45, -45, 45, 45, -45, -45, 0, 0, 0]
-BM-RWC-45274    Down Tube        1.481  1.357  1.255  1.038   45.09    4238.8    3073.3  18151.9  [45, -45, 45, -45, -45, 45, -45, 45, 0, 0, 0, 0, 0]
-BM-RWC-45276    Down Tube        1.481      -      -      -   54.61    7703.2    5585.2  22156.0  [45, -45, 45, -45, -45, 45, -45, 45, 0, 0, 0, 0, 0]
-BM-RWC-45203    Down Tube        1.048  1.177  1.028  1.038   50.67    4971.6    3326.9  16449.1  [0, 45, -45, 90, 45, -45, 45, -45, 0, 0, 0]
+tube            segment             Ex     Ey    Gxy   mass      OD   EI N*m2   GJ N*m2    EA kN  layup   (EI/GJ/EA ply-by-ply, contract v1.1)
+BM-RWC-45265    Down/Top Tube    1.385  1.183  1.155  1.038   37.97    1736.8    1628.0  10100.5  [45, -45, 45, -45, 45, -45, 45, -45, 0, 0, 0]
+BM-RWC-45277    Down/Top Tube    1.380      -      -      -   44.32    2790.2    2644.9  11831.1  [45, -45, 45, -45, -45, 45, -45, 45, 0, 0, 0]
+BM-RWC-45242    Down/Top Tube    1.406  1.212  1.216  1.038   41.15    2222.0    2095.5  10965.8  [45, 45, -45, -45, 45, 45, -45, -45, 0, 0, 0]
+BM-RWC-45274    Down Tube        1.481  1.357  1.255  1.038   45.09    4457.2    2960.5  18462.0  [45, -45, 45, -45, -45, 45, -45, 45, 0, 0, 0, 0, 0]
+BM-RWC-45276    Down Tube        1.481      -      -      -   54.61    8028.1    5417.4  22466.1  [45, -45, 45, -45, -45, 45, -45, 45, 0, 0, 0, 0, 0]
+BM-RWC-45203    Down Tube        1.048  1.177  1.028  1.038   50.67    5062.7    3293.4  16546.9  [0, 45, -45, 90, 45, -45, 45, -45, 0, 0, 0]
 BM-RWC-45245    Top Tube         no layup recorded; skipped
-BM-RWC-46679    Seat Tube        0.885  1.086  0.912  1.067   30.02    1072.9     330.6  10449.5  ['(0/90) 120 E-glass scrim', 0, 0, 45, -45, 90, 90, 0, 0, 0]
-BM-RWC-45234    Chainstay        0.989  1.034  0.955  1.038   22.38     489.2     155.5   8713.5  [0, 0, 30, -30, -30, 30, 0, 0, 0]
-BM-RWC-45231-DL Seatstay             -      -      -      -   12.98      84.6      26.9   4843.1  [0, 0, 30, -30, -30, 30, 0, 0, 0]
-BM-RWC-45246    Seatstay         1.110  1.219  1.232  1.039   14.12      95.9      41.3   4566.1  [30, -30, 0, 0, 30, -30, '(0/90)f 3K 2x2 twill']
+BM-RWC-46679    Seat Tube        0.885  1.086  0.912  1.067   30.02    1092.0     326.9  10509.5  ['(0/90) 120 E-glass scrim', 0, 0, 45, -45, 90, 90, 0, 0, 0]
+BM-RWC-45234    Chainstay        0.989  1.034  0.955  1.038   22.38     492.4     153.6   8730.6  [0, 0, 30, -30, -30, 30, 0, 0, 0]
+BM-RWC-45231-DL Seatstay             -      -      -      -   12.98      85.7      26.2   4860.2  [0, 0, 30, -30, -30, 30, 0, 0, 0]
+BM-RWC-45246    Seatstay         1.110  1.219  1.232  1.039   14.12      94.8      40.3   4551.3  [30, -30, 0, 0, 30, -30, '(0/90)f 3K 2x2 twill']
 
 Cross-check: Ex, Ey, Gxy equal the R-008 calcs/tube/validation.py values to 1e-9 for every tube (asserted).
 OD check: computed OD = ID + wall x 2 by construction (maker OD in library for comparison).

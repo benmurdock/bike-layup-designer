@@ -45,7 +45,7 @@ def design_and_bundle(tube, ud, gl):
         else:
             raise ValueError(e)
     bundle = {"defaults": {}, "postcures": [{"id": "PC80", "available": True}],
-              "plyProps": {"PC80": {"RT": {"low": props}}},
+              "plyProps": {"PC80": {"RT": {c: props for c in ("low", "nominal", "high")}}},
               "tubes": [{"id": "DT", "typicalLength": tube["length_mm"]}]}
     return {"tube": "DT", "mandrelOD": tube["id_mm"], "plies": plies, "designFactor": 1.0,
             "length": tube["length_mm"]}, bundle
@@ -61,7 +61,7 @@ def main():
          "Ratio = ours / maker. Maker values are Rock West's own CLT (units assumed psi), not tests.",
          "Layups are being re-read by a parallel run; results may change when it lands.", "",
          f"{'tube':<16}{'segment':<15}{'Ex':>7}{'Ey':>7}{'Gxy':>7}{'mass':>7}{'OD':>8}"
-         f"{'EI N*m2':>10}{'GJ N*m2':>10}{'EA kN':>9}  layup"]
+         f"{'EI N*m2':>10}{'GJ N*m2':>10}{'EA kN':>9}  layup   (EI/GJ/EA ply-by-ply, contract v1.1)"]
     for tube in rock_west_tubes():
         if not tube.get("layup"):
             L.append(f"{tube['id']:<16}{tube['segment']:<15}  no layup recorded; skipped")
