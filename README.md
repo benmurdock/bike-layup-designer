@@ -2,6 +2,8 @@
 
 **→ Catching up? Read the [Build Diary](DIARY.md) first.**
 
+**→ The tool:** [Tube Layup Designer](https://claude.ai/artifact/VVGC2RjT5HeVVqkKbkhfWm) (source in `app/`, method in `docs/comparison-method.md`).
+
 A tool for designing carbon fiber tube layups for bicycle frames that are safe to ride, built by a small team of AI specialists who check each other's work, with the project owner approving every gate.
 
 It is meant to be reused: each frame is a separate *build* (`builds/<build-id>/`) with its own rider, geometry, use case and materials, while materials data, benchmarks, load standards and the calculation code are shared across builds.

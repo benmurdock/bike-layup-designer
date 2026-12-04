@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Building the web page to your spec: tube picker, diameter + layup editor, comparison against steel road and MTB tubes, saved designs, post-cure toggle. Three specialists working in parallel.
+**Right now:** The Tube Layup Designer page is live for you to try. Still collecting the steel road/MTB tube list — the road–MTB band appears when it lands. Then: torsion-buckling check and a layout check.
 
 ---
+
+**2026-12-03 · 23:10** — First version of the tool is published: pick a tube, set mandrel size and plies, see stiffness, weight and strength against steel tubes, with room vs hot-day pointers and saved designs per tube. Its calculator matches the separately written Python one on all 7,432 test values. I caught one bug before publishing (designs would have saved only to your browser). Not yet: road vs MTB labels on the steel tubes (data still coming), and a twisting-buckle check.
 
 **2026-12-03 · 23:00** — The reference calculator and the page's data file are done (232 tests pass). It found four refinements, now adopted for both calculators: the hot-day result is always shown next to the room-temperature one, buckling uses the worst material case, stiffness is computed ply by ply (more accurate for thick walls), and there's an optional impact-damage knockdown you can set. The steel road/MTB list is still being collected.
 
