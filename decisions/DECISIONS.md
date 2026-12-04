@@ -8,6 +8,7 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 - **Decided by:** CTO (applying D-014 and D-023)
 - **What:** (1) Road–MTB band from **current** tubes only; historical (1990s) tubes shown faded, outside the band; band middle = mean of road and MTB medians. (2) Missing steel yield: σy = 0.95 × UTS when UTS is known (harder target), flagged as estimated; otherwise no strength marks. (3) Torsional buckling added to the carbon torque capacity (long-cylinder, knock-down 0.67). (4) Seatstay road/MTB overlap accepted (same Columbus tubes sold with different bends). (5) Rock West stiffness depends on stacking order, so their published values are not pure membrane values — they remain a loose sanity check only, not a validation target.
 - **Addendum 2026-12-04:** Rene Herse × Kaisei tubes are treated as `gravel` (allroad/randonneur is not a maker road label; VER-008 first pass), so they do not set the road band.
+- **Addendum 2 (2026-12-04):** Kaisei count is 6. Oval steel stays are included via the verified ellipse section (EI/My about the stiffer axis — harder target; lateral EI shown for reference) so chainstays get a band. Short tubes (head tube): long-cylinder torsional buckling is conservative; accepted.
 - **Status:** Active.
 
 ### D-024 · 2026-12-03 · Comparison method v1.1 (from R-010 escalations)
