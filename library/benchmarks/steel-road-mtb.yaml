@@ -1,0 +1,581 @@
+# Steel ROAD and MOUNTAIN-BIKE benchmark tubes sold to framebuilders (D-023).
+# Run R-009 (benchmark-researcher), gate G2. All web sources retrieved 2026-12-03
+# unless a record says otherwise. Follows skill provenance-and-units.
+#
+# PURPOSE: the comparison tool (docs/comparison-method.md) places a carbon tube design on a
+# scale among road and MTB steel tubes of the same tube type. This file is that benchmark set.
+# Data only: no EI/GJ/EA, masses or capacities are computed here.
+#
+# UNITS: mm, MPa. Original units kept in notes where a conversion was made.
+#
+# FIELDS (per tube)
+#   id            BM-SRM-<maker>-<code>; unique repo-wide.
+#   ref           If present, the tube's dimensions live in that existing record
+#                 (library/benchmarks/metal-tubesets.yaml) and are NOT retyped here
+#                 (provenance rule 5). This file then adds only discipline/grade tags.
+#   tube_type     LIST of TT | DT | ST | HT | CS | SS. A list because some makers sell one
+#                 part as "Top/Down tube". tube_type_basis says if WE assigned it.
+#   discipline    LIST of road | mtb | gravel, from the MAKER'S OR SELLER'S LABEL only.
+#                 discipline_evidence quotes the label. A tube listed by the seller under
+#                 two disciplines carries both.
+#   era           current (sold now) | historical (catalogue of a past year or new-old-stock).
+#                 Historical MTB tubes are 26-inch-era cross-country sizes; filter on era
+#                 if only current practice is wanted.
+#   od            Outer diameter at end 1 / main section (mm). od_2: second OD for external
+#                 (bulge) butts or tapered tubes. oval: [major, minor] for oval stays
+#                 (v1 compares round only - see notes on stays below). tip_od: small end of
+#                 a tapered stay.
+#   wall_end1 / wall_centre / wall_end2: wall (mm). Centre = thinnest/main section, which
+#                 the comparison method uses. Plain-gauge tubes: wall_centre only.
+#   butt_profile  [L1, T1, LC, T2, L2] (butt, taper, centre, taper, butt) in mm, Columbus
+#                 convention; or butt_lengths [B1, B2] when tapers are not given.
+#   length        mm.
+#   grade         Steel name as the seller states it. uts_ref / yield_ref: MAT IDs (in
+#                 library/benchmarks/metal-grades.yaml or material_records below). null = not
+#                 published anywhere found (see yield gap escalation in README).
+#
+# STAYS: oval stays are recorded with the maker's oval [major, minor] and, where the maker
+# states it, the round tube OD it was ovalised from (od). Tapered stays are recorded at the
+# large end (od) with tip_od. The comparison method v1 is round-only, centre section; for a
+# tapered stay the large-end section is the one recorded here and is NOT the section at the
+# dropout end.
+#
+# STATUS: Columbus tube-specification page rows = datasheet (maker, this exact tube).
+# Bicycle Frame Depot and Velospec are seller-branded tubes in the seller's own catalogue =
+# datasheet (same treatment as R-002 Velospec), confidence medium/low. Retailer listings of
+# another maker's tubes (Metal-Guru Columbus kits, Ceeway NOS Tange/Columbus/Dedacciai) =
+# literature (VER-001 F3). Archived maker catalogues of past years (Tange 1990s spec sheet,
+# Reynolds 1990 brochure) = datasheet, era historical, confidence medium (read through a
+# summarising fetch of a third-party archive transcription/scan).
+
+schema_version: 1
+run: R-009
+retrieved: 2026-12-03
+
+sources:
+  SRC-COLUMBUS-TUBESPEC-R009: "https://www.columbus1919.com/pages/tube-specifications (retrieved 2026-12-03), tables 'Seat stays - single butted', 'Seat tubes - external butted', 'Head tubes - straight/tapered', 'Chain stays'. Page header '09 FAMILIES - 183 TUBES'. Page labels NO tube by discipline except through bend names ('Road bend', 'MTB bend', 'Gravel bend', '29er/32er bend', 'Cross bend')."
+  SRC-COLUMBUS-FAMILIES: "https://metal-guru.com/pages/columbus-tube-families (retrieved 2026-12-03): Spirit 'Top Performance Road Race'; Life 'road-race, gravel, urban and mtb'; Zona 'off road and training'. Same family statements on https://www.columbus1919.com/pages/tube-sets (R-002)."
+  SRC-MG-LIFE-ROAD: "https://metal-guru.com/products/columbus-life-road-kit (retrieved 2026-12-03), kit table"
+  SRC-MG-SPIRIT-HSS-ROAD: "https://metal-guru.com/products/columbus-spirit-hss-disc-road-kit (retrieved 2026-12-03), kit table"
+  SRC-MG-ZONA-ROAD: "https://metal-guru.com/products/zona-road-tube-set-os-choose-st-cs-ss (retrieved 2026-12-03), kit table"
+  SRC-MG-VELOSPEC-R009: "https://metal-guru.com/collections/velospec (retrieved 2026-12-03), product rows with Part No., OD, Length, Profile, Butt 1, Butt 2; every title says 'Mtn'"
+  SRC-CEEWAY-TUBES: "https://www.ceeway.com/Columbus%20Tubing.htm (retrieved 2026-12-03), sections 'Spare Columbus tubes', 'Dedacciai spare tubes', 'Tange NOS tubes'"
+  SRC-BFD-2018: "Bicycle Frame Depot (Fairing Industrial Inc., Chino CA) 2018-2019 catalogue, https://anthony-lim-795a.squarespace.com/s/BFD_2018_2019_Catalog.pdf -> https://static1.squarespace.com/static/5af20a23d274cb9575a239e3/t/6336219900d26e40101fb78c/1664491932800/BFD_2018_2019_Catalog.pdf (retrieved 2026-12-03); sections 'Mountain Bike Tubes' (p.4-5), 'Road/Track/CX Bike Tubes' (p.7-9), double-butted tables (p.24-26)"
+  SRC-TANGE-SPECSHEET: "Tange MTB frame tubing specification sheet (1990s), archive copy https://www.retrobike.co.uk/archive/tange-tubesets-specsheet.12/download (retrieved 2026-12-03). Every set on the sheet is labelled MTB. Gives OD and wall only (no lengths, no butt lengths). Includes a 'Cr-Mo (SAE 4130)' chemical composition table."
+  SRC-REYNOLDS-1990: "Reynolds 1990 Product Range brochure (TI Reynolds 531 Ltd, Tyseley, Birmingham), transcription and page scans at https://ebykr.com/library/reynolds-1990-product-range-every-tube-set-by-part-number-and-the-brazing-temperatures/ (retrieved 2026-12-03). MTB sets under headings 'ALL TERRAIN' / 'ALL TERRAIN MAGNUM' ('ATB sets ... suitable for all types of riding'). 'Gauge' printed as butt/centre for DB tubes (convention; the page does not define the order). Typical UTS on p.16."
+  SRC-RH-KAISEI-R002: "Rene Herse x Kaisei tubesets as recorded in metal-tubesets.yaml (R-002, retrieved 2026-12-02): SRC-RH-KAISEI-SUPERLIGHT, SRC-RH-KAISEI-MULE, SRC-RH-KAISEI-OS. Family statement re-read 2026-12-03 on https://www.renehersecycles.com/shop/equipment/framebuilding/kaisei-down-tubes/: 'Rene Herse offers Kaisei tubing in custom-drawn dimensions for modern allroad and randonneur bikes.'"
+  SRC-MCMASTER-4130: "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/ (retrieved 2026-12-03): 'Weldable 4130 Alloy Steel Round Tubes', seamless, yield 70,000 psi for every size listed, meets SAE AMS6360 and AMS-T-6736"
+  SRC-SAE-AMS6374: "https://saemobilus.sae.org/content/AMS6374B (retrieved 2026-12-03): title 'Steel Tubing, Seam-Free, Round ... (SAE 4130) 95.0 ksi (655 MPa) Tensile Strength'"
+
+# ----------------------------------------------------------------------------
+# New material records (grades not already in metal-grades.yaml)
+# ----------------------------------------------------------------------------
+material_records:
+  - id: MAT-STEEL-4130-TUBE-YIELD-LIT
+    quantity: yield strength, seamless 4130 round tube to AMS 6360 / AMS-T-6736
+    value: 483
+    units: MPa
+    status: literature
+    confidence: low
+    source: SRC-MCMASTER-4130
+    notes: "70,000 psi converted by runs/R-009/scripts/unit_conversions.py. Supplier catalogue value for generic 4130 tube, not for any bicycle tube; heat-treat condition of the bicycle tubes using it is not stated by their sellers. MakeItFrom normalized 4130 gives 440 MPa (note in MAT-STEEL-4130-N-FATIGUE-LIT). Used only where the seller names the grade as 4130 / SAE 4130."
+  - id: MAT-STEEL-4130-TUBE-UTS-LIT
+    quantity: ultimate tensile strength, seamless 4130 round tube to AMS 6374
+    value: 655
+    units: MPa
+    status: literature
+    confidence: low
+    source: SRC-SAE-AMS6374
+    notes: "From the specification title (95.0 ksi / 655 MPa). Minimum vs typical not visible on the page."
+  - id: MAT-REYNOLDS-531-UTS-1990
+    quantity: typical ultimate tensile strength, Reynolds 531 (manganese-molybdenum)
+    value: 802
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: SRC-REYNOLDS-1990
+    notes: "'52 Tons / 802 N/mm2 / 120,000 p.s.i.', 'Typical U.T.S.', p.16. No yield published. Internal inconsistency: 52 tons/in2 = 803 MPa agrees with 802, but 120,000 psi = 827 MPa (runs/R-009/scripts/unit_conversions.py). The printed N/mm2 value (lower) is used."
+  - id: MAT-REYNOLDS-753-UTS-1990
+    quantity: typical ultimate tensile strength, Reynolds 753
+    value: 1315
+    units: MPa
+    status: datasheet
+    confidence: medium
+    source: SRC-REYNOLDS-1990
+    notes: "'85 Tons / 1315 N/mm2 / 195,000 p.s.i.', 'Typical U.T.S.', p.16. No yield published. 85 tons/in2 = 1313 MPa agrees with 1315; 195,000 psi = 1345 MPa does not (unit_conversions.py). Printed N/mm2 used. The 653 set sheet quotes rear stays at '195,900 psi', so the psi column looks unreliable."
+  - id: MAT-TANGE-PRESTIGE-GRADE
+    quantity: alloy and strength
+    value: null
+    units: "-"
+    status: datasheet
+    confidence: low
+    source: SRC-TANGE-SPECSHEET
+    notes: "GAP: Tange describes Prestige as heat-treated ('High-Tech Treated') Cr-Mo but no strength was found. Tange's non-Prestige MTB Cr-Mo tubes are SAE 4130 per the same sheet's composition table."
+  - id: MAT-DEDACCIAI-ZEROUNO-GRADE
+    quantity: alloy and strength
+    value: null
+    units: "-"
+    status: literature
+    confidence: low
+    source: SRC-CEEWAY-TUBES
+    notes: "GAP: no Dedacciai Zero Uno strength data found (searched 2026-12-03)."
+  - id: MAT-COLUMBUS-THRON-GRADE
+    quantity: alloy
+    value: "25CrMo4 (seller statement)"
+    units: "-"
+    status: literature
+    confidence: low
+    source: SRC-CEEWAY-TUBES
+    notes: "Ceeway lists a Thron chainstay as '25CrMo4 Cromoly'. Columbus publishes no Thron strength. Columbus 25CrMo4-based grades: MAT-COLUMBUS-ZONA-YIELD and MAT-COLUMBUS-CROMOR-YIELD could serve as a proxy - CTO decision (README, escalation E2)."
+
+# ----------------------------------------------------------------------------
+# Tubes
+# ----------------------------------------------------------------------------
+tubes:
+
+  # ======================= TOP TUBES =======================
+  # --- road ---
+  - {id: BM-SRM-COL-SLFL11600001, tube_type: [TT], discipline: [road], era: current,
+     discipline_evidence: "kit title 'Columbus Life Road Kit' (SRC-MG-LIFE-ROAD)",
+     maker: Columbus, series: Life, part_number: SLFL11600001, od: 31.7, length: 600,
+     wall_end1: 0.65, wall_centre: 0.45, wall_end2: 0.65, butt_profile: null,
+     grade: OMNICROM, uts_ref: MAT-COLUMBUS-OMNICROM-UTS, yield_ref: MAT-COLUMBUS-OMNICROM-YIELD,
+     source: SRC-MG-LIFE-ROAD, status: literature, confidence: medium,
+     notes: "'custom butted'; butt lengths not published. Same part as the TT of BM-SET-COL-LIFE-GRAVEL (the Life kits share it)."}
+  - {id: BM-SRM-TANGE-PUSL700C-TT-286, tube_type: [TT], discipline: [road], era: historical,
+     discipline_evidence: "series name 'Prestige Ultimate Superlight 700C', listed beside the separate 'Prestige Ultimate Superlight MTB' series (SRC-CEEWAY-TUBES). 700C is the road wheel size; label is the wheel size, not the word 'road' - confidence medium.",
+     maker: Tange, series: Prestige Ultimate Superlight 700C, part_number: null, od: 28.6, length: 600,
+     wall_end1: 0.7, wall_centre: 0.4, wall_end2: 0.7, butt_profile: null,
+     grade: Prestige (heat-treated CrMo), uts_ref: null, yield_ref: null, grade_ref: MAT-TANGE-PRESTIGE-GRADE,
+     source: SRC-CEEWAY-TUBES, status: literature, confidence: medium, notes: "New-old-stock tube sold by Ceeway."}
+  - {id: BM-SRM-KAISEI-RH-SL-TT-254, tube_type: [TT], discipline: [road], era: current,
+     discipline_evidence: "Rene Herse: Kaisei tubing 'for modern allroad and randonneur bikes' (SRC-RH-KAISEI-R002). Randonneur/all-road = road family; not labelled MTB.",
+     maker: Kaisei (for Rene Herse), series: Superlight / Mule, part_number: null, od: 25.4, length: null,
+     wall_end1: 0.7, wall_centre: 0.4, wall_end2: 0.7, butt_profile: null,
+     grade: heat-treated CrMo, uts_ref: null, yield_ref: null, grade_ref: MAT-KAISEI-RH-GRADE,
+     source: SRC-RH-KAISEI-R002, status: datasheet, confidence: medium,
+     notes: "Same tube as the TT in BM-SET-KAISEI-RH-SUPERLIGHT and BM-SET-KAISEI-RH-MULE (those set records hold it without a tube ID; values match). Length and butt lengths not published (drawings are images)."}
+  - {id: BM-SRM-KAISEI-RH-OS-TT-286, tube_type: [TT], discipline: [road], era: current,
+     discipline_evidence: "as BM-SRM-KAISEI-RH-SL-TT-254",
+     maker: Kaisei (for Rene Herse), series: Oversize, part_number: null, od: 28.6, length: null,
+     wall_end1: 0.7, wall_centre: 0.4, wall_end2: 0.7, butt_profile: null,
+     grade: heat-treated CrMo, uts_ref: null, yield_ref: null, grade_ref: MAT-KAISEI-RH-GRADE,
+     source: SRC-RH-KAISEI-R002, status: datasheet, confidence: medium,
+     notes: "TT of BM-SET-KAISEI-RH-OVERSIZE ('for tall, heavy and/or very strong riders')."}
+  - {id: BM-SRM-BFD-CM28080508-600, tube_type: [TT], tube_type_basis: "ASSIGNED BY US - BFD does not say TT or DT; 28.6 x 600 assigned TT by size and length (its 650-680 rows are the longer tubes). Treat with care.",
+     discipline: [road], era: current,
+     discipline_evidence: "listed under catalogue heading 'Road/Track/CX Bike Tubes' (SRC-BFD-2018)",
+     maker: Bicycle Frame Depot (Fairing Industrial), series: 4130 Chromoly, part_number: CM28080508-600, od: 28.6, length: 600,
+     wall_end1: 0.8, wall_centre: 0.5, wall_end2: 0.8, butt_profile: null,
+     butt_raw: {L1: 85, C: 260, L2: 40, length_range: "550-650"},
+     grade: 4130 Chromoly, uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-BFD-2018, status: datasheet, confidence: low,
+     notes: "butt_raw: values from the catalogue's double-butted table row for this size (columns 'Size OD T1 T2 T3 L1 L2 C L3 L4 Length'). The catalogue does not define L1/L2/C and they do not sum to the length, so they are NOT a butt profile; recorded raw, do not use. Also sold as CM28090609-600 (0.9/0.6/0.9)."}
+
+  # --- mtb ---
+  - {id: BM-SRM-VELOSPEC-PRO-TT-318, ref: BM-VELOSPEC-PRO-TT-318x650, tube_type: [TT], discipline: [mtb], era: current,
+     discipline_evidence: "product title 'Velospec Pro Mtn Top Tube, 31.8 x 650' (SRC-MG-VELOSPEC-R009); part AC31090609-650",
+     grade: Velospec Pro, uts_ref: MAT-VELOSPEC-PRO-UTS, yield_ref: null,
+     notes: "Dimensions in the ref record re-checked 2026-12-03: 31.8 x 650, 0.9/0.6/0.9, butts 120/170 - unchanged."}
+  - {id: BM-SRM-VELOSPEC-ELITE-AH34080508-680, tube_type: [TT, DT], discipline: [mtb], era: current,
+     discipline_evidence: "product title 'Velospec Elite Mtn Top/Down Tube, 34.9 x 680' (SRC-MG-VELOSPEC-R009)",
+     maker: Velospec (Metal-Guru house brand), series: Elite, part_number: AH34080508-680, od: 34.9, length: 680,
+     wall_end1: 0.8, wall_centre: 0.5, wall_end2: 0.8, butt_lengths: [90, 200],
+     grade: Velospec Elite (heat-treated air-hardening), uts_ref: MAT-VELOSPEC-ELITE-UTS, yield_ref: null,
+     source: SRC-MG-VELOSPEC-R009, status: datasheet, confidence: medium,
+     notes: "Taper lengths not given. Identical section sold as Velospec Pro AC34080508-680 (lower-strength grade) and AC34080508-740 (740 long, butts 100/170). Two other Velospec listings (AH31080508-690, AC28080508-640) have titles that disagree with their spec rows and are NOT recorded."}
+  - {id: BM-SRM-BFD-CM31120912-650, tube_type: [TT], tube_type_basis: "ASSIGNED BY US - BFD does not label TT/DT; 31.8 x 650 assigned TT, 34.9 x 710 (BM-SRM-BFD-CM34120912-710) DT.",
+     discipline: [mtb], era: current,
+     discipline_evidence: "listed under catalogue heading 'Mountain Bike Tubes' (SRC-BFD-2018)",
+     maker: Bicycle Frame Depot (Fairing Industrial), series: 4130 Chromoly, part_number: CM31120912-650, od: 31.8, length: 650,
+     wall_end1: 1.2, wall_centre: 0.9, wall_end2: 1.2, butt_profile: null,
+     butt_raw: {L1: 95, C: 260, L2: 50, length_range: "550-650"},
+     grade: 4130 Chromoly, uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-BFD-2018, status: datasheet, confidence: low,
+     notes: "Heavy-gauge budget MTB tube. butt_raw: see BM-SRM-BFD-CM28080508-600 note - not a usable profile."}
+  - {id: BM-SRM-TANGE-PUSL-MTB-TT-300, tube_type: [TT], discipline: [mtb], era: historical,
+     discipline_evidence: "series name 'Prestige Ultimate Superlight MTB' (SRC-CEEWAY-TUBES)",
+     maker: Tange, series: Prestige Ultimate Superlight MTB, part_number: null, od: 30.0, length: 600,
+     wall_end1: 0.8, wall_centre: 0.5, wall_end2: 0.8, butt_profile: null,
+     grade: Prestige (heat-treated CrMo), uts_ref: null, yield_ref: null, grade_ref: MAT-TANGE-PRESTIGE-GRADE,
+     source: SRC-CEEWAY-TUBES, status: literature, confidence: medium, notes: "New-old-stock."}
+  - {id: BM-SRM-TANGE-PMTBOS-3448, tube_type: [TT], discipline: [mtb], era: historical,
+     discipline_evidence: "set heading 'Prestige MTB O.S.' on an all-MTB Tange spec sheet (SRC-TANGE-SPECSHEET)",
+     maker: Tange, series: Prestige MTB O.S., part_number: "3448", od: 31.8, length: null,
+     wall_end1: 1.0, wall_centre: 0.6, wall_end2: 0.9, butt_profile: null,
+     grade: Prestige (heat-treated CrMo), uts_ref: null, yield_ref: null, grade_ref: MAT-TANGE-PRESTIGE-GRADE,
+     source: SRC-TANGE-SPECSHEET, status: datasheet, confidence: medium,
+     notes: "Printed '31.8 D.B.T. (1.0/0.9 Tapered-0.6-0.9)': end 1 tapers 1.0 to 0.9. wall_end1 records 1.0."}
+  - {id: BM-SRM-TANGE-MTBOS-1486, tube_type: [TT], discipline: [mtb], era: historical,
+     discipline_evidence: "set heading 'Tange MTB O.S. Seamless Cr-Mo Double Butted' (SRC-TANGE-SPECSHEET)",
+     maker: Tange, series: MTB O.S. Seamless Cr-Mo, part_number: "1486", od: 31.8, length: null,
+     wall_end1: 0.9, wall_centre: 0.6, wall_end2: 0.9, butt_profile: null,
+     grade: Cr-Mo (SAE 4130 per sheet), uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-TANGE-SPECSHEET, status: datasheet, confidence: medium,
+     notes: "Part 1486 is also listed as a 31.8 down tube in the 'Tange MTB Seamless' (1433) set. Strength refs are generic 4130 literature (Tange gives composition only)."}
+  - {id: BM-SRM-REYNOLDS-531MAG-TT, tube_type: [TT], discipline: [mtb], era: historical,
+     discipline_evidence: "set '531 MAGNUM' under heading 'ALL TERRAIN MAGNUM' (ATB) (SRC-REYNOLDS-1990)",
+     maker: Reynolds, series: 531 Magnum (1990), part_number: null, od: 31.75, length: 635,
+     wall_end1: 0.9, wall_centre: 0.6, wall_end2: 0.9, butt_profile: null,
+     grade: Reynolds 531 (Mn-Mo), uts_ref: MAT-REYNOLDS-531-UTS-1990, yield_ref: null,
+     source: SRC-REYNOLDS-1990, status: datasheet, confidence: medium,
+     notes: "Printed gauge '0.9/0.6' read as butt/centre (both ends 0.9, assumed for a DB tube)."}
+
+  # ======================= DOWN TUBES =======================
+  # --- road ---
+  - {id: BM-SRM-COL-SLFL12670, tube_type: [DT], discipline: [road], era: current,
+     discipline_evidence: "kit title 'Columbus Life Road Kit' (SRC-MG-LIFE-ROAD)",
+     maker: Columbus, series: Life, part_number: SLFL12670, od: 35.0, length: 670,
+     wall_end1: 0.65, wall_centre: 0.45, wall_end2: 0.65, butt_profile: null,
+     grade: OMNICROM, uts_ref: MAT-COLUMBUS-OMNICROM-UTS, yield_ref: MAT-COLUMBUS-OMNICROM-YIELD,
+     source: SRC-MG-LIFE-ROAD, status: literature, confidence: medium,
+     notes: "Columbus tube-spec page has Spirit/Life 35 x 650 with the same walls (BM-COL-TL350D650C176, butts known) but no 35 x 670 row; length differs, so not linked."}
+  - {id: BM-SRM-COL-SLFG12670GX, tube_type: [DT], discipline: [road], era: current,
+     discipline_evidence: "kit title 'Columbus Spirit HSS Disc Road Kit' (SRC-MG-SPIRIT-HSS-ROAD)",
+     maker: Columbus, series: Spirit HSS, part_number: SLFG12670GX, od: 44.0, length: 670,
+     wall_end1: 0.6, wall_centre: 0.4, wall_end2: 0.6, butt_profile: null,
+     shape_caution: "code suffix 'GX' - Columbus uses GX for a shaped version (see metal-tubesets.yaml header); listing gives only '44'. May not be round.",
+     grade: OMNICROM (Spirit HSS), uts_ref: MAT-COLUMBUS-OMNICROM-UTS, yield_ref: MAT-COLUMBUS-OMNICROM-YIELD,
+     source: SRC-MG-SPIRIT-HSS-ROAD, status: literature, confidence: low,
+     notes: "POSSIBLE CONFLICT: Columbus round Spirit/Life 44 x 670 (BM-COL-TL440D670C171) is 0.6/0.45/0.6; this listing says 0.6/0.4/0.6. Different part codes (GX shaped vs round), so both may be right; not resolved. Escalated (README E3)."}
+  - {id: BM-SRM-TANGE-PUSL700C-DT-300, tube_type: [DT], discipline: [road], era: historical,
+     discipline_evidence: "series 'Prestige Ultimate Superlight 700C' (see BM-SRM-TANGE-PUSL700C-TT-286)",
+     maker: Tange, series: Prestige Ultimate Superlight 700C, part_number: null, od: 30.0, length: 650,
+     wall_end1: 0.8, wall_centre: 0.5, wall_end2: 0.8, butt_profile: null,
+     grade: Prestige (heat-treated CrMo), uts_ref: null, yield_ref: null, grade_ref: MAT-TANGE-PRESTIGE-GRADE,
+     source: SRC-CEEWAY-TUBES, status: literature, confidence: medium, notes: "New-old-stock."}
+  - {id: BM-SRM-KAISEI-RH-SL-DT-286, tube_type: [DT], discipline: [road], era: current,
+     discipline_evidence: "as BM-SRM-KAISEI-RH-SL-TT-254",
+     maker: Kaisei (for Rene Herse), series: Superlight, part_number: null, od: 28.6, length: null,
+     wall_end1: 0.7, wall_centre: 0.4, wall_end2: 0.7, butt_profile: null,
+     grade: heat-treated CrMo, uts_ref: null, yield_ref: null, grade_ref: MAT-KAISEI-RH-GRADE,
+     source: SRC-RH-KAISEI-R002, status: datasheet, confidence: low,
+     notes: "Wall inferred in R-002 from 'main tubes 0.7-0.4-0.7' (not stated per tube)."}
+  - {id: BM-SRM-KAISEI-RH-OS-DT-318, tube_type: [DT], discipline: [road], era: current,
+     discipline_evidence: "as BM-SRM-KAISEI-RH-SL-TT-254",
+     maker: Kaisei (for Rene Herse), series: Mule / Oversize, part_number: null, od: 31.8, length: null,
+     wall_end1: 0.7, wall_centre: 0.5, wall_end2: 0.7, butt_profile: null,
+     grade: heat-treated CrMo, uts_ref: null, yield_ref: null, grade_ref: MAT-KAISEI-RH-GRADE,
+     source: SRC-RH-KAISEI-R002, status: datasheet, confidence: medium,
+     notes: "DT of BM-SET-KAISEI-RH-MULE and BM-SET-KAISEI-RH-OVERSIZE."}
+  - {id: BM-SRM-BFD-CM35080508-680, tube_type: [DT], tube_type_basis: "ASSIGNED BY US (BFD does not label TT/DT); 34.9 x 680 assigned DT.",
+     discipline: [road], era: current,
+     discipline_evidence: "listed under 'Road/Track/CX Bike Tubes' (SRC-BFD-2018)",
+     maker: Bicycle Frame Depot (Fairing Industrial), series: 4130 Chromoly, part_number: CM35080508-680, od: 34.9, length: 680,
+     wall_end1: 0.8, wall_centre: 0.5, wall_end2: 0.8, butt_profile: null,
+     butt_raw: {L1: 130, C: 330, L2: 40, length_range: "600-700"},
+     grade: 4130 Chromoly, uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-BFD-2018, status: datasheet, confidence: low,
+     notes: "butt_raw not usable (see BM-SRM-BFD-CM28080508-600). Road section also lists 31.8 x 650 in 0.8/0.5/0.8 and 0.9/0.6/0.9 (CM31080508-650, CM31090609-650), not recorded because TT/DT use cannot be told."}
+
+  # --- mtb ---
+  - {id: BM-SRM-VELOSPEC-ELITE-AH38100709-800, tube_type: [DT], discipline: [mtb], era: current,
+     discipline_evidence: "product title 'Velospec Elite Mtn Down Tube, 38.1 x 800' (SRC-MG-VELOSPEC-R009)",
+     maker: Velospec (Metal-Guru house brand), series: Elite, part_number: AH38100709-800, od: 38.1, length: 800,
+     wall_end1: 1.0, wall_centre: 0.7, wall_end2: 0.9, butt_lengths: [200, 150],
+     grade: Velospec Elite, uts_ref: MAT-VELOSPEC-ELITE-UTS, yield_ref: null,
+     source: SRC-MG-VELOSPEC-R009, status: datasheet, confidence: medium,
+     notes: "Same section sold as Velospec Pro AC38100709-800. Butt 1 assumed to go with the 1.0 end (listing order)."}
+  - {id: BM-SRM-VELOSPEC-ELITE-AH42090709-850, tube_type: [DT], discipline: [mtb], era: current,
+     discipline_evidence: "product title 'Velospec Elite Mtn Down Tube, 42.0 x 850'",
+     maker: Velospec (Metal-Guru house brand), series: Elite, part_number: AH42090709-850, od: 42.0, length: 850,
+     wall_end1: 0.9, wall_centre: 0.7, wall_end2: 0.9, butt_lengths: [250, 150],
+     grade: Velospec Elite, uts_ref: MAT-VELOSPEC-ELITE-UTS, yield_ref: null,
+     source: SRC-MG-VELOSPEC-R009, status: datasheet, confidence: medium,
+     notes: "Same section sold as Velospec Pro AC42090709-850."}
+  - {id: BM-SRM-VELOSPEC-ELITE-AH44100709-850, tube_type: [DT], discipline: [mtb], era: current,
+     discipline_evidence: "product title 'Velospec Elite Mtn Down Tube, 44.5 x 850'",
+     maker: Velospec (Metal-Guru house brand), series: Elite, part_number: AH44100709-850, od: 44.5, length: 850,
+     wall_end1: 1.0, wall_centre: 0.7, wall_end2: 0.9, butt_lengths: [250, 150],
+     grade: Velospec Elite, uts_ref: MAT-VELOSPEC-ELITE-UTS, yield_ref: null,
+     source: SRC-MG-VELOSPEC-R009, status: datasheet, confidence: medium, notes: ""}
+  - {id: BM-SRM-BFD-CM34120912-710, tube_type: [DT], tube_type_basis: "ASSIGNED BY US (see BM-SRM-BFD-CM31120912-650)",
+     discipline: [mtb], era: current,
+     discipline_evidence: "listed under 'Mountain Bike Tubes' (SRC-BFD-2018)",
+     maker: Bicycle Frame Depot (Fairing Industrial), series: 4130 Chromoly, part_number: CM34120912-710, od: 34.9, length: 710,
+     wall_end1: 1.2, wall_centre: 0.9, wall_end2: 1.2, butt_profile: null,
+     butt_raw: {L1: 95, C: 250, L2: 50, length_range: "600-700"},
+     grade: 4130 Chromoly, uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-BFD-2018, status: datasheet, confidence: low,
+     notes: "The double-butted table row for this size covers lengths 600-700, but the part is 710 long (minor catalogue inconsistency). butt_raw not usable."}
+  - {id: BM-SRM-TANGE-PUSL-MTB-DT-349, tube_type: [DT], discipline: [mtb], era: historical,
+     discipline_evidence: "series 'Prestige Ultimate Superlight MTB' (SRC-CEEWAY-TUBES)",
+     maker: Tange, series: Prestige Ultimate Superlight MTB, part_number: null, od: 34.9, length: 650,
+     wall_end1: 0.8, wall_centre: 0.5, wall_end2: 0.8, butt_profile: null,
+     grade: Prestige (heat-treated CrMo), uts_ref: null, yield_ref: null, grade_ref: MAT-TANGE-PRESTIGE-GRADE,
+     source: SRC-CEEWAY-TUBES, status: literature, confidence: medium,
+     notes: "New-old-stock. A 33.0 x 600 version (0.8/0.5/0.8) is also listed."}
+  - {id: BM-SRM-TANGE-MTBOS-1494, tube_type: [DT], discipline: [mtb], era: historical,
+     discipline_evidence: "set 'Tange MTB O.S. Seamless Cr-Mo Double Butted' (SRC-TANGE-SPECSHEET)",
+     maker: Tange, series: MTB O.S. Seamless Cr-Mo, part_number: "1494", od: 34.9, length: null,
+     wall_end1: 0.9, wall_centre: 0.6, wall_end2: 0.9, butt_profile: null,
+     grade: Cr-Mo (SAE 4130 per sheet), uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-TANGE-SPECSHEET, status: datasheet, confidence: medium,
+     notes: "Same set also has quad-butted 1492 (1.0-0.8-0.6-0.9)."}
+  - {id: BM-SRM-REYNOLDS-531MAG-DT, tube_type: [DT], discipline: [mtb], era: historical,
+     discipline_evidence: "'531 MAGNUM' under 'ALL TERRAIN MAGNUM' (SRC-REYNOLDS-1990)",
+     maker: Reynolds, series: 531 Magnum (1990), part_number: null, od: 34.92, length: 635,
+     wall_end1: 1.0, wall_centre: 0.7, wall_end2: 0.9, butt_profile: null,
+     grade: Reynolds 531 (Mn-Mo), uts_ref: MAT-REYNOLDS-531-UTS-1990, yield_ref: null,
+     source: SRC-REYNOLDS-1990, status: datasheet, confidence: medium,
+     notes: "'triple-profile butted (1.0/0.7/0.9)'."}
+
+  # ======================= SEAT TUBES =======================
+  # --- road ---
+  - {id: BM-SRM-COL-SLFI13635001, ref: BM-COL-TL286S635C104, tube_type: [ST], discipline: [road], era: current,
+     discipline_evidence: "seat-tube option in kit 'Columbus Life Road Kit' (SRC-MG-LIFE-ROAD); code-to-row match verified in VER-001",
+     grade: OMNICROM, uts_ref: MAT-COLUMBUS-OMNICROM-UTS, yield_ref: MAT-COLUMBUS-OMNICROM-YIELD,
+     notes: "External (bulge) butted 28.6/29.4. The kit's 520 mm option SLFI13520001 = BM-COL-TL286S520C103 (same section, shorter belly)."}
+  - {id: BM-SRM-BFD-CM2928120609-6, tube_type: [ST], discipline: [road], era: current,
+     discipline_evidence: "listed under 'Road/Track/CX Bike Tubes' as 'External Butted 27.2 Seattube' (SRC-BFD-2018)",
+     maker: Bicycle Frame Depot (Fairing Industrial), series: 4130 Chromoly, part_number: CM29/28120609-6,
+     od: 28.6, od_2: 29.8, length: 645, wall_end1: 1.2, wall_centre: 0.6, wall_end2: 0.9, butt_profile: null,
+     grade: 4130 Chromoly, uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-BFD-2018, status: datasheet, confidence: medium,
+     notes: "Printed '29.8/28.6' and '1.2/0.6/0.9'; the 1.2 wall is at the 29.8 bulge (seat-clamp end, inferred from 'External Butted'). Also -5 at 550 long. Butt lengths are in a separate bulge-butted table not read."}
+  - {id: BM-SRM-COL-ZON113640, ref: BM-COL-TZ286S640C096, tube_type: [ST], discipline: [road], era: current,
+     discipline_evidence: "seat-tube option 'Seat Tube, Bulge Butted (lug-less)' in 'Zona Road Tube Set, OS' (SRC-MG-ZONA-ROAD)",
+     grade: Zona (25CrMo4), uts_ref: MAT-COLUMBUS-ZONA-UTS, yield_ref: MAT-COLUMBUS-ZONA-YIELD,
+     confidence: low,
+     notes: "INFERENCE: listing gives only 28.6 x 640 bulge butted, no walls. ref row is the only Columbus Zona bulge-butted 28.6 x 640 ST (28.6/29.8, 0.8/0.6/1.2); R-002 made the same inference for ZON113640 in the Zona gravel set."}
+  # --- mtb ---
+  - {id: BM-SRM-COL-TZ286S550S102, tube_type: [ST], discipline: [mtb], era: current,
+     discipline_evidence: "Columbus row description 'ST Zona 28,6/29,8x550 0,8/0,6/1,2 MTB bend' (SRC-COLUMBUS-TUBESPEC-R009)",
+     maker: Columbus, series: Zona, part_number: TZ286S550S102, od: 28.6, od_2: 29.8, length: 550,
+     wall_end1: 0.8, wall_centre: 0.6, wall_end2: 1.2, butt_profile: [245, 40, 150, 40, 75],
+     grade: Zona (25CrMo4), uts_ref: MAT-COLUMBUS-ZONA-UTS, yield_ref: MAT-COLUMBUS-ZONA-YIELD,
+     source: SRC-COLUMBUS-TUBESPEC-R009, status: datasheet, confidence: high,
+     notes: "Made to order. Same section as straight BM-COL-TZ286S550C101 (which has no discipline label)."}
+  - {id: BM-SRM-BFD-CM3331130609-5, tube_type: [ST], discipline: [mtb], era: current,
+     discipline_evidence: "listed under 'Mountain Bike Tubes' (SRC-BFD-2018)",
+     maker: Bicycle Frame Depot (Fairing Industrial), series: 4130 Chromoly, part_number: CM33/31130609-5,
+     od: 31.8, od_2: 33.2, length: 500, wall_end1: 1.3, wall_centre: 0.6, wall_end2: 0.9, butt_profile: null,
+     grade: 4130 Chromoly, uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-BFD-2018, status: datasheet, confidence: medium,
+     notes: "'Bulge External Butted, 30.9 Seatpost'. Printed '33.2/31.8' '1.3/0.6/0.9'; 1.3 at the 33.2 bulge (inferred)."}
+  - {id: BM-SRM-TANGE-PUSL-MTB-ST-286, tube_type: [ST], discipline: [mtb], era: historical,
+     discipline_evidence: "series 'Prestige Ultimate Superlight MTB' (SRC-CEEWAY-TUBES)",
+     maker: Tange, series: Prestige Ultimate Superlight MTB, part_number: null, od: 28.6, od_2: 29.3, length: 610,
+     wall_end1: 0.9, wall_centre: 0.6, wall_end2: 1.3, butt_profile: null,
+     grade: Prestige (heat-treated CrMo), uts_ref: null, yield_ref: null, grade_ref: MAT-TANGE-PRESTIGE-GRADE,
+     source: SRC-CEEWAY-TUBES, status: literature, confidence: medium, notes: "Externally butted; new-old-stock."}
+  - {id: BM-SRM-TANGE-PMTBOS-3456, tube_type: [ST], discipline: [mtb], era: historical,
+     discipline_evidence: "set 'Prestige MTB O.S.' (SRC-TANGE-SPECSHEET)",
+     maker: Tange, series: Prestige MTB O.S., part_number: "3456", od: 31.8, od_2: 33.2, length: null,
+     wall_end1: 0.9, wall_centre: 0.6, wall_end2: 1.3, butt_profile: null,
+     grade: Prestige (heat-treated CrMo), uts_ref: null, yield_ref: null, grade_ref: MAT-TANGE-PRESTIGE-GRADE,
+     source: SRC-TANGE-SPECSHEET, status: datasheet, confidence: medium, notes: "'31.8 x 33.2 B.B.T. (0.9-0.6-1.3)'."}
+  - {id: BM-SRM-REYNOLDS-531MAG-ST, tube_type: [ST], discipline: [mtb], era: historical,
+     discipline_evidence: "'531 MAGNUM' under 'ALL TERRAIN MAGNUM' (SRC-REYNOLDS-1990)",
+     maker: Reynolds, series: 531 Magnum (1990), part_number: null, od: 31.75, length: 635,
+     wall_end1: 1.0, wall_centre: 0.7, wall_end2: null, butt_profile: null,
+     grade: Reynolds 531 (Mn-Mo), uts_ref: MAT-REYNOLDS-531-UTS-1990, yield_ref: null,
+     source: SRC-REYNOLDS-1990, status: datasheet, confidence: medium,
+     notes: "Gauge '1.0/0.7' read as single-butted (butt/centre) - convention, not stated."}
+
+  # ======================= HEAD TUBES =======================
+  # --- road ---
+  - {id: BM-SRM-COL-CRYK18200, tube_type: [HT], discipline: [road], era: current,
+     discipline_evidence: "head tube of 'Zona Road Tube Set, OS' (SRC-MG-ZONA-ROAD)",
+     maker: Columbus, series: Zona (set), part_number: CRYK18200, od: 36.0, length: 200, wall_centre: 1.0,
+     grade: not stated (Zona set), uts_ref: MAT-COLUMBUS-ZONA-UTS, yield_ref: MAT-COLUMBUS-ZONA-YIELD,
+     source: SRC-MG-ZONA-ROAD, status: literature, confidence: low,
+     notes: "POSSIBLE CONFLICT (README E3): Columbus tube-spec page lists the Zona 36 HT as 1.1 wall (BM-COL-TZ360H600C043, TZ360H290C050); retailer kits say 1.0 (this set; also CYRK18200 in BM-SET-COL-ZONA-GRAVEL-CX - code spelled CYRK there, CRYK here). The CYR/CRY prefix is not a Zona code, so this may be a different (non-Zona) head tube; grade refs to Zona are therefore uncertain."}
+  - {id: BM-SRM-BFD-CMHT3634-1000, tube_type: [HT], discipline: [road], era: current,
+     discipline_evidence: "listed under 'Road/Track/CX Bike Tubes' as '34mm Headtube Stock' (SRC-BFD-2018)",
+     maker: Bicycle Frame Depot (Fairing Industrial), series: 4130 Chromoly, part_number: CMHT36/34-1000, od: 36.4, id_mm: 34.0, length: 1000,
+     wall_centre: null, wall_derived_by: "runs/R-009/scripts/unit_conversions.py (wall = (OD - ID)/2)",
+     grade: 4130 Chromoly, uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-BFD-2018, status: datasheet, confidence: medium,
+     notes: "Catalogue gives OD 36.4 and ID 34.0, not a wall; the comparison code should use OD and ID directly. Stock length (cut to size)."}
+  - {id: BM-SRM-BFD-CM4716-1000, tube_type: [HT], discipline: [road, mtb], era: current,
+     discipline_evidence: "listed under BOTH 'Mountain Bike Tubes' ('44.5 ID Headtube Stock') and 'Road/Track/CX Bike Tubes' ('44mm Headtube Stock') (SRC-BFD-2018)",
+     maker: Bicycle Frame Depot (Fairing Industrial), series: 4130 Chromoly, part_number: CM4716-1000, od: 47.0, length: 1000, wall_centre: 1.6,
+     grade: 4130 Chromoly, uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-BFD-2018, status: datasheet, confidence: medium,
+     notes: "One part, two discipline labels: counts once in each band. Head-tube stock 47.0 x 1.6 (also in BFD's p.31 stock table as 47.0 OD / 43.8 ID)."}
+  - {id: BM-SRM-COL-CYRT18250, tube_type: [HT], discipline: [road], era: current, shape: tapered,
+     discipline_evidence: "head-tube option in 'Columbus Life Road Kit' and in 'Columbus Spirit HSS Disc Road Kit' (SRC-MG-LIFE-ROAD, SRC-MG-SPIRIT-HSS-ROAD)",
+     maker: Columbus, series: Life / Spirit HSS kits, part_number: CYRT18250, od: 56.0, od_2: 46.0, length: 250, wall_centre: 1.0,
+     grade: not stated, uts_ref: null, yield_ref: null,
+     source: SRC-MG-LIFE-ROAD, status: literature, confidence: low,
+     notes: "TAPERED (not round in v1 terms). Dimensions equal Columbus BM-COL-TL560H250S059 (Spirit/Life 56-46 x 1.0 x 250) but the codes differ; link not asserted. Life Road Kit page shows 250 in the description and 240 in the variant selector."}
+  # --- mtb ---
+  - {id: BM-SRM-TANGE-MTBOS-1407, tube_type: [HT], discipline: [mtb], era: historical,
+     discipline_evidence: "set 'Tange MTB O.S. Seamless Cr-Mo Double Butted' (SRC-TANGE-SPECSHEET)",
+     maker: Tange, series: MTB O.S. Seamless Cr-Mo, part_number: "1407", od: 36.4, length: null, wall_centre: 1.2,
+     grade: Cr-Mo (SAE 4130 per sheet), uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-TANGE-SPECSHEET, status: datasheet, confidence: medium, notes: "'36.4 P.G. (1.2)' plain gauge. Also in Prestige MTB O.S. as 3407."}
+  - {id: BM-SRM-TANGE-MTBOS-1409, tube_type: [HT], discipline: [mtb], era: historical,
+     discipline_evidence: "set 'Tange MTB O.S. Seamless Cr-Mo Double Butted' (SRC-TANGE-SPECSHEET)",
+     maker: Tange, series: MTB O.S. Seamless Cr-Mo, part_number: "1409", od: 40.0, length: null, wall_centre: 1.5,
+     grade: Cr-Mo (SAE 4130 per sheet), uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-TANGE-SPECSHEET, status: datasheet, confidence: medium, notes: "'40.0 P.G. (1.5)'. Same set: 1408 37.0 x 1.5."}
+  - {id: BM-SRM-REYNOLDS-531MAG-HT, tube_type: [HT], discipline: [mtb], era: historical,
+     discipline_evidence: "'531 MAGNUM' under 'ALL TERRAIN MAGNUM' (SRC-REYNOLDS-1990)",
+     maker: Reynolds, series: 531 Magnum (1990), part_number: null, od: 37.0, length: 200, wall_centre: 1.5,
+     grade: Reynolds 531 (Mn-Mo), uts_ref: MAT-REYNOLDS-531-UTS-1990, yield_ref: null,
+     source: SRC-REYNOLDS-1990, status: datasheet, confidence: medium, notes: ""}
+
+  # ======================= CHAIN STAYS =======================
+  # --- road ---
+  - {id: BM-SRM-COL-SLF114OV410, tube_type: [CS], discipline: [road], era: current,
+     discipline_evidence: "kit 'Columbus Life Road Kit' (SRC-MG-LIFE-ROAD)",
+     maker: Columbus, series: Life, part_number: SLF114OV410, od: null, oval: [30.0, 17.0], length: 410,
+     wall_end1: 0.8, wall_centre: 0.5, butt_profile: null,
+     grade: OMNICROM, uts_ref: MAT-COLUMBUS-OMNICROM-UTS, yield_ref: MAT-COLUMBUS-OMNICROM-YIELD,
+     source: SRC-MG-LIFE-ROAD, status: literature, confidence: medium,
+     notes: "OVAL 30 x 17 ('30/17'), 'short taper'. Round parent OD not stated. Walls '0.8/0.5' = butt/centre (single-butted, inferred)."}
+  - {id: BM-SRM-COL-SLF114OV450SXDX, tube_type: [CS], discipline: [road], era: current,
+     discipline_evidence: "kit 'Columbus Spirit HSS Disc Road Kit' (SRC-MG-SPIRIT-HSS-ROAD)",
+     maker: Columbus, series: Life (in Spirit HSS kit), part_number: SLF114OV450SX.DX, od: null, oval: [30.0, 17.0], length: 450, wall_centre: 0.9,
+     grade: OMNICROM, uts_ref: MAT-COLUMBUS-OMNICROM-UTS, yield_ref: MAT-COLUMBUS-OMNICROM-YIELD,
+     source: SRC-MG-SPIRIT-HSS-ROAD, status: literature, confidence: medium,
+     notes: "OVAL 30/17, plain 0.9. SX/DX = left/right (disc side bend). Same oval and wall as the Life Gravel kit CS (SLF114OV450DX001)."}
+  - {id: BM-SRM-BFD-CMCS3018-0906NB, tube_type: [CS], discipline: [road], era: current,
+     discipline_evidence: "listed under 'Road/Track/CX Bike Tubes' as 'Oval Taper Chainstay' (SRC-BFD-2018)",
+     maker: Bicycle Frame Depot (Fairing Industrial), series: 4130 Chromoly, part_number: CMCS30/180906NB, od: null, oval: [30.0, 18.0], length: 425,
+     wall_end1: 0.9, wall_centre: 0.9,
+     grade: 4130 Chromoly, uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-BFD-2018, status: datasheet, confidence: low,
+     notes: "Printed wall '0.9/0.9' although the part number contains '0906' (suggesting 0.9/0.6). Unresolved catalogue inconsistency (README E3); 0.9 recorded as printed."}
+  - {id: BM-SRM-KAISEI-RH-CS-222-07, tube_type: [CS], discipline: [road], era: current,
+     discipline_evidence: "as BM-SRM-KAISEI-RH-SL-TT-254",
+     maker: Kaisei (for Rene Herse), series: Superlight / Mule / Oversize, part_number: null, od: 22.2, length: 410, wall_centre: 0.7,
+     grade: heat-treated CrMo, uts_ref: null, yield_ref: null, grade_ref: MAT-KAISEI-RH-GRADE,
+     source: SRC-RH-KAISEI-R002, status: datasheet, confidence: medium,
+     notes: "Round. Wall option 0.7 offered in all three RH sets; 0.8 in all three; 1.0 only in Mule and Oversize. Taper not published."}
+  - {id: BM-SRM-KAISEI-RH-CS-222-10, tube_type: [CS], discipline: [road], era: current,
+     discipline_evidence: "as BM-SRM-KAISEI-RH-SL-TT-254",
+     maker: Kaisei (for Rene Herse), series: Mule / Oversize, part_number: null, od: 22.2, length: 410, wall_centre: 1.0,
+     grade: heat-treated CrMo, uts_ref: null, yield_ref: null, grade_ref: MAT-KAISEI-RH-GRADE,
+     source: SRC-RH-KAISEI-R002, status: datasheet, confidence: medium,
+     notes: "Round; heaviest RH option. 0.8 option not recorded separately (lies between)."}
+  # --- mtb ---
+  - {id: BM-SRM-COL-SLF114OV425, tube_type: [CS], discipline: [mtb], era: current,
+     discipline_evidence: "Ceeway row family column 'Life MTB' (SRC-CEEWAY-TUBES)",
+     maker: Columbus, series: Life MTB, part_number: SLF114OV425, od: null, oval: [30.0, 16.0], length: 425,
+     wall_end1: 0.8, wall_centre: 0.6,
+     grade: OMNICROM, uts_ref: MAT-COLUMBUS-OMNICROM-UTS, yield_ref: MAT-COLUMBUS-OMNICROM-YIELD,
+     source: SRC-CEEWAY-TUBES, status: literature, confidence: medium, notes: "Printed '30/16, 425, 0.8/0.6'. OVAL."}
+  - {id: BM-SRM-DEDA-MPO240C2022, tube_type: [CS], discipline: [mtb, gravel], era: current,
+     discipline_evidence: "Ceeway row label 'Gravel/MTB 29\"' (SRC-CEEWAY-TUBES)",
+     maker: Dedacciai, series: Zero Uno, part_number: MPO240C2022, od: 24.0, oval: [30.0, 16.0], length: null,
+     wall_end1: 1.0, wall_centre: 0.7,
+     grade: Zero Uno, uts_ref: null, yield_ref: null, grade_ref: MAT-DEDACCIAI-ZEROUNO-GRADE,
+     source: SRC-CEEWAY-TUBES, status: literature, confidence: low,
+     notes: "Printed '30/16 oval, 1.0/0.7'. od 24.0 from the code ('240'), an inference. Length not given."}
+  - {id: BM-SRM-TANGE-MTBOS-1552, tube_type: [CS], discipline: [mtb], era: historical,
+     discipline_evidence: "set 'Tange MTB O.S. Seamless Cr-Mo Double Butted' (SRC-TANGE-SPECSHEET)",
+     maker: Tange, series: MTB O.S. Seamless Cr-Mo, part_number: "1552", od: 22.2, tip_od: 13.0, length: null, wall_centre: 0.8,
+     grade: Cr-Mo (SAE 4130 per sheet), uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-TANGE-SPECSHEET, status: datasheet, confidence: medium,
+     notes: "'22.2 x 13.0 (0.8 Even-thick) CW-3' - round, tapered 22.2 to 13.0, even wall; CW-4/CW-5 are bend variants. Same section in Prestige MTB sets (3552)."}
+  - {id: BM-SRM-TANGE-MTB-1561, tube_type: [CS], discipline: [mtb], era: historical,
+     discipline_evidence: "set 'Tange MTB Seamless Cr-Mo Double Butted' (SRC-TANGE-SPECSHEET)",
+     maker: Tange, series: MTB Seamless Cr-Mo, part_number: "1561", od: 22.2, tip_od: 13.0, length: null, wall_centre: 1.0,
+     grade: Cr-Mo (SAE 4130 per sheet), uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-TANGE-SPECSHEET, status: datasheet, confidence: medium, notes: "'22.2 x 13.0 (1.0 Even-thick)'."}
+  - {id: BM-SRM-REYNOLDS-531MAG-CS, tube_type: [CS], discipline: [mtb], era: historical,
+     discipline_evidence: "'531 MAGNUM' under 'ALL TERRAIN MAGNUM' (SRC-REYNOLDS-1990)",
+     maker: Reynolds, series: 531 Magnum (1990), part_number: null, od: 22.2, length: null, wall_centre: 1.2,
+     grade: Reynolds 531 (Mn-Mo), uts_ref: MAT-REYNOLDS-531-UTS-1990, yield_ref: null,
+     source: SRC-REYNOLDS-1990, status: datasheet, confidence: medium, notes: "'single bend'. 753 All Terrain CS is 22.2 x 0.9 x 420."}
+
+  # ======================= SEAT STAYS =======================
+  # --- road (all Columbus maker rows with 'Road bend') ---
+  - {id: BM-SRM-COL-TZ160V560S119, tube_type: [SS], discipline: [road], era: current,
+     discipline_evidence: "Columbus row 'SS Zona 16x0,7 560 Taper 260 Tip 12,5 Road bend' (SRC-COLUMBUS-TUBESPEC-R009)",
+     maker: Columbus, series: Zona, part_number: TZ160V560S119, od: 16.0, tip_od: 12.5, cone_length: 260, length: 560, wall_centre: 0.7,
+     grade: Zona (25CrMo4), uts_ref: MAT-COLUMBUS-ZONA-UTS, yield_ref: MAT-COLUMBUS-ZONA-YIELD,
+     source: SRC-COLUMBUS-TUBESPEC-R009, status: datasheet, confidence: high,
+     notes: "MTO. Same section as straight BM-COL-TZ160V560S116 and as the MTB-bend BM-SRM-COL-TZ160V560S121 - the road and MTB bands share this section. Spirit HSS Disc Road Kit's SS (ZON615560133E, '16.0 x 0.7 road S bend') is this section too."}
+  - {id: BM-SRM-COL-TZ190V560S122, tube_type: [SS], discipline: [road], era: current,
+     discipline_evidence: "Columbus row 'SS Zona 19x0,6 560 Taper 290 Tip 12,5 Road bend'",
+     maker: Columbus, series: Zona, part_number: TZ190V560S122, od: 19.0, tip_od: 12.5, cone_length: 290, length: 560, wall_centre: 0.6,
+     grade: Zona (25CrMo4), uts_ref: MAT-COLUMBUS-ZONA-UTS, yield_ref: MAT-COLUMBUS-ZONA-YIELD,
+     source: SRC-COLUMBUS-TUBESPEC-R009, status: datasheet, confidence: high, notes: "MTO. Section = BM-COL-TZ190V560S117."}
+  - {id: BM-SRM-COL-TL170V560S128, tube_type: [SS], discipline: [road], era: current,
+     discipline_evidence: "Columbus row 'SS Spirit/Life 17x0,5 560 Taper 85 Tip 11,8 Road bend'",
+     maker: Columbus, series: Spirit/Life, part_number: TL170V560S128, od: 17.0, tip_od: 11.8, cone_length: 85, length: 560, wall_centre: 0.5,
+     grade: OMNICROM, uts_ref: MAT-COLUMBUS-OMNICROM-UTS, yield_ref: MAT-COLUMBUS-OMNICROM-YIELD,
+     source: SRC-COLUMBUS-TUBESPEC-R009, status: datasheet, confidence: high,
+     notes: "MTO. Section = BM-COL-TL170V560S127; Life Road Kit SS SLF715560 ('17.0 x 0.5') is this section."}
+  # --- mtb ---
+  - {id: BM-SRM-COL-TZ160V560S121, tube_type: [SS], discipline: [mtb], era: current,
+     discipline_evidence: "Columbus row 'SS Zona 16x0,7 560 Taper 260 Tip 12,5 MTB bend'",
+     maker: Columbus, series: Zona, part_number: TZ160V560S121, od: 16.0, tip_od: 12.5, cone_length: 260, length: 560, wall_centre: 0.7,
+     grade: Zona (25CrMo4), uts_ref: MAT-COLUMBUS-ZONA-UTS, yield_ref: MAT-COLUMBUS-ZONA-YIELD,
+     source: SRC-COLUMBUS-TUBESPEC-R009, status: datasheet, confidence: high, notes: "MTO. Same section as road BM-SRM-COL-TZ160V560S119."}
+  - {id: BM-SRM-COL-TZ190V560S123, tube_type: [SS], discipline: [mtb], era: current,
+     discipline_evidence: "Columbus row 'SS Zona 19x0,6 560 Taper 290 Tip 12,5 29er/32er bend'. '29er' is a mountain-bike wheel-size term; the label is a wheel size, not the word MTB - confidence medium.",
+     maker: Columbus, series: Zona, part_number: TZ190V560S123, od: 19.0, tip_od: 12.5, cone_length: 290, length: 560, wall_centre: 0.6,
+     grade: Zona (25CrMo4), uts_ref: MAT-COLUMBUS-ZONA-UTS, yield_ref: MAT-COLUMBUS-ZONA-YIELD,
+     source: SRC-COLUMBUS-TUBESPEC-R009, status: datasheet, confidence: medium, notes: "MTO. Same section as road BM-SRM-COL-TZ190V560S122."}
+  - {id: BM-SRM-COL-CRR915550101, tube_type: [SS], discipline: [mtb], era: historical,
+     discipline_evidence: "Ceeway row family column 'Thron MTB' (SRC-CEEWAY-TUBES)",
+     maker: Columbus, series: Thron MTB, part_number: CRR915550101, od: 19.0, length: 550, wall_centre: 0.8,
+     grade: Thron (25CrMo4 per seller), uts_ref: null, yield_ref: null, grade_ref: MAT-COLUMBUS-THRON-GRADE,
+     source: SRC-CEEWAY-TUBES, status: literature, confidence: medium,
+     notes: "'19, L=550, 0.8 Double Tapered'. Spare/old stock (Thron is not on the current Columbus page), so era historical."}
+  - {id: BM-SRM-BFD-CMSS191209-600, tube_type: [SS], discipline: [mtb], era: current,
+     discipline_evidence: "listed under 'Mountain Bike Tubes' as 'Round Tapered Seatstay' (SRC-BFD-2018)",
+     maker: Bicycle Frame Depot (Fairing Industrial), series: 4130 Chromoly, part_number: CMSS191209-600, od: 19.1, tip_od: 12.5, length: 600,
+     wall_end1: 1.2, wall_centre: 0.9,
+     grade: 4130 Chromoly, uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-BFD-2018, status: datasheet, confidence: medium,
+     notes: "Printed '19.1, 1.2/0.9, 600'. tip_od 12.5 and taper 235 from the p.27 4130 stay table row '19.1 x 1.2/0.9 ... 12.5 ... 235 600' (matched by size; inference)."}
+  - {id: BM-SRM-TANGE-PUSL-MTB-SS-159, tube_type: [SS], discipline: [mtb], era: historical,
+     discipline_evidence: "series 'Prestige Ultimate Superlight MTB' (SRC-CEEWAY-TUBES)",
+     maker: Tange, series: Prestige Ultimate Superlight MTB, part_number: null, od: 15.9, tip_od: 12.0, length: 600, wall_centre: 0.7,
+     grade: Prestige (heat-treated CrMo), uts_ref: null, yield_ref: null, grade_ref: MAT-TANGE-PRESTIGE-GRADE,
+     source: SRC-CEEWAY-TUBES, status: literature, confidence: medium, notes: "Straight, '15.9 to 12 mm'. New-old-stock."}
+  - {id: BM-SRM-TANGE-9505, tube_type: [SS], discipline: [mtb], era: historical,
+     discipline_evidence: "sets 'Tange MTB O.S. Cr-Mo', 'Tange MTB Cr-Mo', 'Infinity MTB' (SRC-TANGE-SPECSHEET)",
+     maker: Tange, series: MTB Cr-Mo / Infinity MTB, part_number: "9505", od: 15.9, tip_od: 11.0, length: null, wall_centre: 1.0,
+     grade: Cr-Mo (SAE 4130 per sheet), uts_ref: MAT-STEEL-4130-TUBE-UTS-LIT, yield_ref: MAT-STEEL-4130-TUBE-YIELD-LIT,
+     source: SRC-TANGE-SPECSHEET, status: datasheet, confidence: medium, notes: "'15.9 x 11.0 S.T.P. (1.0)' single taper."}
+  - {id: BM-SRM-REYNOLDS-531MAG-SS, tube_type: [SS], discipline: [mtb], era: historical,
+     discipline_evidence: "'531 MAGNUM' under 'ALL TERRAIN MAGNUM' (SRC-REYNOLDS-1990)",
+     maker: Reynolds, series: 531 Magnum (1990), part_number: null, od: 19.05, length: 580, wall_centre: 0.9,
+     grade: Reynolds 531 (Mn-Mo), uts_ref: MAT-REYNOLDS-531-UTS-1990, yield_ref: null,
+     source: SRC-REYNOLDS-1990, status: datasheet, confidence: medium, notes: "'double taper'."}
+  - {id: BM-SRM-DEDA-MPV190B6022, tube_type: [SS], discipline: [mtb, gravel], era: current,
+     discipline_evidence: "Ceeway row label 'Gravel/MTB 29\"' (SRC-CEEWAY-TUBES)",
+     maker: Dedacciai, series: Zero Uno, part_number: MPV190B6022, od: 19.0, length: null, wall_centre: 0.7,
+     grade: Zero Uno, uts_ref: null, yield_ref: null, grade_ref: MAT-DEDACCIAI-ZEROUNO-GRADE,
+     source: SRC-CEEWAY-TUBES, status: literature, confidence: low, notes: "Printed '19, 0.7'. Also MPV160B208 16 x 0.7 with the same label."}
+
+  # ======================= GRAVEL-tagged extras (maker 'Gravel' labels) =======================
+  - {id: BM-SRM-COL-TZ160V560S120, tube_type: [SS], discipline: [gravel], era: current,
+     discipline_evidence: "Columbus row 'SS Zona 16x0,7 560 Taper 260 Tip 12,5 Gravel bend'",
+     maker: Columbus, series: Zona, part_number: TZ160V560S120, od: 16.0, tip_od: 12.5, cone_length: 260, length: 560, wall_centre: 0.7,
+     grade: Zona (25CrMo4), uts_ref: MAT-COLUMBUS-ZONA-UTS, yield_ref: MAT-COLUMBUS-ZONA-YIELD,
+     source: SRC-COLUMBUS-TUBESPEC-R009, status: datasheet, confidence: high, notes: "MTO; section = road S119 and MTB S121."}
+  - {id: BM-SRM-COL-TZ190V560S125, tube_type: [SS], discipline: [gravel], era: current,
+     discipline_evidence: "Columbus row 'SS Zona 19x0,6 560 Taper 290 Tip 12,5 Gravel bend'",
+     maker: Columbus, series: Zona, part_number: TZ190V560S125, od: 19.0, tip_od: 12.5, cone_length: 290, length: 560, wall_centre: 0.6,
+     grade: Zona (25CrMo4), uts_ref: MAT-COLUMBUS-ZONA-UTS, yield_ref: MAT-COLUMBUS-ZONA-YIELD,
+     source: SRC-COLUMBUS-TUBESPEC-R009, status: datasheet, confidence: high, notes: "MTO."}
+  - {id: BM-SRM-DEDA-MPO240C2028, tube_type: [CS], discipline: [gravel], era: current,
+     discipline_evidence: "Ceeway row label 'Gravel Bike' (SRC-CEEWAY-TUBES)",
+     maker: Dedacciai, series: Zero Uno, part_number: MPO240C2028, od: 24.0, oval: [30.0, 16.0], length: null,
+     wall_end1: 1.0, wall_centre: 0.7,
+     grade: Zero Uno, uts_ref: null, yield_ref: null, grade_ref: MAT-DEDACCIAI-ZEROUNO-GRADE,
+     source: SRC-CEEWAY-TUBES, status: literature, confidence: low, notes: "Printed '30/16 oval, 1/0.7'. od from code (inference)."}
+
+not_recorded:
+  - "Columbus tube-spec main tubes (TT/DT) and chain stays carry no discipline label on the maker page (bends are numbered '1 bend', '2 bends'), so they are not tagged road/MTB here; they stay in metal-tubesets.yaml."
+  - "Columbus Hyperion 'Road bend' / 'MTB bend' seat stays exist but are titanium (brief asks for steel)."
+  - "Columbus Spirit HSS road TT MG11600125 is 'Tri-Oval to Round shaped by Metal Guru' (not round); Spirit HSS ST options SLFM13520001/580001/635001 (31.7/32.5) have no walls in the listing; Zona road set TT ZONM11600001 (28.6 x 600), DT ZONM12670 (31.7 x 670) and CS ZON114OV425 have no walls in the listing."
+  - "Tange Prestige Ultimate Ultrastrong MTB tubes are 'externally ribbed' with walls printed '1.0x0.7/0.7/1.0x0.7' - not a round plain section; omitted."
+  - "Velospec Pro duplicates of Elite sections (same dimensions, lower-strength grade) are noted on the Elite rows, not repeated."
+  - "Reynolds 1990 non-ATB sets (753, 708, 653, 531 Competition, 531 Super Tourist, 525 Triathlon, 501, 500) are not labelled 'road' in the brochure (set names only), so they are not tagged; data are on SRC-REYNOLDS-1990 if the CTO accepts 'not ATB' as road evidence."
+  - "Dedacciai Zero/Zero Uno main tubes on Ceeway (e.g. MTO317A502 31.7 x 600 0.6/0.45/0.6; MTQ380B806 38 x 780 0.8/0.6/1.0) carry no discipline label."
+  - "Ceeway 'Nemo MTB' seat stay NMM715560 (17 x 0.5) - grade unknown, last pair; omitted. Ceeway 'Road/MTB' Dedacciai Zero 18 x 0.7 stays (MPV180A506/507) - dual label with no length; omitted."
+
+blocked_or_unread:
+  - "Tange 1997 catalogue page PDFs (https://www.equusbicycle.com/bike/tange/tangecat97/09tangecat1997.pdf, road racing set; also 08 MTB set) - fetch blocked (permission request not answered). Would add Tange ROAD tubes with lengths."
+  - "Nova Cycles Supply (https://www.novacyclessupply.com/) - robots.txt unreachable."
+  - "Rene Herse Kaisei butt drawings are images; butt lengths and lengths remain unknown."
+  - "Reynolds still publishes no tube dimension tables (R-002 finding stands)."
