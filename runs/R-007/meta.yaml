@@ -9,3 +9,4 @@ status: complete
 result_commit: a37abd0
 tests: 142 calcs + 9 scripts passed
 verification: pending
+status_note: archived unmerged 2026-12-03 (superseded by D-023)

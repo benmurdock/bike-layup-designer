@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Calculator built; blind check running. **Decision needed from you:** how strength requirements should be set (see 21:55), and how you want to use the tool (web page or on your computer).
+**Right now:** Building the web page to your spec: tube picker, diameter + layup editor, comparison against steel road and MTB tubes, saved designs, post-cure toggle. Three specialists working in parallel.
 
 ---
+
+**2026-12-03 · 22:15** — You set the product spec: a web page where you pick a tube, a diameter and plies, and compare against steel road and MTB tubes from framebuilder suppliers; save several designs per tube; post-cure toggle; no standards, no lugs. That also fixes the calibration problem. Now building: steel road/MTB benchmark data, a Python reference calculator, and the web page with its own independently written calculator — the two calculators must agree to 0.1% before you see it.
 
 **2026-12-03 · 21:55** — The core calculator exists: describe a tube as a mandrel size plus a ply list and it reports wall, diameter, weight, stiffness vs the steel benchmark, and pass/fail margins for every load — whole frame in a third of a second. Running an example layup showed the real issue: our strength requirements are wrongly calibrated. Proven steel tubes would be stressed 2–3× past yield by our impact cases, because the standards' impact tests allow permanent bending and we treated them as must-not-yield loads. Proposed fix: judge carbon tubes against what the proven steel tube can carry. Your call.
 

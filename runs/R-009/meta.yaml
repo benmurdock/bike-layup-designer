@@ -1,0 +1,7 @@
+run: R-009
+role: benchmark-researcher
+gate: G2
+branch: run/R-009-benchmark-researcher
+worktree: /home/claude/worktrees/R-009
+launched: 2026-12-03T22:20-05:00
+status: running

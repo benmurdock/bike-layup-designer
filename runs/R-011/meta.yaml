@@ -1,0 +1,7 @@
+run: R-011
+role: software-architect
+gate: G2
+branch: run/R-011-software-architect
+worktree: /home/claude/worktrees/R-011
+launched: 2026-12-03T22:20-05:00
+status: running
