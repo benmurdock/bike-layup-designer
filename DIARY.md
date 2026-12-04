@@ -7,6 +7,8 @@ For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, quest
 
 ---
 
+**2026-12-03 · 23:00** — The reference calculator and the page's data file are done (232 tests pass). It found four refinements, now adopted for both calculators: the hot-day result is always shown next to the room-temperature one, buckling uses the worst material case, stiffness is computed ply by ply (more accurate for thick walls), and there's an optional impact-damage knockdown you can set. The steel road/MTB list is still being collected.
+
 **2026-12-03 · 22:15** — You set the product spec: a web page where you pick a tube, a diameter and plies, and compare against steel road and MTB tubes from framebuilder suppliers; save several designs per tube; post-cure toggle; no standards, no lugs. That also fixes the calibration problem. Now building: steel road/MTB benchmark data, a Python reference calculator, and the web page with its own independently written calculator — the two calculators must agree to 0.1% before you see it.
 
 **2026-12-03 · 21:55** — The core calculator exists: describe a tube as a mandrel size plus a ply list and it reports wall, diameter, weight, stiffness vs the steel benchmark, and pass/fail margins for every load — whole frame in a third of a second. Running an example layup showed the real issue: our strength requirements are wrongly calibrated. Proven steel tubes would be stressed 2–3× past yield by our impact cases, because the standards' impact tests allow permanent bending and we treated them as must-not-yield loads. Proposed fix: judge carbon tubes against what the proven steel tube can carry. Your call.

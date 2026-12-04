@@ -4,4 +4,8 @@ gate: G2
 branch: run/R-010-tube-analyst (based on run/R-008 @ 7065459)
 worktree: /home/claude/worktrees/R-010
 launched: 2026-12-03T22:20-05:00
-status: running
+completed: 2026-12-03T22:45-05:00
+status: rework-1 in progress
+result_commit: ed1f0bb
+tests: 232 passed, 7 xfailed (re-run by CTO)
+verification: by cross-check with R-011 JS engine (test vectors)

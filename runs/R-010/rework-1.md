@@ -1,0 +1,2 @@
+# R-010 Rework request 1 — 2026-12-03 ~22:55 ET (D-024)
+Implement contract v1.1: worst-case buckling over low/nominal/high; damageKnockdown input; ply-by-ply EI/EA/GJ; RT and HOT outputs in every vector; D-016 moduli library record and density 7.8e-3; update compare-engine.md; regenerate bundle and vectors (add damageKnockdown, buckling-from-high, unbalanced cases); tolerant steel-road-mtb adapter.
