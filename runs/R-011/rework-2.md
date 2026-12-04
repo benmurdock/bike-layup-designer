@@ -1,0 +1,2 @@
+# R-011 rework-2 — 2026-12-04 15:40 ET (D-028)
+Frame tab after SS: per-tube saved-design selector, length (default typical), count (CS/SS 2); per-tube and total weight; steel band middle and road/MTB median weights for same lengths; tubes-only line; saved at data/users/<id>/tube-designer/frames/default with localStorage fallback; deleted-design handling; JSON copy/import; phone layout; smoke test.
