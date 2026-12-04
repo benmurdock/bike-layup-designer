@@ -31,3 +31,31 @@ Per R-002 brief addendum 1, **metal tubes sold to framebuilders are the primary 
 8. **Material data**: tube makers do not publish E, G, Poisson's ratio or fatigue data. Literature values are used and flagged. The Ti modulus conflicts between sources (115 vs 95–105 GPa).
 9. **Frame stiffness**: there are no numeric titanium gravel values. There is one steel gravel value (VSF GX-500). Per-bike saddle compliance values for gravel frames were not extracted, and some magazine tables exist only as images.
 10. **Carbon tubes**: there is no test data and no ply properties, and only one supplier (Rock West) was covered.
+
+## R-009 additions (2026-12-03): steel road and MTB benchmark set (D-023)
+
+New file `steel-road-mtb.yaml` (IDs `BM-SRM-*`, plus a few `MAT-*` records in its `material_records` section). It holds the steel tubes the comparison tool (`docs/comparison-method.md`) shows as **road** and **mountain-bike** benchmarks. Every tube has `tube_type` and `discipline` as lists. The discipline comes only from a maker or seller label, and that label is quoted in `discipline_evidence`. Each tube also has an `era` (`current` or `historical`). Rows with a `ref:` field reuse an existing `metal-tubesets.yaml` record for their dimensions. The comparison code must resolve these refs (see `runs/R-009/scripts/check_steel_benchmarks.py`).
+
+### Coverage (number of tube records; a tube with two labels counts in both columns)
+
+Produced by `runs/R-009/scripts/check_steel_benchmarks.py`.
+
+| Tube | road (all) | MTB (all) | gravel | road (current only) | MTB (current only) |
+|---|---|---|---|---|---|
+| TT | 5 | 7 | 0 | 4 | 3 |
+| DT | 6 | 8 | 0 | 5 | 5 |
+| ST | 3 | 5 | 0 | 3 | 2 |
+| HT | 4 | 4 | 0 | 4 | 1 |
+| CS | 5 | 5 | 2 | 5 | 2 |
+| SS | 3 | 8 | 3 | 3 | 4 |
+
+64 tube records in total. 30 of them have no published yield strength (`yield_ref: null`).
+
+### Cautions for users of this set
+
+1. **Where the discipline labels come from.** The Columbus maker page labels only stays and one seat tube, through bend names such as "Road bend", "MTB bend" and "29er/32er bend". Every other label comes from a seller: kit names ("Life Road Kit", "Zona Road Tube Set"), catalogue sections (Bicycle Frame Depot's "Mountain Bike Tubes" and "Road/Track/CX Bike Tubes"), series names (Tange "...MTB", "...700C"; Reynolds "All Terrain") or product titles (Velospec "Mtn").
+2. **Road and MTB overlap on seat stays.** Columbus sells the same seat-stay sections (Zona 16 x 0.7 and 19 x 0.6) with Road, MTB and Gravel bends, so the road and MTB bands share these tubes.
+3. **Many MTB tubes are historical.** These are 1990s 26-inch cross-country sizes (Tange, Reynolds 531 Magnum, new-old-stock Tange Prestige). Current MTB tubes come from Velospec, Bicycle Frame Depot, Columbus (MTB-bend stays and seat tube), a Columbus Life MTB chainstay and Dedacciai Gravel/MTB 29" stays. Filter on `era` if only current tubes should be shown.
+4. **Tube type assigned by us.** Bicycle Frame Depot does not say whether a butted main tube is a top or down tube, so we assigned it by size and length. Those rows say so in `tube_type_basis`.
+5. **Oval and tapered tubes.** Oval chainstays are recorded with the maker's [major, minor] dimensions, and the round parent OD where the maker states it. Tapered stays are recorded at the large end with `tip_od`. One road head tube (CYRT18250, 56/46) is tapered. The v1 method compares round sections only.
+6. **Bicycle Frame Depot butt lengths.** The `butt_raw` values come from a table whose columns the catalogue does not define, and they do not sum to the tube length. Do not use them.
