@@ -1571,7 +1571,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Metal-Guru, Columbus Life Road kit",
+     "url": "https://metal-guru.com/products/columbus-life-road-kit",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-TANGE-PUSL700C-TT-286",
@@ -1624,6 +1636,13 @@
    },
    "availabilityUnconfirmed": false,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Ceeway, spare Columbus / Dedacciai / Tange tubes",
+     "url": "https://www.ceeway.com/Columbus%20Tubing.htm",
+     "retrieved": "2026-12-03"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -1686,6 +1705,13 @@
    },
    "availabilityUnconfirmed": false,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Discipline evidence — Rene Herse, Kaisei tubing page",
+     "url": "https://www.renehersecycles.com/shop/equipment/framebuilding/kaisei-down-tubes/",
+     "retrieved": "2026-12-02"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -1748,6 +1774,13 @@
    },
    "availabilityUnconfirmed": false,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Discipline evidence — Rene Herse, Kaisei tubing page",
+     "url": "https://www.renehersecycles.com/shop/equipment/framebuilding/kaisei-down-tubes/",
+     "retrieved": "2026-12-02"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -1800,7 +1833,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": true,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Bicycle Frame Depot 2018-19 catalogue (PDF)",
+     "url": "https://static1.squarespace.com/static/5af20a23d274cb9575a239e3/t/6336219900d26e40101fb78c/1664491932800/BFD_2018_2019_Catalog.pdf",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-VELOSPEC-PRO-TT-318",
@@ -1852,7 +1897,14 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label + UTS (yield estimated) — Metal-Guru, Velospec tube listings",
+     "url": "https://metal-guru.com/collections/velospec",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-VELOSPEC-ELITE-AH34080508-680",
@@ -1905,7 +1957,14 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label + UTS (yield estimated) — Metal-Guru, Velospec tube listings",
+     "url": "https://metal-guru.com/collections/velospec",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-BFD-CM31120912-650",
@@ -1957,7 +2016,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": true,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Bicycle Frame Depot 2018-19 catalogue (PDF)",
+     "url": "https://static1.squarespace.com/static/5af20a23d274cb9575a239e3/t/6336219900d26e40101fb78c/1664491932800/BFD_2018_2019_Catalog.pdf",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-TANGE-PUSL-MTB-TT-300",
@@ -2010,6 +2081,13 @@
    },
    "availabilityUnconfirmed": false,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Ceeway, spare Columbus / Dedacciai / Tange tubes",
+     "url": "https://www.ceeway.com/Columbus%20Tubing.htm",
+     "retrieved": "2026-12-03"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -2063,6 +2141,13 @@
    },
    "availabilityUnconfirmed": false,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Tange MTB tubing spec sheet, 1990s (Retrobike archive)",
+     "url": "https://www.retrobike.co.uk/archive/tange-tubesets-specsheet.12/download",
+     "retrieved": "2026-12-03"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -2115,7 +2200,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Tange MTB tubing spec sheet, 1990s (Retrobike archive)",
+     "url": "https://www.retrobike.co.uk/archive/tange-tubesets-specsheet.12/download",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-REYNOLDS-531MAG-TT",
@@ -2167,7 +2264,14 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label + UTS (yield estimated) — Reynolds 1990 product range brochure (ebykr archive)",
+     "url": "https://ebykr.com/library/reynolds-1990-product-range-every-tube-set-by-part-number-and-the-brazing-temperatures/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-COL-SLFL12670",
@@ -2219,7 +2323,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Metal-Guru, Columbus Life Road kit",
+     "url": "https://metal-guru.com/products/columbus-life-road-kit",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-COL-SLFG12670GX",
@@ -2273,7 +2389,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Metal-Guru, Columbus Spirit HSS Disc Road kit",
+     "url": "https://metal-guru.com/products/columbus-spirit-hss-disc-road-kit",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-TANGE-PUSL700C-DT-300",
@@ -2326,6 +2454,13 @@
    },
    "availabilityUnconfirmed": false,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Ceeway, spare Columbus / Dedacciai / Tange tubes",
+     "url": "https://www.ceeway.com/Columbus%20Tubing.htm",
+     "retrieved": "2026-12-03"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -2388,6 +2523,13 @@
    },
    "availabilityUnconfirmed": false,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Discipline evidence — Rene Herse, Kaisei tubing page",
+     "url": "https://www.renehersecycles.com/shop/equipment/framebuilding/kaisei-down-tubes/",
+     "retrieved": "2026-12-02"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -2450,6 +2592,13 @@
    },
    "availabilityUnconfirmed": false,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Discipline evidence — Rene Herse, Kaisei tubing page",
+     "url": "https://www.renehersecycles.com/shop/equipment/framebuilding/kaisei-down-tubes/",
+     "retrieved": "2026-12-02"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -2502,7 +2651,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": true,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Bicycle Frame Depot 2018-19 catalogue (PDF)",
+     "url": "https://static1.squarespace.com/static/5af20a23d274cb9575a239e3/t/6336219900d26e40101fb78c/1664491932800/BFD_2018_2019_Catalog.pdf",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-VELOSPEC-ELITE-AH38100709-800",
@@ -2554,7 +2715,14 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label + UTS (yield estimated) — Metal-Guru, Velospec tube listings",
+     "url": "https://metal-guru.com/collections/velospec",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-VELOSPEC-ELITE-AH42090709-850",
@@ -2606,7 +2774,14 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label + UTS (yield estimated) — Metal-Guru, Velospec tube listings",
+     "url": "https://metal-guru.com/collections/velospec",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-VELOSPEC-ELITE-AH44100709-850",
@@ -2658,7 +2833,14 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label + UTS (yield estimated) — Metal-Guru, Velospec tube listings",
+     "url": "https://metal-guru.com/collections/velospec",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-BFD-CM34120912-710",
@@ -2710,7 +2892,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": true,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Bicycle Frame Depot 2018-19 catalogue (PDF)",
+     "url": "https://static1.squarespace.com/static/5af20a23d274cb9575a239e3/t/6336219900d26e40101fb78c/1664491932800/BFD_2018_2019_Catalog.pdf",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-TANGE-PUSL-MTB-DT-349",
@@ -2763,6 +2957,13 @@
    },
    "availabilityUnconfirmed": false,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Ceeway, spare Columbus / Dedacciai / Tange tubes",
+     "url": "https://www.ceeway.com/Columbus%20Tubing.htm",
+     "retrieved": "2026-12-03"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -2815,7 +3016,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Tange MTB tubing spec sheet, 1990s (Retrobike archive)",
+     "url": "https://www.retrobike.co.uk/archive/tange-tubesets-specsheet.12/download",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-REYNOLDS-531MAG-DT",
@@ -2867,7 +3080,14 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label + UTS (yield estimated) — Reynolds 1990 product range brochure (ebykr archive)",
+     "url": "https://ebykr.com/library/reynolds-1990-product-range-every-tube-set-by-part-number-and-the-brazing-temperatures/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-COL-SLFI13635001",
@@ -2921,7 +3141,24 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs — Columbus tube specification table",
+     "url": "https://www.columbus1919.com/pages/tube-specifications",
+     "retrieved": "2026-12-02"
+    },
+    {
+     "label": "Road label — Metal-Guru, Columbus Life Road kit",
+     "url": "https://metal-guru.com/products/columbus-life-road-kit",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-BFD-CM2928120609-6",
@@ -2975,7 +3212,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": true,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Bicycle Frame Depot 2018-19 catalogue (PDF)",
+     "url": "https://static1.squarespace.com/static/5af20a23d274cb9575a239e3/t/6336219900d26e40101fb78c/1664491932800/BFD_2018_2019_Catalog.pdf",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-COL-ZON113640",
@@ -3029,7 +3278,24 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs — Columbus tube specification table",
+     "url": "https://www.columbus1919.com/pages/tube-specifications",
+     "retrieved": "2026-12-02"
+    },
+    {
+     "label": "Road label — Metal-Guru, Columbus Zona Road OS set",
+     "url": "https://metal-guru.com/products/zona-road-tube-set-os-choose-st-cs-ss",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-COL-TZ286S550S102",
@@ -3083,7 +3349,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Columbus tube specification table",
+     "url": "https://www.columbus1919.com/pages/tube-specifications",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-BFD-CM3331130609-5",
@@ -3137,7 +3415,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": true,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Bicycle Frame Depot 2018-19 catalogue (PDF)",
+     "url": "https://static1.squarespace.com/static/5af20a23d274cb9575a239e3/t/6336219900d26e40101fb78c/1664491932800/BFD_2018_2019_Catalog.pdf",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-TANGE-PUSL-MTB-ST-286",
@@ -3192,6 +3482,13 @@
    },
    "availabilityUnconfirmed": false,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Ceeway, spare Columbus / Dedacciai / Tange tubes",
+     "url": "https://www.ceeway.com/Columbus%20Tubing.htm",
+     "retrieved": "2026-12-03"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -3247,6 +3544,13 @@
    },
    "availabilityUnconfirmed": false,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Tange MTB tubing spec sheet, 1990s (Retrobike archive)",
+     "url": "https://www.retrobike.co.uk/archive/tange-tubesets-specsheet.12/download",
+     "retrieved": "2026-12-03"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -3299,7 +3603,14 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label + UTS (yield estimated) — Reynolds 1990 product range brochure (ebykr archive)",
+     "url": "https://ebykr.com/library/reynolds-1990-product-range-every-tube-set-by-part-number-and-the-brazing-temperatures/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-COL-CRYK18200",
@@ -3351,7 +3662,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Metal-Guru, Columbus Zona Road OS set",
+     "url": "https://metal-guru.com/products/zona-road-tube-set-os-choose-st-cs-ss",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-BFD-CMHT3634-1000",
@@ -3403,7 +3726,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": true,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Bicycle Frame Depot 2018-19 catalogue (PDF)",
+     "url": "https://static1.squarespace.com/static/5af20a23d274cb9575a239e3/t/6336219900d26e40101fb78c/1664491932800/BFD_2018_2019_Catalog.pdf",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-BFD-CM4716-1000",
@@ -3465,7 +3800,19 @@
     "reason": "VER-008 follow-up (CTO, 2026-12-04): the road listing could not be confirmed; MTB only"
    },
    "availabilityUnconfirmed": true,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + Discipline evidence — Bicycle Frame Depot 2018-19 catalogue (PDF)",
+     "url": "https://static1.squarespace.com/static/5af20a23d274cb9575a239e3/t/6336219900d26e40101fb78c/1664491932800/BFD_2018_2019_Catalog.pdf",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-TANGE-MTBOS-1407",
@@ -3517,7 +3864,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Tange MTB tubing spec sheet, 1990s (Retrobike archive)",
+     "url": "https://www.retrobike.co.uk/archive/tange-tubesets-specsheet.12/download",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-TANGE-MTBOS-1409",
@@ -3569,7 +3928,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Tange MTB tubing spec sheet, 1990s (Retrobike archive)",
+     "url": "https://www.retrobike.co.uk/archive/tange-tubesets-specsheet.12/download",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-REYNOLDS-531MAG-HT",
@@ -3621,7 +3992,14 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label + UTS (yield estimated) — Reynolds 1990 product range brochure (ebykr archive)",
+     "url": "https://ebykr.com/library/reynolds-1990-product-range-every-tube-set-by-part-number-and-the-brazing-temperatures/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-COL-SLF114OV410",
@@ -3677,7 +4055,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Metal-Guru, Columbus Life Road kit",
+     "url": "https://metal-guru.com/products/columbus-life-road-kit",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-COL-SLF114OV450SXDX",
@@ -3733,7 +4123,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Metal-Guru, Columbus Spirit HSS Disc Road kit",
+     "url": "https://metal-guru.com/products/columbus-spirit-hss-disc-road-kit",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-BFD-CMCS3018-0906NB",
@@ -3789,7 +4191,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": true,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Bicycle Frame Depot 2018-19 catalogue (PDF)",
+     "url": "https://static1.squarespace.com/static/5af20a23d274cb9575a239e3/t/6336219900d26e40101fb78c/1664491932800/BFD_2018_2019_Catalog.pdf",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-KAISEI-RH-CS-222-07",
@@ -3851,6 +4265,13 @@
    },
    "availabilityUnconfirmed": false,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Discipline evidence — Rene Herse, Kaisei tubing page",
+     "url": "https://www.renehersecycles.com/shop/equipment/framebuilding/kaisei-down-tubes/",
+     "retrieved": "2026-12-02"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -3913,6 +4334,13 @@
    },
    "availabilityUnconfirmed": false,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Discipline evidence — Rene Herse, Kaisei tubing page",
+     "url": "https://www.renehersecycles.com/shop/equipment/framebuilding/kaisei-down-tubes/",
+     "retrieved": "2026-12-02"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -3969,7 +4397,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": true,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Ceeway, spare Columbus / Dedacciai / Tange tubes",
+     "url": "https://www.ceeway.com/Columbus%20Tubing.htm",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-DEDA-MPO240C2022",
@@ -4029,6 +4469,13 @@
    },
    "availabilityUnconfirmed": true,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB & Gravel label — Ceeway, spare Columbus / Dedacciai / Tange tubes",
+     "url": "https://www.ceeway.com/Columbus%20Tubing.htm",
+     "retrieved": "2026-12-03"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -4083,7 +4530,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Tange MTB tubing spec sheet, 1990s (Retrobike archive)",
+     "url": "https://www.retrobike.co.uk/archive/tange-tubesets-specsheet.12/download",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-TANGE-MTB-1561",
@@ -4137,7 +4596,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Tange MTB tubing spec sheet, 1990s (Retrobike archive)",
+     "url": "https://www.retrobike.co.uk/archive/tange-tubesets-specsheet.12/download",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-REYNOLDS-531MAG-CS",
@@ -4189,7 +4660,14 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label + UTS (yield estimated) — Reynolds 1990 product range brochure (ebykr archive)",
+     "url": "https://ebykr.com/library/reynolds-1990-product-range-every-tube-set-by-part-number-and-the-brazing-temperatures/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-COL-TZ160V560S119",
@@ -4243,7 +4721,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Columbus tube specification table",
+     "url": "https://www.columbus1919.com/pages/tube-specifications",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-COL-TZ190V560S122",
@@ -4297,7 +4787,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Columbus tube specification table",
+     "url": "https://www.columbus1919.com/pages/tube-specifications",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-COL-TL170V560S128",
@@ -4351,7 +4853,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Road label — Columbus tube specification table",
+     "url": "https://www.columbus1919.com/pages/tube-specifications",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-COL-TZ160V560S121",
@@ -4405,7 +4919,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Columbus tube specification table",
+     "url": "https://www.columbus1919.com/pages/tube-specifications",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-COL-TZ190V560S123",
@@ -4459,7 +4985,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Columbus tube specification table",
+     "url": "https://www.columbus1919.com/pages/tube-specifications",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-COL-CRR915550101",
@@ -4512,6 +5050,13 @@
    },
    "availabilityUnconfirmed": false,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Ceeway, spare Columbus / Dedacciai / Tange tubes",
+     "url": "https://www.ceeway.com/Columbus%20Tubing.htm",
+     "retrieved": "2026-12-03"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -4566,7 +5111,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": true,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Bicycle Frame Depot 2018-19 catalogue (PDF)",
+     "url": "https://static1.squarespace.com/static/5af20a23d274cb9575a239e3/t/6336219900d26e40101fb78c/1664491932800/BFD_2018_2019_Catalog.pdf",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-TANGE-PUSL-MTB-SS-159",
@@ -4621,6 +5178,13 @@
    },
    "availabilityUnconfirmed": false,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Ceeway, spare Columbus / Dedacciai / Tange tubes",
+     "url": "https://www.ceeway.com/Columbus%20Tubing.htm",
+     "retrieved": "2026-12-03"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -4675,7 +5239,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": true
+   "yieldLowConfidence": true,
+   "links": [
+    {
+     "label": "Tube specs + MTB label — Tange MTB tubing spec sheet, 1990s (Retrobike archive)",
+     "url": "https://www.retrobike.co.uk/archive/tange-tubesets-specsheet.12/download",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — McMaster-Carr, 4130 steel tube (generic)",
+     "url": "https://www.mcmaster.com/products/steel/military-specification~mil-t-6736/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-REYNOLDS-531MAG-SS",
@@ -4727,7 +5303,14 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB label + UTS (yield estimated) — Reynolds 1990 product range brochure (ebykr archive)",
+     "url": "https://ebykr.com/library/reynolds-1990-product-range-every-tube-set-by-part-number-and-the-brazing-temperatures/",
+     "retrieved": "2026-12-03"
+    }
+   ]
   },
   {
    "id": "BM-SRM-DEDA-MPV190B6022",
@@ -4781,6 +5364,13 @@
    },
    "availabilityUnconfirmed": true,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + MTB & Gravel label — Ceeway, spare Columbus / Dedacciai / Tange tubes",
+     "url": "https://www.ceeway.com/Columbus%20Tubing.htm",
+     "retrieved": "2026-12-03"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -4835,7 +5425,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Gravel label — Columbus tube specification table",
+     "url": "https://www.columbus1919.com/pages/tube-specifications",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-COL-TZ190V560S125",
@@ -4889,7 +5491,19 @@
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
    "availabilityUnconfirmed": false,
-   "yieldLowConfidence": false
+   "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Gravel label — Columbus tube specification table",
+     "url": "https://www.columbus1919.com/pages/tube-specifications",
+     "retrieved": "2026-12-03"
+    },
+    {
+     "label": "Yield — Columbus tubeset guide (PDF), steel grades",
+     "url": "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf",
+     "retrieved": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "BM-SRM-DEDA-MPO240C2028",
@@ -4948,6 +5562,13 @@
    },
    "availabilityUnconfirmed": true,
    "yieldLowConfidence": false,
+   "links": [
+    {
+     "label": "Tube specs + Gravel label — Ceeway, spare Columbus / Dedacciai / Tange tubes",
+     "url": "https://www.ceeway.com/Columbus%20Tubing.htm",
+     "retrieved": "2026-12-03"
+    }
+   ],
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   }
  ],
@@ -5783,5 +6404,11 @@
     ]
    }
   }
+ },
+ "linksSummary": {
+  "benchmarks": 63,
+  "withNoLinks": [],
+  "sourcesWithoutHttpsUrl": [],
+  "note": "links resolved from SRC- IDs in library/benchmarks/*.yaml (D-027); sources with no https URL are omitted from links and listed here"
  }
 }

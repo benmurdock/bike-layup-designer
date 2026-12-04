@@ -19,6 +19,7 @@ else no strength capacities. Ranged records use the HIGH end (D-014: harder targ
 from __future__ import annotations
 
 import math
+import re
 import statistics
 from pathlib import Path
 
@@ -158,11 +159,128 @@ def _dims(t: dict, ref: dict | None) -> tuple:
     raise ValueError("no wall recorded")
 
 
+# ------------------------------------------------------------------ source links (D-027)
+# Short, plain labels: maker/seller + what the page shows. Presentation text only.
+SOURCE_LABELS = {
+    "SRC-COLUMBUS-TUBESPEC": "Columbus tube specification table",
+    "SRC-COLUMBUS-TUBESPEC-R009": "Columbus tube specification table",
+    "SRC-COLUMBUS-TUBESET-GUIDE": "Columbus tubeset guide (PDF), steel grades",
+    "SRC-MG-LIFE-ROAD": "Metal-Guru, Columbus Life Road kit",
+    "SRC-MG-SPIRIT-HSS-ROAD": "Metal-Guru, Columbus Spirit HSS Disc Road kit",
+    "SRC-MG-ZONA-ROAD": "Metal-Guru, Columbus Zona Road OS set",
+    "SRC-MG-VELOSPEC": "Metal-Guru, Velospec tube listings",
+    "SRC-MG-VELOSPEC-R009": "Metal-Guru, Velospec tube listings",
+    "SRC-VELOSPEC": "Metal-Guru, Velospec tube listings",
+    "SRC-CEEWAY-TUBES": "Ceeway, spare Columbus / Dedacciai / Tange tubes",
+    "SRC-BFD-2018": "Bicycle Frame Depot 2018-19 catalogue (PDF)",
+    "SRC-TANGE-SPECSHEET": "Tange MTB tubing spec sheet, 1990s (Retrobike archive)",
+    "SRC-REYNOLDS-1990": "Reynolds 1990 product range brochure (ebykr archive)",
+    "SRC-RH-KAISEI-R002": "Rene Herse, Kaisei tubing page",
+    "SRC-MCMASTER-4130": "McMaster-Carr, 4130 steel tube (generic)",
+    "SRC-SAE-AMS6374": "SAE AMS 6374, 4130 tube specification (generic)",
+}
+_URL = re.compile(r"https://[^\s)'\"]+")
+_RETRIEVED = re.compile(r"retrieved (\d{4}-\d{2}-\d{2})")
+_SRC = re.compile(r"SRC-[A-Z0-9][A-Z0-9-]*[A-Z0-9]")
+
+
+def source_texts() -> dict:
+    """SRC-ID -> source string, from the `sources:` maps of library/benchmarks/*.yaml."""
+    out = {}
+    for f in sorted(BENCH_DIR.glob("*.yaml")):
+        data = yaml.safe_load(f.read_text())
+        if isinstance(data, dict) and isinstance(data.get("sources"), dict):
+            out.update({k: str(v) for k, v in data["sources"].items()})
+    return out
+
+
+def _url_of(text: str):
+    """The https URL of a source string: after the last '->' if the string records a redirect,
+    else the first URL. None if there is no https URL."""
+    part = text.rsplit("->", 1)[-1] if "->" in text else text
+    m = _URL.search(part)
+    if not m:
+        return None
+    return m.group(0).rstrip(".,;:")
+
+
+def _resolve(ref_text: str, texts: dict) -> list:
+    """[(src_id or None, url or None, retrieved or None, label)] for the sources named in a field."""
+    out = []
+    ids = _SRC.findall(str(ref_text or ""))
+    for sid in ids:
+        t = texts.get(sid)
+        if t is None:
+            out.append((sid, None, None, None)); continue
+        m = _RETRIEVED.search(t)
+        out.append((sid, _url_of(t), m.group(1) if m else None, SOURCE_LABELS.get(sid)))
+    if not ids:   # inline URL in the field itself
+        u = _url_of(str(ref_text or ""))
+        if u:
+            out.append((None, u, None, None))
+    return out
+
+
+def _role_discipline(discs: list, overridden: bool) -> str:
+    if overridden:
+        return "Discipline evidence"
+    names = {"road": "Road", "mtb": "MTB", "gravel": "Gravel"}
+    return " & ".join(names[d] for d in discs if d in names) + " label"
+
+
+def benchmark_links(t: dict, ref: dict | None, ref_common_source: str | None, srm_by_id: dict,
+                    recs: dict, basis_id: str | None, estimated: bool, overridden: bool, texts: dict):
+    """links [{label, url, retrieved?}] in the order specs -> discipline -> strength, de-duplicated by
+    URL (roles merged into one label), plus the source IDs that have no https URL."""
+    spec_src = t.get("source") or (ref or {}).get("source") or ref_common_source
+    ev, seen = t.get("discipline_evidence"), set()
+    while ev and not _SRC.search(str(ev)):           # 'as BM-...' / '(see BM-...)' -> follow
+        m = re.search(r"BM-SRM-[A-Z0-9-]+", str(ev))
+        if not m or m.group(0) in seen or m.group(0) not in srm_by_id:
+            break
+        seen.add(m.group(0))
+        ev = srm_by_id[m.group(0)].get("discipline_evidence")
+    disc_src = ev if _SRC.search(str(ev or "")) else spec_src   # evidence quoting the product row itself
+    roles = [("Tube specs", spec_src),
+             (_role_discipline(t.get("discipline") or [], overridden), disc_src)]
+    if basis_id is not None:
+        mid = t.get("uts_ref") if estimated else basis_id
+        roles.append(("UTS (yield estimated)" if estimated else "Yield", (recs.get(mid) or {}).get("source")))
+    links, by_url, missing = [], {}, []
+    for role, field in roles:
+        for sid, url, retrieved, label in _resolve(field, texts):
+            if url is None:
+                missing.append(sid or str(field)); continue
+            name = label or re.sub(r"^www\.", "", url.split("/")[2])
+            if url in by_url:
+                lk = by_url[url]
+                if role not in lk["_roles"]:
+                    lk["_roles"].append(role)
+                continue
+            lk = {"_roles": [role], "_name": name, "url": url}
+            if retrieved:
+                lk["retrieved"] = retrieved
+            by_url[url] = lk
+            links.append(lk)
+    out = []
+    for lk in links:
+        d = {"label": f"{' + '.join(lk['_roles'])} \u2014 {lk['_name']}", "url": lk["url"]}
+        if "retrieved" in lk:
+            d["retrieved"] = lk["retrieved"]
+        out.append(d)
+    return out, sorted(set(missing))
+
+
 def benchmarks_from_srm(path: Path = SRM_FILE) -> tuple[list, list]:
     srm = yaml.safe_load(path.read_text())
     recs = material_records(srm)
     k = steel_constants(recs)
     rows = tubeset_rows()
+    texts = source_texts()
+    srm_by_id = {t["id"]: t for t in srm["tubes"]}
+    ts_data = yaml.safe_load(TUBESETS_FILE.read_text())
+    col_common = ts_data["columbus_tubes"]["common"].get("source")
+    col_ids = {r["id"] for r in ts_data["columbus_tubes"]["tubes"]}
     out, skipped = [], []
     for t in srm["tubes"]:
         tid = t["id"]
@@ -228,6 +346,9 @@ def benchmarks_from_srm(path: Path = SRM_FILE) -> tuple[list, list]:
         e["availabilityUnconfirmed"] = bool(e["era"] == "current"
                                             and any(x in src_ids for x in AVAILABILITY_UNCONFIRMED_SOURCES))
         e["yieldLowConfidence"] = bool(basis in LOW_CONFIDENCE_YIELD_IDS)
+        e["links"], e["_linkMissing"] = benchmark_links(
+            t, ref, col_common if (t.get("ref") in col_ids) else None, srm_by_id, recs,
+            basis if sy is not None else None, est, bool(override), texts)
         if sy is None:
             e["yieldNote"] = "no yield or UTS published: stiffness and mass only (no strength marks)"
         out.append(e)

@@ -520,3 +520,34 @@ def test_ver008_overrides_and_flags(bundle):
         assert e["era"] in ("current", "historical")
     assert any(e["availabilityUnconfirmed"] for e in bundle["benchmarks"])
     assert any(e["yieldLowConfidence"] for e in bundle["benchmarks"])
+
+
+# ------------------------------------------------------------------ rework-4 (D-027): source links
+def test_benchmark_links(bundle):
+    cur = [e for e in bundle["benchmarks"] if e["era"] == "current"]
+    assert cur and all(len(e["links"]) >= 1 for e in cur)
+    for e in bundle["benchmarks"]:
+        urls = [lk["url"] for lk in e["links"]]
+        assert len(urls) == len(set(urls)), e["id"]                       # de-duplicated
+        for lk in e["links"]:
+            assert lk["url"].startswith("https://") and lk["label"] and " — " in lk["label"]
+            assert set(lk) <= {"label", "url", "retrieved"}
+        assert "Tube specs" in e["links"][0]["label"]                     # order: specs first
+    s = bundle["linksSummary"]
+    assert s["withNoLinks"] == [e["id"] for e in bundle["benchmarks"] if not e["links"]]
+    # a ref row resolves its dimensions to the Columbus table and its label to the kit page
+    e = _bm(bundle, "BM-SRM-COL-SLFI13635001")
+    assert [lk["url"] for lk in e["links"]] == ["https://www.columbus1919.com/pages/tube-specifications",
+                                                "https://metal-guru.com/products/columbus-life-road-kit",
+                                                "https://www.columbus1919.com/wp-content/uploads/2023/06/ColumbusTubesetGuide.pdf"]
+    # redirect source: the final URL is used
+    e = _bm(bundle, "BM-SRM-BFD-CM28080508-600")
+    assert e["links"][0]["url"].startswith("https://static1.squarespace.com/")
+
+
+def test_url_extraction_rules():
+    from calcs.compare.benchmarks import _url_of
+    assert _url_of("x https://a.example/p (retrieved 2026-01-01)") == "https://a.example/p"
+    assert _url_of("A, https://short.example/x -> https://final.example/y.pdf (retrieved d)") == "https://final.example/y.pdf"
+    assert _url_of("printed catalogue, no web copy") is None
+    assert _url_of("http://insecure.example/") is None
