@@ -50,8 +50,9 @@ for (const pc of Object.keys(matrixFactor)) {
 }
 
 // Invented steel tubes. Generic names: these are NOT real products.
-const bm = (id, tube, discipline, od, wall, yieldMPa) => ({
-  id: "SAMPLE-" + id, tube, discipline, family: "Sample " + (discipline || "unclassified") + " " + id.split("-").pop(),
+const bm = (id, tube, discipline, od, wall, yieldMPa, era) => ({
+  id: "SAMPLE-" + id, tube, tubeTypes: [tube], disciplines: discipline ? [discipline] : [], era: era || "current",
+  maker: "Sample", grade: (discipline || "unclassified") + " " + id.split("-").pop(),
   material: "steel", od, wall, E: 210000, G: 81000, density: 7.85e-3, yield: yieldMPa,
   yieldNote: yieldMPa === null ? "SAMPLE: no yield record" : undefined,
   provenance: SAMPLE_PROV
@@ -59,7 +60,7 @@ const bm = (id, tube, discipline, od, wall, yieldMPa) => ({
 const benchmarks = [
   bm("TT-R-A", "TT", "road", 28.6, 0.5, 800), bm("TT-R-B", "TT", "road", 28.6, 0.6, 750), bm("TT-R-C", "TT", "road", 31.8, 0.5, 800),
   bm("TT-M-A", "TT", "mtb", 31.8, 0.7, 750), bm("TT-M-B", "TT", "mtb", 31.8, 0.8, 700),
-  bm("TT-G-A", "TT", "gravel", 31.8, 0.6, 750), bm("TT-U-A", "TT", null, 30.0, 0.6, null),
+  bm("TT-G-A", "TT", "gravel", 31.8, 0.6, 750), bm("TT-U-A", "TT", null, 30.0, 0.6, null), bm("TT-H-A", "TT", "road", 28.6, 0.9, 700, "historical"),
   bm("DT-R-A", "DT", "road", 31.8, 0.6, 800), bm("DT-R-B", "DT", "road", 34.9, 0.5, 800),
   bm("DT-M-A", "DT", "mtb", 34.9, 0.8, 750), bm("DT-M-B", "DT", "mtb", 38.1, 0.7, 750), bm("DT-U-A", "DT", null, 35.0, 0.6, 750),
   bm("ST-R-A", "ST", "road", 28.6, 0.6, 750), bm("ST-R-B", "ST", "road", 28.6, 0.5, 800),
@@ -73,10 +74,10 @@ const benchmarks = [
 ];
 
 const bundle = {
-  schema: "compare-bundle/1",
+  schema: "compare-bundle/1.2",
   sample: true,
   notice: "SAMPLE DATA — invented numbers for testing the page. Not for design.",
-  method: "docs/comparison-method.md v1.1",
+  method: "docs/comparison-method.md v1.2",
   generated: "2026-12-03",
   generator: "runs/R-011/scripts/make_sample_bundle.js",
   defaults: { postcure: "PC80", condition: "RT", case: "low", designFactor: 1.5 },

@@ -1,5 +1,5 @@
 /*
- * Tube comparison engine (JavaScript), written from docs/comparison-method.md (v1.1, D-024)
+ * Tube comparison engine (JavaScript), written from docs/comparison-method.md (v1.2, D-024, D-025)
  * and the conventions/schemas in docs/compare-engine.md. Independent of the Python reference
  * in calcs/compare/ (run R-010); the two are cross-checked with app/data/test-vectors.json.
  *
@@ -15,7 +15,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  var METHOD_VERSION = "comparison-method v1.1";
+  var METHOD_VERSION = "comparison-method v1.2";
   var PI = Math.PI;
   var TIE = 1e-9;
   var CASES = ["low", "nominal", "high"];
@@ -98,17 +98,30 @@
       return { index: k + 1, material: mat, angle: ang, props: p, Qbar: Qb };
     });
     var a = inv3(A);
+    // Wall bending stiffness (v1.2): flat laminate about its own mid-plane, z = -t/2 (inside) .. +t/2.
+    var D = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], zb = -t / 2;
+    resolved.forEach(function (ply) {
+      var zt = zb + ply.props.t, f = (zt * zt * zt - zb * zb * zb) / 3;
+      for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) D[i][j] += ply.Qbar[i][j] * f;
+      zb = zt;
+    });
     // Balanced: no in-plane extension-shear coupling (A16 = A26 = 0 to 1e-9 of A11+A22).
     var scale = Math.abs(A[0][0]) + Math.abs(A[1][1]);
     var balanced = Math.abs(A[0][2]) <= TIE * scale && Math.abs(A[1][2]) <= TIE * scale;
-    // Symmetric: the ply sequence (material and angle) mirrors about the mid-plane.
-    var symmetric = true;
-    for (var k = 0; k < plies.length; k++) {
+    // Symmetric: each ply and its mirror about the mid-plane have the same thickness and the same Qbar
+    // (to 1e-9). Compared mechanically, not by label: a twill at +45 and at -45 is the same ply.
+    var symmetric = true, qs = Math.abs(A[0][0]) + Math.abs(A[1][1]) + 1e-300;
+    for (var k = 0; k < plies.length && symmetric; k++) {
       var p1 = resolved[k], p2 = resolved[plies.length - 1 - k];
-      if (p1.material !== p2.material || p1.angle !== p2.angle) { symmetric = false; break; }
+      if (Math.abs(p1.props.t - p2.props.t) > TIE * Math.max(p1.props.t, p2.props.t)) { symmetric = false; break; }
+      var qmax = 0;
+      for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) qmax = Math.max(qmax, Math.abs(p1.Qbar[i][j]), Math.abs(p2.Qbar[i][j]));
+      for (i = 0; i < 3 && symmetric; i++) for (j = 0; j < 3; j++) {
+        if (Math.abs(p1.Qbar[i][j] - p2.Qbar[i][j]) > TIE * qmax) { symmetric = false; break; }
+      }
     }
     return {
-      A: A, a: a, t: t, plies: resolved, balanced: balanced, symmetric: symmetric,
+      A: A, a: a, D: D, t: t, plies: resolved, balanced: balanced, symmetric: symmetric,
       Ex: 1 / (t * a[0][0]), Etheta: 1 / (t * a[1][1]), Gxtheta: 1 / (t * a[2][2]),
       nuxtheta: -a[0][1] / a[0][0]
     };
@@ -198,7 +211,12 @@
     var base = 0.6 * (lam.t / sec.Rm) * Math.sqrt(lam.Etheta / lam.Ex);
     var epsB = (1 - 0.731 * (1 - Math.exp(-phi))) * base;
     var epsA = (1 - 0.901 * (1 - Math.exp(-phi))) * base;
-    return { epsCrBending: epsB, epsCrAxial: epsA, Mcr: epsB * st.EI / sec.R, Ncr: epsA * st.EA };
+    // Torsional buckling, long cylinder (v1.2, D-025), kT = 0.67.
+    var D22 = lam.D[1][1];
+    var NxtCr = 0.67 * Math.pow(12, 0.75) / (3 * Math.SQRT2) * Math.pow(D22, 0.75) *
+                Math.pow(1 / lam.a[0][0], 0.25) / Math.pow(sec.Rm, 1.5);
+    return { epsCrAxial: epsA, epsCrBending: epsB, Mcr: epsB * st.EI / sec.R, Ncr: epsA * st.EA,
+             D22: D22, Tcr: NxtCr * 2 * PI * sec.Rm * sec.Rm };
   }
 
   /**
@@ -231,22 +249,24 @@
     var bsets = input.bucklingProps && input.bucklingProps.length ? input.bucklingProps
       : [{ case: input.case || null, props: input.props }];
     // Envelope: minimum over cases; on a tie the earlier case (low, nominal, high) wins.
-    var bM = null, bN = null, byCase = {};
+    var bM = null, bN = null, bT = null, byCase = {};
     bsets.forEach(function (bs) {
       var b = bucklingFor(laminate(input.plies, bs.props), ID);
       if (bs.case !== null && bs.case !== undefined) byCase[bs.case] = b;
       if (!bM || b.Mcr < bM.Mcr) bM = { Mcr: b.Mcr, case: bs.case };
       if (!bN || b.Ncr < bN.Ncr) bN = { Ncr: b.Ncr, case: bs.case };
+      if (!bT || b.Tcr < bT.Tcr) bT = { Tcr: b.Tcr, case: bs.case };
     });
 
-    function govern(str, cr, crCase) {
+    function govern(str, cr, crCase, mode) {
       // Strength wins a tie with buckling.
       if (cr !== undefined && cr < str.capacity * (1 - TIE)) {
-        return { value: cr, gov: { mode: "local-buckling", case: crCase } };
+        return { value: cr, gov: { mode: mode, case: crCase } };
       }
       return { value: str.capacity, gov: str.gov };
     }
-    var gM = govern(bend, bM.Mcr, bM.case), gT = govern(tors), gNc = govern(axC, bN.Ncr, bN.case), gNt = govern(axT);
+    var gM = govern(bend, bM.Mcr, bM.case, "local-buckling"), gT = govern(tors, bT.Tcr, bT.case, "torsional-buckling"),
+        gNc = govern(axC, bN.Ncr, bN.case, "local-buckling"), gNt = govern(axT);
 
     return {
       method: METHOD_VERSION,
@@ -258,7 +278,7 @@
       mass: { massPerMetre: st.massPerMetre, length: length, mass: length === null ? null : st.massPerMetre * length / 1000 },
       // Selected case, knock-down applied, unfactored. Infinite (no strain) is reported as null.
       strength: { M: fin(bend.capacity), T: fin(tors.capacity), Nc: fin(axC.capacity), Nt: fin(axT.capacity) },
-      buckling: { Mcr: bM.Mcr, McrCase: bM.case, Ncr: bN.Ncr, NcrCase: bN.case, byCase: byCase },
+      buckling: { Mcr: bM.Mcr, McrCase: bM.case, Ncr: bN.Ncr, NcrCase: bN.case, Tcr: bT.Tcr, TcrCase: bT.case, byCase: byCase },
       capacities: { Mcap: fin(gM.value / DF), Tcap: fin(gT.value / DF), NcapC: fin(gNc.value / DF), NcapT: fin(gNt.value / DF) },
       governing: { Mcap: gM.gov, Tcap: gT.gov, NcapC: gNc.gov, NcapT: gNt.gov }
     };
@@ -271,6 +291,8 @@
   };
   function analyzeMetal(rec) {
     var id = rec.id || "benchmark";
+    var shape0 = rec.section ? String(rec.section).toLowerCase() : "round";
+    if (shape0 !== "round") return bundleSteelValues(rec);
     var OD = num(pick(rec, ["od", "OD"]), id + " OD");
     var wall = num(rec.wall, id + " wall");
     var ID = OD - 2 * wall;
@@ -281,14 +303,44 @@
     var rho = num(pick(rec, ["density", "rho"]) !== undefined ? pick(rec, ["density", "rho"]) : base.rho, id + " density");
     var syRaw = pick(rec, ["yield", "sy"]);
     var sy = syRaw === undefined ? null : num(syRaw, id + " yield");
+    var yieldEstimated = !!rec.yieldEstimated;
+    if (sy === null && pick(rec, ["uts", "UTS"]) !== undefined) {    // v1.2: 0.95 x UTS when no yield
+      sy = 0.95 * num(pick(rec, ["uts", "UTS"]), id + " UTS"); yieldEstimated = true;
+    }
     var sec = section(ID, OD);
     return {
+      section: "round", fromBundle: false, yieldEstimated: yieldEstimated,
       id: id, OD: OD, ID: ID, t: wall,
       EI: E * sec.I, GJ: G * sec.J, EA: E * sec.area, massPerMetre: 1000 * rho * sec.area,
       My: sy === null ? null : sy * sec.I / sec.R,
       Ty: sy === null ? null : (sy / Math.sqrt(3)) * sec.J / sec.R,
       Ny: sy === null ? null : sy * sec.area
     };
+  }
+
+  /**
+   * Steel values for display (v1.2): the bundle's values are authoritative (compare-engine.md).
+   * Each value comes from the record; only a missing value on a round tube is computed here.
+   */
+  var STEEL_KEYS = ["EI", "EIlateral", "GJ", "EA", "massPerMetre", "My", "Ty", "Ny"];
+  function bundleSteelValues(rec) {
+    var shape = rec.section ? String(rec.section).toLowerCase() : "round";
+    var dims = rec.dims || null;
+    var out = { id: rec.id, section: shape, dims: dims, OD: pick(rec, ["od", "OD"]) === undefined ? null : Number(pick(rec, ["od", "OD"])),
+                t: rec.wall === undefined || rec.wall === null ? (dims ? dims.wall : null) : Number(rec.wall),
+                yieldEstimated: !!rec.yieldEstimated, computed: [] };
+    var calc = null;
+    STEEL_KEYS.forEach(function (k) {
+      var v = rec[k];
+      if (v !== null && v !== undefined && isFinite(v)) { out[k] = Number(v); return; }
+      out[k] = null;
+      if (shape === "round" && k !== "EIlateral" && !(k in rec && v === null && /^[MTN]y$/.test(k))) {
+        // Absent from the record (e.g. the sample bundle): compute it for a round tube.
+        try { calc = calc || analyzeMetal(rec); out[k] = calc[k]; if (out[k] !== null) out.computed.push(k); } catch (e) { /* leave null */ }
+      }
+    });
+    if (shape === "round" && out.EIlateral === null) out.EIlateral = out.EI;
+    return out;
   }
 
   // ---------- Band (road vs MTB) ----------
@@ -303,6 +355,50 @@
     var r = median(roadVals), m = median(mtbVals);
     if (r === null || m === null) return null;
     return { low: Math.min(r, m), high: Math.max(r, m), middle: (r + m) / 2, roadMedian: r, mtbMedian: m };
+  }
+
+  // ---------- Benchmarks: tube types, disciplines, era (compare-bundle/1.2) ----------
+  function tubeTypesOf(b) { return Array.isArray(b.tubeTypes) && b.tubeTypes.length ? b.tubeTypes : [b.tube]; }
+  function disciplinesOf(b) {
+    if (Array.isArray(b.disciplines)) return b.disciplines.map(function (d) { return String(d).toLowerCase(); });
+    var d = b.discipline === undefined ? b.category : b.discipline;
+    return d === null || d === undefined ? [] : [String(d).toLowerCase()];
+  }
+  function eraOf(b) { return b.era ? String(b.era).toLowerCase() : "current"; }
+  // Display group: road, mtb, both (road and MTB), gravel, unclassified.
+  function discipline(b) {
+    var ds = disciplinesOf(b), r = ds.indexOf("road") >= 0, m = ds.indexOf("mtb") >= 0;
+    if (r && m) return "both";
+    if (r) return "road";
+    if (m) return "mtb";
+    if (ds.indexOf("gravel") >= 0) return "gravel";
+    return "unclassified";
+  }
+  /**
+   * computeBand(benchmarks, tube, steelKey, valueOf): v1.2 band rules — era current, tube type listed,
+   * metric present; both-tagged tubes count in both; no band unless both disciplines have a tube.
+   */
+  function computeBand(benchmarks, tube, steelKey, valueOf) {
+    var road = [], mtb = [], roadIds = [], mtbIds = [];
+    benchmarks.forEach(function (b) {
+      if (eraOf(b) !== "current" || tubeTypesOf(b).indexOf(tube) < 0) return;
+      var v = valueOf ? valueOf(b, steelKey) : b[steelKey];
+      if (v === null || v === undefined || !isFinite(v)) return;
+      var ds = disciplinesOf(b);
+      if (ds.indexOf("road") >= 0) { road.push(v); roadIds.push(b.id); }
+      if (ds.indexOf("mtb") >= 0) { mtb.push(v); mtbIds.push(b.id); }
+    });
+    var bd = band(road, mtb);
+    if (!bd) return { available: false, nRoad: road.length, nMtb: mtb.length, reason: "needs at least one current road and one current MTB tube" };
+    return { available: true, roadMedian: bd.roadMedian, mtbMedian: bd.mtbMedian, middle: bd.middle, low: bd.low, high: bd.high,
+             nRoad: road.length, nMtb: mtb.length, roadIds: roadIds, mtbIds: mtbIds };
+  }
+  // Band for display/ratios: the bundle's bands[tube][steelKey] (schema 1.2), else computed from benchmarks.
+  function metalValue(b, k) { return bundleSteelValues(b)[k]; }
+  function bandFor(bundle, tube, steelKey) {
+    var bb = bundle.bands && bundle.bands[tube] && bundle.bands[tube][steelKey];
+    if (bb) return bb;
+    return computeBand(bundle.benchmarks || [], tube, steelKey, metalValue);
   }
 
   // ---------- Bundle (compare-bundle/1) ----------
@@ -372,6 +468,12 @@
       case: ri.case, designFactor: ri.designFactor, damageKnockdown: ri.damageKnockdown, length: ri.length });
     r.resolvedInputs = ri;
     r.propsUsed = props;
+    // bandRatios (v1.2): carbon / bundle band middle; null where no band.
+    r.bandRatios = {};
+    METRICS.forEach(function (m) {
+      var bd = bandFor(bundle, design.tube, m.steel), v = metricValue(r, m);
+      r.bandRatios[m.key] = bd && bd.available !== false && bd.middle && v !== null ? v / bd.middle : null;
+    });
     return r;
   }
 
@@ -385,11 +487,6 @@
     { key: "NcapC", path: ["capacities", "NcapC"], steel: "Ny", label: "Compression strength", sym: "N", unit: "kN", scale: 1e-3, kind: "strength" }
   ];
   function metricValue(result, m) { return result ? result[m.path[0]][m.path[1]] : null; }
-  function discipline(b) {
-    var d = b.discipline === undefined ? b.category : b.discipline;
-    d = d === null || d === undefined ? "" : String(d).toLowerCase();
-    return d === "road" || d === "mtb" || d === "gravel" ? d : "unclassified";
-  }
 
   /**
    * compare(design, bundle): selected condition, the other condition, steel benchmarks and metrics.
@@ -401,23 +498,20 @@
     var other = { condition: otherCond, result: null, error: null };
     try { other.result = analyzeDesign(Object.assign({}, design, { condition: otherCond }), bundle); }
     catch (e) { other.error = e.message || String(e); }
-    var steel = (bundle.benchmarks || []).filter(function (b) { return b.tube === design.tube; }).map(function (b) {
-      var r = analyzeMetal(b);
-      r.discipline = discipline(b); r.record = b;
+    var steel = (bundle.benchmarks || []).filter(function (b) { return tubeTypesOf(b).indexOf(design.tube) >= 0; }).map(function (b) {
+      var r = bundleSteelValues(b);
+      r.discipline = discipline(b); r.era = eraOf(b); r.record = b;
       return r;
     });
     var metrics = METRICS.map(function (m) {
-      var vals = function (dsc) {
-        return steel.filter(function (s) { return s.discipline === dsc; })
-          .map(function (s) { return s[m.steel]; }).filter(function (v) { return v !== null && isFinite(v); });
-      };
-      var b = band(vals("road"), vals("mtb"));
+      var bd = bandFor(bundle, design.tube, m.steel);
+      var b = bd && bd.available !== false ? bd : null;
       var cv = metricValue(carbon, m), ov = other.result ? metricValue(other.result, m) : null;
       return {
         key: m.key, label: m.label, sym: m.sym, unit: m.unit, scale: m.scale, kind: m.kind, steelKey: m.steel,
-        carbon: cv, other: ov, band: b,
-        ratio: b && b.middle ? cv / b.middle : null,
-        otherRatio: b && b.middle && ov !== null ? ov / b.middle : null,
+        carbon: cv, other: ov, band: b, bandInfo: bd || null,
+        ratio: carbon.bandRatios[m.key],
+        otherRatio: other.result ? other.result.bandRatios[m.key] : null,
         governing: carbon.governing[m.key] || null,
         otherGoverning: other.result ? other.result.governing[m.key] || null : null
       };
@@ -428,8 +522,9 @@
   return {
     METHOD_VERSION: METHOD_VERSION, METRICS: METRICS, CASES: CASES,
     laminate: laminate, section: section, tubeStiffness: tubeStiffness,
-    analyzeCarbon: analyzeCarbon, analyzeDesign: analyzeDesign, analyzeMetal: analyzeMetal,
+    analyzeCarbon: analyzeCarbon, analyzeDesign: analyzeDesign, analyzeMetal: analyzeMetal, bundleSteelValues: bundleSteelValues,
     resolveInputs: resolveInputs, resolveProps: resolveProps, metricValue: metricValue, discipline: discipline,
+    disciplinesOf: disciplinesOf, tubeTypesOf: tubeTypesOf, eraOf: eraOf, computeBand: computeBand, bandFor: bandFor, metalValue: metalValue,
     band: band, median: median, compare: compare,
     _internal: { plyQ: plyQ, qbar: qbar, toPly: toPly, inv3: inv3, shapes: shapes, bucklingFor: bucklingFor }
   };

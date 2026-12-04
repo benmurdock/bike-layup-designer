@@ -1,8 +1,8 @@
 {
- "schema": "compare-bundle/1",
+ "schema": "compare-bundle/1.2",
  "sample": true,
  "notice": "SAMPLE DATA — invented numbers for testing the page. Not for design.",
- "method": "docs/comparison-method.md v1.1",
+ "method": "docs/comparison-method.md v1.2",
  "generated": "2026-12-03",
  "generator": "runs/R-011/scripts/make_sample_bundle.js",
  "defaults": {
@@ -806,8 +806,15 @@
   {
    "id": "SAMPLE-TT-R-A",
    "tube": "TT",
-   "discipline": "road",
-   "family": "Sample road A",
+   "tubeTypes": [
+    "TT"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "road A",
    "material": "steel",
    "od": 28.6,
    "wall": 0.5,
@@ -825,8 +832,15 @@
   {
    "id": "SAMPLE-TT-R-B",
    "tube": "TT",
-   "discipline": "road",
-   "family": "Sample road B",
+   "tubeTypes": [
+    "TT"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "road B",
    "material": "steel",
    "od": 28.6,
    "wall": 0.6,
@@ -844,8 +858,15 @@
   {
    "id": "SAMPLE-TT-R-C",
    "tube": "TT",
-   "discipline": "road",
-   "family": "Sample road C",
+   "tubeTypes": [
+    "TT"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "road C",
    "material": "steel",
    "od": 31.8,
    "wall": 0.5,
@@ -863,8 +884,15 @@
   {
    "id": "SAMPLE-TT-M-A",
    "tube": "TT",
-   "discipline": "mtb",
-   "family": "Sample mtb A",
+   "tubeTypes": [
+    "TT"
+   ],
+   "disciplines": [
+    "mtb"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "mtb A",
    "material": "steel",
    "od": 31.8,
    "wall": 0.7,
@@ -882,8 +910,15 @@
   {
    "id": "SAMPLE-TT-M-B",
    "tube": "TT",
-   "discipline": "mtb",
-   "family": "Sample mtb B",
+   "tubeTypes": [
+    "TT"
+   ],
+   "disciplines": [
+    "mtb"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "mtb B",
    "material": "steel",
    "od": 31.8,
    "wall": 0.8,
@@ -901,8 +936,15 @@
   {
    "id": "SAMPLE-TT-G-A",
    "tube": "TT",
-   "discipline": "gravel",
-   "family": "Sample gravel A",
+   "tubeTypes": [
+    "TT"
+   ],
+   "disciplines": [
+    "gravel"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "gravel A",
    "material": "steel",
    "od": 31.8,
    "wall": 0.6,
@@ -920,8 +962,13 @@
   {
    "id": "SAMPLE-TT-U-A",
    "tube": "TT",
-   "discipline": null,
-   "family": "Sample unclassified A",
+   "tubeTypes": [
+    "TT"
+   ],
+   "disciplines": [],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "unclassified A",
    "material": "steel",
    "od": 30,
    "wall": 0.6,
@@ -938,10 +985,43 @@
    }
   },
   {
+   "id": "SAMPLE-TT-H-A",
+   "tube": "TT",
+   "tubeTypes": [
+    "TT"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "historical",
+   "maker": "Sample",
+   "grade": "road A",
+   "material": "steel",
+   "od": 28.6,
+   "wall": 0.9,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 700,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
    "id": "SAMPLE-DT-R-A",
    "tube": "DT",
-   "discipline": "road",
-   "family": "Sample road A",
+   "tubeTypes": [
+    "DT"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "road A",
    "material": "steel",
    "od": 31.8,
    "wall": 0.6,
@@ -959,8 +1039,15 @@
   {
    "id": "SAMPLE-DT-R-B",
    "tube": "DT",
-   "discipline": "road",
-   "family": "Sample road B",
+   "tubeTypes": [
+    "DT"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "road B",
    "material": "steel",
    "od": 34.9,
    "wall": 0.5,
@@ -978,8 +1065,15 @@
   {
    "id": "SAMPLE-DT-M-A",
    "tube": "DT",
-   "discipline": "mtb",
-   "family": "Sample mtb A",
+   "tubeTypes": [
+    "DT"
+   ],
+   "disciplines": [
+    "mtb"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "mtb A",
    "material": "steel",
    "od": 34.9,
    "wall": 0.8,
@@ -997,8 +1091,15 @@
   {
    "id": "SAMPLE-DT-M-B",
    "tube": "DT",
-   "discipline": "mtb",
-   "family": "Sample mtb B",
+   "tubeTypes": [
+    "DT"
+   ],
+   "disciplines": [
+    "mtb"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "mtb B",
    "material": "steel",
    "od": 38.1,
    "wall": 0.7,
@@ -1016,8 +1117,13 @@
   {
    "id": "SAMPLE-DT-U-A",
    "tube": "DT",
-   "discipline": null,
-   "family": "Sample unclassified A",
+   "tubeTypes": [
+    "DT"
+   ],
+   "disciplines": [],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "unclassified A",
    "material": "steel",
    "od": 35,
    "wall": 0.6,
@@ -1035,8 +1141,15 @@
   {
    "id": "SAMPLE-ST-R-A",
    "tube": "ST",
-   "discipline": "road",
-   "family": "Sample road A",
+   "tubeTypes": [
+    "ST"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "road A",
    "material": "steel",
    "od": 28.6,
    "wall": 0.6,
@@ -1054,8 +1167,15 @@
   {
    "id": "SAMPLE-ST-R-B",
    "tube": "ST",
-   "discipline": "road",
-   "family": "Sample road B",
+   "tubeTypes": [
+    "ST"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "road B",
    "material": "steel",
    "od": 28.6,
    "wall": 0.5,
@@ -1073,8 +1193,15 @@
   {
    "id": "SAMPLE-ST-M-A",
    "tube": "ST",
-   "discipline": "mtb",
-   "family": "Sample mtb A",
+   "tubeTypes": [
+    "ST"
+   ],
+   "disciplines": [
+    "mtb"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "mtb A",
    "material": "steel",
    "od": 28.6,
    "wall": 0.8,
@@ -1092,8 +1219,15 @@
   {
    "id": "SAMPLE-ST-M-B",
    "tube": "ST",
-   "discipline": "mtb",
-   "family": "Sample mtb B",
+   "tubeTypes": [
+    "ST"
+   ],
+   "disciplines": [
+    "mtb"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "mtb B",
    "material": "steel",
    "od": 31.8,
    "wall": 0.7,
@@ -1111,8 +1245,15 @@
   {
    "id": "SAMPLE-HT-R-A",
    "tube": "HT",
-   "discipline": "road",
-   "family": "Sample road A",
+   "tubeTypes": [
+    "HT"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "road A",
    "material": "steel",
    "od": 36,
    "wall": 1,
@@ -1130,8 +1271,15 @@
   {
    "id": "SAMPLE-HT-R-B",
    "tube": "HT",
-   "discipline": "road",
-   "family": "Sample road B",
+   "tubeTypes": [
+    "HT"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "road B",
    "material": "steel",
    "od": 34,
    "wall": 1.1,
@@ -1149,8 +1297,15 @@
   {
    "id": "SAMPLE-HT-M-A",
    "tube": "HT",
-   "discipline": "mtb",
-   "family": "Sample mtb A",
+   "tubeTypes": [
+    "HT"
+   ],
+   "disciplines": [
+    "mtb"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "mtb A",
    "material": "steel",
    "od": 44,
    "wall": 1.2,
@@ -1168,8 +1323,15 @@
   {
    "id": "SAMPLE-HT-M-B",
    "tube": "HT",
-   "discipline": "mtb",
-   "family": "Sample mtb B",
+   "tubeTypes": [
+    "HT"
+   ],
+   "disciplines": [
+    "mtb"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "mtb B",
    "material": "steel",
    "od": 44,
    "wall": 1.5,
@@ -1187,8 +1349,15 @@
   {
    "id": "SAMPLE-CS-R-A",
    "tube": "CS",
-   "discipline": "road",
-   "family": "Sample road A",
+   "tubeTypes": [
+    "CS"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "road A",
    "material": "steel",
    "od": 22.2,
    "wall": 0.7,
@@ -1206,8 +1375,15 @@
   {
    "id": "SAMPLE-CS-R-B",
    "tube": "CS",
-   "discipline": "road",
-   "family": "Sample road B",
+   "tubeTypes": [
+    "CS"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "road B",
    "material": "steel",
    "od": 19,
    "wall": 0.8,
@@ -1225,8 +1401,15 @@
   {
    "id": "SAMPLE-CS-M-A",
    "tube": "CS",
-   "discipline": "mtb",
-   "family": "Sample mtb A",
+   "tubeTypes": [
+    "CS"
+   ],
+   "disciplines": [
+    "mtb"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "mtb A",
    "material": "steel",
    "od": 22.2,
    "wall": 0.9,
@@ -1244,8 +1427,15 @@
   {
    "id": "SAMPLE-CS-M-B",
    "tube": "CS",
-   "discipline": "mtb",
-   "family": "Sample mtb B",
+   "tubeTypes": [
+    "CS"
+   ],
+   "disciplines": [
+    "mtb"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "mtb B",
    "material": "steel",
    "od": 25.4,
    "wall": 0.8,
@@ -1263,8 +1453,15 @@
   {
    "id": "SAMPLE-SS-R-A",
    "tube": "SS",
-   "discipline": "road",
-   "family": "Sample road A",
+   "tubeTypes": [
+    "SS"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "road A",
    "material": "steel",
    "od": 16,
    "wall": 0.7,
@@ -1282,8 +1479,15 @@
   {
    "id": "SAMPLE-SS-R-B",
    "tube": "SS",
-   "discipline": "road",
-   "family": "Sample road B",
+   "tubeTypes": [
+    "SS"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "road B",
    "material": "steel",
    "od": 14,
    "wall": 0.8,
@@ -1301,8 +1505,15 @@
   {
    "id": "SAMPLE-SS-M-A",
    "tube": "SS",
-   "discipline": "mtb",
-   "family": "Sample mtb A",
+   "tubeTypes": [
+    "SS"
+   ],
+   "disciplines": [
+    "mtb"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "mtb A",
    "material": "steel",
    "od": 16,
    "wall": 0.9,
@@ -1320,8 +1531,15 @@
   {
    "id": "SAMPLE-SS-M-B",
    "tube": "SS",
-   "discipline": "mtb",
-   "family": "Sample mtb B",
+   "tubeTypes": [
+    "SS"
+   ],
+   "disciplines": [
+    "mtb"
+   ],
+   "era": "current",
+   "maker": "Sample",
+   "grade": "mtb B",
    "material": "steel",
    "od": 19,
    "wall": 0.8,

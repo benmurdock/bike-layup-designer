@@ -57,8 +57,17 @@ const twoIso = [{ material: "I", angle: 0 }, { material: "I", angle: 0 }];
   eq("tie: ply 1", s.governing.Mcap.ply, 1);
   eq("tie: tension side first", s.governing.Mcap.side, "tension");
   eq("tie: failureMode", s.governing.Mcap.failureMode, "eps1-tension");
-  eq("torsion: gamma12 governs", r.governing.Tcap.failureMode, "gamma12");
-  eq("torsion: positive side first", r.governing.Tcap.side, "positive");
+  // Torsion: the shear allowable of 1 is huge, so torsional buckling governs.
+  eq("torsion: torsional buckling governs", r.governing.Tcap.mode, "torsional-buckling");
+  eq("torsional label has only mode and case", Object.keys(r.governing.Tcap).sort().join(","), "case,mode");
+  // Timoshenko long cylinder: tau_cr = kT * E/(3*sqrt(2)*(1-nu^2)^(3/4)) * (t/Rm)^(3/2); T = tau*t*2*pi*Rm^2
+  const tauCr = 0.67 * Eiso / (3 * Math.SQRT2 * Math.pow(1 - nu * nu, 0.75)) * Math.pow(1 / 15.5, 1.5);
+  close("iso Tcr (Timoshenko, kT 0.67)", r.buckling.Tcr, tauCr * 1 * 2 * PI * 15.5 * 15.5);
+  close("iso D22 = E t^3 / 12(1-nu^2)", r.buckling.byCase.x.D22, Eiso / (12 * (1 - nu * nu)));
+  eq("Tcr case", r.buckling.TcrCase, "x");
+  const ts = E.analyzeCarbon({ mandrelOD: 30, plies: twoIso, props: { I: Object.assign({}, iso, { gamma12: 0.002 }) }, designFactor: 1 });
+  eq("torsion: gamma12 governs when weaker", ts.governing.Tcap.failureMode, "gamma12");
+  eq("torsion: positive side first", ts.governing.Tcap.side, "positive");
   eq("axial tension side", r.governing.NcapT.side, "tension");
   eq("angle is a number", typeof r.governing.NcapT.angle, "number");
   // Buckling, contract formulas:
@@ -71,7 +80,7 @@ const twoIso = [{ material: "I", angle: 0 }, { material: "I", angle: 0 }];
   close("iso Mcap = min", r.capacities.Mcap, Math.min(r.strength.M, r.buckling.Mcr));
   eq("buckling case label", r.buckling.McrCase, "x");
   close("iso NcapC = min", r.capacities.NcapC, Math.min(r.strength.Nc, r.buckling.Ncr));
-  close("iso Tcap", r.capacities.Tcap, r.strength.T);
+  close("iso Tcap = min", r.capacities.Tcap, Math.min(r.strength.T, r.buckling.Tcr));
   close("iso NcapT", r.capacities.NcapT, r.strength.Nt);
   truthy("iso balanced", r.laminate.balanced === true);
   truthy("iso symmetric", r.laminate.symmetric === true);
@@ -124,7 +133,10 @@ const ud = { E1: 120000, E2: 8000, G12: 4000, nu12: 0.3, t: 0.2, rho: 1.5e-3,
   close("±45 Ex", L.Ex, (A11 * A11 - A12 * A12) / A11);
   close("±45 Gxtheta", L.Gxtheta, (Q.Q11 + Q.Q22 - 2 * Q.Q12) / 4);
   close("±45 nuxtheta", L.nuxtheta, A12 / A11);
-  truthy("±45 balanced", L.balanced); truthy("[45/-45] not symmetric", !L.symmetric);
+  truthy("±45 balanced", L.balanced); truthy("UD [45/-45] not symmetric", !L.symmetric);
+  const twill = Object.assign({}, ud, { E2: ud.E1 });
+  truthy("twill [45/-45] symmetric (same ply)", E.laminate([{ material: "T", angle: 45 }, { material: "T", angle: -45 }], { T: twill }).symmetric);
+  truthy("UD [0/90/0] symmetric", E.laminate([{ material: "U", angle: 0 }, { material: "U", angle: 90 }, { material: "U", angle: 0 }], { U: ud }).symmetric);
   const L30 = E.laminate([{ material: "U", angle: 30 }], { U: ud });
   truthy("single +30 unbalanced", !L30.balanced && Math.abs(L30.a[0][2]) > 0);
   const L0 = E.laminate([{ material: "U", angle: 0 }], { U: ud });
@@ -187,6 +199,24 @@ const ud = { E1: 120000, E2: 8000, G12: 4000, nu12: 0.3, t: 0.2, rho: 1.5e-3,
   truthy("band empty", E.band([], []) === null);
 }
 
+// ---------- Band rules (v1.2) on a synthetic list ----------
+{
+  const L = [
+    { id: "a", tubeTypes: ["TT"], disciplines: ["road"], era: "current", EI: 1 },
+    { id: "b", tubeTypes: ["TT"], disciplines: ["road"], era: "current", EI: 3 },
+    { id: "c", tubeTypes: ["TT", "DT"], disciplines: ["road", "mtb"], era: "current", EI: 10 },
+    { id: "d", tubeTypes: ["TT"], disciplines: ["mtb"], era: "historical", EI: 100 },
+    { id: "e", tubeTypes: ["TT"], disciplines: ["gravel"], era: "current", EI: 50 },
+    { id: "f", tubeTypes: ["TT"], disciplines: ["mtb"], era: "current", EI: null }
+  ];
+  const b = E.computeBand(L, "TT", "EI");
+  eq("band nRoad (both-tagged counts)", b.nRoad, 3); eq("band nMtb (historical, gravel, null excluded)", b.nMtb, 1);
+  close("band road median", b.roadMedian, 3); close("band mtb median", b.mtbMedian, 10); close("band middle", b.middle, 6.5);
+  eq("DT band unavailable (no road-only... both-tagged gives both)", E.computeBand(L, "DT", "EI").available, true);
+  eq("no MTB -> no band", E.computeBand(L.slice(0, 2), "TT", "EI").available, false);
+  eq("both-tagged display group", E.discipline(L[2]), "both");
+}
+
 // ---------- Validation ----------
 throws("no plies", () => E.analyzeCarbon({ mandrelOD: 20, plies: [], props: { U: ud } }));
 throws("design factor < 1", () => E.analyzeCarbon({ mandrelOD: 20, plies: [{ material: "U", angle: 0 }], props: { U: ud }, designFactor: 0.9 }));
@@ -207,6 +237,28 @@ if (fs.existsSync(sampleP)) {
   throws("unavailable post-cure rejected", () => E.compare({ tube: "TT", mandrelOD: 28, postcure: "RT-ONLY", plies: [{ material: "UD", angle: 0 }] }, b));
   const ri = E.analyzeDesign({ tube: "TT", mandrelOD: 28, plies: [{ material: "UD", angle: 0 }] }, b).resolvedInputs;
   truthy("defaults resolved", ri.postcure === "PC80" && ri.condition === "RT" && ri.case === "low" && ri.designFactor === 1.5 && ri.damageKnockdown === 1 && ri.length === 560);
+}
+
+// ---------- Real bundle: recompute every band independently ----------
+const realP = path.join(__dirname, "data", "bundle.json");
+if (fs.existsSync(realP)) {
+  const rb = JSON.parse(fs.readFileSync(realP, "utf8"));
+  if (rb.bands) {
+    let n = 0;
+    for (const tube of Object.keys(rb.bands)) for (const k of Object.keys(rb.bands[tube])) {
+      const want = rb.bands[tube][k], got = E.computeBand(rb.benchmarks, tube, k, E.metalValue);
+      n++;
+      eq(`band ${tube}.${k} available`, got.available, want.available);
+      eq(`band ${tube}.${k} nRoad`, got.nRoad, want.nRoad);
+      eq(`band ${tube}.${k} nMtb`, got.nMtb, want.nMtb);
+      if (want.available && got.available) {
+        for (const f of ["roadMedian", "mtbMedian", "middle", "low", "high"]) close(`band ${tube}.${k}.${f}`, got[f], want[f], 1e-3);
+        eq(`band ${tube}.${k} roadIds`, got.roadIds.slice().sort().join(","), want.roadIds.slice().sort().join(","));
+        eq(`band ${tube}.${k} mtbIds`, got.mtbIds.slice().sort().join(","), want.mtbIds.slice().sort().join(","));
+      }
+    }
+    console.log(`bundle bands recomputed independently: ${n}`);
+  }
 }
 
 // ---------- Test vectors from the Python reference ----------

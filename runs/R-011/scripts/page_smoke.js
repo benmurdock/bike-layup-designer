@@ -127,6 +127,25 @@ async function run(label, withDb, useSample) {
   check("legend names other condition", /hot day/.test($("legend-ptr2").textContent));
   check("detail mentions Hot day", /Hot day: /.test(ids.get("metric-Mcap").children[3].textContent));
   check("knock-down field filled", $("damage-knockdown").value == 1);
+  check("example name is the 4-ply layup", /twill ±45, 2 × 0° UD/.test($("sum-line1").textContent));
+  const eiHead = ids.get("metric-EI").children[0].textContent;
+  if (!useSample) {
+    check("band ratio with tube counts in readout", /band middle \(2R\/3M\)/.test(eiHead));
+    check("detail shows tube counts", /band from 2 road \/ 3 MTB current tubes/.test(ids.get("metric-EI").children[3].textContent));
+    check("faded historical marks drawn", ids.get("metric-EI").all().some((e) => e.classList.contains("hist")));
+    check("footer keeps ovalisation, drops torsional buckling as uncovered", /ovalisation of the tube under bending/.test(html) && !/fatigue, torsional buckling/.test(html));
+    // Chainstay: oval tubes shown as "oval AxB", thin strength band flagged.
+    ids.get("tube-CS").click();
+    const bt = $("bench-table").textContent;
+    check("oval section text", /oval 30×17/.test(bt));
+    check("flags shown in table", /still sold\? not confirmed|generic 4130|0.95 × ultimate/.test(bt));
+    check("CS strength band marked thin", /thin: one tube sets one end/.test(ids.get("metric-Mcap").children[3].textContent));
+    const csEI = ids.get("metric-EI");
+    const ov = csEI.all().find((e) => e.classList.contains("mark") && e.classList.contains("road"));
+    console.log(label, "CS EI detail:", csEI.children[3].textContent);
+    console.log(label, "CS M head:", ids.get("metric-Mcap").children[0].textContent);
+    ids.get("tube-TT").click();
+  }
   check("no result error", $("result-error").classList.contains("hidden"));
   check("7 metric rows", $("scales").children.length === 7);
   check("summary has OD", /OD /.test($("sum-line1").textContent));
@@ -143,11 +162,11 @@ async function run(label, withDb, useSample) {
   check("OD stepped +0.5", Math.abs(Number($("mandrel-od").value) - od0 - 0.5) < 1e-9);
   $("preset-ud90").click();
   const nPlies = () => $("ply-list").children.length;
-  check("preset added ply (7)", nPlies() === 7);
+  check("example has 4 plies + preset = 5", nPlies() === 5);
   const btn = (act, i) => $("ply-list").all().find((e) => e.attrs["data-act"] === act && e.attrs["data-i"] === String(i));
-  btn("dup", 0).click(); check("dup -> 8", nPlies() === 8);
-  btn("del", 0).click(); check("del -> 7", nPlies() === 7);
-  btn("up", 6).click();
+  btn("dup", 0).click(); check("dup -> 6", nPlies() === 6);
+  btn("del", 0).click(); check("del -> 5", nPlies() === 5);
+  btn("up", 4).click();
   const ang = $("ply-ang-1"); ang.value = "30"; ang.dispatch("input");
   check("notation shows 30", /30/.test($("notation").textContent));
   ang.value = "200"; ang.dispatch("input"); check("invalid angle flagged", ang.attrs["aria-invalid"] === "true");

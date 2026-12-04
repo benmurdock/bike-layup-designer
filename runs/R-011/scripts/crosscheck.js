@@ -27,9 +27,11 @@ console.log(`vectors: ${acc.n} non-zero numbers, worst relative difference ${acc
 
 const bacc = { n: 0, max: 0, where: "" };
 const disc = {};
+let skippedEllipse = 0;
 for (const b of bundle.benchmarks) {
+  if (b.section && b.section !== "round") { skippedEllipse++; continue; }   // bundle is authoritative; JS computes round only
   const r = E.analyzeMetal(b);
-  disc[String(b.discipline)] = (disc[String(b.discipline)] || 0) + 1;
+  const dk = E.eraOf(b) + ":" + E.discipline(b); disc[dk] = (disc[dk] || 0) + 1;
   for (const k of ["EI", "GJ", "EA", "massPerMetre", "My", "Ty", "Ny"]) {
     if (b[k] === null || b[k] === undefined) { if (r[k] !== null && k[0] !== "E" && k !== "GJ" && k !== "massPerMetre") { bacc.max = Infinity; bacc.where = b.id + "." + k + " (JS not null)"; } continue; }
     const rel = Math.abs(r[k] - b[k]) / Math.abs(b[k]);
@@ -37,8 +39,9 @@ for (const b of bundle.benchmarks) {
     if (rel > bacc.max) { bacc.max = rel; bacc.where = b.id + "." + k; }
   }
 }
-console.log(`steel benchmarks: ${bundle.benchmarks.length} tubes, ${bacc.n} values, worst relative difference ${bacc.max.toExponential(3)} at ${bacc.where}`);
-console.log("disciplines:", JSON.stringify(disc));
+console.log(`steel benchmarks: ${bundle.benchmarks.length - skippedEllipse} round tubes recomputed (${skippedEllipse} ellipse rows skipped), ${bacc.n} values, worst relative difference ${bacc.max.toExponential(3)} at ${bacc.where}`);
+console.log("era:group:", JSON.stringify(disc));
+console.log("flags:", JSON.stringify({ yieldEstimated: bundle.benchmarks.filter((b) => b.yieldEstimated).length, noYield: bundle.benchmarks.filter((b) => b.yield == null).length, nonRound: bundle.benchmarks.filter((b) => b.section && b.section !== "round").length }));
 const perTube = {};
-for (const b of bundle.benchmarks) perTube[b.tube] = (perTube[b.tube] || 0) + 1;
+for (const b of bundle.benchmarks) for (const t of E.tubeTypesOf(b)) perTube[t] = (perTube[t] || 0) + 1;
 console.log("benchmarks per tube:", JSON.stringify(perTube), "skipped:", (bundle.benchmarksSkipped || []).length);

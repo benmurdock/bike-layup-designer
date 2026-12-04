@@ -105,6 +105,8 @@ input[aria-invalid="true"]{ border-color: var(--warn); }
 .key.mtb{ width:3px; height:14px; background: var(--mtb); }
 .key.gravel{ width:3px; height:14px; background: var(--gravel); }
 .key.uncl{ width:5px; height:14px; border:1px dashed var(--uncl); }
+.key.both{ width:3px; height:14px; background: linear-gradient(var(--road) 0 50%, var(--mtb) 50% 100%); }
+.key.hist{ width:3px; height:14px; background: var(--muted); opacity: .32; }
 .key.ptr2{ width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:9px solid var(--ink); position:relative; }
 .key.ptr2::after{ content:""; position:absolute; left:-3px; top:-8px; border-left:3px solid transparent; border-right:3px solid transparent; border-top:5px solid var(--bg); }
 .key.band{ width:18px; height:12px; background: var(--band); border:1px solid var(--line); }
@@ -131,6 +133,9 @@ input[aria-invalid="true"]{ border-color: var(--warn); }
 .mark.mtb{ top: 15px; background: var(--mtb); }
 .mark.gravel{ top: 0; background: var(--gravel); }
 .mark.uncl{ top: 2px; height: 24px; width: 5px; margin-left: -2.5px; border: 1px dashed var(--uncl); }
+.mark.both{ top: 0; height: 28px; background: linear-gradient(var(--road) 0 50%, var(--mtb) 50% 100%); }
+.mark.hist{ opacity: .32; }
+.lab.both{ color: var(--ink); }
 .mark.sel{ outline: 2px solid var(--ink); outline-offset: 1px; }
 .pointer{
   position:absolute; top: -8px; bottom: -4px; width: 0; left: 50%;
@@ -232,9 +237,12 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
       <div class="legend" aria-hidden="true">
         <span><i class="key road"></i>Road steel (R1, R2…)</span>
         <span><i class="key mtb"></i>MTB steel (M1, M2…)</span>
-        <span><i class="key gravel"></i>Gravel steel (G1…)</span>
-        <span><i class="key uncl"></i>Steel, use not stated (U1…)</span>
-        <span><i class="key band"></i>Road–MTB band, dashed = middle</span>
+        <span><i class="key both"></i>Road and MTB (B1…)</span>
+        <span><i class="key gravel"></i>Gravel, outside the band (G1…)</span>
+        <span><i class="key uncl"></i>Use not stated (U1…)</span>
+        <span><i class="key hist"></i>Faded: historical tube, outside the band</span>
+        <span>* = tube has notes (tap it)</span>
+        <span><i class="key band"></i>Road–MTB band (current tubes), dashed = middle</span>
         <span><i class="key ptr"></i><span id="legend-ptr">Your carbon design</span></span>
         <span><i class="key ptr2"></i><span id="legend-ptr2">Same design, other condition</span></span>
       </div>
@@ -296,7 +304,7 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
             <div class="field">
               <label for="damage-knockdown">Hidden-damage knock-down</label>
               <input id="damage-knockdown" type="number" inputmode="decimal" step="0.05" min="0.1" max="1" style="width:7em">
-              <p class="explain">Multiplies every ply strain limit. 1.0 means no allowance. Carbon can be dented inside by a knock that leaves no mark outside, and it then fails in compression at a lower load; a value such as 0.65 allows for that. It does not change stiffness or wrinkling.</p>
+              <p class="explain">Multiplies every ply strain limit. 1.0 means no allowance. Carbon can be dented inside by a knock that leaves no mark outside, and it then fails in compression at a lower load; a value such as 0.65 allows for that. It does not change stiffness or buckling.</p>
             </div>
             <div class="field">
               <label for="tube-length">Tube length for weight, mm</label>
@@ -354,7 +362,7 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
     </section>
 
     <footer>
-      <p>What this does not cover: joints and lugs, fatigue, torsional buckling, ovalisation, and impact damage beyond the knock-down you set. A design that looks good here is a candidate, not a safe tube; no frame is ridden before it passes its proof tests.</p>
+      <p>What this does not cover: joints and lugs, fatigue, ovalisation of the tube under bending, and impact damage beyond the knock-down you set. Torsional buckling uses the long-tube formula, which is conservative for short tubes such as head tubes. A design that looks good here is a candidate, not a safe tube; no frame is ridden before it passes its proof tests.</p>
       <p id="foot-data"></p>
     </footer>
   </main>
@@ -483,7 +491,8 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
 
   // ---------- Designs ----------
   function benchOD(tube) {
-    const ods = U.benchmarks.filter((x) => x.tube === tube).map((x) => +(x.od !== undefined ? x.od : x.OD)).filter(isFinite).sort((a, b) => a - b);
+    const ods = U.benchmarks.filter((x) => Eng.tubeTypesOf(x).indexOf(tube) >= 0 && (!x.era || x.era === "current"))
+      .map((x) => +(x.od !== undefined && x.od !== null ? x.od : x.OD !== undefined ? x.OD : x.dims ? x.dims.minor : NaN)).filter((v) => isFinite(v) && v > 0).sort((a, b) => a - b);
     return ods.length ? ods[Math.floor(ods.length / 2)] : 30;
   }
   function starter(tube, example) {
@@ -492,10 +501,9 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
     const od = Math.max(6, Math.round((benchOD(tube) - 3) * 2) / 2);
     return {
       id: null, tube, example: !!example,
-      name: example ? "Example: twill skins, 4 × 0° UD" : "Untitled " + tube,
+      name: example ? "Example: twill ±45, 2 × 0° UD, twill ±45" : "Untitled " + tube,
       mandrelOD: od,
-      plies: [{ material: tw.id, angle: 45 }, { material: ud.id, angle: 0 }, { material: ud.id, angle: 0 },
-              { material: ud.id, angle: 0 }, { material: ud.id, angle: 0 }, { material: tw.id, angle: 45 }],
+      plies: [{ material: tw.id, angle: 45 }, { material: ud.id, angle: 0 }, { material: ud.id, angle: 0 }, { material: tw.id, angle: 45 }],
       postcure: U.defaults.postcure, condition: U.defaults.condition, case: U.defaults.case,
       designFactor: U.defaults.designFactor, damageKnockdown: U.defaults.damageKnockdown, length: null
     };
@@ -614,7 +622,7 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
     if (cl && typeof cl.use === "function") {
       try {
         const db = await withTimeout(cl.use("db"), 10000, "Database");
-        if (db && typeof db.collection === "function") {
+        if (db && typeof db.doc === "function") {
           const user = await withTimeout(cl.use("user"), 10000, "User");
           const uid = user && typeof user.id === "function" ? await withTimeout(user.id(), 10000, "User id") : null;
           if (uid !== null && uid !== undefined && String(uid).length) {
@@ -686,11 +694,36 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
 
   // ---------- Scales ----------
   const DISC = {
-    road: { prefix: "R", name: "road", rows: "top" },
-    gravel: { prefix: "G", name: "gravel", rows: "top" },
-    mtb: { prefix: "M", name: "MTB", rows: "bottom" },
-    unclassified: { prefix: "U", name: "use not stated", rows: "bottom" }
+    road: { prefix: "R", name: "road", rows: "top", cls: "road" },
+    both: { prefix: "B", name: "road and MTB", rows: "top", cls: "both" },
+    gravel: { prefix: "G", name: "gravel", rows: "top", cls: "gravel" },
+    mtb: { prefix: "M", name: "MTB", rows: "bottom", cls: "mtb" },
+    unclassified: { prefix: "U", name: "use not stated", rows: "bottom", cls: "uncl" }
   };
+  // Section text: "oval 30×17" for an ellipse, else "Ø 28.6".
+  function sectionText(s) {
+    const d = s.dims || (s.record && s.record.dims);
+    if (s.section === "ellipse" && d) return "oval " + fmtMm(d.major) + "×" + fmtMm(d.minor) + " × " + fmtMm(d.wall) + " mm";
+    return "Ø " + fmtMm(s.OD) + " × " + fmtMm(s.t) + " mm";
+  }
+  // Notes and flags for one steel tube (absent flags are simply not shown).
+  function tubeNotes(s, metricKey) {
+    const r = s.record || {}, out = [];
+    if (s.era === "historical") out.push("historical tube (not in the band)");
+    if (r.yieldEstimated || s.yieldEstimated) out.push("yield estimated as 0.95 × ultimate strength");
+    if (r.yieldLowConfidence) out.push("yield from a generic 4130 record (low confidence)");
+    if (r.availabilityUnconfirmed) out.push("still sold? not confirmed");
+    if (r.yield === null && r.yieldNote) out.push("no strength: " + r.yieldNote);
+    if (s.section === "ellipse") {
+      out.push("oval: stiffer axis shown");
+      if (isFinite(s.EIlateral) && metricKey === "EI") out.push("other axis EI " + fmt(s.EIlateral * 1e-6) + " N·m²");
+    }
+    if (r.disciplineOverride && r.disciplineOverride.reason) out.push("use re-tagged: " + r.disciplineOverride.reason);
+    (Array.isArray(r.sectionNotes) ? r.sectionNotes : []).forEach((n) => out.push(String(n)));
+    if (s.computed && s.computed.length) out.push("computed in the page: " + s.computed.join(", "));
+    return out;
+  }
+  const hasFlags = (s) => tubeNotes(s, "").filter((n) => !/^historical/.test(n)).length > 0;
   const FM_TEXT = {
     "eps1-tension": "fibre tension", "eps1-compression": "fibre compression",
     "eps2-tension": "transverse tension", "eps2-compression": "transverse compression", "gamma12": "in-plane shear"
@@ -734,8 +767,10 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
     if (rec.sel) rec.sel.classList.remove("sel");
     rec.sel = p.node; p.node.classList.add("sel");
     clear(rec.detail);
-    rec.detail.append(el("b", { text: p.label + " " + p.name }), " · " + DISC[p.disc].name + " · " + fmtMm(p.OD) + " × " + fmtMm(p.t) + " mm · " +
-      fmt(p.v * rec.m.scale) + " " + rec.m.unit + (rec.m.kind === "strength" ? " (yield)" : ""));
+    const notes = tubeNotes(p.s, rec.m.key);
+    rec.detail.append(el("b", { text: (p.label ? p.label + " " : "") + p.name }), " · " + DISC[p.disc].name + (p.s.era === "historical" ? ", historical" : "") +
+      " · " + sectionText(p.s) + " · " + fmt(p.v * rec.m.scale) + " " + rec.m.unit + (rec.m.kind === "strength" ? " (yield)" : ""));
+    if (notes.length) rec.detail.append(el("br"), "Notes: " + notes.join("; "));
   }
   function restoreDetail(rec) {
     if (rec.sel) { rec.sel.classList.remove("sel"); rec.sel = null; }
@@ -761,13 +796,20 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
     if (g.mode === "local-buckling") {
       return "Governed by local buckling (wall wrinkling)" + (g.case ? ", worst property set: " + g.case : "");
     }
+    if (g.mode === "torsional-buckling") {
+      return "Governed by torsional buckling (the wall twists into a spiral wave)" + (g.case ? ", worst property set: " + g.case : "");
+    }
     const mat = matDef(g.material);
     return "Governed by ply " + g.ply + " of " + W().d.plies.length + " (" + (mat.short || g.material) + " " + fmtAng(g.angle) + "°), " +
       (FM_TEXT[g.failureMode] || g.failureMode) + (g.side ? ", " + (SIDE_TEXT[g.side] || g.side) : "");
   }
   function labelSteel(steel) {
     const counts = {}, labelOf = new Map();
-    for (const s of steel) { counts[s.discipline] = (counts[s.discipline] || 0) + 1; labelOf.set(s, DISC[s.discipline].prefix + counts[s.discipline]); }
+    for (const s of steel) {
+      if (s.era === "historical") { labelOf.set(s, ""); continue; }
+      counts[s.discipline] = (counts[s.discipline] || 0) + 1;
+      labelOf.set(s, DISC[s.discipline].prefix + counts[s.discipline]);
+    }
     return labelOf;
   }
   function renderScales(res) {
@@ -798,13 +840,12 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
       const top = [], bottom = [];
       for (const s of steel) {
         const v = s[m.steel]; if (v === null || !isFinite(v)) continue;
-        const x = X(v), disc = s.discipline, cls = disc === "unclassified" ? "uncl" : disc;
-        const node = el("div", { cls: "mark " + cls, style: "left:" + x.toFixed(2) + "%" });
+        const x = X(v), disc = s.discipline, cls = DISC[disc].cls, hist = s.era === "historical";
+        const node = el("div", { cls: "mark " + cls + (hist ? " hist" : ""), style: "left:" + x.toFixed(2) + "%" });
         rec.marks.append(node);
         const label = labelOf.get(s);
-        const r = s.record || {};
-        rec.pts.push({ x, v, node, disc, label, name: r.name || r.family || s.id, OD: s.OD, t: s.t });
-        (DISC[disc].rows === "top" ? top : bottom).push({ x, text: label, cls });
+        rec.pts.push({ x, v, node, disc, label, name: steelName(s), s });
+        if (label) (DISC[disc].rows === "top" ? top : bottom).push({ x, text: label + (hasFlags(s) ? "*" : ""), cls });
       }
       top.sort((a, b) => a.x - b.x); bottom.sort((a, b) => a.x - b.x);
       placeLabels([rec.labs.r1, rec.labs.r2], top);
@@ -815,7 +856,9 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
         rec.ptr.classList.remove("hidden");
         rec.ptr.style.left = X(cv) + "%";
         rec.val.textContent = fmt(cv * m.scale) + " " + m.unit;
-        rec.ratio.textContent = mr.ratio !== null && isFinite(mr.ratio) ? fmtRatio(mr.ratio) + " band middle" : "no road–MTB band yet";
+        const bi0 = mr.bandInfo || {};
+        rec.ratio.textContent = mr.ratio !== null && isFinite(mr.ratio)
+          ? fmtRatio(mr.ratio) + " band middle (" + (bi0.nRoad || 0) + "R/" + (bi0.nMtb || 0) + "M)" : "no road–MTB band";
         const where = mr.band ? (cv < mr.band.low ? "below the band" : cv > mr.band.high ? "above the band" : "inside the band") : "";
         const otherText = isFinite(ov) ? oth.label + ": " + fmt(ov * m.scale) + " " + m.unit + (mr.otherRatio !== null ? " (" + fmtRatio(mr.otherRatio) + ")" : "")
           : oth.label + ": not available" + (res.other.error ? " (" + res.other.error + ")" : "");
@@ -823,9 +866,14 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
           (mr.band ? ", band " + fmt(mr.band.low * m.scale) + " to " + fmt(mr.band.high * m.scale) + " " + m.unit : "") + ". " + otherText + ".");
         rec.defaultDetail = () => {
           const parts = [];
-          if (mr.band) parts.push(el("b", { text: where.charAt(0).toUpperCase() + where.slice(1) }),
-            " · road median " + fmt(mr.band.roadMedian * m.scale) + ", MTB median " + fmt(mr.band.mtbMedian * m.scale) + " · ");
-          else parts.push("No band until there are both road and MTB tubes for this tube type · ");
+          const bi = mr.bandInfo || {};
+          const n = (k) => (isFinite(bi[k]) ? bi[k] : 0);
+          const counts = n("nRoad") + " road / " + n("nMtb") + " MTB current tube" + (n("nRoad") + n("nMtb") === 1 ? "" : "s");
+          if (mr.band) {
+            parts.push(el("b", { text: where.charAt(0).toUpperCase() + where.slice(1) }),
+              " · band from " + counts + (Math.min(n("nRoad"), n("nMtb")) <= 1 ? " (thin: one tube sets one end)" : "") +
+              " · road median " + fmt(mr.band.roadMedian * m.scale) + ", MTB median " + fmt(mr.band.mtbMedian * m.scale) + " · ");
+          } else parts.push("No band: " + counts + "; needs at least one of each · ");
           parts.push(otherText);
           if (mr.governing) parts.push(el("br"), governText(mr.governing));
           if (mr.otherGoverning && isFinite(ov) && governText(mr.otherGoverning) !== governText(mr.governing)) {
@@ -881,33 +929,43 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
       condPhrase(d.condition) + " (" + ((pc && pc.label) || d.postcure) + " post-cure, " + ((kase && kase.label) || d.case).toLowerCase() +
       " ply properties): first-ply failure divided by design factor " + d.designFactor +
       (d.damageKnockdown < 1 ? ", with strain limits × " + d.damageKnockdown + " for hidden damage" : "") +
-      ", or wall wrinkling (worst of low/nominal/high properties) if lower. The hollow pointer is the same design " + condPhrase(otherCond(d.condition)) + ".";
+      ", or buckling (wall wrinkling, or the wall twisting under torque; worst of low/nominal/high properties) if lower. The hollow pointer is the same design " + condPhrase(otherCond(d.condition)) + ".";
     renderBenchTable(res);
     renderProv(res);
     renderCompare();
   }
+  function steelName(s) {
+    const r = s.record || {};
+    const nm = r.name || [r.maker, r.grade].filter(Boolean).join(" ") || r.family || "";
+    return nm ? nm + " · " + s.id : s.id;
+  }
   function renderBenchTable(res) {
     const t = $("bench-table");
     clear(t);
-    t.append(el("tr", null, el("th", { text: "Mark" }), el("th", { text: "Tube" }), el("th", { text: "Use" }), el("th", { cls: "num", text: "OD × wall, mm" }),
-      el("th", { cls: "num", text: "Yield, MPa" }), el("th", { text: "Data status" })));
+    t.append(el("tr", null, el("th", { text: "Mark" }), el("th", { text: "Tube" }), el("th", { text: "Use" }), el("th", { cls: "num", text: "Section" }),
+      el("th", { cls: "num", text: "Yield, MPa" }), el("th", { text: "Notes and data status" })));
     if (!res) return;
     const labelOf = labelSteel(res.steel);
-    for (const s of res.steel) {
+    const order = { current: 0, historical: 1 };
+    const rows = res.steel.slice().sort((a, b) => (order[a.era] || 0) - (order[b.era] || 0));
+    for (const s of rows) {
       const r = s.record || {}, pv = r.provenance || {};
       const y = r.yield !== undefined ? r.yield : r.sy;
-      t.append(el("tr", null, el("td", { text: labelOf.get(s) }), el("td", { text: (r.name || r.family || "") + (r.name || r.family ? " · " : "") + s.id }),
-        el("td", { text: DISC[s.discipline].name + (r.useStated ? " (" + r.useStated + ")" : "") }),
-        el("td", { cls: "num", text: fmtMm(s.OD) + " × " + fmtMm(s.t) }),
-        el("td", { cls: "num", text: y === null || y === undefined ? "none" + (r.yieldNote ? ": " + r.yieldNote : "") : fmt(y) }),
-        el("td", { text: [pv.status || r.status, (pv.confidence || r.confidence) ? (pv.confidence || r.confidence) + " confidence" : null].filter(Boolean).join(", ") +
-          ((pv.ids && pv.ids.length) ? " · " + [].concat(pv.ids).join(", ") : "") + (typeof pv.yield === "string" ? " · yield " + pv.yield : "") +
-          ((pv.source || r.source) ? " · " + (pv.source || r.source) : "") })));
+      const notes = tubeNotes(s, "EI");
+      const status = [pv.status || r.status, (pv.confidence || r.confidence) ? (pv.confidence || r.confidence) + " confidence" : null].filter(Boolean).join(", ") +
+        (pv.yieldRef ? " · yield " + pv.yieldRef : typeof pv.yield === "string" ? " · yield " + pv.yield : "") +
+        ((pv.source || r.source) ? " · " + (pv.source || r.source) : "");
+      t.append(el("tr", null, el("td", { text: labelOf.get(s) || "—" }), el("td", { text: steelName(s) }),
+        el("td", { text: DISC[s.discipline].name + (s.era === "historical" ? ", historical" : "") + (r.useStated ? " (" + r.useStated + ")" : "") }),
+        el("td", { cls: "num", text: sectionText(s) }),
+        el("td", { cls: "num", text: y === null || y === undefined ? "none" : fmt(y) + (r.yieldEstimated ? " (est.)" : "") }),
+        el("td", { text: (notes.length ? notes.join("; ") + " · " : "") + status })));
     }
     if (!res.steel.length) t.append(el("tr", null, el("td", { colspan: "6", text: "No steel tubes recorded for this tube type yet." })));
     if (B.benchmarkNote) t.append(el("tr", null, el("td", { colspan: "6", cls: "muted", text: String(B.benchmarkNote) })));
     if (Array.isArray(B.benchmarksSkipped) && B.benchmarksSkipped.length) {
-      t.append(el("tr", null, el("td", { colspan: "6", cls: "muted", text: B.benchmarksSkipped.length + " library tubes were left out of the data (for example tapered or non-steel tubes)." })));
+      t.append(el("tr", null, el("td", { colspan: "6", cls: "muted", text: B.benchmarksSkipped.length + " library tube" + (B.benchmarksSkipped.length === 1 ? " was" : "s were") + " left out of the data: " +
+        B.benchmarksSkipped.map((x) => x.id + " (" + x.reason + ")").join("; ") })));
     }
   }
   function renderProv(res) {
@@ -1024,7 +1082,7 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
     $("cond-note").textContent = (c.note || "") + " The other condition is always shown as the hollow pointer.";
     const k = U.cases.find((x) => x.id === d.case);
     $("case-note").textContent = "Each ply property has a range. " + ((k && k.note) || "") +
-      " Wall wrinkling always uses the worst of the three sets, because thinner plies wrinkle sooner.";
+      " Buckling (wall wrinkling and torsional buckling) always uses the worst of the three sets, because thinner plies buckle sooner.";
   }
   function changed(structural) {
     if (structural) renderPlies(); else $("notation").textContent = notation(W().d.plies);
