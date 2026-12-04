@@ -1533,6 +1533,8 @@
    "era": "current",
    "maker": "Columbus",
    "grade": "OMNICROM",
+   "section": "round",
+   "dims": null,
    "od": 31.7,
    "wall": 0.45,
    "idMm": null,
@@ -1543,6 +1545,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-COLUMBUS-OMNICROM-YIELD",
    "EI": 1132744090.6750124,
+   "EIlateral": 1132744090.6750124,
    "GJ": 873831155.6635809,
    "EA": 9277515.80513234,
    "massPerMetre": 344.5934441906298,
@@ -1566,7 +1569,9 @@
     "disciplineEvidence": "kit title 'Columbus Life Road Kit' (SRC-MG-LIFE-ROAD)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-TANGE-PUSL700C-TT-286",
@@ -1580,6 +1585,8 @@
    "era": "historical",
    "maker": "Tange",
    "grade": "Prestige (heat-treated CrMo)",
+   "section": "round",
+   "dims": null,
    "od": 28.6,
    "wall": 0.4,
    "idMm": null,
@@ -1590,6 +1597,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 739901430.0926024,
+   "EIlateral": 739901430.0926024,
    "GJ": 570781103.2142932,
    "EA": 7441804.6778235035,
    "massPerMetre": 276.4098880334444,
@@ -1614,6 +1622,8 @@
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -1628,6 +1638,8 @@
    "era": "current",
    "maker": "Kaisei (for Rene Herse)",
    "grade": "heat-treated CrMo",
+   "section": "round",
+   "dims": null,
    "od": 25.4,
    "wall": 0.4,
    "idMm": null,
@@ -1638,6 +1650,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 515549491.62102664,
+   "EIlateral": 515549491.62102664,
    "GJ": 397709607.8219348,
    "EA": 6597344.5725385845,
    "massPerMetre": 245.04422698000457,
@@ -1671,6 +1684,8 @@
     ],
     "reason": "D-025 addendum (CTO, 2026-12-04): Rene Herse x Kaisei 'modern allroad and randonneur bikes' is an inference, not a maker road label; shown as gravel marks, outside the road-MTB band"
    },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -1685,6 +1700,8 @@
    "era": "current",
    "maker": "Kaisei (for Rene Herse)",
    "grade": "heat-treated CrMo",
+   "section": "round",
+   "dims": null,
    "od": 28.6,
    "wall": 0.4,
    "idMm": null,
@@ -1695,6 +1712,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 739901430.0926024,
+   "EIlateral": 739901430.0926024,
    "GJ": 570781103.2142932,
    "EA": 7441804.6778235035,
    "massPerMetre": 276.4098880334444,
@@ -1728,6 +1746,8 @@
     ],
     "reason": "D-025 addendum (CTO, 2026-12-04): Rene Herse x Kaisei 'modern allroad and randonneur bikes' is an inference, not a maker road label; shown as gravel marks, outside the road-MTB band"
    },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -1742,6 +1762,8 @@
    "era": "current",
    "maker": "Bicycle Frame Depot (Fairing Industrial)",
    "grade": "4130 Chromoly",
+   "section": "round",
+   "dims": null,
    "od": 28.6,
    "wall": 0.5,
    "idMm": null,
@@ -1752,6 +1774,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 915178113.8264699,
+   "EIlateral": 915178113.8264699,
    "GJ": 705994544.9518481,
    "EA": 9269269.124416674,
    "massPerMetre": 344.287138906905,
@@ -1775,7 +1798,9 @@
     "disciplineEvidence": "listed under catalogue heading 'Road/Track/CX Bike Tubes' (SRC-BFD-2018)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": true,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-VELOSPEC-PRO-TT-318",
@@ -1789,6 +1814,8 @@
    "era": "current",
    "maker": "Velospec (Metal-Guru house brand)",
    "grade": "Velospec Pro",
+   "section": "round",
+   "dims": null,
    "od": 31.8,
    "wall": 0.6,
    "idMm": null,
@@ -1799,6 +1826,7 @@
    "yieldEstimated": true,
    "yieldBasis": "0.95 x MAT-VELOSPEC-PRO-UTS (contract v1.2, D-025)",
    "EI": 1503331629.8687043,
+   "EIlateral": 1503331629.8687043,
    "GJ": 1159712971.6130004,
    "EA": 12350229.039792176,
    "massPerMetre": 458.7227929065665,
@@ -1822,7 +1850,9 @@
     "disciplineEvidence": "product title 'Velospec Pro Mtn Top Tube, 31.8 x 650' (SRC-MG-VELOSPEC-R009); part AC31090609-650",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-VELOSPEC-ELITE-AH34080508-680",
@@ -1837,6 +1867,8 @@
    "era": "current",
    "maker": "Velospec (Metal-Guru house brand)",
    "grade": "Velospec Elite (heat-treated air-hardening)",
+   "section": "round",
+   "dims": null,
    "od": 34.9,
    "wall": 0.5,
    "idMm": null,
@@ -1847,6 +1879,7 @@
    "yieldEstimated": true,
    "yieldBasis": "0.95 x MAT-VELOSPEC-ELITE-UTS (contract v1.2, D-025)",
    "EI": 1678866847.0430102,
+   "EIlateral": 1678866847.0430102,
    "GJ": 1295125853.4331794,
    "EA": 11347432.664766362,
    "massPerMetre": 421.47607040560774,
@@ -1870,7 +1903,9 @@
     "disciplineEvidence": "product title 'Velospec Elite Mtn Top/Down Tube, 34.9 x 680' (SRC-MG-VELOSPEC-R009)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-BFD-CM31120912-650",
@@ -1884,6 +1919,8 @@
    "era": "current",
    "maker": "Bicycle Frame Depot (Fairing Industrial)",
    "grade": "4130 Chromoly",
+   "section": "round",
+   "dims": null,
    "od": 31.8,
    "wall": 0.9,
    "idMm": null,
@@ -1894,6 +1931,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 2191620730.3947854,
+   "EIlateral": 2191620730.3947854,
    "GJ": 1690678849.1616914,
    "EA": 18347215.256229755,
    "massPerMetre": 681.4679952313908,
@@ -1917,7 +1955,9 @@
     "disciplineEvidence": "listed under catalogue heading 'Mountain Bike Tubes' (SRC-BFD-2018)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": true,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-TANGE-PUSL-MTB-TT-300",
@@ -1931,6 +1971,8 @@
    "era": "historical",
    "maker": "Tange",
    "grade": "Prestige (heat-treated CrMo)",
+   "section": "round",
+   "dims": null,
    "od": 30.0,
    "wall": 0.5,
    "idMm": null,
@@ -1941,6 +1983,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 1058863495.5415452,
+   "EIlateral": 1058863495.5415452,
    "GJ": 816837553.7034777,
    "EA": 9731083.244494384,
    "massPerMetre": 361.4402347955057,
@@ -1965,6 +2008,8 @@
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -1979,6 +2024,8 @@
    "era": "historical",
    "maker": "Tange",
    "grade": "Prestige (heat-treated CrMo)",
+   "section": "round",
+   "dims": null,
    "od": 31.8,
    "wall": 0.6,
    "idMm": null,
@@ -1989,6 +2036,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 1503331629.8687043,
+   "EIlateral": 1503331629.8687043,
    "GJ": 1159712971.6130004,
    "EA": 12350229.039792176,
    "massPerMetre": 458.7227929065665,
@@ -2013,6 +2061,8 @@
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -2027,6 +2077,8 @@
    "era": "historical",
    "maker": "Tange",
    "grade": "Cr-Mo (SAE 4130 per sheet)",
+   "section": "round",
+   "dims": null,
    "od": 31.8,
    "wall": 0.6,
    "idMm": null,
@@ -2037,6 +2089,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 1503331629.8687043,
+   "EIlateral": 1503331629.8687043,
    "GJ": 1159712971.6130004,
    "EA": 12350229.039792176,
    "massPerMetre": 458.7227929065665,
@@ -2060,7 +2113,9 @@
     "disciplineEvidence": "set heading 'Tange MTB O.S. Seamless Cr-Mo Double Butted' (SRC-TANGE-SPECSHEET)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-REYNOLDS-531MAG-TT",
@@ -2074,6 +2129,8 @@
    "era": "historical",
    "maker": "Reynolds",
    "grade": "Reynolds 531 (Mn-Mo)",
+   "section": "round",
+   "dims": null,
    "od": 31.75,
    "wall": 0.6,
    "idMm": null,
@@ -2084,6 +2141,7 @@
    "yieldEstimated": true,
    "yieldBasis": "0.95 x MAT-REYNOLDS-531-UTS-1990 (contract v1.2, D-025)",
    "EI": 1496117427.3936229,
+   "EIlateral": 1496117427.3936229,
    "GJ": 1154147729.703652,
    "EA": 12330437.006074578,
    "massPerMetre": 457.9876602256271,
@@ -2107,7 +2165,9 @@
     "disciplineEvidence": "set '531 MAGNUM' under heading 'ALL TERRAIN MAGNUM' (ATB) (SRC-REYNOLDS-1990)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-COL-SLFL12670",
@@ -2121,6 +2181,8 @@
    "era": "current",
    "maker": "Columbus",
    "grade": "OMNICROM",
+   "section": "round",
+   "dims": null,
    "od": 35.0,
    "wall": 0.45,
    "idMm": null,
@@ -2131,6 +2193,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-COLUMBUS-OMNICROM-YIELD",
    "EI": 1530768500.5125268,
+   "EIlateral": 1530768500.5125268,
    "GJ": 1180878557.538235,
    "EA": 10257221.474154307,
    "massPerMetre": 380.98251189715995,
@@ -2154,7 +2217,9 @@
     "disciplineEvidence": "kit title 'Columbus Life Road Kit' (SRC-MG-LIFE-ROAD)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-COL-SLFG12670GX",
@@ -2168,6 +2233,8 @@
    "era": "current",
    "maker": "Columbus",
    "grade": "OMNICROM (Spirit HSS)",
+   "section": "round",
+   "dims": null,
    "od": 44.0,
    "wall": 0.4,
    "idMm": null,
@@ -2178,6 +2245,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-COLUMBUS-OMNICROM-YIELD",
    "EI": 2734230929.5962944,
+   "EIlateral": 2734230929.5962944,
    "GJ": 2109263859.9742842,
    "EA": 11505768.93450722,
    "massPerMetre": 427.3571318531252,
@@ -2203,7 +2271,9 @@
     "disciplineEvidence": "kit title 'Columbus Spirit HSS Disc Road Kit' (SRC-MG-SPIRIT-HSS-ROAD)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-TANGE-PUSL700C-DT-300",
@@ -2217,6 +2287,8 @@
    "era": "historical",
    "maker": "Tange",
    "grade": "Prestige (heat-treated CrMo)",
+   "section": "round",
+   "dims": null,
    "od": 30.0,
    "wall": 0.5,
    "idMm": null,
@@ -2227,6 +2299,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 1058863495.5415452,
+   "EIlateral": 1058863495.5415452,
    "GJ": 816837553.7034777,
    "EA": 9731083.244494384,
    "massPerMetre": 361.4402347955057,
@@ -2251,6 +2324,8 @@
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -2265,6 +2340,8 @@
    "era": "current",
    "maker": "Kaisei (for Rene Herse)",
    "grade": "heat-treated CrMo",
+   "section": "round",
+   "dims": null,
    "od": 28.6,
    "wall": 0.4,
    "idMm": null,
@@ -2275,6 +2352,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 739901430.0926024,
+   "EIlateral": 739901430.0926024,
    "GJ": 570781103.2142932,
    "EA": 7441804.6778235035,
    "massPerMetre": 276.4098880334444,
@@ -2308,6 +2386,8 @@
     ],
     "reason": "D-025 addendum (CTO, 2026-12-04): Rene Herse x Kaisei 'modern allroad and randonneur bikes' is an inference, not a maker road label; shown as gravel marks, outside the road-MTB band"
    },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -2322,6 +2402,8 @@
    "era": "current",
    "maker": "Kaisei (for Rene Herse)",
    "grade": "heat-treated CrMo",
+   "section": "round",
+   "dims": null,
    "od": 31.8,
    "wall": 0.5,
    "idMm": null,
@@ -2332,6 +2414,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 1264715985.0308795,
+   "EIlateral": 1264715985.0308795,
    "GJ": 975638045.59525,
    "EA": 10324844.25602284,
    "massPerMetre": 383.49421522370545,
@@ -2365,6 +2448,8 @@
     ],
     "reason": "D-025 addendum (CTO, 2026-12-04): Rene Herse x Kaisei 'modern allroad and randonneur bikes' is an inference, not a maker road label; shown as gravel marks, outside the road-MTB band"
    },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -2379,6 +2464,8 @@
    "era": "current",
    "maker": "Bicycle Frame Depot (Fairing Industrial)",
    "grade": "4130 Chromoly",
+   "section": "round",
+   "dims": null,
    "od": 34.9,
    "wall": 0.5,
    "idMm": null,
@@ -2389,6 +2476,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 1678866847.0430102,
+   "EIlateral": 1678866847.0430102,
    "GJ": 1295125853.4331794,
    "EA": 11347432.664766362,
    "massPerMetre": 421.47607040560774,
@@ -2412,7 +2500,9 @@
     "disciplineEvidence": "listed under 'Road/Track/CX Bike Tubes' (SRC-BFD-2018)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": true,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-VELOSPEC-ELITE-AH38100709-800",
@@ -2426,6 +2516,8 @@
    "era": "current",
    "maker": "Velospec (Metal-Guru house brand)",
    "grade": "Velospec Elite",
+   "section": "round",
+   "dims": null,
    "od": 38.1,
    "wall": 0.7,
    "idMm": null,
@@ -2436,6 +2528,7 @@
    "yieldEstimated": true,
    "yieldBasis": "0.95 x MAT-VELOSPEC-ELITE-UTS (contract v1.2, D-025)",
    "EI": 3020954180.1500206,
+   "EIlateral": 3020954180.1500206,
    "GJ": 2330450367.5443015,
    "EA": 17271848.090905968,
    "massPerMetre": 641.5257862336503,
@@ -2459,7 +2552,9 @@
     "disciplineEvidence": "product title 'Velospec Elite Mtn Down Tube, 38.1 x 800' (SRC-MG-VELOSPEC-R009)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-VELOSPEC-ELITE-AH42090709-850",
@@ -2473,6 +2568,8 @@
    "era": "current",
    "maker": "Velospec (Metal-Guru house brand)",
    "grade": "Velospec Elite",
+   "section": "round",
+   "dims": null,
    "od": 42.0,
    "wall": 0.7,
    "idMm": null,
@@ -2483,6 +2580,7 @@
    "yieldEstimated": true,
    "yieldBasis": "0.95 x MAT-VELOSPEC-ELITE-UTS (contract v1.2, D-025)",
    "EI": 4067730004.472398,
+   "EIlateral": 4067730004.472398,
    "GJ": 3137963146.3072786,
    "EA": 19072923.159208972,
    "massPerMetre": 708.4228601991904,
@@ -2506,7 +2604,9 @@
     "disciplineEvidence": "product title 'Velospec Elite Mtn Down Tube, 42.0 x 850'",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-VELOSPEC-ELITE-AH44100709-850",
@@ -2520,6 +2620,8 @@
    "era": "current",
    "maker": "Velospec (Metal-Guru house brand)",
    "grade": "Velospec Elite",
+   "section": "round",
+   "dims": null,
    "od": 44.5,
    "wall": 0.7,
    "idMm": null,
@@ -2530,6 +2632,7 @@
    "yieldEstimated": true,
    "yieldBasis": "0.95 x MAT-VELOSPEC-ELITE-UTS (contract v1.2, D-025)",
    "EI": 4851884607.68783,
+   "EIlateral": 4851884607.68783,
    "GJ": 3742882411.6448975,
    "EA": 20227458.45940322,
    "massPerMetre": 751.3055999206911,
@@ -2553,7 +2656,9 @@
     "disciplineEvidence": "product title 'Velospec Elite Mtn Down Tube, 44.5 x 850'",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-BFD-CM34120912-710",
@@ -2567,6 +2672,8 @@
    "era": "current",
    "maker": "Bicycle Frame Depot (Fairing Industrial)",
    "grade": "4130 Chromoly",
+   "section": "round",
+   "dims": null,
    "od": 34.9,
    "wall": 0.9,
    "idMm": null,
@@ -2577,6 +2684,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 2919191871.9215593,
+   "EIlateral": 2919191871.9215593,
    "GJ": 2251948015.482346,
    "EA": 20187874.391967986,
    "massPerMetre": 749.8353345588109,
@@ -2600,7 +2708,9 @@
     "disciplineEvidence": "listed under 'Mountain Bike Tubes' (SRC-BFD-2018)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": true,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-TANGE-PUSL-MTB-DT-349",
@@ -2614,6 +2724,8 @@
    "era": "historical",
    "maker": "Tange",
    "grade": "Prestige (heat-treated CrMo)",
+   "section": "round",
+   "dims": null,
    "od": 34.9,
    "wall": 0.5,
    "idMm": null,
@@ -2624,6 +2736,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 1678866847.0430102,
+   "EIlateral": 1678866847.0430102,
    "GJ": 1295125853.4331794,
    "EA": 11347432.664766362,
    "massPerMetre": 421.47607040560774,
@@ -2648,6 +2761,8 @@
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -2662,6 +2777,8 @@
    "era": "historical",
    "maker": "Tange",
    "grade": "Cr-Mo (SAE 4130 per sheet)",
+   "section": "round",
+   "dims": null,
    "od": 34.9,
    "wall": 0.6,
    "idMm": null,
@@ -2672,6 +2789,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 1997310856.0093973,
+   "EIlateral": 1997310856.0093973,
    "GJ": 1540782660.3501065,
    "EA": 13577335.130284432,
    "massPerMetre": 504.30101912485026,
@@ -2695,7 +2813,9 @@
     "disciplineEvidence": "set 'Tange MTB O.S. Seamless Cr-Mo Double Butted' (SRC-TANGE-SPECSHEET)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-REYNOLDS-531MAG-DT",
@@ -2709,6 +2829,8 @@
    "era": "historical",
    "maker": "Reynolds",
    "grade": "Reynolds 531 (Mn-Mo)",
+   "section": "round",
+   "dims": null,
    "od": 34.92,
    "wall": 0.7,
    "idMm": null,
@@ -2719,6 +2841,7 @@
    "yieldEstimated": true,
    "yieldBasis": "0.95 x MAT-REYNOLDS-531-UTS-1990 (contract v1.2, D-025)",
    "EI": 2314189535.591969,
+   "EIlateral": 2314189535.591969,
    "GJ": 1785231927.4566617,
    "EA": 15803279.189058846,
    "massPerMetre": 586.9789413079,
@@ -2742,7 +2865,9 @@
     "disciplineEvidence": "'531 MAGNUM' under 'ALL TERRAIN MAGNUM' (SRC-REYNOLDS-1990)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-COL-SLFI13635001",
@@ -2756,6 +2881,8 @@
    "era": "current",
    "maker": "Spirit/Life",
    "grade": "OMNICROM",
+   "section": "round",
+   "dims": null,
    "od": 28.6,
    "wall": 0.6,
    "idMm": null,
@@ -2766,6 +2893,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-COLUMBUS-OMNICROM-YIELD",
    "EI": 1086685569.6724327,
+   "EIlateral": 1086685569.6724327,
    "GJ": 838300296.6044481,
    "EA": 11083538.881864779,
    "massPerMetre": 411.674301326406,
@@ -2791,7 +2919,9 @@
     "disciplineEvidence": "seat-tube option in kit 'Columbus Life Road Kit' (SRC-MG-LIFE-ROAD); code-to-row match verified in VER-001",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-BFD-CM2928120609-6",
@@ -2805,6 +2935,8 @@
    "era": "current",
    "maker": "Bicycle Frame Depot (Fairing Industrial)",
    "grade": "4130 Chromoly",
+   "section": "round",
+   "dims": null,
    "od": 28.6,
    "wall": 0.6,
    "idMm": null,
@@ -2815,6 +2947,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 1086685569.6724327,
+   "EIlateral": 1086685569.6724327,
    "GJ": 838300296.6044481,
    "EA": 11083538.881864779,
    "massPerMetre": 411.674301326406,
@@ -2840,7 +2973,9 @@
     "disciplineEvidence": "listed under 'Road/Track/CX Bike Tubes' as 'External Butted 27.2 Seattube' (SRC-BFD-2018)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": true,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-COL-ZON113640",
@@ -2854,6 +2989,8 @@
    "era": "current",
    "maker": "Zona",
    "grade": "Zona (25CrMo4)",
+   "section": "round",
+   "dims": null,
    "od": 28.6,
    "wall": 0.6,
    "idMm": null,
@@ -2864,6 +3001,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-COLUMBUS-ZONA-YIELD",
    "EI": 1086685569.6724327,
+   "EIlateral": 1086685569.6724327,
    "GJ": 838300296.6044481,
    "EA": 11083538.881864779,
    "massPerMetre": 411.674301326406,
@@ -2889,7 +3027,9 @@
     "disciplineEvidence": "seat-tube option 'Seat Tube, Bulge Butted (lug-less)' in 'Zona Road Tube Set, OS' (SRC-MG-ZONA-ROAD)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-COL-TZ286S550S102",
@@ -2903,6 +3043,8 @@
    "era": "current",
    "maker": "Columbus",
    "grade": "Zona (25CrMo4)",
+   "section": "round",
+   "dims": null,
    "od": 28.6,
    "wall": 0.6,
    "idMm": null,
@@ -2913,6 +3055,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-COLUMBUS-ZONA-YIELD",
    "EI": 1086685569.6724327,
+   "EIlateral": 1086685569.6724327,
    "GJ": 838300296.6044481,
    "EA": 11083538.881864779,
    "massPerMetre": 411.674301326406,
@@ -2938,7 +3081,9 @@
     "disciplineEvidence": "Columbus row description 'ST Zona 28,6/29,8x550 0,8/0,6/1,2 MTB bend' (SRC-COLUMBUS-TUBESPEC-R009)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-BFD-CM3331130609-5",
@@ -2952,6 +3097,8 @@
    "era": "current",
    "maker": "Bicycle Frame Depot (Fairing Industrial)",
    "grade": "4130 Chromoly",
+   "section": "round",
+   "dims": null,
    "od": 31.8,
    "wall": 0.6,
    "idMm": null,
@@ -2962,6 +3109,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 1503331629.8687043,
+   "EIlateral": 1503331629.8687043,
    "GJ": 1159712971.6130004,
    "EA": 12350229.039792176,
    "massPerMetre": 458.7227929065665,
@@ -2987,7 +3135,9 @@
     "disciplineEvidence": "listed under 'Mountain Bike Tubes' (SRC-BFD-2018)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": true,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-TANGE-PUSL-MTB-ST-286",
@@ -3001,6 +3151,8 @@
    "era": "historical",
    "maker": "Tange",
    "grade": "Prestige (heat-treated CrMo)",
+   "section": "round",
+   "dims": null,
    "od": 28.6,
    "wall": 0.6,
    "idMm": null,
@@ -3011,6 +3163,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 1086685569.6724327,
+   "EIlateral": 1086685569.6724327,
    "GJ": 838300296.6044481,
    "EA": 11083538.881864779,
    "massPerMetre": 411.674301326406,
@@ -3037,6 +3190,8 @@
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -3051,6 +3206,8 @@
    "era": "historical",
    "maker": "Tange",
    "grade": "Prestige (heat-treated CrMo)",
+   "section": "round",
+   "dims": null,
    "od": 31.8,
    "wall": 0.6,
    "idMm": null,
@@ -3061,6 +3218,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 1503331629.8687043,
+   "EIlateral": 1503331629.8687043,
    "GJ": 1159712971.6130004,
    "EA": 12350229.039792176,
    "massPerMetre": 458.7227929065665,
@@ -3087,6 +3245,8 @@
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -3101,6 +3261,8 @@
    "era": "historical",
    "maker": "Reynolds",
    "grade": "Reynolds 531 (Mn-Mo)",
+   "section": "round",
+   "dims": null,
    "od": 31.75,
    "wall": 0.7,
    "idMm": null,
@@ -3111,6 +3273,7 @@
    "yieldEstimated": true,
    "yieldBasis": "0.95 x MAT-REYNOLDS-531-UTS-1990 (contract v1.2, D-025)",
    "EI": 1728951082.1354427,
+   "EIlateral": 1728951082.1354427,
    "GJ": 1333762263.361627,
    "EA": 14339328.428412564,
    "massPerMetre": 532.6036273410381,
@@ -3134,7 +3297,9 @@
     "disciplineEvidence": "'531 MAGNUM' under 'ALL TERRAIN MAGNUM' (SRC-REYNOLDS-1990)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-COL-CRYK18200",
@@ -3148,6 +3313,8 @@
    "era": "current",
    "maker": "Columbus",
    "grade": "not stated (Zona set)",
+   "section": "round",
+   "dims": null,
    "od": 36.0,
    "wall": 1.0,
    "idMm": null,
@@ -3158,6 +3325,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-COLUMBUS-ZONA-YIELD",
    "EI": 3538650695.0953727,
+   "EIlateral": 3538650695.0953727,
    "GJ": 2729816250.502145,
    "EA": 23090706.00388498,
    "massPerMetre": 857.6547944300135,
@@ -3181,7 +3349,9 @@
     "disciplineEvidence": "head tube of 'Zona Road Tube Set, OS' (SRC-MG-ZONA-ROAD)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-BFD-CMHT3634-1000",
@@ -3195,6 +3365,8 @@
    "era": "current",
    "maker": "Bicycle Frame Depot (Fairing Industrial)",
    "grade": "4130 Chromoly",
+   "section": "round",
+   "dims": null,
    "od": 36.4,
    "wall": 1.1999999999999993,
    "idMm": 34.0,
@@ -3205,6 +3377,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 4321085469.54091,
+   "EIlateral": 4321085469.54091,
    "GJ": 3333408790.7887015,
    "EA": 27867183.474402867,
    "massPerMetre": 1035.0668147635351,
@@ -3228,7 +3401,9 @@
     "disciplineEvidence": "listed under 'Road/Track/CX Bike Tubes' as '34mm Headtube Stock' (SRC-BFD-2018)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": true,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-BFD-CM4716-1000",
@@ -3237,12 +3412,13 @@
     "HT"
    ],
    "disciplines": [
-    "road",
     "mtb"
    ],
    "era": "current",
    "maker": "Bicycle Frame Depot (Fairing Industrial)",
    "grade": "4130 Chromoly",
+   "section": "round",
+   "dims": null,
    "od": 47.0,
    "wall": 1.6,
    "idMm": null,
@@ -3253,6 +3429,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 12362485322.645283,
+   "EIlateral": 12362485322.645283,
    "GJ": 9536774391.754932,
    "EA": 47923110.97492017,
    "massPerMetre": 1780.001264782749,
@@ -3276,7 +3453,19 @@
     "disciplineEvidence": "listed under BOTH 'Mountain Bike Tubes' ('44.5 ID Headtube Stock') and 'Road/Track/CX Bike Tubes' ('44mm Headtube Stock') (SRC-BFD-2018)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "disciplineOverride": {
+    "from": [
+     "road",
+     "mtb"
+    ],
+    "to": [
+     "mtb"
+    ],
+    "reason": "VER-008 follow-up (CTO, 2026-12-04): the road listing could not be confirmed; MTB only"
+   },
+   "availabilityUnconfirmed": true,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-TANGE-MTBOS-1407",
@@ -3290,6 +3479,8 @@
    "era": "historical",
    "maker": "Tange",
    "grade": "Cr-Mo (SAE 4130 per sheet)",
+   "section": "round",
+   "dims": null,
    "od": 36.4,
    "wall": 1.2,
    "idMm": null,
@@ -3300,6 +3491,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 4321085469.54091,
+   "EIlateral": 4321085469.54091,
    "GJ": 3333408790.7887015,
    "EA": 27867183.474402867,
    "massPerMetre": 1035.0668147635351,
@@ -3323,7 +3515,9 @@
     "disciplineEvidence": "set 'Tange MTB O.S. Seamless Cr-Mo Double Butted' (SRC-TANGE-SPECSHEET)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-TANGE-MTBOS-1409",
@@ -3337,6 +3531,8 @@
    "era": "historical",
    "maker": "Tange",
    "grade": "Cr-Mo (SAE 4130 per sheet)",
+   "section": "round",
+   "dims": null,
    "od": 40.0,
    "wall": 1.5,
    "idMm": null,
@@ -3347,6 +3543,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 7069869069.195745,
+   "EIlateral": 7069869069.195745,
    "GJ": 5453898996.236718,
    "EA": 38099664.90641022,
    "massPerMetre": 1415.1304108095223,
@@ -3370,7 +3567,9 @@
     "disciplineEvidence": "set 'Tange MTB O.S. Seamless Cr-Mo Double Butted' (SRC-TANGE-SPECSHEET)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-REYNOLDS-531MAG-HT",
@@ -3384,6 +3583,8 @@
    "era": "historical",
    "maker": "Reynolds",
    "grade": "Reynolds 531 (Mn-Mo)",
+   "section": "round",
+   "dims": null,
    "od": 37.0,
    "wall": 1.5,
    "idMm": null,
@@ -3394,6 +3595,7 @@
    "yieldEstimated": true,
    "yieldBasis": "0.95 x MAT-REYNOLDS-531-UTS-1990 (contract v1.2, D-025)",
    "EI": 5544088819.883678,
+   "EIlateral": 5544088819.883678,
    "GJ": 4276868518.1959805,
    "EA": 35130859.84876786,
    "massPerMetre": 1304.8605086685207,
@@ -3417,7 +3619,177 @@
     "disciplineEvidence": "'531 MAGNUM' under 'ALL TERRAIN MAGNUM' (SRC-REYNOLDS-1990)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
+  },
+  {
+   "id": "BM-SRM-COL-SLF114OV410",
+   "tube": "CS",
+   "tubeTypes": [
+    "CS"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Columbus",
+   "grade": "OMNICROM",
+   "section": "ellipse",
+   "dims": {
+    "major": 30.0,
+    "minor": 17.0,
+    "wall": 0.5
+   },
+   "od": null,
+   "wall": 0.5,
+   "idMm": null,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920.0,
+   "yieldEstimated": false,
+   "yieldBasis": "MAT-COLUMBUS-OMNICROM-YIELD",
+   "EI": 725798267.5147612,
+   "EIlateral": 299278654.47745925,
+   "GJ": 320757547.70096976,
+   "EA": 7735933.843978553,
+   "massPerMetre": 287.3346856334891,
+   "My": 211979.17654399376,
+   "Ty": 202870.9527354968,
+   "Ny": 33890.757792667944,
+   "sectionNotes": [],
+   "provenance": {
+    "tube": "BM-SRM-COL-SLF114OV410",
+    "dimensions": "BM-SRM-COL-SLF114OV410",
+    "wall": "wall_centre (constant-wall ellipse)",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yieldRef": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "utsRef": "MAT-COLUMBUS-OMNICROM-UTS",
+    "gradeRef": null,
+    "source": "SRC-MG-LIFE-ROAD",
+    "status": "literature",
+    "confidence": "medium",
+    "disciplineEvidence": "kit 'Columbus Life Road Kit' (SRC-MG-LIFE-ROAD)",
+    "file": "library/benchmarks/steel-road-mtb.yaml",
+    "computedBy": "calcs/compare/engine.py steel_benchmark"
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
+  },
+  {
+   "id": "BM-SRM-COL-SLF114OV450SXDX",
+   "tube": "CS",
+   "tubeTypes": [
+    "CS"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Columbus",
+   "grade": "OMNICROM",
+   "section": "ellipse",
+   "dims": {
+    "major": 30.0,
+    "minor": 17.0,
+    "wall": 0.9
+   },
+   "od": null,
+   "wall": 0.9,
+   "idMm": null,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920.0,
+   "yieldEstimated": false,
+   "yieldBasis": "MAT-COLUMBUS-OMNICROM-YIELD",
+   "EI": 1246472881.6659834,
+   "EIlateral": 505570344.439194,
+   "GJ": 543305861.6170703,
+   "EA": 13687176.520559682,
+   "massPerMetre": 508.3808421922167,
+   "My": 364049.222581811,
+   "Ty": 351199.73730872496,
+   "Ny": 59962.868566261466,
+   "sectionNotes": [],
+   "provenance": {
+    "tube": "BM-SRM-COL-SLF114OV450SXDX",
+    "dimensions": "BM-SRM-COL-SLF114OV450SXDX",
+    "wall": "wall_centre (constant-wall ellipse)",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yieldRef": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "utsRef": "MAT-COLUMBUS-OMNICROM-UTS",
+    "gradeRef": null,
+    "source": "SRC-MG-SPIRIT-HSS-ROAD",
+    "status": "literature",
+    "confidence": "medium",
+    "disciplineEvidence": "kit 'Columbus Spirit HSS Disc Road Kit' (SRC-MG-SPIRIT-HSS-ROAD)",
+    "file": "library/benchmarks/steel-road-mtb.yaml",
+    "computedBy": "calcs/compare/engine.py steel_benchmark"
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
+  },
+  {
+   "id": "BM-SRM-BFD-CMCS3018-0906NB",
+   "tube": "CS",
+   "tubeTypes": [
+    "CS"
+   ],
+   "disciplines": [
+    "road"
+   ],
+   "era": "current",
+   "maker": "Bicycle Frame Depot (Fairing Industrial)",
+   "grade": "4130 Chromoly",
+   "section": "ellipse",
+   "dims": {
+    "major": 30.0,
+    "minor": 18.0,
+    "wall": 0.9
+   },
+   "od": null,
+   "wall": 0.9,
+   "idMm": null,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 483.0,
+   "yieldEstimated": false,
+   "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
+   "EI": 1288666686.0634978,
+   "EIlateral": 574427119.7902384,
+   "GJ": 602252695.2624887,
+   "EA": 13939423.219627265,
+   "massPerMetre": 517.7500053004412,
+   "My": 197595.55852973633,
+   "Ty": 195905.27700652293,
+   "Ny": 32060.673405142712,
+   "sectionNotes": [],
+   "provenance": {
+    "tube": "BM-SRM-BFD-CMCS3018-0906NB",
+    "dimensions": "BM-SRM-BFD-CMCS3018-0906NB",
+    "wall": "wall_centre (constant-wall ellipse)",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yieldRef": "MAT-STEEL-4130-TUBE-YIELD-LIT",
+    "utsRef": "MAT-STEEL-4130-TUBE-UTS-LIT",
+    "gradeRef": null,
+    "source": "SRC-BFD-2018",
+    "status": "datasheet",
+    "confidence": "low",
+    "disciplineEvidence": "listed under 'Road/Track/CX Bike Tubes' as 'Oval Taper Chainstay' (SRC-BFD-2018)",
+    "file": "library/benchmarks/steel-road-mtb.yaml",
+    "computedBy": "calcs/compare/engine.py steel_benchmark"
+   },
+   "availabilityUnconfirmed": true,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-KAISEI-RH-CS-222-07",
@@ -3431,6 +3803,8 @@
    "era": "current",
    "maker": "Kaisei (for Rene Herse)",
    "grade": "heat-treated CrMo",
+   "section": "round",
+   "dims": null,
    "od": 22.2,
    "wall": 0.7,
    "idMm": null,
@@ -3441,6 +3815,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 574318389.6727774,
+   "EIlateral": 574318389.6727774,
    "GJ": 443045614.8904283,
    "EA": 9929003.58167053,
    "massPerMetre": 368.7915616049054,
@@ -3474,6 +3849,8 @@
     ],
     "reason": "D-025 addendum (CTO, 2026-12-04): Rene Herse x Kaisei 'modern allroad and randonneur bikes' is an inference, not a maker road label; shown as gravel marks, outside the road-MTB band"
    },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -3488,6 +3865,8 @@
    "era": "current",
    "maker": "Kaisei (for Rene Herse)",
    "grade": "heat-treated CrMo",
+   "section": "round",
+   "dims": null,
    "od": 22.2,
    "wall": 1.0,
    "idMm": null,
@@ -3498,6 +3877,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 787502590.6523818,
+   "EIlateral": 787502590.6523818,
    "GJ": 607501998.503266,
    "EA": 13986370.49378176,
    "massPerMetre": 519.4937611976083,
@@ -3531,7 +3911,65 @@
     ],
     "reason": "D-025 addendum (CTO, 2026-12-04): Rene Herse x Kaisei 'modern allroad and randonneur bikes' is an inference, not a maker road label; shown as gravel marks, outside the road-MTB band"
    },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
+  },
+  {
+   "id": "BM-SRM-COL-SLF114OV425",
+   "tube": "CS",
+   "tubeTypes": [
+    "CS"
+   ],
+   "disciplines": [
+    "mtb"
+   ],
+   "era": "current",
+   "maker": "Columbus",
+   "grade": "OMNICROM",
+   "section": "ellipse",
+   "dims": {
+    "major": 30.0,
+    "minor": 16.0,
+    "wall": 0.6
+   },
+   "od": null,
+   "wall": 0.6,
+   "idMm": null,
+   "E": 210000.0,
+   "G": 81000.0,
+   "density": 0.0078,
+   "yield": 920.0,
+   "yieldEstimated": false,
+   "yieldBasis": "MAT-COLUMBUS-OMNICROM-YIELD",
+   "EI": 832610716.2882956,
+   "EIlateral": 309561475.08535856,
+   "GJ": 340184650.93331003,
+   "EA": 9078909.011201572,
+   "massPerMetre": 337.21662041605833,
+   "My": 243175.19332864505,
+   "Ty": 226333.7098298307,
+   "Ny": 39774.26804907355,
+   "sectionNotes": [],
+   "provenance": {
+    "tube": "BM-SRM-COL-SLF114OV425",
+    "dimensions": "BM-SRM-COL-SLF114OV425",
+    "wall": "wall_centre (constant-wall ellipse)",
+    "E": "MAT-STEEL-TARGET-E",
+    "G": "MAT-STEEL-TARGET-G",
+    "density": "MAT-STEEL-4130-DENSITY-LIT",
+    "yieldRef": "MAT-COLUMBUS-OMNICROM-YIELD",
+    "utsRef": "MAT-COLUMBUS-OMNICROM-UTS",
+    "gradeRef": null,
+    "source": "SRC-CEEWAY-TUBES",
+    "status": "literature",
+    "confidence": "medium",
+    "disciplineEvidence": "Ceeway row family column 'Life MTB' (SRC-CEEWAY-TUBES)",
+    "file": "library/benchmarks/steel-road-mtb.yaml",
+    "computedBy": "calcs/compare/engine.py steel_benchmark"
+   },
+   "availabilityUnconfirmed": true,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-DEDA-MPO240C2022",
@@ -3546,7 +3984,13 @@
    "era": "current",
    "maker": "Dedacciai",
    "grade": "Zero Uno",
-   "od": 24.0,
+   "section": "ellipse",
+   "dims": {
+    "major": 30.0,
+    "minor": 16.0,
+    "wall": 0.7
+   },
+   "od": null,
    "wall": 0.7,
    "idMm": null,
    "E": 210000.0,
@@ -3555,20 +3999,21 @@
    "yield": null,
    "yieldEstimated": false,
    "yieldBasis": null,
-   "EI": 730864371.0037763,
-   "GJ": 563809657.6314845,
-   "EA": 10760268.997810394,
-   "massPerMetre": 399.667134204386,
+   "EI": 959856443.7264389,
+   "EIlateral": 355173246.94752026,
+   "GJ": 390589814.49337965,
+   "EA": 10545879.102333177,
+   "massPerMetre": 391.7040809438037,
    "My": null,
    "Ty": null,
    "Ny": null,
    "sectionNotes": [
-    "round section at the listed OD; ovalised part not modelled"
+    "oval section used; the round parent OD 24.0 is not modelled"
    ],
    "provenance": {
     "tube": "BM-SRM-DEDA-MPO240C2022",
     "dimensions": "BM-SRM-DEDA-MPO240C2022",
-    "wall": "wall_centre",
+    "wall": "wall_centre (constant-wall ellipse)",
     "E": "MAT-STEEL-TARGET-E",
     "G": "MAT-STEEL-TARGET-G",
     "density": "MAT-STEEL-4130-DENSITY-LIT",
@@ -3582,6 +4027,8 @@
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
+   "availabilityUnconfirmed": true,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -3596,6 +4043,8 @@
    "era": "historical",
    "maker": "Tange",
    "grade": "Cr-Mo (SAE 4130 per sheet)",
+   "section": "round",
+   "dims": null,
    "od": 22.2,
    "wall": 0.8,
    "idMm": null,
@@ -3606,6 +4055,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 647466035.2867641,
+   "EIlateral": 647466035.2867641,
    "GJ": 499473798.64978945,
    "EA": 11294653.908186037,
    "massPerMetre": 419.51571658976707,
@@ -3631,7 +4081,9 @@
     "disciplineEvidence": "set 'Tange MTB O.S. Seamless Cr-Mo Double Butted' (SRC-TANGE-SPECSHEET)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-TANGE-MTB-1561",
@@ -3645,6 +4097,8 @@
    "era": "historical",
    "maker": "Tange",
    "grade": "Cr-Mo (SAE 4130 per sheet)",
+   "section": "round",
+   "dims": null,
    "od": 22.2,
    "wall": 1.0,
    "idMm": null,
@@ -3655,6 +4109,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 787502590.6523818,
+   "EIlateral": 787502590.6523818,
    "GJ": 607501998.503266,
    "EA": 13986370.49378176,
    "massPerMetre": 519.4937611976083,
@@ -3680,7 +4135,9 @@
     "disciplineEvidence": "set 'Tange MTB Seamless Cr-Mo Double Butted' (SRC-TANGE-SPECSHEET)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-REYNOLDS-531MAG-CS",
@@ -3694,6 +4151,8 @@
    "era": "historical",
    "maker": "Reynolds",
    "grade": "Reynolds 531 (Mn-Mo)",
+   "section": "round",
+   "dims": null,
    "od": 22.2,
    "wall": 1.2,
    "idMm": null,
@@ -3704,6 +4163,7 @@
    "yieldEstimated": true,
    "yieldBasis": "0.95 x MAT-REYNOLDS-531-UTS-1990 (contract v1.2, D-025)",
    "EI": 919462676.7922975,
+   "EIlateral": 919462676.7922975,
    "GJ": 709299779.2397723,
    "EA": 16625308.322797177,
    "massPerMetre": 617.5114519896094,
@@ -3727,7 +4187,9 @@
     "disciplineEvidence": "'531 MAGNUM' under 'ALL TERRAIN MAGNUM' (SRC-REYNOLDS-1990)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-COL-TZ160V560S119",
@@ -3741,6 +4203,8 @@
    "era": "current",
    "maker": "Columbus",
    "grade": "Zona (25CrMo4)",
+   "section": "round",
+   "dims": null,
    "od": 16.0,
    "wall": 0.7,
    "idMm": null,
@@ -3751,6 +4215,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-COLUMBUS-ZONA-YIELD",
    "EI": 207185631.40046874,
+   "EIlateral": 207185631.40046874,
    "GJ": 159828915.65179017,
    "EA": 7065756.037188804,
    "massPerMetre": 262.44236709558413,
@@ -3776,7 +4241,9 @@
     "disciplineEvidence": "Columbus row 'SS Zona 16x0,7 560 Taper 260 Tip 12,5 Road bend' (SRC-COLUMBUS-TUBESPEC-R009)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-COL-TZ190V560S122",
@@ -3790,6 +4257,8 @@
    "era": "current",
    "maker": "Columbus",
    "grade": "Zona (25CrMo4)",
+   "section": "round",
+   "dims": null,
    "od": 19.0,
    "wall": 0.6,
    "idMm": null,
@@ -3800,6 +4269,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-COLUMBUS-ZONA-YIELD",
    "EI": 308564139.10841817,
+   "EIlateral": 308564139.10841817,
    "GJ": 238035193.026494,
    "EA": 7283468.408082571,
    "massPerMetre": 270.52882658592404,
@@ -3825,7 +4295,9 @@
     "disciplineEvidence": "Columbus row 'SS Zona 19x0,6 560 Taper 290 Tip 12,5 Road bend'",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-COL-TL170V560S128",
@@ -3839,6 +4311,8 @@
    "era": "current",
    "maker": "Columbus",
    "grade": "OMNICROM",
+   "section": "round",
+   "dims": null,
    "od": 17.0,
    "wall": 0.5,
    "idMm": null,
@@ -3849,6 +4323,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-COLUMBUS-OMNICROM-YIELD",
    "EI": 185395690.83922827,
+   "EIlateral": 185395690.83922827,
    "GJ": 143019532.93311897,
    "EA": 5442809.272344316,
    "massPerMetre": 202.1614872585032,
@@ -3874,7 +4349,9 @@
     "disciplineEvidence": "Columbus row 'SS Spirit/Life 17x0,5 560 Taper 85 Tip 11,8 Road bend'",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-COL-TZ160V560S121",
@@ -3888,6 +4365,8 @@
    "era": "current",
    "maker": "Columbus",
    "grade": "Zona (25CrMo4)",
+   "section": "round",
+   "dims": null,
    "od": 16.0,
    "wall": 0.7,
    "idMm": null,
@@ -3898,6 +4377,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-COLUMBUS-ZONA-YIELD",
    "EI": 207185631.40046874,
+   "EIlateral": 207185631.40046874,
    "GJ": 159828915.65179017,
    "EA": 7065756.037188804,
    "massPerMetre": 262.44236709558413,
@@ -3923,7 +4403,9 @@
     "disciplineEvidence": "Columbus row 'SS Zona 16x0,7 560 Taper 260 Tip 12,5 MTB bend'",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-COL-TZ190V560S123",
@@ -3937,6 +4419,8 @@
    "era": "current",
    "maker": "Columbus",
    "grade": "Zona (25CrMo4)",
+   "section": "round",
+   "dims": null,
    "od": 19.0,
    "wall": 0.6,
    "idMm": null,
@@ -3947,6 +4431,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-COLUMBUS-ZONA-YIELD",
    "EI": 308564139.10841817,
+   "EIlateral": 308564139.10841817,
    "GJ": 238035193.026494,
    "EA": 7283468.408082571,
    "massPerMetre": 270.52882658592404,
@@ -3972,7 +4457,9 @@
     "disciplineEvidence": "Columbus row 'SS Zona 19x0,6 560 Taper 290 Tip 12,5 29er/32er bend'. '29er' is a mountain-bike wheel-size term; the label is a wheel size, not the word MTB - confidence medium.",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-COL-CRR915550101",
@@ -3986,6 +4473,8 @@
    "era": "historical",
    "maker": "Columbus",
    "grade": "Thron (25CrMo4 per seller)",
+   "section": "round",
+   "dims": null,
    "od": 19.0,
    "wall": 0.8,
    "idMm": null,
@@ -3996,6 +4485,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 398493862.44560635,
+   "EIlateral": 398493862.44560635,
    "GJ": 307409551.02946776,
    "EA": 9605733.697616164,
    "massPerMetre": 356.784394482886,
@@ -4020,6 +4510,8 @@
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -4034,6 +4526,8 @@
    "era": "current",
    "maker": "Bicycle Frame Depot (Fairing Industrial)",
    "grade": "4130 Chromoly",
+   "section": "round",
+   "dims": null,
    "od": 19.1,
    "wall": 0.9,
    "idMm": null,
@@ -4044,6 +4538,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 448535232.32251567,
+   "EIlateral": 448535232.32251567,
    "GJ": 346012893.5059407,
    "EA": 10806450.409818178,
    "massPerMetre": 401.3824437932466,
@@ -4069,7 +4564,9 @@
     "disciplineEvidence": "listed under 'Mountain Bike Tubes' as 'Round Tapered Seatstay' (SRC-BFD-2018)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": true,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-TANGE-PUSL-MTB-SS-159",
@@ -4083,6 +4580,8 @@
    "era": "historical",
    "maker": "Tange",
    "grade": "Prestige (heat-treated CrMo)",
+   "section": "round",
+   "dims": null,
    "od": 15.9,
    "wall": 0.7,
    "idMm": null,
@@ -4093,6 +4592,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 203155264.12102064,
+   "EIlateral": 203155264.12102064,
    "GJ": 156719775.17907307,
    "EA": 7019574.625181034,
    "massPerMetre": 260.7270575067241,
@@ -4119,6 +4619,8 @@
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -4133,6 +4635,8 @@
    "era": "historical",
    "maker": "Tange",
    "grade": "Cr-Mo (SAE 4130 per sheet)",
+   "section": "round",
+   "dims": null,
    "od": 15.9,
    "wall": 1.0,
    "idMm": null,
@@ -4143,6 +4647,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-STEEL-4130-TUBE-YIELD-LIT",
    "EI": 274024747.69394004,
+   "EIlateral": 274024747.69394004,
    "GJ": 211390519.64961088,
    "EA": 9830043.413082462,
    "massPerMetre": 365.11589820020566,
@@ -4168,7 +4673,9 @@
     "disciplineEvidence": "sets 'Tange MTB O.S. Cr-Mo', 'Tange MTB Cr-Mo', 'Infinity MTB' (SRC-TANGE-SPECSHEET)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": true
   },
   {
    "id": "BM-SRM-REYNOLDS-531MAG-SS",
@@ -4182,6 +4689,8 @@
    "era": "historical",
    "maker": "Reynolds",
    "grade": "Reynolds 531 (Mn-Mo)",
+   "section": "round",
+   "dims": null,
    "od": 19.05,
    "wall": 0.9,
    "idMm": null,
@@ -4192,6 +4701,7 @@
    "yieldEstimated": true,
    "yieldBasis": "0.95 x MAT-REYNOLDS-531-UTS-1990 (contract v1.2, D-025)",
    "EI": 444854646.97478783,
+   "EIlateral": 444854646.97478783,
    "GJ": 343173584.809122,
    "EA": 10776762.359241752,
    "massPerMetre": 400.2797447718365,
@@ -4215,7 +4725,9 @@
     "disciplineEvidence": "'531 MAGNUM' under 'ALL TERRAIN MAGNUM' (SRC-REYNOLDS-1990)",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-DEDA-MPV190B6022",
@@ -4230,6 +4742,8 @@
    "era": "current",
    "maker": "Dedacciai",
    "grade": "Zero Uno",
+   "section": "round",
+   "dims": null,
    "od": 19.0,
    "wall": 0.7,
    "idMm": null,
@@ -4240,6 +4754,7 @@
    "yieldEstimated": false,
    "yieldBasis": null,
    "EI": 354295364.81591946,
+   "EIlateral": 354295364.81591946,
    "GJ": 273313567.1437093,
    "EA": 8451198.397421895,
    "massPerMetre": 313.9016547613846,
@@ -4264,6 +4779,8 @@
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
+   "availabilityUnconfirmed": true,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   },
   {
@@ -4278,6 +4795,8 @@
    "era": "current",
    "maker": "Columbus",
    "grade": "Zona (25CrMo4)",
+   "section": "round",
+   "dims": null,
    "od": 16.0,
    "wall": 0.7,
    "idMm": null,
@@ -4288,6 +4807,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-COLUMBUS-ZONA-YIELD",
    "EI": 207185631.40046874,
+   "EIlateral": 207185631.40046874,
    "GJ": 159828915.65179017,
    "EA": 7065756.037188804,
    "massPerMetre": 262.44236709558413,
@@ -4313,7 +4833,9 @@
     "disciplineEvidence": "Columbus row 'SS Zona 16x0,7 560 Taper 260 Tip 12,5 Gravel bend'",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-COL-TZ190V560S125",
@@ -4327,6 +4849,8 @@
    "era": "current",
    "maker": "Columbus",
    "grade": "Zona (25CrMo4)",
+   "section": "round",
+   "dims": null,
    "od": 19.0,
    "wall": 0.6,
    "idMm": null,
@@ -4337,6 +4861,7 @@
    "yieldEstimated": false,
    "yieldBasis": "MAT-COLUMBUS-ZONA-YIELD",
    "EI": 308564139.10841817,
+   "EIlateral": 308564139.10841817,
    "GJ": 238035193.026494,
    "EA": 7283468.408082571,
    "massPerMetre": 270.52882658592404,
@@ -4362,7 +4887,9 @@
     "disciplineEvidence": "Columbus row 'SS Zona 19x0,6 560 Taper 290 Tip 12,5 Gravel bend'",
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
-   }
+   },
+   "availabilityUnconfirmed": false,
+   "yieldLowConfidence": false
   },
   {
    "id": "BM-SRM-DEDA-MPO240C2028",
@@ -4376,7 +4903,13 @@
    "era": "current",
    "maker": "Dedacciai",
    "grade": "Zero Uno",
-   "od": 24.0,
+   "section": "ellipse",
+   "dims": {
+    "major": 30.0,
+    "minor": 16.0,
+    "wall": 0.7
+   },
+   "od": null,
    "wall": 0.7,
    "idMm": null,
    "E": 210000.0,
@@ -4385,20 +4918,21 @@
    "yield": null,
    "yieldEstimated": false,
    "yieldBasis": null,
-   "EI": 730864371.0037763,
-   "GJ": 563809657.6314845,
-   "EA": 10760268.997810394,
-   "massPerMetre": 399.667134204386,
+   "EI": 959856443.7264389,
+   "EIlateral": 355173246.94752026,
+   "GJ": 390589814.49337965,
+   "EA": 10545879.102333177,
+   "massPerMetre": 391.7040809438037,
    "My": null,
    "Ty": null,
    "Ny": null,
    "sectionNotes": [
-    "round section at the listed OD; ovalised part not modelled"
+    "oval section used; the round parent OD 24.0 is not modelled"
    ],
    "provenance": {
     "tube": "BM-SRM-DEDA-MPO240C2028",
     "dimensions": "BM-SRM-DEDA-MPO240C2028",
-    "wall": "wall_centre",
+    "wall": "wall_centre (constant-wall ellipse)",
     "E": "MAT-STEEL-TARGET-E",
     "G": "MAT-STEEL-TARGET-G",
     "density": "MAT-STEEL-4130-DENSITY-LIT",
@@ -4412,6 +4946,8 @@
     "file": "library/benchmarks/steel-road-mtb.yaml",
     "computedBy": "calcs/compare/engine.py steel_benchmark"
    },
+   "availabilityUnconfirmed": true,
+   "yieldLowConfidence": false,
    "yieldNote": "no yield or UTS published: stiffness and mass only (no strength marks)"
   }
  ],
@@ -4419,22 +4955,6 @@
   {
    "id": "BM-SRM-COL-CYRT18250",
    "reason": "tapered tube: v1 compares round constant-OD sections only"
-  },
-  {
-   "id": "BM-SRM-COL-SLF114OV410",
-   "reason": "oval stay with no round OD recorded: v1 compares round sections only"
-  },
-  {
-   "id": "BM-SRM-COL-SLF114OV450SXDX",
-   "reason": "oval stay with no round OD recorded: v1 compares round sections only"
-  },
-  {
-   "id": "BM-SRM-BFD-CMCS3018-0906NB",
-   "reason": "oval stay with no round OD recorded: v1 compares round sections only"
-  },
-  {
-   "id": "BM-SRM-COL-SLF114OV425",
-   "reason": "oval stay with no round OD recorded: v1 compares round sections only"
   }
  ],
  "bands": {
@@ -4867,17 +5387,16 @@
   "HT": {
    "EI": {
     "available": true,
-    "roadMedian": 4321085469.54091,
+    "roadMedian": 3929868082.318141,
     "mtbMedian": 12362485322.645283,
-    "middle": 8341785396.093096,
-    "low": 4321085469.54091,
+    "middle": 8146176702.481712,
+    "low": 3929868082.318141,
     "high": 12362485322.645283,
-    "nRoad": 3,
+    "nRoad": 2,
     "nMtb": 1,
     "roadIds": [
      "BM-SRM-COL-CRYK18200",
-     "BM-SRM-BFD-CMHT3634-1000",
-     "BM-SRM-BFD-CM4716-1000"
+     "BM-SRM-BFD-CMHT3634-1000"
     ],
     "mtbIds": [
      "BM-SRM-BFD-CM4716-1000"
@@ -4885,17 +5404,16 @@
    },
    "GJ": {
     "available": true,
-    "roadMedian": 3333408790.7887015,
+    "roadMedian": 3031612520.645423,
     "mtbMedian": 9536774391.754932,
-    "middle": 6435091591.271817,
-    "low": 3333408790.7887015,
+    "middle": 6284193456.200178,
+    "low": 3031612520.645423,
     "high": 9536774391.754932,
-    "nRoad": 3,
+    "nRoad": 2,
     "nMtb": 1,
     "roadIds": [
      "BM-SRM-COL-CRYK18200",
-     "BM-SRM-BFD-CMHT3634-1000",
-     "BM-SRM-BFD-CM4716-1000"
+     "BM-SRM-BFD-CMHT3634-1000"
     ],
     "mtbIds": [
      "BM-SRM-BFD-CM4716-1000"
@@ -4903,17 +5421,16 @@
    },
    "EA": {
     "available": true,
-    "roadMedian": 27867183.474402867,
+    "roadMedian": 25478944.739143923,
     "mtbMedian": 47923110.97492017,
-    "middle": 37895147.224661514,
-    "low": 27867183.474402867,
+    "middle": 36701027.857032046,
+    "low": 25478944.739143923,
     "high": 47923110.97492017,
-    "nRoad": 3,
+    "nRoad": 2,
     "nMtb": 1,
     "roadIds": [
      "BM-SRM-COL-CRYK18200",
-     "BM-SRM-BFD-CMHT3634-1000",
-     "BM-SRM-BFD-CM4716-1000"
+     "BM-SRM-BFD-CMHT3634-1000"
     ],
     "mtbIds": [
      "BM-SRM-BFD-CM4716-1000"
@@ -4921,17 +5438,16 @@
    },
    "massPerMetre": {
     "available": true,
-    "roadMedian": 1035.0668147635351,
+    "roadMedian": 946.3608045967743,
     "mtbMedian": 1780.001264782749,
-    "middle": 1407.534039773142,
-    "low": 1035.0668147635351,
+    "middle": 1363.1810346897616,
+    "low": 946.3608045967743,
     "high": 1780.001264782749,
-    "nRoad": 3,
+    "nRoad": 2,
     "nMtb": 1,
     "roadIds": [
      "BM-SRM-COL-CRYK18200",
-     "BM-SRM-BFD-CMHT3634-1000",
-     "BM-SRM-BFD-CM4716-1000"
+     "BM-SRM-BFD-CMHT3634-1000"
     ],
     "mtbIds": [
      "BM-SRM-BFD-CM4716-1000"
@@ -4939,17 +5455,16 @@
    },
    "My": {
     "available": true,
-    "roadMedian": 711474.7429292283,
+    "roadMedian": 628772.9917927487,
     "mtbMedian": 1209945.372003581,
-    "middle": 960710.0574664046,
-    "low": 711474.7429292283,
+    "middle": 919359.1818981648,
+    "low": 628772.9917927487,
     "high": 1209945.372003581,
-    "nRoad": 3,
+    "nRoad": 2,
     "nMtb": 1,
     "roadIds": [
      "BM-SRM-COL-CRYK18200",
-     "BM-SRM-BFD-CMHT3634-1000",
-     "BM-SRM-BFD-CM4716-1000"
+     "BM-SRM-BFD-CMHT3634-1000"
     ],
     "mtbIds": [
      "BM-SRM-BFD-CM4716-1000"
@@ -4957,17 +5472,16 @@
    },
    "Ty": {
     "available": true,
-    "roadMedian": 821540.2687036195,
+    "roadMedian": 726044.5121414195,
     "mtbMedian": 1397124.5724620186,
-    "middle": 1109332.420582819,
-    "low": 821540.2687036195,
+    "middle": 1061584.542301719,
+    "low": 726044.5121414195,
     "high": 1397124.5724620186,
-    "nRoad": 3,
+    "nRoad": 2,
     "nMtb": 1,
     "roadIds": [
      "BM-SRM-COL-CRYK18200",
-     "BM-SRM-BFD-CMHT3634-1000",
-     "BM-SRM-BFD-CM4716-1000"
+     "BM-SRM-BFD-CMHT3634-1000"
     ],
     "mtbIds": [
      "BM-SRM-BFD-CM4716-1000"
@@ -4975,17 +5489,16 @@
    },
    "Ny": {
     "available": true,
-    "roadMedian": 83566.3645854885,
+    "roadMedian": 73830.44328830755,
     "mtbMedian": 110223.15524231638,
-    "middle": 96894.75991390244,
-    "low": 83566.3645854885,
+    "middle": 92026.79926531197,
+    "low": 73830.44328830755,
     "high": 110223.15524231638,
-    "nRoad": 3,
+    "nRoad": 2,
     "nMtb": 1,
     "roadIds": [
      "BM-SRM-COL-CRYK18200",
-     "BM-SRM-BFD-CMHT3634-1000",
-     "BM-SRM-BFD-CM4716-1000"
+     "BM-SRM-BFD-CMHT3634-1000"
     ],
     "mtbIds": [
      "BM-SRM-BFD-CM4716-1000"
@@ -4994,46 +5507,134 @@
   },
   "CS": {
    "EI": {
-    "available": false,
-    "reason": "no current road tube with EI",
-    "nRoad": 0,
-    "nMtb": 1
+    "available": true,
+    "roadMedian": 1246472881.6659834,
+    "mtbMedian": 896233580.0073673,
+    "middle": 1071353230.8366754,
+    "low": 896233580.0073673,
+    "high": 1246472881.6659834,
+    "nRoad": 3,
+    "nMtb": 2,
+    "roadIds": [
+     "BM-SRM-COL-SLF114OV410",
+     "BM-SRM-COL-SLF114OV450SXDX",
+     "BM-SRM-BFD-CMCS3018-0906NB"
+    ],
+    "mtbIds": [
+     "BM-SRM-COL-SLF114OV425",
+     "BM-SRM-DEDA-MPO240C2022"
+    ]
    },
    "GJ": {
-    "available": false,
-    "reason": "no current road tube with GJ",
-    "nRoad": 0,
-    "nMtb": 1
+    "available": true,
+    "roadMedian": 543305861.6170703,
+    "mtbMedian": 365387232.7133448,
+    "middle": 454346547.16520756,
+    "low": 365387232.7133448,
+    "high": 543305861.6170703,
+    "nRoad": 3,
+    "nMtb": 2,
+    "roadIds": [
+     "BM-SRM-COL-SLF114OV410",
+     "BM-SRM-COL-SLF114OV450SXDX",
+     "BM-SRM-BFD-CMCS3018-0906NB"
+    ],
+    "mtbIds": [
+     "BM-SRM-COL-SLF114OV425",
+     "BM-SRM-DEDA-MPO240C2022"
+    ]
    },
    "EA": {
-    "available": false,
-    "reason": "no current road tube with EA",
-    "nRoad": 0,
-    "nMtb": 1
+    "available": true,
+    "roadMedian": 13687176.520559682,
+    "mtbMedian": 9812394.056767374,
+    "middle": 11749785.288663529,
+    "low": 9812394.056767374,
+    "high": 13687176.520559682,
+    "nRoad": 3,
+    "nMtb": 2,
+    "roadIds": [
+     "BM-SRM-COL-SLF114OV410",
+     "BM-SRM-COL-SLF114OV450SXDX",
+     "BM-SRM-BFD-CMCS3018-0906NB"
+    ],
+    "mtbIds": [
+     "BM-SRM-COL-SLF114OV425",
+     "BM-SRM-DEDA-MPO240C2022"
+    ]
    },
    "massPerMetre": {
-    "available": false,
-    "reason": "no current road tube with massPerMetre",
-    "nRoad": 0,
-    "nMtb": 1
+    "available": true,
+    "roadMedian": 508.3808421922167,
+    "mtbMedian": 364.460350679931,
+    "middle": 436.4205964360739,
+    "low": 364.460350679931,
+    "high": 508.3808421922167,
+    "nRoad": 3,
+    "nMtb": 2,
+    "roadIds": [
+     "BM-SRM-COL-SLF114OV410",
+     "BM-SRM-COL-SLF114OV450SXDX",
+     "BM-SRM-BFD-CMCS3018-0906NB"
+    ],
+    "mtbIds": [
+     "BM-SRM-COL-SLF114OV425",
+     "BM-SRM-DEDA-MPO240C2022"
+    ]
    },
    "My": {
-    "available": false,
-    "reason": "no current road or mtb tube with My",
-    "nRoad": 0,
-    "nMtb": 0
+    "available": true,
+    "roadMedian": 211979.17654399376,
+    "mtbMedian": 243175.19332864505,
+    "middle": 227577.18493631942,
+    "low": 211979.17654399376,
+    "high": 243175.19332864505,
+    "nRoad": 3,
+    "nMtb": 1,
+    "roadIds": [
+     "BM-SRM-COL-SLF114OV410",
+     "BM-SRM-COL-SLF114OV450SXDX",
+     "BM-SRM-BFD-CMCS3018-0906NB"
+    ],
+    "mtbIds": [
+     "BM-SRM-COL-SLF114OV425"
+    ]
    },
    "Ty": {
-    "available": false,
-    "reason": "no current road or mtb tube with Ty",
-    "nRoad": 0,
-    "nMtb": 0
+    "available": true,
+    "roadMedian": 202870.9527354968,
+    "mtbMedian": 226333.7098298307,
+    "middle": 214602.33128266374,
+    "low": 202870.9527354968,
+    "high": 226333.7098298307,
+    "nRoad": 3,
+    "nMtb": 1,
+    "roadIds": [
+     "BM-SRM-COL-SLF114OV410",
+     "BM-SRM-COL-SLF114OV450SXDX",
+     "BM-SRM-BFD-CMCS3018-0906NB"
+    ],
+    "mtbIds": [
+     "BM-SRM-COL-SLF114OV425"
+    ]
    },
    "Ny": {
-    "available": false,
-    "reason": "no current road or mtb tube with Ny",
-    "nRoad": 0,
-    "nMtb": 0
+    "available": true,
+    "roadMedian": 33890.757792667944,
+    "mtbMedian": 39774.26804907355,
+    "middle": 36832.51292087075,
+    "low": 33890.757792667944,
+    "high": 39774.26804907355,
+    "nRoad": 3,
+    "nMtb": 1,
+    "roadIds": [
+     "BM-SRM-COL-SLF114OV410",
+     "BM-SRM-COL-SLF114OV450SXDX",
+     "BM-SRM-BFD-CMCS3018-0906NB"
+    ],
+    "mtbIds": [
+     "BM-SRM-COL-SLF114OV425"
+    ]
    }
   },
   "SS": {

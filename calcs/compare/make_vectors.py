@@ -120,7 +120,7 @@ DESIGNS = [
      {"tube": "TT", "mandrelOD": 30, "plies": P("TW45", "TW-45"), "condition": "HOT"}),
     ("V57", "single twill DT 50, knock-down 0.8: torsional and local buckling",
      {"tube": "DT", "mandrelOD": 50, "plies": P("TW0"), "damageKnockdown": 0.8}),
-    ("V58", "CS: no road-MTB band for any metric (no current road CS after the D-025 Kaisei override); ratios null",
+    ("V58", "CS: band now built from oval (ellipse-section) steel chainstays (D-025 addendum 2)",
      {"tube": "CS", "mandrelOD": 20, "plies": P("TW0", "UD0", "UD0", "TW45")}),
     ("V59", "HT realistic 1-1/8 head tube, PC80 RT nominal", {"tube": "HT", "mandrelOD": 34,
                                                              "plies": P("TW0", "UD0", "UD45", "UD-45", "TW0"),

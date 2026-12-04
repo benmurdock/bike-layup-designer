@@ -284,7 +284,6 @@ def test_vectors_cover_v11_features():
     assert any(not v["expected"]["laminate"]["balanced"] for v in V)
     assert any(v["otherCondition"]["available"] is False for v in V)
     assert any(v["expected"]["governing"]["Tcap"]["mode"] == "torsional-buckling" for v in V)
-    assert any(v["expected"]["bandRatios"]["Mcap"] is None for v in V)
     for v in V:
         oc = v["otherCondition"]
         assert oc["condition"] != v["expected"]["resolvedInputs"]["condition"]
@@ -409,9 +408,9 @@ def test_benchmark_yield_rule_and_sections(bundle):
     # OD + ID record
     e = _bm(bundle, "BM-SRM-BFD-CMHT3634-1000")
     assert e["wall"] == pytest.approx(1.2) and e["idMm"] == 34.0
-    # tapered and oval-only rows skipped with a reason
+    # tapered rows skipped with a reason; oval rows now included as ellipses
     sk = {s["id"]: s["reason"] for s in bundle["benchmarksSkipped"]}
-    assert "tapered" in sk["BM-SRM-COL-CYRT18250"] and "oval" in sk["BM-SRM-COL-SLF114OV410"]
+    assert "tapered" in sk["BM-SRM-COL-CYRT18250"] and "BM-SRM-COL-SLF114OV410" not in sk
     # multi-type tube is listed under both types
     assert _bm(bundle, "BM-SRM-VELOSPEC-ELITE-AH34080508-680")["tubeTypes"] == ["TT", "DT"]
 
@@ -472,3 +471,52 @@ def test_kaisei_discipline_override(bundle):
                 assert not any(i.startswith("BM-SRM-KAISEI-RH-") for i in b["roadIds"] + b["mtbIds"])
     src = yaml.safe_load((ROOT / "library/benchmarks/steel-road-mtb.yaml").read_text())
     assert all(t["discipline"] == ["road"] for t in src["tubes"] if t["id"].startswith("BM-SRM-KAISEI-RH-"))
+
+
+# ------------------------------------------------------------------ rework-3 (D-025 addenda 2-3, VER-008)
+def test_ellipse_benchmark_reduces_to_round():
+    from calcs.compare.benchmarks import ellipse_benchmark
+    od, w, E, G, rho, sy = 25.4, 0.7, 210000.0, 81000.0, 7.8e-3, 700.0
+    e = ellipse_benchmark(od, od, w, E, G, rho, sy)
+    r = steel_benchmark({"od": od, "wall": w, "E": E, "G": G, "density": rho, "yield": sy})
+    for k in ("EI", "EA", "massPerMetre", "My", "Ny"):
+        assert e[k] == pytest.approx(r[k], rel=1e-5), k
+    assert e["EIlateral"] == pytest.approx(e["EI"], rel=1e-6)
+    assert e["Am"] == pytest.approx(math.pi * (od / 2 - w / 2) ** 2, rel=1e-12)
+    # thin-wall Bredt vs exact round: GJ and Ty within the thin-wall error (~(t/D)²·few)
+    assert e["GJ"] == pytest.approx(r["GJ"], rel=2e-3)
+    assert e["Ty"] == pytest.approx(r["Ty"], rel=0.03)
+
+
+def test_oval_stays_in_bundle(bundle):
+    from calcs.sections.tube import elliptical_tube
+    ov = [e for e in bundle["benchmarks"] if e["section"] == "ellipse"]
+    assert {e["id"] for e in ov} >= {"BM-SRM-COL-SLF114OV410", "BM-SRM-COL-SLF114OV450SXDX",
+                                      "BM-SRM-BFD-CMCS3018-0906NB", "BM-SRM-COL-SLF114OV425"}
+    for e in ov:
+        d = e["dims"]
+        s = elliptical_tube(width=d["minor"], height=d["major"], wall=d["wall"])
+        assert e["od"] is None and d["major"] > d["minor"]
+        assert e["EI"] == pytest.approx(e["E"] * max(s.Iy, s.Iz), rel=1e-12)
+        assert e["EIlateral"] == pytest.approx(e["E"] * min(s.Iy, s.Iz), rel=1e-12)
+        assert e["GJ"] == pytest.approx(e["G"] * s.J, rel=1e-12)
+        assert e["massPerMetre"] == pytest.approx(e["density"] * s.A * 1000, rel=1e-12)
+        if e["yield"] is not None:
+            assert e["My"] == pytest.approx(e["yield"] * max(s.Iy, s.Iz) / (d["major"] / 2), rel=1e-12)
+    assert bundle["bands"]["CS"]["EI"]["available"] and bundle["bands"]["CS"]["My"]["available"]
+    for e in bundle["benchmarks"]:
+        if e["section"] == "round":
+            assert e["EIlateral"] == e["EI"] and e["dims"] is None
+
+
+def test_ver008_overrides_and_flags(bundle):
+    e = _bm(bundle, "BM-SRM-BFD-CM4716-1000")
+    assert e["disciplines"] == ["mtb"] and "VER-008" in e["disciplineOverride"]["reason"]
+    for e in bundle["benchmarks"]:
+        src = str(e["provenance"]["source"])
+        expect = e["era"] == "current" and ("SRC-BFD-2018" in src or "SRC-CEEWAY-TUBES" in src)
+        assert e["availabilityUnconfirmed"] is expect, e["id"]
+        assert e["yieldLowConfidence"] is (e["yieldBasis"] == "MAT-STEEL-4130-TUBE-YIELD-LIT"), e["id"]
+        assert e["era"] in ("current", "historical")
+    assert any(e["availabilityUnconfirmed"] for e in bundle["benchmarks"])
+    assert any(e["yieldLowConfidence"] for e in bundle["benchmarks"])

@@ -102,8 +102,8 @@ Omitted inputs take the bundle `defaults`: `postcure` PC80, `condition` RT, `cas
 | `cases` | `["low", "nominal", "high"]` |
 | `plyProps[pc][condition][case][material]` | `{available, E1, E2, G12, nu12, t, rho, eps1t, eps1c, eps2t, eps2c, gamma12, info{Xt,Xc,Yt,Yc,S12,vf,voidPct,matrixRetention}, provenance{status, confidence, source, ids[]}}`, or `{available: false, reason}` |
 | `tubes[]` | `{id, label, typicalLength, lengthNote, provenance}` |
-| `benchmarks[]` | `{id, tube (first type), tubeTypes[], disciplines[] (road / mtb / gravel; after any override), disciplineOverride?, era (current / historical), maker, grade, od, wall, idMm, E, G, density, yield, yieldEstimated, yieldBasis, EI, GJ, EA, massPerMetre, My, Ty, Ny, sectionNotes[], provenance{tube, dimensions, wall, E, G, density, yieldRef, utsRef, gradeRef, source, status, confidence, disciplineEvidence, file, computedBy}}`. The yield capacities are `null` when neither yield nor UTS exists, and `yieldNote` then gives the reason. `provenance.dimensions` names the `metal-tubesets.yaml` row when the record uses `ref`. |
-| `benchmarksSkipped[]` | `{id, reason}`: the library rows that were not used, and why (tapered tubes, oval stays with no round OD) |
+| `benchmarks[]` | `{id, tube (first type), tubeTypes[], disciplines[] (road / mtb / gravel; after any override), disciplineOverride?, era (current / historical), availabilityUnconfirmed, maker, grade, section ("round" / "ellipse"), dims (null, or {major, minor, wall} for an ellipse), od (null for an ellipse), wall, idMm, E, G, density, yield, yieldEstimated, yieldLowConfidence, yieldBasis, EI, EIlateral, GJ, EA, massPerMetre, My, Ty, Ny, sectionNotes[], provenance{tube, dimensions, wall, E, G, density, yieldRef, utsRef, gradeRef, source, status, confidence, disciplineEvidence, file, computedBy}}`. The yield capacities are `null` when neither yield nor UTS exists, and `yieldNote` then gives the reason. `provenance.dimensions` names the `metal-tubesets.yaml` row when the record uses `ref`. |
+| `benchmarksSkipped[]` | `{id, reason}`: the library rows that were not used, and why (tapered tubes) |
 | `bands[tube][metric]` | metric is one of EI, GJ, EA, massPerMetre, My, Ty, Ny. Either `{available: true, roadMedian, mtbMedian, middle, low, high, nRoad, nMtb, roadIds[], mtbIds[]}` or `{available: false, reason, nRoad, nMtb}` |
 
 **Band rules (contract v1.2, D-025):**
@@ -121,11 +121,27 @@ Omitted inputs take the bundle `defaults`: `postcure` PC80, `condition` RT, `cas
 - **Benchmark source:** `library/benchmarks/steel-road-mtb.yaml` (R-009), read by `calcs/compare/benchmarks.py`.
   - Rows with `ref:` take their dimensions from that row of `metal-tubesets.yaml`. Rows of `metal-tubesets.yaml` that `steel-road-mtb.yaml` does not reference are not used.
   - Strength IDs (`yield_ref`, `uts_ref`) resolve against `metal-grades.yaml` plus the file's own `material_records`. Ranged records use the high end (D-014).
+- **The steel values in the bundle are authoritative.** The JS engine displays the benchmark numbers (EI, EIlateral, GJ, EA, massPerMetre, My, Ty, Ny), the band values and the flags as given. It must not recompute them, and in particular it need not compute ellipse sections. Only the carbon design is computed in the browser.
+- **Flags (VER-008 follow-ups, D-025 addendum 3):**
+  - `availabilityUnconfirmed: true`: a current-era row whose source is the BFD 2018–19 catalogue (`SRC-BFD-2018`) or the Ceeway listing (`SRC-CEEWAY-TUBES`). These rows stay `current`, because D-025 addendum 3 defines current as modern design practice, but nobody has confirmed they can still be bought.
+  - `yieldLowConfidence: true`: the yield comes from the generic 4130 tube record `MAT-STEEL-4130-TUBE-YIELD-LIT`.
+  - The UI may show both flags. Neither one changes any number or the bands.
+- **Discipline overrides** (the list is `DISCIPLINE_OVERRIDES` in `calcs/compare/benchmarks.py`; each benchmark it changes carries `disciplineOverride{from, to, reason}`):
+  - `BM-SRM-BFD-CM4716-1000`: `[road, mtb]` → `[mtb]`, because VER-008 could not confirm the road listing.
 - **Discipline override (D-025 addendum):** the Rene Herse × Kaisei tubes (6 records in R-009's file) are tagged `road` in the library from "modern allroad and randonneur bikes". That is an inference, not a maker label, so the generator re-tags them `gravel`: they show as marks but do not set the band. Each one carries `disciplineOverride{from, to, reason}`. The library file is unchanged; the override list is in `calcs/compare/benchmarks.py` (`DISCIPLINE_OVERRIDES`).
 - **Section rules:**
   - The wall is `wall_centre`. If the record gives OD and ID instead of a wall, the wall is (OD − ID)/2. Otherwise it is the thinnest listed wall.
   - The OD is the main OD (the first value). For a tapered stay this is the large end, as recorded.
-  - `shape: tapered` rows are skipped, and so are oval stays with no round OD.
+  - `shape: tapered` rows are skipped.
+  - **Oval stays** (`oval: [major, minor]`) use the constant-wall ellipse routine `calcs/sections/tube.py::elliptical_tube` (D-025 addendum 2). The ellipse is used even when the record also gives a round parent OD.
+    - The oval is stood vertically (height = major), and EI and My are taken about the axis that gives the larger value. This is the harder target (D-014).
+    - My = σy·I/(major/2).
+    - `EIlateral` is the other axis, kept for display.
+    - GJ uses the module's Bredt–Batho thin-wall J.
+    - EA and mass use the true area.
+    - Ny = σy·A.
+    - Ty = (σy/√3)·2·Am·t, from the Bredt shear flow in a uniform wall. Am is the mid-wall enclosed area, πab − (t/2)·P + π(t/2)², which is exact for the constant-wall offset curve.
+  - For round tubes, `EIlateral` = EI and `dims` is null.
 
 ## Test vectors (`app/data/test-vectors.json`, `schema: compare-test-vectors/1.2`)
 
@@ -153,7 +169,9 @@ Numbers must agree to a relative 1e-3, and labels, case names and booleans exact
 - The buckling formula is checked by hand. The buckling envelope equals the minimum over the per-case results.
 - Torsional buckling of an isotropic tube matches the Timoshenko long-cylinder τcr with kT = 0.67, and D22 matches Et³/12(1−ν²). The torque label and the worst case are checked.
 - The steel yield rule is checked for all three outcomes: a yield record, 0.95 × UTS, and no strength.
-- Benchmark section rules are checked: `ref` rows, OD + ID, skipped tapered and oval rows, and multi-type tubes.
+- Benchmark section rules are checked: `ref` rows, OD + ID, skipped tapered rows, and multi-type tubes.
+- Ellipse benchmarks reduce to the round tube when major = minor. They match `elliptical_tube` (EI about the larger axis, EIlateral, GJ, mass, My), and the chainstay band now exists.
+- The VER-008 override and flags are checked: CM4716 is MTB only, `availabilityUnconfirmed` follows the source and era rule, and `yieldLowConfidence` is set exactly when the yield comes from the generic 4130 record.
 - The band rules are checked on a synthetic list (current only, both-tagged, even-count median, no-band). The bundle bands are recomputed independently, and the band ratios in the output are checked.
 - The damage knock-down scales strength exactly and leaves buckling unchanged.
 - Mass, unbalanced mirror symmetry, design-factor scaling, and defaults and errors are tested.

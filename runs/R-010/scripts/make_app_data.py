@@ -50,15 +50,21 @@ def main():
           f"  {'id':<38}{'types':<7}{'disc':<11}{'era':<5}{'OD':>6}{'wall':>6}{'sy':>7}{'est':>4}{'EI':>8}{'GJ':>8}"
           f"{'EA':>8}{'g/m':>6}{'My':>7}{'Ty':>7}{'Ny':>6}"]
     fmt = lambda v, s, w=8: f"{v / s:>{w}.1f}" if v is not None else f"{'-':>{w}}"
-    for e in sorted(b["benchmarks"], key=lambda e: (e["tube"], e["era"], e["od"], e["wall"])):
+    for e in sorted(b["benchmarks"], key=lambda e: (e["tube"], e["era"], e["od"] or 0, e["wall"])):
         L.append(f"  {e['id']:<38}{'/'.join(e['tubeTypes']):<7}{'/'.join(e['disciplines']):<11}{e['era'][:4]:<5}"
-                 f"{e['od']:>6.1f}{e['wall']:>6.2f}{fmt(e['yield'], 1, 7)}{'y' if e['yieldEstimated'] else '':>4}"
+                 f"{(e['od'] or 0):>6.1f}{e['wall']:>6.2f}{fmt(e['yield'], 1, 7)}{'y' if e['yieldEstimated'] else '':>4}"
                  f"{fmt(e['EI'], 1e6)}{fmt(e['GJ'], 1e6)}{fmt(e['EA'], 1e3)}{e['massPerMetre']:>6.0f}"
                  f"{fmt(e['My'], 1e3, 7)}{fmt(e['Ty'], 1e3, 7)}{fmt(e['Ny'], 1e3, 6)}")
     L += ["  skipped: " + "; ".join(f"{s['id']} ({s['reason']})" for s in b["benchmarksSkipped"])]
     est = [e["id"] for e in b["benchmarks"] if e["yieldEstimated"]]
     none = [e["id"] for e in b["benchmarks"] if e["yield"] is None]
     L += [f"  yield estimated (0.95 x UTS): {len(est)}; no yield or UTS (stiffness/mass only): {len(none)}"]
+    L += ["  ellipse sections (OD shown as 0; dims major x minor x wall; EI about the larger axis, EIlateral shown): "
+          + "; ".join(f"{e['id']} {e['dims']['major']}x{e['dims']['minor']}x{e['dims']['wall']} EIlat "
+                      f"{e['EIlateral'] / 1e6:.1f}" for e in b["benchmarks"] if e["section"] == "ellipse")]
+    L += [f"  availabilityUnconfirmed: {sum(e['availabilityUnconfirmed'] for e in b['benchmarks'])}; "
+          f"yieldLowConfidence: {sum(e['yieldLowConfidence'] for e in b['benchmarks'])}; discipline overrides: "
+          + ", ".join(e["id"] for e in b["benchmarks"] if e.get("disciplineOverride"))]
     L += ["", "4b. Coverage per tube type (benchmarks listed under each type; current road / current MTB / "
           "historical / gravel-only; with strength)"]
     for tt in ("TT", "DT", "ST", "HT", "CS", "SS"):

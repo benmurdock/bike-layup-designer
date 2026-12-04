@@ -5,22 +5,27 @@ take their dimensions from that row of metal-tubesets.yaml (not retyped). Streng
 references resolve against metal-grades.yaml plus the file's own `material_records`.
 Frame-agnostic: no build numbers here.
 
-Section rules (docs/compare-engine.md): round sections only; the centre/thinnest wall
-(`wall_centre`, else OD/ID if the record gives an ID, else the thinnest listed wall); main
-OD for external-bulge tubes; large-end OD for tapered stays (as recorded); tapered tubes
-(`shape: tapered`) and oval stays without a round OD are skipped with a reason.
+Section rules (docs/compare-engine.md): the centre/thinnest wall (`wall_centre`, else OD/ID
+if the record gives an ID, else the thinnest listed wall); main OD for external-bulge tubes;
+large-end OD for tapered stays (as recorded); tapered tubes (`shape: tapered`) are skipped.
+Oval stays (`oval: [major, minor]`) use the constant-wall ellipse of calcs/sections/tube.py
+(D-025 addendum 2): EI and My about the axis giving the LARGER value (oval stood vertically,
+D-014), lateral EI stored for display; GJ Bredt-Batho; EA, mass from the true area;
+Ty = (σy/√3)·2·Am·t (Bredt shear flow, uniform wall) with Am the mid-wall enclosed area.
 
 Yield rule (v1.2): yield record if present; else σy = 0.95·UTS with yieldEstimated true;
 else no strength capacities. Ranged records use the HIGH end (D-014: harder target).
 """
 from __future__ import annotations
 
+import math
 import statistics
 from pathlib import Path
 
 import yaml
 
 from calcs.compare.engine import steel_benchmark
+from calcs.sections.tube import ellipse_perimeter, elliptical_tube
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCH_DIR = ROOT / "library" / "benchmarks"
@@ -40,7 +45,14 @@ DISCIPLINE_OVERRIDES = (
     ("BM-SRM-KAISEI-RH-", ["road"], ["gravel"],
      "D-025 addendum (CTO, 2026-12-04): Rene Herse x Kaisei 'modern allroad and randonneur bikes' is an inference, "
      "not a maker road label; shown as gravel marks, outside the road-MTB band"),
+    ("BM-SRM-BFD-CM4716-1000", ["road", "mtb"], ["mtb"],
+     "VER-008 follow-up (CTO, 2026-12-04): the road listing could not be confirmed; MTB only"),
 )
+# Rows from these sources stay `current` (D-025 addendum 3: current = modern design practice) but
+# their present-day availability is not confirmed (VER-008 follow-up).
+AVAILABILITY_UNCONFIRMED_SOURCES = ("SRC-CEEWAY-TUBES", "SRC-BFD-2018")
+# Yield from the generic 4130 tube record is low confidence (VER-008 follow-up).
+LOW_CONFIDENCE_YIELD_IDS = ("MAT-STEEL-4130-TUBE-YIELD-LIT",)
 
 
 def apply_discipline_override(tid: str, disciplines: list) -> tuple[list, dict | None]:
@@ -108,11 +120,23 @@ def _as_list(v):
     return list(v) if isinstance(v, (list, tuple)) else [v]
 
 
+def _oval(src: dict):
+    ov = src.get("oval")
+    if isinstance(ov, list) and len(ov) == 2 and all(isinstance(v, (int, float)) for v in ov):
+        return float(max(ov)), float(min(ov))
+    return None
+
+
 def _dims(t: dict, ref: dict | None) -> tuple:
-    """(od, wall, idMm, wall_note) or raise ValueError(reason)."""
+    """(od, wall, idMm, wall_note) or raise ValueError(reason). od is None for ellipse rows."""
     src = {**(ref or {}), **{k: v for k, v in t.items() if v is not None}}
     if "taper" in str(src.get("shape", "")).lower():
         raise ValueError("tapered tube: v1 compares round constant-OD sections only")
+    if _oval(src):
+        wc = _first(src, "wall_centre", "wall_uniform")
+        if not isinstance(wc, (int, float)):
+            raise ValueError("oval stay with no wall_centre")
+        return None, float(wc), None, "wall_centre (constant-wall ellipse)"
     od = src.get("od")
     if isinstance(od, list):          # metal-tubesets.yaml bulge/taper lists: main (first) OD
         od = od[0]
@@ -160,13 +184,18 @@ def benchmarks_from_srm(path: Path = SRM_FILE) -> tuple[list, list]:
             uts = _num(recs.get(u_id)) if u_id else None
             if uts is not None:
                 sy, est, basis = YIELD_FROM_UTS * uts, True, f"{YIELD_FROM_UTS} x {u_id} (contract v1.2, D-025)"
-        rec = {"od": od, "wall": wall, "E": k["E"], "G": k["G"], "density": k["density"], "yield": sy}
-        r = steel_benchmark(rec)
+        ov = _oval({**(ref or {}), **t})
         notes = []
+        if ov:
+            r = ellipse_benchmark(ov[0], ov[1], wall, k["E"], k["G"], k["density"], sy)
+            if isinstance(t.get("od"), (int, float)):
+                notes.append(f"oval section used; the round parent OD {t['od']} is not modelled")
+        else:
+            rec = {"od": od, "wall": wall, "E": k["E"], "G": k["G"], "density": k["density"], "yield": sy}
+            r = steel_benchmark(rec)
+            r.update(section="round", dims=None, EIlateral=r["EI"])
         if t.get("od_2") or (ref and isinstance(ref.get("od"), list)):
             notes.append("main OD used; external bulge / second OD not modelled")
-        if t.get("oval"):
-            notes.append("round section at the listed OD; ovalised part not modelled")
         if t.get("tip_od") or (ref and ref.get("cone_tip_od")):
             notes.append("large-end section of a tapered stay (as recorded)")
         if t.get("shape_caution"):
@@ -176,10 +205,12 @@ def benchmarks_from_srm(path: Path = SRM_FILE) -> tuple[list, list]:
         e = {"id": tid, "tube": types[0], "tubeTypes": types,
              "disciplines": discs,
              "era": t.get("era"), "maker": t.get("maker") or (ref or {}).get("maker") or (ref or {}).get("family"),
-             "grade": t.get("grade"), "od": od, "wall": wall, "idMm": id_mm,
+             "grade": t.get("grade"), "section": r["section"], "dims": r["dims"],
+             "od": od, "wall": wall, "idMm": id_mm,
              "E": k["E"], "G": k["G"], "density": k["density"],
              "yield": sy, "yieldEstimated": est, "yieldBasis": basis,
-             "EI": r["EI"], "GJ": r["GJ"], "EA": r["EA"], "massPerMetre": r["massPerMetre"],
+             "EI": r["EI"], "EIlateral": r["EIlateral"], "GJ": r["GJ"], "EA": r["EA"],
+             "massPerMetre": r["massPerMetre"],
              "My": r["My"], "Ty": r["Ty"], "Ny": r["Ny"],
              "sectionNotes": notes,
              "provenance": {"tube": tid, "dimensions": t.get("ref") or tid, "wall": wall_note,
@@ -193,10 +224,33 @@ def benchmarks_from_srm(path: Path = SRM_FILE) -> tuple[list, list]:
                             "computedBy": "calcs/compare/engine.py steel_benchmark"}}
         if override:
             e["disciplineOverride"] = override
+        src_ids = str(e["provenance"]["source"] or "")
+        e["availabilityUnconfirmed"] = bool(e["era"] == "current"
+                                            and any(x in src_ids for x in AVAILABILITY_UNCONFIRMED_SOURCES))
+        e["yieldLowConfidence"] = bool(basis in LOW_CONFIDENCE_YIELD_IDS)
         if sy is None:
             e["yieldNote"] = "no yield or UTS published: stiffness and mass only (no strength marks)"
         out.append(e)
     return out, skipped
+
+
+def ellipse_benchmark(major: float, minor: float, wall: float, E: float, G: float, density: float,
+                      sy: float | None) -> dict:
+    """Constant-wall elliptical steel tube (D-025 addendum 2). The oval is stood vertically:
+    height = major, so Iy (calcs/sections convention) is the larger second moment."""
+    s = elliptical_tube(width=minor, height=major, wall=wall)
+    a, b = major / 2, minor / 2
+    # Mid-wall enclosed area: parallel (offset) curve of a convex curve at distance d inward:
+    # A(d) = A0 - d·P + π d² (Steiner), exact for the constant-wall offset used by elliptical_tube.
+    d = wall / 2
+    Am = math.pi * a * b - d * ellipse_perimeter(a, b) + math.pi * d * d
+    out = {"section": "ellipse", "dims": {"major": major, "minor": minor, "wall": wall},
+           "A": s.A, "I": s.Iy, "Ilateral": s.Iz, "J": s.J, "Am": Am,
+           "EI": E * s.Iy, "EIlateral": E * s.Iz, "GJ": G * s.J, "EA": E * s.A,
+           "massPerMetre": density * s.A * 1000.0, "My": None, "Ty": None, "Ny": None}
+    if sy is not None:
+        out.update(My=sy * s.Iy / (major / 2), Ty=(sy / math.sqrt(3)) * 2 * Am * wall, Ny=sy * s.A)
+    return out
 
 
 def compute_bands(benchmarks: list) -> dict:
