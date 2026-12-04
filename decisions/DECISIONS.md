@@ -4,6 +4,11 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 
 ---
 
+### D-029 · 2026-12-04 · Collapsible metric graphs
+- **Decided by:** Owner — hide/reveal each graph while still seeing the metric.
+- **What:** each metric collapses to a one-line row (name, value, hot-day value, ratio to band middle); Show all / Hide all; preference remembered per browser. Build: R-011 rework-3.
+- **Status:** In progress.
+
 ### D-028 · 2026-12-04 · Frame summary view
 - **Decided by:** Owner — a button after TT…SS to pick saved tube layups, set a length for each, and total the weight.
 - **What (CTO detail):** one row per tube with saved-design selector, length (default typical), count (CS/SS ×2); per-tube and total weight; steel band-middle and road/MTB median weights for the same lengths; tubes-only disclaimer; summary saved in the db. Build: R-011 rework-2.
