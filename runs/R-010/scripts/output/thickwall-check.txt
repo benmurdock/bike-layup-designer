@@ -54,6 +54,11 @@ V54    59.14   1.000   1.000   1.000  single UD 0 DT 70 HOT: buckling (high case
 V51     8.46   1.001   0.999   1.000  unbalanced [+20/0/0/+20] TT, nominal, knock-down 0.6
 V52    12.08   1.025   0.986   1.008  unbalanced twill -15 + UD, PC60 HOT high
 V53     5.70   1.002   1.000   1.000  PC40 RT selected (HOT unavailable for the other-condition output)
+V55    25.63   1.000   1.000   1.000  single UD 0 DT 30: torque capacity set by torsional buckling (high case)
+V56    20.52   1.000   1.000   1.000  thin twill ±45 TT, HOT: torsional buckling governs a shear-dominated wall
+V57    67.25   1.000   1.000   1.000  single twill DT 50, knock-down 0.8: torsional and local buckling
+V58     5.65   1.020   0.877   1.006  CS: no road-MTB band for any metric (no current road CS after the D-025 Kaisei override); ratios null
+V59     8.98   1.031   0.970   1.010  HT realistic 1-1/8 head tube, PC80 RT nominal
 V44     8.04   0.964   1.075   0.988  CS PC80 HOT high, unbalanced
 
 Largest |ratio - 1|: 0.158 (V26)

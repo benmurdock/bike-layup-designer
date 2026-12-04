@@ -113,6 +113,18 @@ DESIGNS = [
                                                        "postcure": "PC60", "condition": "HOT", "case": "high"}),
     ("V53", "PC40 RT selected (HOT unavailable for the other-condition output)",
      {"tube": "SS", "mandrelOD": 14, "plies": P("TW0", "UD0", "TW0"), "postcure": "PC40"}),
+    # --- v1.2: torsional buckling, bands ---
+    ("V55", "single UD 0 DT 30: torque capacity set by torsional buckling (high case)",
+     {"tube": "DT", "mandrelOD": 30, "plies": P("UD0")}),
+    ("V56", "thin twill ±45 TT, HOT: torsional buckling governs a shear-dominated wall",
+     {"tube": "TT", "mandrelOD": 30, "plies": P("TW45", "TW-45"), "condition": "HOT"}),
+    ("V57", "single twill DT 50, knock-down 0.8: torsional and local buckling",
+     {"tube": "DT", "mandrelOD": 50, "plies": P("TW0"), "damageKnockdown": 0.8}),
+    ("V58", "CS: no road-MTB band for any metric (no current road CS after the D-025 Kaisei override); ratios null",
+     {"tube": "CS", "mandrelOD": 20, "plies": P("TW0", "UD0", "UD0", "TW45")}),
+    ("V59", "HT realistic 1-1/8 head tube, PC80 RT nominal", {"tube": "HT", "mandrelOD": 34,
+                                                             "plies": P("TW0", "UD0", "UD45", "UD-45", "TW0"),
+                                                             "case": "nominal"}),
     ("V44", "CS PC80 HOT high, unbalanced", {"tube": "CS", "mandrelOD": 18, "plies": P("UD15", "UD0", "UD0"),
                                               "condition": "HOT", "case": "high"}),
 ]
@@ -127,9 +139,10 @@ def expected(r: dict) -> dict:
             "section": {k: r["section"][k] for k in ("ID", "OD", "R", "Rm")},
             "stiffness": r["stiffness"], "mass": r["mass"], "strength": r["strength"],
             "buckling": {"Mcr": bk["Mcr"], "McrCase": bk["McrCase"], "Ncr": bk["Ncr"], "NcrCase": bk["NcrCase"],
-                         "byCase": {c: {k: v[k] for k in ("epsCrAxial", "epsCrBending", "Mcr", "Ncr")}
+                         "Tcr": bk["Tcr"], "TcrCase": bk["TcrCase"],
+                         "byCase": {c: {k: v[k] for k in ("epsCrAxial", "epsCrBending", "Mcr", "Ncr", "D22", "Tcr")}
                                     for c, v in bk["byCase"].items()}},
-            "capacities": r["capacities"], "governing": r["governing"]}
+            "capacities": r["capacities"], "governing": r["governing"], "bandRatios": r["bandRatios"]}
 
 
 def vectors_from_designs(designs, bundle) -> dict:
@@ -146,14 +159,15 @@ def vectors_from_designs(designs, bundle) -> dict:
             frag_o = False
         out.append({"id": vid, "description": desc, "design": d, "expected": expected(r), "otherCondition": other,
                     "warnings": r["warnings"], "fragileTie": bool(r["diagnostics"]["fragileTie"] or frag_o)})
-    return {"schema": "compare-test-vectors/1.1", "contract": "docs/comparison-method.md (v1.1)",
+    return {"schema": "compare-test-vectors/1.2", "contract": "docs/comparison-method.md (v1.2)",
             "generatedBy": "python3 -m calcs.compare.make_vectors (reference: calcs/compare/engine.py)",
             "bundle": "app/data/bundle.json",
             "tolerance": {"numbersRel": 1e-3, "labels": "exact (ply number, material, angle, mode, failureMode, side)"},
             "notes": ("Booleans, case names and governing labels must match exactly. warnings are informative only. "
                       "Ply numbers are 1-based from the inside. Infinite values are written as null. "
                       "otherCondition = the same design evaluated at the other condition (UI shows both, D-024); "
-                      "if that condition is unavailable, available=false and the engine must raise/report it."),
+                      "if that condition is unavailable, available=false and the engine must raise/report it. "
+                      "bandRatios = carbon / road-MTB band middle from bundle.bands (null where no band)."),
             "vectors": out}
 
 

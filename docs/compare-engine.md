@@ -1,6 +1,6 @@
 # Compare engine (Python reference) — how it works and how to use it
 
-Run R-010 (tube-analyst), rework-1 for contract v1.1 (D-024). Contract: `docs/comparison-method.md` (v1.1). Code: `calcs/compare/`. Tests: `python3 -m pytest calcs/compare`.
+Run R-010 (tube-analyst), rework-2 for contract v1.2 (D-024, D-025). Contract: `docs/comparison-method.md` (v1.2). Code: `calcs/compare/`. Tests: `python3 -m pytest calcs/compare`.
 
 ## In plain language
 
@@ -14,11 +14,17 @@ You choose a tube (top tube, down tube and so on), the size of the mandrel you w
 The engine then reports, for that carbon tube:
 - **stiffness**: bending (EI), twisting (GJ) and stretching (EA). Each is added up ply by ply, because these walls are thick for their size.
 - **weight**: grams per metre, and for the tube at its typical length.
-- **strength**: the bending moment, torque and push/pull force at which the first ply would fail. It also checks the wall wrinkling (local buckling), and it divides every strength by the design factor.
+- **strength**: the bending moment, torque and push/pull force at which the first ply would fail. It also checks two kinds of buckling: wall wrinkling under bending or compression (local buckling), and the whole wall twisting into a spiral wave under torque (torsional buckling). It divides every strength by the design factor.
 
-For every strength it names the ply (counted from the inside), the material, the angle and the way that ply fails. If wrinkling governs, it says "local-buckling" and names the property case that wrinkles first.
+For every strength it names the ply (counted from the inside), the material, the angle and the way that ply fails. If buckling governs, it says "local-buckling" or "torsional-buckling" and names the property case that buckles first.
 
-The same numbers are worked out for steel tubes sold to framebuilders, so the web page can show the carbon tube against them. For steel the strength numbers are the loads at which the tube starts to yield, with no factor applied.
+**Torsional buckling** matters for thin walls with little axial or hoop stiffness, for example thin all-±45 or all-0° walls. Their torque capacity can be several times lower than the first-ply-failure value. Thicker mixed layups are still limited by ply strength.
+
+The same numbers are worked out for steel tubes sold to framebuilders (`library/benchmarks/steel-road-mtb.yaml`), so the web page can show the carbon tube against them. For steel the strength numbers are the loads at which the tube starts to yield, with no factor applied.
+- Where the maker gives only an ultimate strength, yield is taken as 0.95 × the ultimate strength and marked "estimated".
+- Where neither is published, the tube shows stiffness and weight only.
+
+For each tube type and each number, a **road–MTB band** runs from the median of current road tubes to the median of current mountain-bike tubes. The carbon design is reported as a ratio to the middle of that band. Historical (1990s) tubes and gravel-only tubes are shown but do not set the band.
 
 **Things to keep in mind**
 - **The hot-day result is always shown next to the room-temperature one (D-024).** At room temperature, PC60 and PC80 give nearly the same tube. On a hot day the resin softens, and the fibres' compression strength falls to roughly 0.4 of its room-temperature value after an 80 °C post-cure and 0.3 after a 60 °C post-cure. After a 40 °C post-cure the model gives the resin no strength at all on a hot day, so that combination is unavailable. A post-cure at room temperature only has no datasheet basis and is always unavailable.
@@ -47,7 +53,7 @@ r["stiffness"], r["capacities"], r["governing"], r["buckling"]["McrCase"]
 
 Omitted inputs take the bundle `defaults`: `postcure` PC80, `condition` RT, `case` low, `designFactor` 1.5, `damageKnockdown` 1.0, and `length` = the tube's `typicalLength`. Validation: `designFactor` must be ≥ 1, and `damageKnockdown` must be in (0, 1]. Booleans are rejected for both.
 
-## Conventions the JS engine must match (referenced by contract v1.1)
+## Conventions the JS engine must match (referenced by contract v1.2)
 
 1. **Strain rotation** (θ from the tube axis toward the hoop direction, c = cos θ, s = sin θ, engineering shear):
    ε1 = c²εx + s²εθ + scγ; ε2 = s²εx + c²εθ − scγ; γ12 = −2scεx + 2scεθ + (c² − s²)γ. Q̄ = T_εᵀ Q T_ε, so Q̄16 > 0 for a +θ UD ply with E1 > E2.
@@ -59,10 +65,16 @@ Omitted inputs take the bundle `defaults`: `postcure` PC80, `condition` RT, `cas
    - These EI, GJ and EA are the ones used for strains (εx = MR/EI, γ = TR/GJ, εx = N/EA) and for buckling (Mcr = εcr,bend·EI/R, Ncr = εcr,axial·EA).
 4. **Failure index** per ply and component, with allowables multiplied by `damageKnockdown` (kd): ε1/(kd·ε1t) if ε1 > 0, otherwise |ε1|/(kd·ε1c) (the same for ε2); and |γ12|/(kd·γ12). A strain of exactly 0 gives an index of 0.
 5. **Buckling case envelope:**
-   - εcr, Mcr and Ncr are computed separately for each of low, nominal and high, at the selected post-cure and condition, each with that case's own t, Rm, R, Eθ/Ex, EI and EA.
-   - Mcr is the minimum over the three cases, and so is Ncr.
+   - εcr, Mcr, Ncr and Tcr are computed separately for each of low, nominal and high, at the selected post-cure and condition, each with that case's own t, Rm, R, Eθ/Ex, EI, EA, D22 and a11.
+   - Mcr, Ncr and Tcr are each the minimum over the three cases.
    - If two cases tie, the earlier one in the order low, nominal, high wins.
    - The damage knock-down does not apply to buckling.
+5a. **Torsional buckling (v1.2):**
+   - D = ΣQ̄k·(z_top³ − z_bot³)/3, with z measured from the wall mid-plane: −t/2 at the inside of ply 1 and +t/2 at the outside of the last ply.
+   - Nxθ,cr = 0.67 · 12^(3/4)/(3√2) · D22^(3/4) · (1/a11)^(1/4) / Rm^(3/2).
+   - Tcr = Nxθ,cr · 2π·Rm².
+   - Tcap = min(T strength, Tcr) ÷ designFactor.
+   - The `byCase` output gives D22 and Tcr for each case.
 6. **Governing label and tie rule.** Candidates within a relative 1e-9 of the largest index count as tied. The winner among tied candidates is:
    - the lowest ply number (1 = innermost);
    - then the `+` side (`tension` for bending and axial, `positive` for torque) before the `−` side (`compression`, `negative`);
@@ -71,13 +83,14 @@ Omitted inputs take the bundle `defaults`: `postcure` PC80, `condition` RT, `cas
    Capacity = min(strength, buckling) ÷ designFactor. Strength wins a tie with buckling (buckling governs only if it is lower by more than a relative 1e-9).
 7. **Labels:** `governing.<cap>` takes one of two forms:
    - `{mode: "strength", ply, material, angle, failureMode, side}`;
-   - `{mode: "local-buckling", case}`.
+   - `{mode: "local-buckling", case}` (Mcap, NcapC) or `{mode: "torsional-buckling", case}` (Tcap).
 
    `failureMode` is one of `eps1-tension`, `eps1-compression`, `eps2-tension`, `eps2-compression` or `gamma12`. `side` is `tension` or `compression` (bending and axial), or `positive` or `negative` (torque). `angle` is a float in degrees. `case` is `low`, `nominal` or `high`.
+7a. **Band ratios (v1.2):** `bandRatios` gives carbon ÷ `bundle.bands[tube][metric].middle` for each pair: EI↔EI, GJ↔GJ, EA↔EA, massPerMetre↔massPerMetre, Mcap↔My, Tcap↔Ty and NcapC↔Ny. The ratio is `null` when the band is not available.
 8. **Strain units:** the allowables in the bundle are dimensionless (mm/mm), not microstrain.
 9. **Twill:** the TW ply is one fabric ply with E1 = E2 and the same allowables in both fibre directions. The angle is the warp direction.
 
-## Bundle schema (`app/data/bundle.json`, `schema: compare-bundle/1.1`)
+## Bundle schema (`app/data/bundle.json`, `schema: compare-bundle/1.2`)
 
 | Key | Content |
 |---|---|
@@ -89,42 +102,42 @@ Omitted inputs take the bundle `defaults`: `postcure` PC80, `condition` RT, `cas
 | `cases` | `["low", "nominal", "high"]` |
 | `plyProps[pc][condition][case][material]` | `{available, E1, E2, G12, nu12, t, rho, eps1t, eps1c, eps2t, eps2c, gamma12, info{Xt,Xc,Yt,Yc,S12,vf,voidPct,matrixRetention}, provenance{status, confidence, source, ids[]}}`, or `{available: false, reason}` |
 | `tubes[]` | `{id, label, typicalLength, lengthNote, provenance}` |
-| `benchmarks[]` | `{id, tube, discipline (null / "road" / "mtb"), useStated, family, material, od, wall, E, G, density, yield, EI, GJ, EA, massPerMetre, My, Ty, Ny, provenance{tube, od, wall, E, G, density, yield, status, confidence, source, computed_by}}`. The yield capacities are `null` when no yield record exists, and `yieldNote` then gives the reason. |
-| `benchmarksSkipped[]` | `{id, reason}`: the library rows that were not used, and why |
+| `benchmarks[]` | `{id, tube (first type), tubeTypes[], disciplines[] (road / mtb / gravel; after any override), disciplineOverride?, era (current / historical), maker, grade, od, wall, idMm, E, G, density, yield, yieldEstimated, yieldBasis, EI, GJ, EA, massPerMetre, My, Ty, Ny, sectionNotes[], provenance{tube, dimensions, wall, E, G, density, yieldRef, utsRef, gradeRef, source, status, confidence, disciplineEvidence, file, computedBy}}`. The yield capacities are `null` when neither yield nor UTS exists, and `yieldNote` then gives the reason. `provenance.dimensions` names the `metal-tubesets.yaml` row when the record uses `ref`. |
+| `benchmarksSkipped[]` | `{id, reason}`: the library rows that were not used, and why (tapered tubes, oval stays with no round OD) |
+| `bands[tube][metric]` | metric is one of EI, GJ, EA, massPerMetre, My, Ty, Ny. Either `{available: true, roadMedian, mtbMedian, middle, low, high, nRoad, nMtb, roadIds[], mtbIds[]}` or `{available: false, reason, nRoad, nMtb}` |
+
+**Band rules (contract v1.2, D-025):**
+- Only `era: current` benchmarks that list the tube type and have the metric count.
+- A tube tagged both `road` and `mtb` counts in both; a tube listed under several tube types counts in each.
+- The median of an even count is the mean of the two middle values.
+- middle = (road median + MTB median)/2; low and high are the smaller and larger median.
+- A band is not available if either discipline has no qualifying tube.
 
 **Where the data comes from:**
 - **Ply properties:** `calcs/compare/plyprops.py` → `calcs/materials/ply_model.py`, run on the LB2 resin column that matches each post-cure. RT uses the RTD path and HOT uses the HW path, at `MAT-HEAT-RIDE-DESIGN-TEMP-REC` and `MAT-HEAT-RESIN-MOISTURE-NOMINAL`. PC60 RT reproduces the library records `MAT-PLY-*-ST-RTD-*` (tested).
 - **Benchmark moduli and density:**
   - E and G come from `MAT-STEEL-TARGET-E` / `-G` in `library/benchmarks/target-moduli.yaml` (D-016). The titanium values are `MAT-TI-TARGET-E` / `-G`.
   - Density is `MAT-STEEL-4130-DENSITY-LIT` (7.8e-3 g/mm³). It replaces the contract's earlier default of 7.85e-3 (D-024 E6).
-- **Benchmark source:** `library/benchmarks/steel-road-mtb.yaml` when it exists, otherwise `metal-tubesets.yaml`.
-  - Only steel is used: stainless (XCr) is excluded per D-016, and titanium is excluded because the tool targets steel (D-023).
-  - Only round tubes with a constant OD are used; tapered tubes are skipped.
-  - Each benchmark uses its thinnest (centre) wall.
-  - For an external bulge, the main OD (the first value) is used. For an oval, the listed round OD is used.
-- **Adapter for `steel-road-mtb.yaml`:** the schema is not yet known, so the adapter is tolerant. It treats any mapping with a string `id` and an OD key as a tube, and fills missing scalar fields (discipline, material, source, status, yield ID) from the record's parent set.
-  - Accepted field names:
+- **Benchmark source:** `library/benchmarks/steel-road-mtb.yaml` (R-009), read by `calcs/compare/benchmarks.py`.
+  - Rows with `ref:` take their dimensions from that row of `metal-tubesets.yaml`. Rows of `metal-tubesets.yaml` that `steel-road-mtb.yaml` does not reference are not used.
+  - Strength IDs (`yield_ref`, `uts_ref`) resolve against `metal-grades.yaml` plus the file's own `material_records`. Ranged records use the high end (D-014).
+- **Discipline override (D-025 addendum):** the Rene Herse × Kaisei tubes (6 records in R-009's file) are tagged `road` in the library from "modern allroad and randonneur bikes". That is an inference, not a maker label, so the generator re-tags them `gravel`: they show as marks but do not set the band. Each one carries `disciplineOverride{from, to, reason}`. The library file is unchanged; the override list is in `calcs/compare/benchmarks.py` (`DISCIPLINE_OVERRIDES`).
+- **Section rules:**
+  - The wall is `wall_centre`. If the record gives OD and ID instead of a wall, the wall is (OD − ID)/2. Otherwise it is the thinnest listed wall.
+  - The OD is the main OD (the first value). For a tapered stay this is the large end, as recorded.
+  - `shape: tapered` rows are skipped, and so are oval stays with no round OD.
 
-    | Field | Accepted names |
-    |---|---|
-    | tube type | `type` / `tube` / `tube_type` / `role` / `segment`; the words "top tube", "chainstay" and so on also work |
-    | OD | `od` / `od_mm` / `OD` / `outer_diameter_mm` |
-    | wall | `wall_uniform` / `wall_centre` / `wall_min` / `wall` / `wall_mm` / `walls`; the minimum is taken |
-    | discipline | `discipline` / `use` / `category`: "road" or "mtb"/"mountain"; anything else gives null |
-    | yield | `yield_id` / `yield_ref` / `yield_mpa` / `yield`, or the material's `-UTS` → `-YIELD` record |
-
-  - Unusable records are skipped with a reason. The adapter raises an error only if it finds no tube-like records at all.
-
-## Test vectors (`app/data/test-vectors.json`, `schema: compare-test-vectors/1.1`)
+## Test vectors (`app/data/test-vectors.json`, `schema: compare-test-vectors/1.2`)
 
 Each vector holds `{id, description, design, expected, otherCondition, warnings, fragileTie}`. `design` is exactly what the engine receives, and some vectors omit optional inputs on purpose. `expected` holds:
 - `resolvedInputs` (including `damageKnockdown`);
 - `laminate{t, Ex, Etheta, Gxtheta, nuxtheta, balanced, symmetric}`;
 - `section{ID, OD, R, Rm}`;
 - `stiffness` (ply by ply), `mass` and `strength` (selected case, knock-down applied, unfactored);
-- `buckling{Mcr, McrCase, Ncr, NcrCase, byCase{low|nominal|high: {epsCrAxial, epsCrBending, Mcr, Ncr}}}`;
+- `buckling{Mcr, McrCase, Ncr, NcrCase, Tcr, TcrCase, byCase{low|nominal|high: {epsCrAxial, epsCrBending, Mcr, Ncr, D22, Tcr}}}`;
 - `capacities{Mcap, Tcap, NcapC, NcapT}`;
-- `governing`.
+- `governing`;
+- `bandRatios{EI, GJ, EA, massPerMetre, Mcap, Tcap, NcapC}` (null where no band).
 
 `otherCondition` is the same design at the other condition (the UI shows both): `{condition, available: true, expected}`, or `{condition, available: false, reason}`. The second form appears when, for example, a PC40 design is moved to HOT.
 
@@ -138,13 +151,17 @@ Numbers must agree to a relative 1e-3, and labels, case names and booleans exact
 - A [±45] tube's torque strength equals 2·min(ε allowables)·GJ/R, and its Gxθ equals (Q11 + Q22 − 2Q12)/4.
 - A quasi-isotropic laminate matches the published T300/5208 invariants.
 - The buckling formula is checked by hand. The buckling envelope equals the minimum over the per-case results.
+- Torsional buckling of an isotropic tube matches the Timoshenko long-cylinder τcr with kT = 0.67, and D22 matches Et³/12(1−ν²). The torque label and the worst case are checked.
+- The steel yield rule is checked for all three outcomes: a yield record, 0.95 × UTS, and no strength.
+- Benchmark section rules are checked: `ref` rows, OD + ID, skipped tapered and oval rows, and multi-type tubes.
+- The band rules are checked on a synthetic list (current only, both-tagged, even-count median, no-band). The bundle bands are recomputed independently, and the band ratios in the output are checked.
 - The damage knock-down scales strength exactly and leaves buckling unchanged.
 - Mass, unbalanced mirror symmetry, design-factor scaling, and defaults and errors are tested.
 - PC60 RT reproduces the library RTD records. HOT matches the R-008 scenario path.
-- The adapter is tested on nested and aliased YAML.
 - The stored bundle and vectors match a fresh run of the generators. The vectors cover the knock-down, buckling from the high case, unbalanced layups and an unavailable other condition.
 
 ## Limitations (beyond the contract's own scope)
 
 - **Strains still come from the smeared membrane laminate**, evaluated at the outer radius.
-- **Not checked:** torsional buckling, ovalisation/Brazier, joints and fatigue.
+- **Not checked:** ovalisation/Brazier, joints and fatigue.
+- **Torsional buckling uses the long-cylinder formula.** For short tubes (head tubes) the true buckling torque is higher, so the result is conservative there.

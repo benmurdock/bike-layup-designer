@@ -9,7 +9,12 @@ TYPICAL prepreg ply properties (REF-PREPREG-AS4-3501-6; Rock West's are unpublis
 equal ply thickness = wall / n_plies, a '(0/90)f' twill ply as two UD sub-plies at 0
 and 90 of half thickness, and the E-glass scrim as REF-EGLASS-WOVEN-SCRIM. The same
 ply modelling as R-008 (calcs/tube/validation.py), so the two must agree; the script
-asserts that. A parallel run is re-reading the Rock West layups; rerun when it lands.
+asserts that.
+
+Rework-2 (D-025): BM-RWC-45245's layup was found by R-009 and is now included. R-009 also
+found that Rock West's published moduli depend on stacking order, so they are not pure
+membrane (A-matrix) values; these ratios are a LOOSE SANITY CHECK only, not a validation
+target. Contract v1.2 EI/GJ/EA are ply-by-ply.
 """
 import math
 import sys
@@ -59,9 +64,10 @@ def main():
          "Ply properties: REF-PREPREG-AS4-3501-6 (typical prepreg; Rock West's unpublished), glass scrim",
          "REF-EGLASS-WOVEN-SCRIM; equal ply thickness = wall / n_plies; twill = UD 0 + UD 90 half plies.",
          "Ratio = ours / maker. Maker values are Rock West's own CLT (units assumed psi), not tests.",
-         "Layups are being re-read by a parallel run; results may change when it lands.", "",
+         "D-025: Rock West's values depend on stacking order (not pure membrane values) -> loose sanity check only.",
+         "Layups as re-read by R-009 (45245 now has a layup).", "",
          f"{'tube':<16}{'segment':<15}{'Ex':>7}{'Ey':>7}{'Gxy':>7}{'mass':>7}{'OD':>8}"
-         f"{'EI N*m2':>10}{'GJ N*m2':>10}{'EA kN':>9}  layup   (EI/GJ/EA ply-by-ply, contract v1.1)"]
+         f"{'EI N*m2':>10}{'GJ N*m2':>10}{'EA kN':>9}  layup   (EI/GJ/EA ply-by-ply, contract v1.2)"]
     for tube in rock_west_tubes():
         if not tube.get("layup"):
             L.append(f"{tube['id']:<16}{tube['segment']:<15}  no layup recorded; skipped")
@@ -82,10 +88,9 @@ def main():
         L.append(f"{tube['id']:<16}{tube['segment']:<15}{f('Ex')}{f('Ey')}{f('Gxy')}{m}{r['section']['OD']:>8.2f}"
                  f"{s['EI'] / 1e6:>10.1f}{s['GJ'] / 1e6:>10.1f}{s['EA'] / 1e3:>9.1f}  {tube['layup']}")
     L += ["", "Cross-check: Ex, Ey, Gxy equal the R-008 calcs/tube/validation.py values to 1e-9 for every tube (asserted).",
-          "OD check: computed OD = ID + wall x 2 by construction (maker OD in library for comparison).",
-          "Reading (from the table): as in R-008, the all-UD 0/±30 chainstay (45234) is within 5 % on all three moduli and",
-          "45203 on Ex and Gxy; the five ±45-heavy down/top tubes have Ex ratios 1.38-1.48, consistent with the recorded",
-          "layups (read via a summariser) not matching the products. No engine change indicated; rerun after the re-read."]
+          "Reading (from the table): the 0-dominated tubes 45234, 45203 and 45245 (layup now known) have Ex ratios",
+          "0.99-1.09, while the ±45-heavy down/top tubes have 1.38-1.48; Ey/Gxy scatter up to 1.37 (45245 Ey).",
+          "Consistent with D-025: the maker's numbers are not pure membrane values. No engine change indicated."]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "rockwest-validation.txt").write_text("\n".join(L) + "\n")
     print("\n".join(L))
