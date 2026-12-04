@@ -5,7 +5,7 @@ branch: run/R-010-tube-analyst (based on run/R-008 @ 7065459)
 worktree: /home/claude/worktrees/R-010
 launched: 2026-12-03T22:20-05:00
 completed: 2026-12-03T22:45-05:00
-status: complete (rework-1 0996d66)
+status: complete (rework-3 0d1211a); merged
 result_commit: ed1f0bb
 tests: 232 passed, 7 xfailed (re-run by CTO)
 verification: by cross-check with R-011 JS engine (test vectors)

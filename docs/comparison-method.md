@@ -47,7 +47,7 @@ Laminate mid-plane strains from unit membrane loads per unit width {Nx, Nθ, Nx�
 
 ## Steel benchmark (per benchmark tube, centre/thinnest section unless the record says otherwise)
 - Same section formulas with the steel record's OD and wall; E, G from D-016 target moduli (steel 210 GPa / 81 GPa; titanium 115 / 45) or the record.
-- Yield capacities: My = σy·I/R; Ty = (σy/√3)·J/R; Ny = σy·Area. (Local buckling is far above yield for steel bicycle tubes; noted, not computed.)
+- Yield capacities: My = σy·I/R; Ty = (σy/√3)·J/R; Ny = σy·Area. Oval stays (v1.2, D-025 addendum 2): ellipse section stood vertically, My = σy·I/(major/2), Ty = (σy/√3)·2·Am·t (Bredt), lateral EI shown for reference. Steel values in the bundle are authoritative; the page displays them. (Local buckling is far above yield for steel bicycle tubes; noted, not computed.)
 - Mass per metre from density (`MAT-STEEL-4130-DENSITY-LIT`, 7.8e-3 g/mm³, unless the grade records its own). Target moduli from `library/benchmarks/target-moduli.yaml` (D-016).
 
 ## Steel yield when the maker gives none (v1.2, D-025)
