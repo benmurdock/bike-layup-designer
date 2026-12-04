@@ -51,6 +51,23 @@ The carbon result has the vector `expected` shape: `resolvedInputs`, `laminate`,
   - **One pin at a time:** only one note is pinned on the page. It stays pinned while the design is edited.
   - **First-time hint:** "click to pin · links open in a new tab" shows until the first pin; this is remembered in `localStorage`.
   - **Sources:** a pinned note lists the benchmark's `links` (`[{label, url, retrieved?}]`) as plain `<a target="_blank" rel="noopener noreferrer">` links, with the label set as text. Only URLs that parse as `https:` are accepted; anything else is dropped. A missing or empty `links` shows "no source link recorded". The steel table lists the same links on each row.
+- **Frame summary (D-028):** the "Frame" tab after SS.
+  - **Rows:** one per tube type, each with a saved design (or none), a length in mm (empty means the bundle's typical length) and a count (0–2; defaults are 1, and 2 for CS and SS).
+  - **Per row:**
+    - wall, OD and weight per metre, computed by the engine from that design's own saved settings (only the length comes from the row);
+    - tube weight = weight per metre × length × count;
+    - for the same length × count, the steel road–MTB band middle, road median and MTB median, with tube counts and a "thin band" note.
+  - **Totals:**
+    - the total carbon tube weight, large and sticky, so it stays visible on a phone;
+    - the steel tubeset total over the same rows (rows with no band are excluded and named), with the carbon ÷ steel ratio;
+    - carbon and steel breakdown bars drawn on one scale.
+  - **Scope line:** "Tubes only — excludes BB shell, head-tube cups, dropouts, joints and paint."
+  - **Missing designs:** a design deleted after being chosen shows as "missing" and is left out of the totals.
+  - **Defaults:** before a summary is ever saved, each row starts with that tube's most recently saved design.
+  - **Storage:** the summary is saved (debounced, one write at a time, only when it changes) as one document, `{schema: "tube-frame/1", id: "default", rows: {TT: {designId, length, count}, …}, updated}`.
+    - With the db, at `db.doc("data/users/<id>/tube-designer").collection("frames").doc("default")`.
+    - Otherwise in `localStorage` under `tube-layup-designer/frames/default/v1`.
+    - It is restored on load, and is included in Copy all designs (`frame`) and in Import.
 - **Editor:** mandrel diameter, ply list, presets, post-cure, condition. The assumptions panel holds the property set, design factor, damage knock-down, length, and the provenance of the ply data in use.
 - **Saved designs:** save, save as new, new, delete (tap twice), load, and compare two designs. **Copy and import:** JSON in the `tube-designs/1` format.
 
@@ -82,5 +99,5 @@ Everything read from storage, from an import or from the bundle is validated (`c
 
 - `node app/engine.test.js`: hand checks, plus 42 bundle bands recomputed independently from the benchmarks (counts, IDs, medians), plus all 59 vectors with their `otherCondition` and `bandRatios` (9,550 expected values). Everything passes.
 - `node runs/R-011/scripts/crosscheck.js`: the worst JS–Python difference is 4.6e-15. 57 round steel tubes recomputed in JS match the bundle to 1.2e-15.
-- `node runs/R-011/scripts/page_smoke.js`: all checks pass in all three runs, including pin, preview, Escape, click outside, Enter, the close button, persistence across edits, and link filtering (the sample bundle carries valid, `http:`, `javascript:` and empty links).
+- `node runs/R-011/scripts/page_smoke.js`: all checks pass in all three runs, including pin, preview, Escape, click outside, Enter, the close button, persistence across edits, and link filtering (the sample bundle carries valid, `http:`, `javascript:` and empty links). The frame summary is also checked: selection, row and total weights against the engine, steel band totals, count limits, saving to the db mock (`frames/default`) or `localStorage`, a deleted design shown as missing, copy and import, and restore after a reload on the same storage.
 - Not checked without a browser: layout at 400 / 720 px, fonts, dark mode, focus styles, the sticky readout, the clipboard and the real `db` API. These need a human to look.
