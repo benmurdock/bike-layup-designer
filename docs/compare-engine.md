@@ -103,6 +103,8 @@ Omitted inputs take the bundle `defaults`: `postcure` PC80, `condition` RT, `cas
 | `plyProps[pc][condition][case][material]` | `{available, E1, E2, G12, nu12, t, rho, eps1t, eps1c, eps2t, eps2c, gamma12, info{Xt,Xc,Yt,Yc,S12,vf,voidPct,matrixRetention}, provenance{status, confidence, source, ids[]}}`, or `{available: false, reason}` |
 | `tubes[]` | `{id, label, typicalLength, lengthNote, provenance}` |
 | `benchmarks[]` | `{id, tube (first type), tubeTypes[], disciplines[] (road / mtb / gravel; after any override), disciplineOverride?, era (current / historical), availabilityUnconfirmed, maker, grade, section ("round" / "ellipse"), dims (null, or {major, minor, wall} for an ellipse), od (null for an ellipse), wall, idMm, E, G, density, yield, yieldEstimated, yieldLowConfidence, yieldBasis, EI, EIlateral, GJ, EA, massPerMetre, My, Ty, Ny, sectionNotes[], provenance{tube, dimensions, wall, E, G, density, yieldRef, utsRef, gradeRef, source, status, confidence, disciplineEvidence, file, computedBy}}`. The yield capacities are `null` when neither yield nor UTS exists, and `yieldNote` then gives the reason. `provenance.dimensions` names the `metal-tubesets.yaml` row when the record uses `ref`. |
+| `benchmarks[].links[]` | `{label, url, retrieved?}`, for click-through to sources (D-027); see below |
+| `linksSummary` | `{benchmarks, withNoLinks[], sourcesWithoutHttpsUrl[], note}` |
 | `benchmarksSkipped[]` | `{id, reason}`: the library rows that were not used, and why (tapered tubes) |
 | `bands[tube][metric]` | metric is one of EI, GJ, EA, massPerMetre, My, Ty, Ny. Either `{available: true, roadMedian, mtbMedian, middle, low, high, nRoad, nMtb, roadIds[], mtbIds[]}` or `{available: false, reason, nRoad, nMtb}` |
 
@@ -122,6 +124,15 @@ Omitted inputs take the bundle `defaults`: `postcure` PC80, `condition` RT, `cas
   - Rows with `ref:` take their dimensions from that row of `metal-tubesets.yaml`. Rows of `metal-tubesets.yaml` that `steel-road-mtb.yaml` does not reference are not used.
   - Strength IDs (`yield_ref`, `uts_ref`) resolve against `metal-grades.yaml` plus the file's own `material_records`. Ranged records use the high end (D-014).
 - **The steel values in the bundle are authoritative.** The JS engine displays the benchmark numbers (EI, EIlateral, GJ, EA, massPerMetre, My, Ty, Ny), the band values and the flags as given. It must not recompute them, and in particular it need not compute ellipse sections. Only the carbon design is computed in the browser.
+- **Source links (D-027).** Each benchmark has `links`, resolved from the SRC- IDs in its library record. The source strings come from the `sources:` maps of `library/benchmarks/*.yaml`.
+  - **Order:**
+    1. Tube specs: the record's `source`, or for a `ref` row the referenced row's source (the Columbus table).
+    2. Discipline label: the `discipline_evidence` source. "as BM-…" references are followed. If the evidence quotes the product row itself, the tube's own source is used.
+    3. Strength: the yield record's source, or the UTS record's source when the yield is estimated.
+  - **De-duplication:** links are de-duplicated by URL, and the roles are merged into one label (for example "Tube specs + Road label — Metal-Guru, Columbus Life Road kit").
+  - **URLs:** only `https://` URLs are used. A source string that records a redirect ("A -> B") uses the final URL. Sources with no https URL are left out and listed in `linksSummary.sourcesWithoutHttpsUrl`.
+  - **Labels:** the short label text is in `SOURCE_LABELS` in `calcs/compare/benchmarks.py`.
+  - **Provenance:** `provenance` is unchanged.
 - **Flags (VER-008 follow-ups, D-025 addendum 3):**
   - `availabilityUnconfirmed: true`: a current-era row whose source is the BFD 2018–19 catalogue (`SRC-BFD-2018`) or the Ceeway listing (`SRC-CEEWAY-TUBES`). These rows stay `current`, because D-025 addendum 3 defines current as modern design practice, but nobody has confirmed they can still be bought.
   - `yieldLowConfidence: true`: the yield comes from the generic 4130 tube record `MAT-STEEL-4130-TUBE-YIELD-LIT`.

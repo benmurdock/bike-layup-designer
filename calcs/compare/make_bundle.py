@@ -80,6 +80,11 @@ def ply_props_table() -> tuple[dict, list]:
 def build_bundle(build_id: str) -> dict:
     table, pcs = ply_props_table()
     bms, skipped = bm.benchmarks_from_srm()
+    missing = sorted({m for e in bms for m in e.pop("_linkMissing")})
+    links_summary = {"benchmarks": len(bms), "withNoLinks": [e["id"] for e in bms if not e["links"]],
+                     "sourcesWithoutHttpsUrl": missing,
+                     "note": "links resolved from SRC- IDs in library/benchmarks/*.yaml (D-027); sources with no "
+                             "https URL are omitted from links and listed here"}
     conds = []
     for cid, c in pp.CONDITIONS.items():
         st = pp.condition_state("PC80", cid)
@@ -110,6 +115,7 @@ def build_bundle(build_id: str) -> dict:
         "benchmarks": bms,
         "benchmarksSkipped": skipped,
         "bands": bm.compute_bands(bms),
+        "linksSummary": links_summary,
     }
 
 
