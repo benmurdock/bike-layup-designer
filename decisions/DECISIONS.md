@@ -4,6 +4,12 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 
 ---
 
+### D-024 · 2026-12-03 · Comparison method v1.1 (from R-010 escalations)
+- **Decided by:** CTO
+- **What:** (E1) condition default stays Room per D-020/D-023, but the UI always shows the hot-day result too; (E2) buckling uses the worst of low/nominal/high cases; (E3) add a visible damage knock-down input, default 1.0 (none), with a note — owner may set it; (E4) stiffness summed ply by ply (thick walls); (E5) schemas, tie rule and labels fixed by reference to docs/compare-engine.md; (E6) D-016 moduli get a library record.
+- **Why:** keeps the owner's simple defaults while never hiding the safety-relevant effects; E2/E4 are accuracy fixes that only make results more realistic.
+- **Status:** Active.
+
 ### D-023 · 2026-12-03 · Product spec: a web page comparing carbon tube designs with steel road and MTB tubes
 - **Decided by:** Owner — "A web page is good. I pick a tube, a diameter and layup schedule and see how it compares against benchmarks of metal tubes from frame builder sites. Forget ISO standards… save multiple designs for each tube… If heat treating is important, make a note and a toggle. I don't care about lugs… We're targeting steel benchmarks. Show road tubes and mountain tubes so I can target something in the middle. Use the other carbon tubes to validate the internal composite strength model, but I don't need to see those in the tool."
 - **What:** Method contract `docs/comparison-method.md`: stiffness (EI, GJ, EA), weight, and strength capacities (bending, torsion, compression; first-ply failure and local buckling, ÷ a visible design factor) of the carbon tube vs yield capacities of steel road and MTB benchmark tubes. Post-cure and room/hot are toggles. Saved designs per tube in the page's database. Python reference (R-010) and independent JavaScript engine (R-011) checked against each other by test vectors.
