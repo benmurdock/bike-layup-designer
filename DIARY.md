@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** The Tube Layup Designer page is live for you to try. Still collecting the steel road/MTB tube list — the road–MTB band appears when it lands. Then: torsion-buckling check and a layout check.
+**Right now:** Steel road/MTB list collected (64 tubes); being blind-checked while the data file and both calculators are updated so the page can draw the road–MTB band and check twisting buckle.
 
 ---
+
+**2026-12-04 · 00:20** — Steel benchmark list is in: 64 tubes from Columbus, Reynolds, Dedacciai, Tange, Kaisei, Velospec and framebuilder shops, each tagged road or MTB from the maker's own label. Some modern MTB tubes are scarce, so 1990s tubes fill gaps — they'll show faded and won't set the target band. Where a maker gives no yield strength, we assume a high one (harder target). Next page update adds the road–MTB band and a twisting-buckle check.
 
 **2026-12-03 · 23:10** — First version of the tool is published: pick a tube, set mandrel size and plies, see stiffness, weight and strength against steel tubes, with room vs hot-day pointers and saved designs per tube. Its calculator matches the separately written Python one on all 7,432 test values. I caught one bug before publishing (designs would have saved only to your browser). Not yet: road vs MTB labels on the steel tubes (data still coming), and a twisting-buckle check.
 
