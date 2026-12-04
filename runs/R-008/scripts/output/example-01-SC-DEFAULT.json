@@ -1,0 +1,4011 @@
+{
+ "build": "gravel-01",
+ "design_file": "builds/gravel-01/designs/example-01.yaml",
+ "design_id": "DES-G01-EXAMPLE-01",
+ "requirements_file": "builds/gravel-01/requirements/tube-requirements.yaml",
+ "scenario": "SC-DEFAULT",
+ "scenario_description": "D-020 default: LB2, 80 °C post-cure, light opaque finish, NOMINAL moisture, riding design temperature 60 °C",
+ "scenario_definition": {
+  "temp_id": "MAT-HEAT-RIDE-DESIGN-TEMP-REC",
+  "moisture_id": "MAT-HEAT-RESIN-MOISTURE-NOMINAL",
+  "postcure": "PC80"
+ },
+ "scenario_definition_source": "design file scenario_definitions (requirements file has no machine-readable definition)",
+ "scenario_conditions": {
+  "temp_c": 60,
+  "moisture_pct": 2.6,
+  "postcure": "PC80",
+  "matrix_retention": 0.416520320619748
+ },
+ "settings": {
+  "fos_static": 1.5,
+  "fos_impact": 1.0,
+  "fos_fatigue": 1.0,
+  "fos_buckling": 1.5,
+  "kdam": 0.5,
+  "kfat": 0.5,
+  "strain_cap": 3000,
+  "knockdown": {
+   "axial_c": 0.901,
+   "bending_c": 0.731,
+   "phi_div": 16.0,
+   "torsion": 0.67
+  },
+  "property_case": "envelope",
+  "load_factor": 1.0,
+  "tsai_wu": true,
+  "sources": {
+   "fos_static": "REQ-G01-FOS-STATIC",
+   "fos_impact": "REQ-G01-FOS-IMPACT-SCREEN",
+   "fos_fatigue": "REQ-G01-FOS-FATIGUE",
+   "fos_buckling": "REQ-G01-FOS-BUCKLING",
+   "kdam": "REQ-G01-KDAM",
+   "kfat": "REQ-G01-KFAT",
+   "strain_cap": "REQ-G01-STRAIN-CAP",
+   "knockdown": "REQ-G01-BUCKLING-KNOCKDOWN",
+   "property_case": "default 'envelope' = worst of low/nominal/high per check (D-002, D-014; see docs/tube-evaluator.md)",
+   "load_factor": "default 1.0",
+   "tsai_wu": "D-003"
+  }
+ },
+ "warnings": [],
+ "tubes": {
+  "TT": {
+   "name": "TT",
+   "count": 1,
+   "length_mm": 561.7,
+   "layup": "[(0/90)f/(±45)f/0₂/(±45)f/(0/90)f]",
+   "n_plies": 6,
+   "mandrel": {
+    "shape": "round",
+    "od": 27.0
+   },
+   "warnings": [],
+   "geometry": {
+    "wall_mm": 2.691760299625468,
+    "wall_by_case_mm": {
+     "low": 2.691760299625468,
+     "nominal": 2.1250739207569485,
+     "high": 1.7945068664169788
+    },
+    "R_over_t": 5.515305412550439,
+    "od_mm": 32.383520599250936,
+    "basis": "wall/OD from the low property case (thickest plies); see wall_by_case_mm"
+   },
+   "laminate": {
+    "Ex": 36909.126203643995,
+    "Etheta": 13525.928637711617,
+    "Gxtheta": 4715.359407356005,
+    "nu_xtheta": 0.3296387375596581,
+    "coupling": {
+     "unbalanced": false,
+     "unsymmetric": false,
+     "bend_twist": false,
+     "A16_rel": 2.5252833790968615e-17,
+     "B_rel": 1.3061887376498348e-17,
+     "D16_rel": 3.468537098129141e-17
+    },
+    "basis": "low property case (other cases under by_case)"
+   },
+   "stiffness": {
+    "EA": 9267358.544614209,
+    "EI_in_plane": 1027509200.9085857,
+    "EI_lateral": 1027509200.9085857,
+    "GJ": 263089571.0365061,
+    "smeared": {
+     "EA": 9267358.544614209,
+     "EIy": 1029657057.0103987,
+     "EIz": 1029657057.0103987,
+     "GJ": 263089571.0365061
+    },
+    "plywise": {
+     "EA": 9267358.544614213,
+     "EIy": 1027509200.9085857,
+     "EIz": 1027509200.9085857,
+     "GJ": 263158599.325584
+    },
+    "basis": "lower of smeared (Ex·I) and ply-by-ply; lowest of the low/nominal/high property cases"
+   },
+   "mass": {
+    "g_per_m": 311.84859941968693,
+    "per_tube_g": 175.16535829403819,
+    "total_g": 175.16535829403819,
+    "basis": "c-c length REQ-G01-TT-LENGTH x count 1; property case low",
+    "property_case": "low"
+   },
+   "comparison": {
+    "EI_in_plane": {
+     "value": 1027509200.9085857,
+     "target": 1567000000,
+     "ratio_target": 0.6557174224049686,
+     "floor": 1253000000,
+     "ratio_floor": 0.820039266487299,
+     "property_case": "low"
+    },
+    "EI_lateral": {
+     "value": 1027509200.9085857,
+     "target": 1567000000,
+     "ratio_target": 0.6557174224049686,
+     "floor": 1253000000,
+     "ratio_floor": 0.820039266487299,
+     "property_case": "low"
+    },
+    "GJ": {
+     "value": 263089571.0365061,
+     "target": 1087000000,
+     "ratio_target": 0.2420327240446238,
+     "floor": 966300000,
+     "ratio_floor": 0.27226489810256244,
+     "property_case": "low"
+    },
+    "EA": {
+     "value": 9267358.544614209,
+     "target": 11620000,
+     "ratio_target": 0.7975351587447684,
+     "floor": 10290000,
+     "ratio_floor": 0.9006179343648405,
+     "property_case": "low"
+    },
+    "mass": {
+     "value": 175.16535829403819,
+     "benchmark_mass": 248,
+     "ratio": 0.7063119286049927,
+     "requirement": "REQ-G01-TT-MASS-REF",
+     "note": "soft reference only; never a limit",
+     "property_case": "low"
+    },
+    "benchmark": {
+     "name": "Zona 31.7 TT",
+     "ids": [
+      "BM-COL-TZ317T650C106",
+      "BM-SET-COL-ZONA-GRAVEL-CX"
+     ]
+    }
+   },
+   "stability_capacities": {
+    "Ncr": 456945.8075949882,
+    "Mcr": 3211762.969889484,
+    "Tcr": 1224084.2432580981,
+    "M_brazier": 2860119.0479655974,
+    "P_euler": 32142.275344437592,
+    "R": 14.845880149812734,
+    "R_over_t": 5.515305412550439,
+    "knockdown": {
+     "phi": 0.14677929611418347,
+     "axial": 0.8769995622317867,
+     "bending": 0.9002071919993742,
+     "torsion": 0.67
+    },
+    "classical_mode": {
+     "Nx": 5585.72437677034,
+     "m": 43,
+     "n": 0
+    }
+   },
+   "cases": [
+    {
+     "case": "DB-FMASS",
+     "kind": "impact",
+     "fos": 1.0,
+     "load_id": "REQ-G01-TT-LOAD-DB-FMASS",
+     "loads": {
+      "N_tension": 637,
+      "N_compression": 104,
+      "T": 0,
+      "M": 959000
+     },
+     "strain_margin": -0.964615149434241,
+     "tsai_wu_margin": -0.9192147946550929,
+     "buckling_margin": 2.346524181725286
+    },
+    {
+     "case": "DB-FORK-REACTION",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-TT-LOAD-DB-FORK-REACTION",
+     "loads": {
+      "N_tension": 65.9,
+      "N_compression": 65.9,
+      "T": 0,
+      "M": 105000
+     },
+     "strain_margin": -0.8389811900244792,
+     "tsai_wu_margin": -0.264899750919283,
+     "buckling_margin": 19.302583340736128
+    },
+    {
+     "case": "DB-HFAT",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-TT-LOAD-DB-HFAT",
+     "loads": {
+      "N_tension": 64.5,
+      "N_compression": 124,
+      "T": 0,
+      "M": 198000
+     },
+     "strain_margin": -0.9146104474151788,
+     "tsai_wu_margin": -0.6101703309300969,
+     "buckling_margin": 9.76662366631763
+    },
+    {
+     "case": "DB-IMPACT-ENERGY",
+     "kind": "impact",
+     "fos": 1.0,
+     "load_id": "REQ-G01-TT-LOAD-DB-IMPACT-ENERGY",
+     "loads": {
+      "N_tension": 686,
+      "N_compression": 112,
+      "T": 0,
+      "M": 1030000
+     },
+     "strain_margin": -0.9670543650552189,
+     "tsai_wu_margin": -0.924783640899398,
+     "buckling_margin": 2.1158350663055976
+    },
+    {
+     "case": "DB-PEDAL",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-TT-LOAD-DB-PEDAL",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 796,
+      "T": 65700,
+      "M": 117000
+     },
+     "strain_margin": -0.8973826960605599,
+     "tsai_wu_margin": -0.5114227965082485,
+     "buckling_margin": 7.766124208073839
+    },
+    {
+     "case": "DB-PEDAL-OVERLOAD",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-TT-LOAD-DB-PEDAL-OVERLOAD",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 1080,
+      "T": 231000,
+      "M": 317000
+     },
+     "strain_margin": -0.9586061973582151,
+     "tsai_wu_margin": -0.8986762260592983,
+     "buckling_margin": 1.7112126924563902
+    },
+    {
+     "case": "DB-REAR-TRI",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-TT-LOAD-DB-REAR-TRI",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 1770,
+      "T": 0,
+      "M": 8950
+     },
+     "strain_margin": -0.19413891882971157,
+     "tsai_wu_margin": 2.5798805642413454,
+     "buckling_margin": 99.09745160073109
+    },
+    {
+     "case": "DB-VFAT",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-TT-LOAD-DB-VFAT",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 284,
+      "T": 0,
+      "M": 100000
+     },
+     "strain_margin": -0.8334426960741244,
+     "tsai_wu_margin": -0.2401600779328299,
+     "buckling_margin": 19.992703464833347
+    },
+    {
+     "case": "R-BAR-CURB",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-TT-LOAD-R-BAR-CURB",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 113,
+      "T": 0,
+      "M": 23300
+     },
+     "strain_margin": -0.059577699914425075,
+     "tsai_wu_margin": 1.1437614137714847,
+     "buckling_margin": 87.8666512433594
+    },
+    {
+     "case": "R-BRAKE",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-TT-LOAD-R-BRAKE",
+     "loads": {
+      "N_tension": 316,
+      "N_compression": 0,
+      "T": 0,
+      "M": 155000
+     },
+     "strain_margin": -0.8539386199069038,
+     "tsai_wu_margin": -0.666523297300221,
+     "buckling_margin": 12.814034279094555
+    },
+    {
+     "case": "R-FORK-CURB",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-TT-LOAD-R-FORK-CURB",
+     "loads": {
+      "N_tension": 198,
+      "N_compression": 0,
+      "T": 0,
+      "M": 317000
+     },
+     "strain_margin": -0.9285819750333442,
+     "tsai_wu_margin": -0.8369435680805497,
+     "buckling_margin": 5.754496256339609
+    },
+    {
+     "case": "R-FRONT-IMPACT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-TT-LOAD-R-FRONT-IMPACT",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 1320,
+      "T": 0,
+      "M": 52100
+     },
+     "strain_margin": -0.629702859088304,
+     "tsai_wu_margin": -0.160584116008753,
+     "buckling_margin": 33.885081642787064
+    },
+    {
+     "case": "R-REAR-IMPACT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-TT-LOAD-R-REAR-IMPACT",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 2030,
+      "T": 0,
+      "M": 130000
+     },
+     "strain_margin": -0.8426724900187434,
+     "tsai_wu_margin": -0.6424765011312665,
+     "buckling_margin": 13.841611412631554
+    },
+    {
+     "case": "R-SADDLE",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-TT-LOAD-R-SADDLE",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 409,
+      "T": 0,
+      "M": 42200
+     },
+     "strain_margin": -0.49690696906358145,
+     "tsai_wu_margin": 0.14516831307959,
+     "buckling_margin": 46.502752199710564
+    },
+    {
+     "case": "R-SPRINT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-TT-LOAD-R-SPRINT",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 955,
+      "T": 41600,
+      "M": 45900
+     },
+     "strain_margin": -0.7655811052993478,
+     "tsai_wu_margin": -0.42168943869119746,
+     "buckling_margin": 14.450606990310073
+    }
+   ],
+   "checks": [
+    {
+     "id": "STIFF-EI-IN-PLANE",
+     "requirement": "REQ-G01-TT-EI",
+     "margin": -0.34428257759503145,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "1.03e+09 vs target 1.57e+09 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EI-IN-PLANE",
+     "requirement": "REQ-G01-TT-STIFFNESS-FLOOR",
+     "margin": -0.17996073351270103,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "1.03e+09 vs floor 1.25e+09 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STIFF-EI-LATERAL",
+     "requirement": "REQ-G01-TT-EI",
+     "margin": -0.34428257759503145,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "1.03e+09 vs target 1.57e+09 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EI-LATERAL",
+     "requirement": "REQ-G01-TT-STIFFNESS-FLOOR",
+     "margin": -0.17996073351270103,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "1.03e+09 vs floor 1.25e+09 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STIFF-GJ",
+     "requirement": "REQ-G01-TT-GJ",
+     "margin": -0.7579672759553762,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "2.63e+08 vs target 1.09e+09 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-GJ",
+     "requirement": "REQ-G01-TT-STIFFNESS-FLOOR",
+     "margin": -0.7277351018974376,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "2.63e+08 vs floor 9.66e+08 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STIFF-EA",
+     "requirement": "REQ-G01-TT-EA",
+     "margin": -0.20246484125523156,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "9.27e+06 vs target 1.16e+07 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EA",
+     "requirement": "REQ-G01-TT-STIFFNESS-FLOOR",
+     "margin": -0.0993820656351595,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "9.27e+06 vs floor 1.03e+07 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STRAIN-ULT",
+     "requirement": "REQ-G01-TT-STRENGTH",
+     "margin": -0.9670543650552189,
+     "pass": false,
+     "case": "DB-IMPACT-ENERGY",
+     "location": "N compression, bending-compression side, +T",
+     "ply": "ply 6 TW (0/90)f",
+     "detail": "eps1 = -16243 µε vs limit 535 µε (_ult)",
+     "property_case": "low"
+    },
+    {
+     "id": "STRAIN-FAT",
+     "requirement": "REQ-G01-TT-STRENGTH",
+     "margin": -0.9146104474151788,
+     "pass": false,
+     "case": "DB-HFAT",
+     "location": "N compression, bending-compression side, +T",
+     "ply": "ply 6 TW (0/90)f",
+     "detail": "eps1 = -3134 µε vs limit 268 µε (_fat)",
+     "property_case": "low"
+    },
+    {
+     "id": "TSAI-WU",
+     "requirement": "REQ-G01-TT-STRENGTH",
+     "margin": -0.924783640899398,
+     "pass": false,
+     "case": "DB-IMPACT-ENERGY",
+     "location": "N compression, bending-compression side, +T",
+     "ply": "ply 4 UD 0",
+     "detail": "Tsai-Wu index 51.4 at FoS x load; strength ratio 0.0752",
+     "property_case": "low"
+    },
+    {
+     "id": "BUCKLING-SHELL",
+     "requirement": "REQ-G01-TT-BUCKLING",
+     "margin": 0.7501650791000107,
+     "pass": true,
+     "case": "DB-PEDAL-OVERLOAD",
+     "location": "wall",
+     "ply": "",
+     "detail": "N/Ncr 0.00477 + M/Mcr 0.2 + (T/Tcr)^2 0.21",
+     "property_case": "high"
+    },
+    {
+     "id": "BRAZIER",
+     "requirement": "REQ-G01-TT-BUCKLING",
+     "margin": 1.052438421033361,
+     "pass": true,
+     "case": "DB-IMPACT-ENERGY",
+     "location": "section",
+     "ply": "",
+     "detail": "M_brazier (knocked down) 2.11e+06 N·mm",
+     "property_case": "high"
+    },
+    {
+     "id": "COLUMN",
+     "requirement": "(additional)",
+     "margin": 9.5557554497332,
+     "pass": true,
+     "case": "R-REAR-IMPACT",
+     "location": "whole tube, pinned ends",
+     "ply": "",
+     "detail": "Euler 3.21e+04 N (no knockdown; additional check, not in requirements)",
+     "property_case": "low"
+    },
+    {
+     "id": "WALL-MIN",
+     "requirement": "REQ-G01-TT-WALL",
+     "margin": 0.2845432114652675,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "thinnest-case cured wall 1.795 mm vs minimum 1.397 mm",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-OUTER-FABRIC",
+     "requirement": "REQ-G01-TT-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "outermost ply is fabric",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-INNER-FABRIC",
+     "requirement": "REQ-G01-TT-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "innermost ply is fabric",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-10PCT",
+     "requirement": "REQ-G01-TT-WALL",
+     "margin": 0.3914011409489353,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "fractions 0: 58%, +45: 14%, -45: 14%, 90: 14% (lowest +45)",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-HOOP",
+     "requirement": "REQ-G01-TT-WALL",
+     "margin": 0.3914011409489353,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "hoop fraction 14% (>= 10 %)",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-R-OVER-T",
+     "requirement": "REQ-G01-TT-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "R/t = 5.5 < 10: thick-tube correction applied (ply-by-ply radii for stiffness and strain)",
+     "property_case": "geometry"
+    }
+   ],
+   "pass": false,
+   "governing": {
+    "id": "STRAIN-ULT",
+    "margin": -0.9670543650552189,
+    "case": "DB-IMPACT-ENERGY",
+    "location": "N compression, bending-compression side, +T",
+    "ply": "ply 6 TW (0/90)f",
+    "property_case": "low"
+   },
+   "by_case": {
+    "low": {
+     "stiffness": {
+      "EA": 9267358.544614209,
+      "EI_in_plane": 1027509200.9085857,
+      "EI_lateral": 1027509200.9085857,
+      "GJ": 263089571.0365061
+     },
+     "mass_total_g": 175.16535829403819,
+     "wall_mm": 2.691760299625468,
+     "laminate": {
+      "Ex": 36909.126203643995,
+      "Etheta": 13525.928637711617,
+      "Gxtheta": 4715.359407356005
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.9670543650552189,
+      "case": "DB-IMPACT-ENERGY",
+      "location": "N compression, bending-compression side, +T",
+      "ply": "ply 6 TW (0/90)f"
+     }
+    },
+    "nominal": {
+     "stiffness": {
+      "EA": 10167208.561460396,
+      "EI_in_plane": 1082270095.2740862,
+      "EI_lateral": 1082270095.2740862,
+      "GJ": 269595575.6185898
+     },
+     "mass_total_g": 144.2118307248165,
+     "wall_mm": 2.1250739207569485,
+     "laminate": {
+      "Ex": 52289.05364534284,
+      "Etheta": 18688.5408616081,
+      "Gxtheta": 6503.420048976839
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.9390987570090314,
+      "case": "DB-IMPACT-ENERGY",
+      "location": "N compression, bending-compression side, +T",
+      "ply": "ply 4 UD 0"
+     }
+    },
+    "high": {
+     "stiffness": {
+      "EA": 10757714.293200713,
+      "EI_in_plane": 1118043760.3024826,
+      "EI_lateral": 1118043760.3024826,
+      "GJ": 271349858.2929208
+     },
+     "mass_total_g": 126.14116496698574,
+     "wall_mm": 1.7945068664169788,
+     "laminate": {
+      "Ex": 66269.75478867734,
+      "Etheta": 23057.070504315932,
+      "Gxtheta": 8033.081204427187
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.8981992030833885,
+      "case": "DB-IMPACT-ENERGY",
+      "location": "N compression, bending-compression side, +T",
+      "ply": "ply 4 UD 0"
+     }
+    }
+   }
+  },
+  "DT": {
+   "name": "DT",
+   "count": 1,
+   "length_mm": 632.4,
+   "layup": "[(0/90)f/(±45)f/0₃/(±45)f/(0/90)f]",
+   "n_plies": 7,
+   "mandrel": {
+    "shape": "round",
+    "od": 36.0
+   },
+   "warnings": [],
+   "geometry": {
+    "wall_mm": 3.288576779026217,
+    "wall_by_case_mm": {
+     "low": 3.2885767790262173,
+     "nominal": 2.596244825547014,
+     "high": 2.1923845193508114
+    },
+    "R_over_t": 5.973492397927226,
+    "od_mm": 42.57715355805243,
+    "basis": "wall/OD from the low property case (thickest plies); see wall_by_case_mm"
+   },
+   "laminate": {
+    "Ex": 40506.53974387196,
+    "Etheta": 11529.036296204811,
+    "Gxtheta": 3981.9737850163265,
+    "nu_xtheta": 0.3292409893031281,
+    "coupling": {
+     "unbalanced": false,
+     "unsymmetric": false,
+     "bend_twist": false,
+     "A16_rel": 1.901010636204273e-17,
+     "B_rel": 8.048385295040312e-18,
+     "D16_rel": 3.3861765474155225e-17
+    },
+    "basis": "low property case (other cases under by_case)"
+   },
+   "stiffness": {
+    "EA": 16441797.71558174,
+    "EI_in_plane": 3188446392.62033,
+    "EI_lateral": 3188446392.62033,
+    "GJ": 628097847.0161505,
+    "smeared": {
+     "EA": 16441797.71558174,
+     "EIy": 3194655687.957498,
+     "EIz": 3194655687.957498,
+     "GJ": 628097847.0161505
+    },
+    "plywise": {
+     "EA": 16441797.715581752,
+     "EIy": 3188446392.62033,
+     "EIz": 3188446392.62033,
+     "GJ": 629234697.3770094
+    },
+    "basis": "lower of smeared (Ex·I) and ply-by-ply; lowest of the low/nominal/high property cases"
+   },
+   "mass": {
+    "g_per_m": 504.13372487196636,
+    "per_tube_g": 318.81416760903153,
+    "total_g": 318.81416760903153,
+    "basis": "c-c length REQ-G01-DT-LENGTH x count 1; property case low",
+    "property_case": "low"
+   },
+   "comparison": {
+    "EI_in_plane": {
+     "value": 3188446392.62033,
+     "target": 3636000000,
+     "ratio_target": 0.8769104490154923,
+     "floor": 2948000000,
+     "ratio_floor": 1.0815625483786737,
+     "property_case": "low"
+    },
+    "EI_lateral": {
+     "value": 3188446392.62033,
+     "target": 3636000000,
+     "ratio_target": 0.8769104490154923,
+     "floor": 2948000000,
+     "ratio_floor": 1.0815625483786737,
+     "property_case": "low"
+    },
+    "GJ": {
+     "value": 628097847.0161505,
+     "target": 2505000000,
+     "ratio_target": 0.25073766347950116,
+     "floor": 2274000000,
+     "ratio_floor": 0.27620837599654813,
+     "property_case": "low"
+    },
+    "EA": {
+     "value": 16441797.71558174,
+     "target": 15120000,
+     "ratio_target": 1.0874204838347712,
+     "floor": 13690000,
+     "ratio_floor": 1.2010078681944294,
+     "property_case": "low"
+    },
+    "mass": {
+     "value": 318.81416760903153,
+     "benchmark_mass": 363,
+     "ratio": 0.8782759438265332,
+     "requirement": "REQ-G01-DT-MASS-REF",
+     "note": "soft reference only; never a limit",
+     "property_case": "low"
+    },
+    "benchmark": {
+     "name": "Zona Adventure DT",
+     "ids": [
+      "BM-COL-TZ420D670C157",
+      "BM-SET-COL-ZONA-ADVENTURE"
+     ]
+    }
+   },
+   "stability_capacities": {
+    "Ncr": 645260.9547453386,
+    "Mcr": 6040112.574926695,
+    "Tcr": 2206556.7970100283,
+    "M_brazier": 5606733.611723091,
+    "P_euler": 78685.57856070301,
+    "R": 19.644288389513108,
+    "R_over_t": 5.973492397927226,
+    "knockdown": {
+     "phi": 0.15275455698408222,
+     "axial": 0.8723646730170979,
+     "bending": 0.8964468101836832,
+     "torsion": 0.67
+    },
+    "classical_mode": {
+     "Nx": 5992.680813657913,
+     "m": 36,
+     "n": 0
+    }
+   },
+   "cases": [
+    {
+     "case": "DB-FMASS",
+     "kind": "impact",
+     "fos": 1.0,
+     "load_id": "REQ-G01-DT-LOAD-DB-FMASS",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 6760,
+      "T": 0,
+      "M": 2200000
+     },
+     "strain_margin": -0.9645605064565413,
+     "tsai_wu_margin": -0.9200899883773661,
+     "buckling_margin": 1.668744703786437
+    },
+    {
+     "case": "DB-FORK-REACTION",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-DT-LOAD-DB-FORK-REACTION",
+     "loads": {
+      "N_tension": 693,
+      "N_compression": 693,
+      "T": 0,
+      "M": 186000
+     },
+     "strain_margin": -0.7916175248644239,
+     "tsai_wu_margin": -0.06045773388530895,
+     "buckling_margin": 19.919553186992335
+    },
+    {
+     "case": "DB-HFAT",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-DT-LOAD-DB-HFAT",
+     "loads": {
+      "N_tension": 1300,
+      "N_compression": 677,
+      "T": 0,
+      "M": 349000
+     },
+     "strain_margin": -0.8871668718273891,
+     "tsai_wu_margin": -0.4909781512517154,
+     "buckling_margin": 10.332170027514307
+    },
+    {
+     "case": "DB-IMPACT-ENERGY",
+     "kind": "impact",
+     "fos": 1.0,
+     "load_id": "REQ-G01-DT-LOAD-DB-IMPACT-ENERGY",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 7290,
+      "T": 0,
+      "M": 2380000
+     },
+     "strain_margin": -0.967237987663872,
+     "tsai_wu_margin": -0.9261270265885216,
+     "buckling_margin": 1.4671246648432472
+    },
+    {
+     "case": "DB-PEDAL",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-DT-LOAD-DB-PEDAL",
+     "loads": {
+      "N_tension": 1110,
+      "N_compression": 0,
+      "T": 144000,
+      "M": 256000
+     },
+     "strain_margin": -0.9096225784676589,
+     "tsai_wu_margin": -0.5566262090620051,
+     "buckling_margin": 6.4233896065360705
+    },
+    {
+     "case": "DB-PEDAL-OVERLOAD",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-DT-LOAD-DB-PEDAL-OVERLOAD",
+     "loads": {
+      "N_tension": 1500,
+      "N_compression": 0,
+      "T": 410000,
+      "M": 1050000
+     },
+     "strain_margin": -0.9609494185217412,
+     "tsai_wu_margin": -0.9076598960034258,
+     "buckling_margin": 1.2826868052389693
+    },
+    {
+     "case": "DB-REAR-TRI",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-DT-LOAD-DB-REAR-TRI",
+     "loads": {
+      "N_tension": 2460,
+      "N_compression": 0,
+      "T": 0,
+      "M": 45300
+     },
+     "strain_margin": -0.11535098705397673,
+     "tsai_wu_margin": 2.993426705648226,
+     "buckling_margin": 87.89054562070191
+    },
+    {
+     "case": "DB-VFAT",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-DT-LOAD-DB-VFAT",
+     "loads": {
+      "N_tension": 471,
+      "N_compression": 0,
+      "T": 0,
+      "M": 39800
+     },
+     "strain_margin": 0.006899504684795499,
+     "tsai_wu_margin": 3.545282154921222,
+     "buckling_margin": 100.1744149903969
+    },
+    {
+     "case": "R-BAR-CURB",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-DT-LOAD-R-BAR-CURB",
+     "loads": {
+      "N_tension": 65.5,
+      "N_compression": 0,
+      "T": 0,
+      "M": 53300
+     },
+     "strain_margin": 0.0024915643891145756,
+     "tsai_wu_margin": 1.2626920546074367,
+     "buckling_margin": 74.54862507725697
+    },
+    {
+     "case": "R-BRAKE",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-DT-LOAD-R-BRAKE",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 326,
+      "T": 0,
+      "M": 266000
+     },
+     "strain_margin": -0.8013426181644294,
+     "tsai_wu_margin": -0.5517971646305097,
+     "buckling_margin": 13.966429318488995
+    },
+    {
+     "case": "R-FORK-CURB",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-DT-LOAD-R-FORK-CURB",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 2080,
+      "T": 0,
+      "M": 559000
+     },
+     "strain_margin": -0.9075472735444181,
+     "tsai_wu_margin": -0.7915770615060758,
+     "buckling_margin": 5.9610170323671126
+    },
+    {
+     "case": "R-FRONT-IMPACT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-DT-LOAD-R-FRONT-IMPACT",
+     "loads": {
+      "N_tension": 1690,
+      "N_compression": 0,
+      "T": 0,
+      "M": 128000
+     },
+     "strain_margin": -0.5825562470160952,
+     "tsai_wu_margin": -0.05780088663612193,
+     "buckling_margin": 30.458919661076532
+    },
+    {
+     "case": "R-REAR-IMPACT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-DT-LOAD-R-REAR-IMPACT",
+     "loads": {
+      "N_tension": 2860,
+      "N_compression": 0,
+      "T": 0,
+      "M": 170000
+     },
+     "strain_margin": -0.6856894095180011,
+     "tsai_wu_margin": -0.2905794911142564,
+     "buckling_margin": 22.686715980104687
+    },
+    {
+     "case": "R-SADDLE",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-DT-LOAD-R-SADDLE",
+     "loads": {
+      "N_tension": 599,
+      "N_compression": 0,
+      "T": 0,
+      "M": 14600
+     },
+     "strain_margin": 2.6597808480780696,
+     "tsai_wu_margin": 7.260375788395644,
+     "buckling_margin": 274.8042271656025
+    },
+    {
+     "case": "R-SPRINT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-DT-LOAD-R-SPRINT",
+     "loads": {
+      "N_tension": 1420,
+      "N_compression": 0,
+      "T": 101000,
+      "M": 138000
+     },
+     "strain_margin": -0.8202815004289519,
+     "tsai_wu_margin": -0.5517439000359143,
+     "buckling_margin": 10.376509342625965
+    }
+   ],
+   "checks": [
+    {
+     "id": "STIFF-EI-IN-PLANE",
+     "requirement": "REQ-G01-DT-EI",
+     "margin": -0.12308955098450769,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "3.19e+09 vs target 3.64e+09 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EI-IN-PLANE",
+     "requirement": "REQ-G01-DT-STIFFNESS-FLOOR",
+     "margin": 0.08156254837867372,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "3.19e+09 vs floor 2.95e+09 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STIFF-EI-LATERAL",
+     "requirement": "REQ-G01-DT-EI",
+     "margin": -0.12308955098450769,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "3.19e+09 vs target 3.64e+09 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EI-LATERAL",
+     "requirement": "REQ-G01-DT-STIFFNESS-FLOOR",
+     "margin": 0.08156254837867372,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "3.19e+09 vs floor 2.95e+09 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STIFF-GJ",
+     "requirement": "REQ-G01-DT-GJ",
+     "margin": -0.7492623365204989,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "6.28e+08 vs target 2.5e+09 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-GJ",
+     "requirement": "REQ-G01-DT-STIFFNESS-FLOOR",
+     "margin": -0.7237916240034519,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "6.28e+08 vs floor 2.27e+09 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STIFF-EA",
+     "requirement": "REQ-G01-DT-EA",
+     "margin": 0.08742048383477119,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "1.64e+07 vs target 1.51e+07 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EA",
+     "requirement": "REQ-G01-DT-STIFFNESS-FLOOR",
+     "margin": 0.2010078681944294,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "1.64e+07 vs floor 1.37e+07 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STRAIN-ULT",
+     "requirement": "REQ-G01-DT-STRENGTH",
+     "margin": -0.967237987663872,
+     "pass": false,
+     "case": "DB-IMPACT-ENERGY",
+     "location": "N compression, bending-compression side, +T",
+     "ply": "ply 7 TW (0/90)f",
+     "detail": "eps1 = -16334 µε vs limit 535 µε (_ult)",
+     "property_case": "low"
+    },
+    {
+     "id": "STRAIN-FAT",
+     "requirement": "REQ-G01-DT-STRENGTH",
+     "margin": -0.9096225784676589,
+     "pass": false,
+     "case": "DB-PEDAL",
+     "location": "N compression, bending-compression side, -T",
+     "ply": "ply 6 TW (±45)f",
+     "detail": "eps1 = -2961 µε vs limit 268 µε (_fat)",
+     "property_case": "low"
+    },
+    {
+     "id": "TSAI-WU",
+     "requirement": "REQ-G01-DT-STRENGTH",
+     "margin": -0.9261270265885216,
+     "pass": false,
+     "case": "DB-IMPACT-ENERGY",
+     "location": "N compression, bending-compression side, +T",
+     "ply": "ply 5 UD 0",
+     "detail": "Tsai-Wu index 53.1 at FoS x load; strength ratio 0.0739",
+     "property_case": "low"
+    },
+    {
+     "id": "BUCKLING-SHELL",
+     "requirement": "REQ-G01-DT-BUCKLING",
+     "margin": 0.5197804946927902,
+     "pass": true,
+     "case": "DB-PEDAL-OVERLOAD",
+     "location": "wall",
+     "ply": "",
+     "detail": "N/Ncr 0 + M/Mcr 0.35 + (T/Tcr)^2 0.202",
+     "property_case": "high"
+    },
+    {
+     "id": "BRAZIER",
+     "requirement": "REQ-G01-DT-BUCKLING",
+     "margin": 0.7481441460215033,
+     "pass": true,
+     "case": "DB-IMPACT-ENERGY",
+     "location": "section",
+     "ply": "",
+     "detail": "M_brazier (knocked down) 4.16e+06 N·mm",
+     "property_case": "high"
+    },
+    {
+     "id": "COLUMN",
+     "requirement": "(additional)",
+     "margin": 9.793632175679425,
+     "pass": true,
+     "case": "DB-IMPACT-ENERGY",
+     "location": "whole tube, pinned ends",
+     "ply": "",
+     "detail": "Euler 7.87e+04 N (no knockdown; additional check, not in requirements)",
+     "property_case": "low"
+    },
+    {
+     "id": "WALL-MIN",
+     "requirement": "REQ-G01-DT-WALL",
+     "margin": 0.5693518391917045,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "thinnest-case cured wall 2.192 mm vs minimum 1.397 mm",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-OUTER-FABRIC",
+     "requirement": "REQ-G01-DT-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "outermost ply is fabric",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-INNER-FABRIC",
+     "requirement": "REQ-G01-DT-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "innermost ply is fabric",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-10PCT",
+     "requirement": "REQ-G01-DT-WALL",
+     "margin": 0.13888730710096242,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "fractions 0: 66%, +45: 11%, -45: 11%, 90: 11% (lowest +45)",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-HOOP",
+     "requirement": "REQ-G01-DT-WALL",
+     "margin": 0.13888730710096242,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "hoop fraction 11% (>= 10 %)",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-R-OVER-T",
+     "requirement": "REQ-G01-DT-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "R/t = 6.0 < 10: thick-tube correction applied (ply-by-ply radii for stiffness and strain)",
+     "property_case": "geometry"
+    }
+   ],
+   "pass": false,
+   "governing": {
+    "id": "STRAIN-ULT",
+    "margin": -0.967237987663872,
+    "case": "DB-IMPACT-ENERGY",
+    "location": "N compression, bending-compression side, +T",
+    "ply": "ply 7 TW (0/90)f",
+    "property_case": "low"
+   },
+   "by_case": {
+    "low": {
+     "stiffness": {
+      "EA": 16441797.71558174,
+      "EI_in_plane": 3188446392.62033,
+      "EI_lateral": 3188446392.62033,
+      "GJ": 628097847.0161505
+     },
+     "mass_total_g": 318.81416760903153,
+     "wall_mm": 3.288576779026217,
+     "laminate": {
+      "Ex": 40506.53974387196,
+      "Etheta": 11529.036296204811,
+      "Gxtheta": 3981.9737850163265
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.967237987663872,
+      "case": "DB-IMPACT-ENERGY",
+      "location": "N compression, bending-compression side, +T",
+      "ply": "ply 7 TW (0/90)f"
+     }
+    },
+    "nominal": {
+     "stiffness": {
+      "EA": 18113455.76709632,
+      "EI_in_plane": 3383725542.7673683,
+      "EI_lateral": 3383725542.7673683,
+      "GJ": 645680431.1839241
+     },
+     "mass_total_g": 262.86813636029376,
+     "wall_mm": 2.5962448255470134,
+     "laminate": {
+      "Ex": 57538.792768810315,
+      "Etheta": 15902.12737574178,
+      "Gxtheta": 5482.596316504218
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.9397492268221623,
+      "case": "DB-IMPACT-ENERGY",
+      "location": "N compression, bending-compression side, +T",
+      "ply": "ply 5 UD 0"
+     }
+    },
+    "high": {
+     "stiffness": {
+      "EA": 19241468.122738194,
+      "EI_in_plane": 3516411762.6576467,
+      "EI_lateral": 3516411762.6576467,
+      "GJ": 652038125.2215809
+     },
+     "mass_total_g": 230.13517647976477,
+     "wall_mm": 2.1923845193508114,
+     "laminate": {
+      "Ex": 73146.71586031969,
+      "Etheta": 19606.933585141313,
+      "Gxtheta": 6774.969292263297
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.8986979808001099,
+      "case": "DB-IMPACT-ENERGY",
+      "location": "N compression, bending-compression side, +T",
+      "ply": "ply 5 UD 0"
+     }
+    }
+   }
+  },
+  "ST": {
+   "name": "ST",
+   "count": 1,
+   "length_mm": 540.0,
+   "layup": "[(0/90)f/(±45)f/0₂/(±45)f/(0/90)f]",
+   "n_plies": 6,
+   "mandrel": {
+    "shape": "round",
+    "od": 27.4
+   },
+   "warnings": [],
+   "geometry": {
+    "wall_mm": 2.691760299625468,
+    "wall_by_case_mm": {
+     "low": 2.691760299625468,
+     "nominal": 2.1250739207569485,
+     "high": 1.7945068664169788
+    },
+    "R_over_t": 5.589606233477111,
+    "od_mm": 32.783520599250934,
+    "basis": "wall/OD from the low property case (thickest plies); see wall_by_case_mm"
+   },
+   "laminate": {
+    "Ex": 36909.126203643995,
+    "Etheta": 13525.928637711617,
+    "Gxtheta": 4715.359407356005,
+    "nu_xtheta": 0.3296387375596581,
+    "coupling": {
+     "unbalanced": false,
+     "unsymmetric": false,
+     "bend_twist": false,
+     "A16_rel": 2.5252833790968615e-17,
+     "B_rel": 1.3061887376498348e-17,
+     "D16_rel": 3.468537098129141e-17
+    },
+    "basis": "low property case (other cases under by_case)"
+   },
+   "stiffness": {
+    "EA": 9392206.090884222,
+    "EI_in_plane": 1069426506.27658,
+    "EI_lateral": 1069426506.27658,
+    "GJ": 273807332.2663255,
+    "smeared": {
+     "EA": 9392206.090884222,
+     "EIy": 1071603297.7608718,
+     "EIz": 1071603297.7608718,
+     "GJ": 273807332.2663255
+    },
+    "plywise": {
+     "EA": 9392206.090884224,
+     "EIy": 1069426506.27658,
+     "EIz": 1069426506.27658,
+     "GJ": 273877290.48732233
+    },
+    "basis": "lower of smeared (Ex·I) and ply-by-ply; lowest of the low/nominal/high property cases"
+   },
+   "mass": {
+    "g_per_m": 316.0497460849268,
+    "per_tube_g": 170.66686288586047,
+    "total_g": 170.66686288586047,
+    "basis": "c-c length REQ-G01-ST-LENGTH x count 1; property case low",
+    "property_case": "low"
+   },
+   "comparison": {
+    "EI_in_plane": {
+     "value": 1069426506.27658,
+     "target": 1581000000,
+     "ratio_target": 0.676424102641733,
+     "floor": 1087000000,
+     "ratio_floor": 0.9838330324531555,
+     "property_case": "low"
+    },
+    "EI_lateral": {
+     "value": 1069426506.27658,
+     "target": 1581000000,
+     "ratio_target": 0.676424102641733,
+     "floor": 1087000000,
+     "ratio_floor": 0.9838330324531555,
+     "property_case": "low"
+    },
+    "GJ": {
+     "value": 273807332.2663255,
+     "target": 1061000000,
+     "ratio_target": 0.2580653461511079,
+     "floor": 838300000,
+     "ratio_floor": 0.32662213081990393,
+     "property_case": "low"
+    },
+    "EA": {
+     "value": 9392206.090884222,
+     "target": 14050000,
+     "ratio_target": 0.6684844192800158,
+     "floor": 11080000,
+     "ratio_floor": 0.8476720298631969,
+     "property_case": "low"
+    },
+    "mass": {
+     "value": 170.66686288586047,
+     "benchmark_mass": 297,
+     "ratio": 0.5746359019725942,
+     "requirement": "REQ-G01-ST-MASS-REF",
+     "note": "soft reference only; never a limit",
+     "property_case": "low"
+    },
+    "benchmark": {
+     "name": "Zona Gravel ST",
+     "ids": [
+      "BM-COL-TZ286S550C101",
+      "BM-SET-COL-ZONA-GRAVEL-CX"
+     ]
+    }
+   },
+   "stability_capacities": {
+    "Ncr": 456545.23622851045,
+    "Mcr": 3255848.9342976254,
+    "Tcr": 1232301.9381969238,
+    "M_brazier": 2896648.0867198925,
+    "P_euler": 36196.21588816512,
+    "R": 15.045880149812733,
+    "R_over_t": 5.589606233477111,
+    "knockdown": {
+     "phi": 0.1477646755808707,
+     "axial": 0.8762333150222056,
+     "bending": 0.8995855197349969,
+     "torsion": 0.67
+    },
+    "classical_mode": {
+     "Nx": 5511.459085710095,
+     "m": 42,
+     "n": 0
+    }
+   },
+   "cases": [
+    {
+     "case": "DB-FMASS",
+     "kind": "impact",
+     "fos": 1.0,
+     "load_id": "REQ-G01-ST-LOAD-DB-FMASS",
+     "loads": {
+      "N_tension": 3040,
+      "N_compression": 0,
+      "T": 0,
+      "M": 475000
+     },
+     "strain_margin": -0.9264981206825692,
+     "tsai_wu_margin": -0.8322851230179664,
+     "buckling_margin": 5.854418809047632
+    },
+    {
+     "case": "DB-FORK-REACTION",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-ST-LOAD-DB-FORK-REACTION",
+     "loads": {
+      "N_tension": 342,
+      "N_compression": 342,
+      "T": 0,
+      "M": 58000
+     },
+     "strain_margin": -0.7108653215670536,
+     "tsai_wu_margin": 0.3170000520527052,
+     "buckling_margin": 34.913350945733946
+    },
+    {
+     "case": "DB-HFAT",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-ST-LOAD-DB-HFAT",
+     "loads": {
+      "N_tension": 334,
+      "N_compression": 643,
+      "T": 0,
+      "M": 109000
+     },
+     "strain_margin": -0.8461511179994121,
+     "tsai_wu_margin": -0.29922335990193494,
+     "buckling_margin": 18.109525482719818
+    },
+    {
+     "case": "DB-IMPACT-ENERGY",
+     "kind": "impact",
+     "fos": 1.0,
+     "load_id": "REQ-G01-ST-LOAD-DB-IMPACT-ENERGY",
+     "loads": {
+      "N_tension": 3270,
+      "N_compression": 0,
+      "T": 0,
+      "M": 512000
+     },
+     "strain_margin": -0.9318097799301179,
+     "tsai_wu_margin": -0.8444051434248713,
+     "buckling_margin": 5.35907994980005
+    },
+    {
+     "case": "DB-PEDAL",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-ST-LOAD-DB-PEDAL",
+     "loads": {
+      "N_tension": 879,
+      "N_compression": 0,
+      "T": 53400,
+      "M": 141000
+     },
+     "strain_margin": -0.8821144512388912,
+     "tsai_wu_margin": -0.4666606977286658,
+     "buckling_margin": 8.510806844266273
+    },
+    {
+     "case": "DB-PEDAL-OVERLOAD",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-ST-LOAD-DB-PEDAL-OVERLOAD",
+     "loads": {
+      "N_tension": 1190,
+      "N_compression": 0,
+      "T": 163000,
+      "M": 365000
+     },
+     "strain_margin": -0.9459451340944394,
+     "tsai_wu_margin": -0.8744004029713408,
+     "buckling_margin": 2.338134096252837
+    },
+    {
+     "case": "DB-REAR-TRI",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-ST-LOAD-DB-REAR-TRI",
+     "loads": {
+      "N_tension": 1890,
+      "N_compression": 0,
+      "T": 0,
+      "M": 8900
+     },
+     "strain_margin": 0.9614265548190812,
+     "tsai_wu_margin": 7.951074895108528,
+     "buckling_margin": 242.8838153031929
+    },
+    {
+     "case": "DB-VFAT",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-ST-LOAD-DB-VFAT",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 555,
+      "T": 0,
+      "M": 122000
+     },
+     "strain_margin": -0.8612954279832767,
+     "tsai_wu_margin": -0.36794141062981955,
+     "buckling_margin": 16.232461053416497
+    },
+    {
+     "case": "R-BAR-CURB",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-ST-LOAD-R-BAR-CURB",
+     "loads": {
+      "N_tension": 75.9,
+      "N_compression": 0,
+      "T": 0,
+      "M": 15700
+     },
+     "strain_margin": 0.48252198198639706,
+     "tsai_wu_margin": 2.382784142949721,
+     "buckling_margin": 137.2526086750584
+    },
+    {
+     "case": "R-BRAKE",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-ST-LOAD-R-BRAKE",
+     "loads": {
+      "N_tension": 471,
+      "N_compression": 57.3,
+      "T": 0,
+      "M": 83800
+     },
+     "strain_margin": -0.7235612758284433,
+     "tsai_wu_margin": -0.36937131011699664,
+     "buckling_margin": 24.77604979043235
+    },
+    {
+     "case": "R-FORK-CURB",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-ST-LOAD-R-FORK-CURB",
+     "loads": {
+      "N_tension": 1030,
+      "N_compression": 0,
+      "T": 0,
+      "M": 174000
+     },
+     "strain_margin": -0.866232211970193,
+     "tsai_wu_margin": -0.6947717756074103,
+     "buckling_margin": 11.474516989646075
+    },
+    {
+     "case": "R-FRONT-IMPACT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-ST-LOAD-R-FRONT-IMPACT",
+     "loads": {
+      "N_tension": 1340,
+      "N_compression": 0,
+      "T": 0,
+      "M": 36400
+     },
+     "strain_margin": -0.36056057370366945,
+     "tsai_wu_margin": 0.4590579957228187,
+     "buckling_margin": 58.630932862593866
+    },
+    {
+     "case": "R-REAR-IMPACT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-ST-LOAD-R-REAR-IMPACT",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 600,
+      "T": 0,
+      "M": 116000
+     },
+     "strain_margin": -0.8063075866900455,
+     "tsai_wu_margin": -0.5587699734634538,
+     "buckling_margin": 17.046108147466505
+    },
+    {
+     "case": "R-SADDLE",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-ST-LOAD-R-SADDLE",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 595,
+      "T": 0,
+      "M": 51500
+     },
+     "strain_margin": -0.5816231714358342,
+     "tsai_wu_margin": -0.04874162385024017,
+     "buckling_margin": 37.93864139041228
+    },
+    {
+     "case": "R-SPRINT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-ST-LOAD-R-SPRINT",
+     "loads": {
+      "N_tension": 1070,
+      "N_compression": 0,
+      "T": 41000,
+      "M": 143000
+     },
+     "strain_margin": -0.8372336005791159,
+     "tsai_wu_margin": -0.6371010618780797,
+     "buckling_margin": 9.783022903552327
+    }
+   ],
+   "checks": [
+    {
+     "id": "STIFF-EI-IN-PLANE",
+     "requirement": "REQ-G01-ST-EI",
+     "margin": -0.323575897358267,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "1.07e+09 vs target 1.58e+09 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EI-IN-PLANE",
+     "requirement": "REQ-G01-ST-STIFFNESS-FLOOR",
+     "margin": -0.016166967546844546,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "1.07e+09 vs floor 1.09e+09 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STIFF-EI-LATERAL",
+     "requirement": "REQ-G01-ST-EI",
+     "margin": -0.323575897358267,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "1.07e+09 vs target 1.58e+09 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EI-LATERAL",
+     "requirement": "REQ-G01-ST-STIFFNESS-FLOOR",
+     "margin": -0.016166967546844546,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "1.07e+09 vs floor 1.09e+09 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STIFF-GJ",
+     "requirement": "REQ-G01-ST-GJ",
+     "margin": -0.7419346538488921,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "2.74e+08 vs target 1.06e+09 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-GJ",
+     "requirement": "REQ-G01-ST-STIFFNESS-FLOOR",
+     "margin": -0.673377869180096,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "2.74e+08 vs floor 8.38e+08 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STIFF-EA",
+     "requirement": "REQ-G01-ST-EA",
+     "margin": -0.3315155807199842,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "9.39e+06 vs target 1.4e+07 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EA",
+     "requirement": "REQ-G01-ST-STIFFNESS-FLOOR",
+     "margin": -0.1523279701368031,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "9.39e+06 vs floor 1.11e+07 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STRAIN-ULT",
+     "requirement": "REQ-G01-ST-STRENGTH",
+     "margin": -0.9459451340944394,
+     "pass": false,
+     "case": "DB-PEDAL-OVERLOAD",
+     "location": "N compression, bending-compression side, -T",
+     "ply": "ply 5 TW (±45)f",
+     "detail": "eps1 = -9900 µε vs limit 535 µε (_ult)",
+     "property_case": "low"
+    },
+    {
+     "id": "STRAIN-FAT",
+     "requirement": "REQ-G01-ST-STRENGTH",
+     "margin": -0.8821144512388912,
+     "pass": false,
+     "case": "DB-PEDAL",
+     "location": "N compression, bending-compression side, -T",
+     "ply": "ply 5 TW (±45)f",
+     "detail": "eps1 = -2270 µε vs limit 268 µε (_fat)",
+     "property_case": "low"
+    },
+    {
+     "id": "TSAI-WU",
+     "requirement": "REQ-G01-ST-STRENGTH",
+     "margin": -0.8744004029713408,
+     "pass": false,
+     "case": "DB-PEDAL-OVERLOAD",
+     "location": "N compression, bending-compression side, +T",
+     "ply": "ply 5 TW (±45)f",
+     "detail": "Tsai-Wu index 34.6 at FoS x load; strength ratio 0.126",
+     "property_case": "low"
+    },
+    {
+     "id": "BUCKLING-SHELL",
+     "requirement": "REQ-G01-ST-BUCKLING",
+     "margin": 1.2041984741455738,
+     "pass": true,
+     "case": "DB-PEDAL-OVERLOAD",
+     "location": "wall",
+     "ply": "",
+     "detail": "N/Ncr 0 + M/Mcr 0.227 + (T/Tcr)^2 0.103",
+     "property_case": "high"
+    },
+    {
+     "id": "BRAZIER",
+     "requirement": "REQ-G01-ST-BUCKLING",
+     "margin": 2.9115154548234354,
+     "pass": true,
+     "case": "DB-PEDAL-OVERLOAD",
+     "location": "section",
+     "ply": "",
+     "detail": "M_brazier (knocked down) 2.14e+06 N·mm",
+     "property_case": "high"
+    },
+    {
+     "id": "COLUMN",
+     "requirement": "(additional)",
+     "margin": 36.528476815101214,
+     "pass": true,
+     "case": "DB-HFAT",
+     "location": "whole tube, pinned ends",
+     "ply": "",
+     "detail": "Euler 3.62e+04 N (no knockdown; additional check, not in requirements)",
+     "property_case": "low"
+    },
+    {
+     "id": "WALL-MIN",
+     "requirement": "REQ-G01-ST-WALL",
+     "margin": 0.2845432114652675,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "thinnest-case cured wall 1.795 mm vs minimum 1.397 mm",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-OUTER-FABRIC",
+     "requirement": "REQ-G01-ST-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "outermost ply is fabric",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-INNER-FABRIC",
+     "requirement": "REQ-G01-ST-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "innermost ply is fabric",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-10PCT",
+     "requirement": "REQ-G01-ST-WALL",
+     "margin": 0.3914011409489353,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "fractions 0: 58%, +45: 14%, -45: 14%, 90: 14% (lowest +45)",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-HOOP",
+     "requirement": "REQ-G01-ST-WALL",
+     "margin": 0.3914011409489353,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "hoop fraction 14% (>= 10 %)",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-R-OVER-T",
+     "requirement": "REQ-G01-ST-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "R/t = 5.6 < 10: thick-tube correction applied (ply-by-ply radii for stiffness and strain)",
+     "property_case": "geometry"
+    }
+   ],
+   "pass": false,
+   "governing": {
+    "id": "STRAIN-ULT",
+    "margin": -0.9459451340944394,
+    "case": "DB-PEDAL-OVERLOAD",
+    "location": "N compression, bending-compression side, -T",
+    "ply": "ply 5 TW (±45)f",
+    "property_case": "low"
+   },
+   "by_case": {
+    "low": {
+     "stiffness": {
+      "EA": 9392206.090884222,
+      "EI_in_plane": 1069426506.27658,
+      "EI_lateral": 1069426506.27658,
+      "GJ": 273807332.2663255
+     },
+     "mass_total_g": 170.66686288586047,
+     "wall_mm": 2.691760299625468,
+     "laminate": {
+      "Ex": 36909.126203643995,
+      "Etheta": 13525.928637711617,
+      "Gxtheta": 4715.359407356005
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.9459451340944394,
+      "case": "DB-PEDAL-OVERLOAD",
+      "location": "N compression, bending-compression side, -T",
+      "ply": "ply 5 TW (±45)f"
+     }
+    },
+    "nominal": {
+     "stiffness": {
+      "EA": 10306843.689448377,
+      "EI_in_plane": 1127358748.1572783,
+      "EI_lateral": 1127358748.1572783,
+      "GJ": 280816573.2732893
+     },
+     "mass_total_g": 140.54460633234777,
+     "wall_mm": 2.1250739207569485,
+     "laminate": {
+      "Ex": 52289.05364534284,
+      "Etheta": 18688.5408616081,
+      "Gxtheta": 6503.420048976839
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.89185185095708,
+      "case": "DB-PEDAL-OVERLOAD",
+      "location": "N compression, bending-compression side, -T",
+      "ply": "ply 5 TW (±45)f"
+     }
+    },
+    "high": {
+     "stiffness": {
+      "EA": 10907155.495206483,
+      "EI_in_plane": 1165199867.7052073,
+      "EI_lateral": 1165199867.7052073,
+      "GJ": 282786299.8200224
+     },
+     "mass_total_g": 122.95258732282538,
+     "wall_mm": 1.7945068664169788,
+     "laminate": {
+      "Ex": 66269.75478867734,
+      "Etheta": 23057.070504315932,
+      "Gxtheta": 8033.081204427187
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.8173128500542306,
+      "case": "DB-PEDAL-OVERLOAD",
+      "location": "N compression, bending-compression side, -T",
+      "ply": "ply 5 TW (±45)f"
+     }
+    }
+   }
+  },
+  "HT": {
+   "name": "HT",
+   "count": 1,
+   "length_mm": 125.0,
+   "layup": "[(0/90)f/(±45)f/0/(±45)f/(0/90)f]",
+   "n_plies": 5,
+   "mandrel": {
+    "shape": "round",
+    "od": 42.0
+   },
+   "warnings": [],
+   "geometry": {
+    "wall_mm": 2.094943820224719,
+    "wall_by_case_mm": {
+     "low": 2.094943820224719,
+     "nominal": 1.6539030159668835,
+     "high": 1.3966292134831462
+    },
+    "R_over_t": 10.52413515687852,
+    "od_mm": 46.18988764044944,
+    "basis": "wall/OD from the low property case (thickest plies); see wall_by_case_mm"
+   },
+   "laminate": {
+    "Ex": 31262.01371194304,
+    "Etheta": 16517.17971940402,
+    "Gxtheta": 5866.605041923549,
+    "nu_xtheta": 0.330062542068381,
+    "coupling": {
+     "unbalanced": false,
+     "unsymmetric": false,
+     "bend_twist": false,
+     "A16_rel": 3.760043927764156e-17,
+     "B_rel": 1.3665980794434663e-18,
+     "D16_rel": 3.009752926375188e-17
+    },
+    "basis": "low property case (other cases under by_case)"
+   },
+   "stiffness": {
+    "EA": 9072521.30242623,
+    "EI_in_plane": 2209286661.7898273,
+    "EI_lateral": 2209286661.7898273,
+    "GJ": 828924350.5933076,
+    "smeared": {
+     "EA": 9072521.302426232,
+     "EIy": 2210012729.5738363,
+     "EIz": 2210012729.5738363,
+     "GJ": 829458520.5865971
+    },
+    "plywise": {
+     "EA": 9072521.30242623,
+     "EIy": 2209286661.7898273,
+     "EIz": 2209286661.7898273,
+     "GJ": 828924350.5933076
+    },
+    "basis": "lower of smeared (Ex·I) and ply-by-ply; lowest of the low/nominal/high property cases"
+   },
+   "mass": {
+    "g_per_m": 360.4397196367627,
+    "per_tube_g": 45.054964954595334,
+    "total_g": 45.054964954595334,
+    "basis": "c-c length REQ-G01-HT-LENGTH x count 1; property case low",
+    "property_case": "low"
+   },
+   "comparison": {
+    "EI_in_plane": {
+     "value": 2209286661.7898273,
+     "target": 8216000000,
+     "ratio_target": 0.2689005187183334,
+     "floor": 8216000000,
+     "ratio_floor": 0.2689005187183334,
+     "property_case": "low"
+    },
+    "EI_lateral": {
+     "value": 2209286661.7898273,
+     "target": 8216000000,
+     "ratio_target": 0.2689005187183334,
+     "floor": 8216000000,
+     "ratio_floor": 0.2689005187183334,
+     "property_case": "low"
+    },
+    "GJ": {
+     "value": 828924350.5933076,
+     "target": 6338000000,
+     "ratio_target": 0.1307864232554919,
+     "floor": 6338000000,
+     "ratio_floor": 0.1307864232554919,
+     "property_case": "low"
+    },
+    "EA": {
+     "value": 9072521.30242623,
+     "target": 32580000,
+     "ratio_target": 0.2784690393623766,
+     "floor": 32580000,
+     "ratio_floor": 0.2784690393623766,
+     "property_case": "low"
+    },
+    "mass": {
+     "value": 45.054964954595334,
+     "benchmark_mass": 151,
+     "ratio": 0.298377251354936,
+     "requirement": "REQ-G01-HT-MASS-REF",
+     "note": "soft reference only; never a limit",
+     "property_case": "low"
+    },
+    "benchmark": {
+     "name": "Life Gravel HT",
+     "ids": [
+      "BM-SET-COL-LIFE-GRAVEL"
+     ]
+    }
+   },
+   "stability_capacities": {
+    "Ncr": 287271.378783102,
+    "Mcr": 3142224.8214994147,
+    "Tcr": 823878.2232729497,
+    "M_brazier": 2393451.4777421113,
+    "P_euler": 1395506.2630700092,
+    "R": 22.04747191011236,
+    "R_over_t": 10.52413515687852,
+    "knockdown": {
+     "phi": 0.20275577169727307,
+     "axial": 0.834646339243382,
+     "bending": 0.865845143159725,
+     "torsion": 0.67
+    },
+    "classical_mode": {
+     "Nx": 2484.5697859734864,
+     "m": 10,
+     "n": 0
+    }
+   },
+   "cases": [
+    {
+     "case": "DB-FMASS",
+     "kind": "impact",
+     "fos": 1.0,
+     "load_id": "REQ-G01-HT-LOAD-DB-FMASS",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 2300,
+      "T": 0,
+      "M": 1050000
+     },
+     "strain_margin": -0.9523463712985724,
+     "tsai_wu_margin": -0.8928443462454644,
+     "buckling_margin": 1.9225708164222977
+    },
+    {
+     "case": "DB-FORK-REACTION",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-HT-LOAD-DB-FORK-REACTION",
+     "loads": {
+      "N_tension": 263,
+      "N_compression": 263,
+      "T": 0,
+      "M": 119000
+     },
+     "strain_margin": -0.789805878528951,
+     "tsai_wu_margin": -0.05470621521649699,
+     "buckling_margin": 16.187992917807314
+    },
+    {
+     "case": "DB-HFAT",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-HT-LOAD-DB-HFAT",
+     "loads": {
+      "N_tension": 495,
+      "N_compression": 257,
+      "T": 0,
+      "M": 223000
+     },
+     "strain_margin": -0.8865978167467218,
+     "tsai_wu_margin": -0.48981897114811035,
+     "buckling_margin": 8.2768532819138
+    },
+    {
+     "case": "DB-IMPACT-ENERGY",
+     "kind": "impact",
+     "fos": 1.0,
+     "load_id": "REQ-G01-HT-LOAD-DB-IMPACT-ENERGY",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 2480,
+      "T": 0,
+      "M": 1130000
+     },
+     "strain_margin": -0.955722002531971,
+     "tsai_wu_margin": -0.9004350529262153,
+     "buckling_margin": 1.7155409059614244
+    },
+    {
+     "case": "DB-PEDAL",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-HT-LOAD-DB-PEDAL",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 205,
+      "T": 104000,
+      "M": 140000
+     },
+     "strain_margin": -0.8602872305827979,
+     "tsai_wu_margin": -0.34061932476504375,
+     "buckling_margin": 3.418539998421674
+    },
+    {
+     "case": "DB-PEDAL-OVERLOAD",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-HT-LOAD-DB-PEDAL-OVERLOAD",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 281,
+      "T": 279000,
+      "M": 319000
+     },
+     "strain_margin": -0.9276776095141411,
+     "tsai_wu_margin": -0.8259389551303774,
+     "buckling_margin": 0.6931320329049584
+    },
+    {
+     "case": "DB-REAR-TRI",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-HT-LOAD-DB-REAR-TRI",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 408,
+      "T": 0,
+      "M": 225000
+     },
+     "strain_margin": -0.8883743287735906,
+     "tsai_wu_margin": -0.49792490658956146,
+     "buckling_margin": 8.129221684516201
+    },
+    {
+     "case": "DB-VFAT",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-HT-LOAD-DB-VFAT",
+     "loads": {
+      "N_tension": 152,
+      "N_compression": 0,
+      "T": 0,
+      "M": 66600
+     },
+     "strain_margin": -0.615675881998722,
+     "tsai_wu_margin": 0.7297178809950129,
+     "buckling_margin": 30.45370191691106
+    },
+    {
+     "case": "R-BAR-CURB",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-HT-LOAD-R-BAR-CURB",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 669,
+      "T": 0,
+      "M": 79800
+     },
+     "strain_margin": -0.6070647805320536,
+     "tsai_wu_margin": -0.1181639578473277,
+     "buckling_margin": 23.04583685081301
+    },
+    {
+     "case": "R-BRAKE",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-HT-LOAD-R-BRAKE",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 918,
+      "T": 0,
+      "M": 145000
+     },
+     "strain_margin": -0.7793631552977772,
+     "tsai_wu_margin": -0.5045319859229492,
+     "buckling_margin": 12.511350114737187
+    },
+    {
+     "case": "R-FORK-CURB",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-HT-LOAD-R-FORK-CURB",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 791,
+      "T": 0,
+      "M": 356000
+     },
+     "strain_margin": -0.9063293900621217,
+     "tsai_wu_margin": -0.7893711497892267,
+     "buckling_margin": 4.744699029336054
+    },
+    {
+     "case": "R-FRONT-IMPACT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-HT-LOAD-R-FRONT-IMPACT",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 1560,
+      "T": 0,
+      "M": 245000
+     },
+     "strain_margin": -0.8694658616520377,
+     "tsai_wu_margin": -0.7068723370678298,
+     "buckling_margin": 6.993543988326549
+    },
+    {
+     "case": "R-REAR-IMPACT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-HT-LOAD-R-REAR-IMPACT",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 2310,
+      "T": 0,
+      "M": 441000
+     },
+     "strain_margin": -0.9266627539417307,
+     "tsai_wu_margin": -0.8352554965304061,
+     "buckling_margin": 3.492738521853777
+    },
+    {
+     "case": "R-SADDLE",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-HT-LOAD-R-SADDLE",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 33.6,
+      "T": 0,
+      "M": 63100
+     },
+     "strain_margin": -0.4621642265270334,
+     "tsai_wu_margin": 0.2100854854115366,
+     "buckling_margin": 32.006118064915235
+    },
+    {
+     "case": "R-SPRINT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-HT-LOAD-R-SPRINT",
+     "loads": {
+      "N_tension": 556,
+      "N_compression": 0,
+      "T": 84600,
+      "M": 171000
+     },
+     "strain_margin": -0.8004211597747749,
+     "tsai_wu_margin": -0.5649053659737167,
+     "buckling_margin": 3.9960381150926683
+    }
+   ],
+   "checks": [
+    {
+     "id": "STIFF-EI-IN-PLANE",
+     "requirement": "REQ-G01-HT-EI",
+     "margin": -0.7310994812816666,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "2.21e+09 vs target 8.22e+09 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EI-IN-PLANE",
+     "requirement": "REQ-G01-HT-STIFFNESS-FLOOR",
+     "margin": -0.7310994812816666,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "2.21e+09 vs floor 8.22e+09 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STIFF-EI-LATERAL",
+     "requirement": "REQ-G01-HT-EI",
+     "margin": -0.7310994812816666,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "2.21e+09 vs target 8.22e+09 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EI-LATERAL",
+     "requirement": "REQ-G01-HT-STIFFNESS-FLOOR",
+     "margin": -0.7310994812816666,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "2.21e+09 vs floor 8.22e+09 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STIFF-GJ",
+     "requirement": "REQ-G01-HT-GJ",
+     "margin": -0.8692135767445082,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "8.29e+08 vs target 6.34e+09 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-GJ",
+     "requirement": "REQ-G01-HT-STIFFNESS-FLOOR",
+     "margin": -0.8692135767445082,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "8.29e+08 vs floor 6.34e+09 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STIFF-EA",
+     "requirement": "REQ-G01-HT-EA",
+     "margin": -0.7215309606376235,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "9.07e+06 vs target 3.26e+07 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EA",
+     "requirement": "REQ-G01-HT-STIFFNESS-FLOOR",
+     "margin": -0.7215309606376235,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "9.07e+06 vs floor 3.26e+07 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STRAIN-ULT",
+     "requirement": "REQ-G01-HT-STRENGTH",
+     "margin": -0.955722002531971,
+     "pass": false,
+     "case": "DB-IMPACT-ENERGY",
+     "location": "N compression, bending-compression side, +T",
+     "ply": "ply 5 TW (0/90)f",
+     "detail": "eps1 = -12086 µε vs limit 535 µε (_ult)",
+     "property_case": "low"
+    },
+    {
+     "id": "STRAIN-FAT",
+     "requirement": "REQ-G01-HT-STRENGTH",
+     "margin": -0.8883743287735906,
+     "pass": false,
+     "case": "DB-REAR-TRI",
+     "location": "N compression, bending-compression side, +T",
+     "ply": "ply 5 TW (0/90)f",
+     "detail": "eps1 = -2397 µε vs limit 268 µε (_fat)",
+     "property_case": "low"
+    },
+    {
+     "id": "TSAI-WU",
+     "requirement": "REQ-G01-HT-STRENGTH",
+     "margin": -0.9004350529262153,
+     "pass": false,
+     "case": "DB-IMPACT-ENERGY",
+     "location": "N compression, bending-compression side, +T",
+     "ply": "ply 3 UD 0",
+     "detail": "Tsai-Wu index 31.2 at FoS x load; strength ratio 0.0996",
+     "property_case": "low"
+    },
+    {
+     "id": "BUCKLING-SHELL",
+     "requirement": "REQ-G01-HT-BUCKLING",
+     "margin": 0.05620542396323458,
+     "pass": true,
+     "case": "DB-PEDAL-OVERLOAD",
+     "location": "wall",
+     "ply": "",
+     "detail": "N/Ncr 0.00231 + M/Mcr 0.238 + (T/Tcr)^2 0.669",
+     "property_case": "high"
+    },
+    {
+     "id": "BRAZIER",
+     "requirement": "REQ-G01-HT-BUCKLING",
+     "margin": 0.5661565023346751,
+     "pass": true,
+     "case": "DB-IMPACT-ENERGY",
+     "location": "section",
+     "ply": "",
+     "detail": "M_brazier (knocked down) 1.77e+06 N·mm",
+     "property_case": "high"
+    },
+    {
+     "id": "COLUMN",
+     "requirement": "(additional)",
+     "margin": 401.74351026551494,
+     "pass": true,
+     "case": "R-REAR-IMPACT",
+     "location": "whole tube, pinned ends",
+     "ply": "",
+     "detail": "Euler 1.4e+06 N (no knockdown; additional check, not in requirements)",
+     "property_case": "low"
+    },
+    {
+     "id": "WALL-MIN",
+     "requirement": "REQ-G01-HT-WALL",
+     "margin": -0.00026541626116949324,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "thinnest-case cured wall 1.397 mm vs minimum 1.397 mm",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-OUTER-FABRIC",
+     "requirement": "REQ-G01-HT-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "outermost ply is fabric",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-INNER-FABRIC",
+     "requirement": "REQ-G01-HT-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "innermost ply is fabric",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-10PCT",
+     "requirement": "REQ-G01-HT-WALL",
+     "margin": 0.7877893984088671,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "fractions 0: 46%, +45: 18%, -45: 18%, 90: 18% (lowest +45)",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-HOOP",
+     "requirement": "REQ-G01-HT-WALL",
+     "margin": 0.7877893984088671,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "hoop fraction 18% (>= 10 %)",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-R-OVER-T",
+     "requirement": "REQ-G01-HT-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "R/t = 10.5 >= 10",
+     "property_case": "geometry"
+    }
+   ],
+   "pass": false,
+   "governing": {
+    "id": "STRAIN-ULT",
+    "margin": -0.955722002531971,
+    "case": "DB-IMPACT-ENERGY",
+    "location": "N compression, bending-compression side, +T",
+    "ply": "ply 5 TW (0/90)f",
+    "property_case": "low"
+   },
+   "by_case": {
+    "low": {
+     "stiffness": {
+      "EA": 9072521.30242623,
+      "EI_in_plane": 2209286661.7898273,
+      "EI_lateral": 2209286661.7898273,
+      "GJ": 828924350.5933076
+     },
+     "mass_total_g": 45.054964954595334,
+     "wall_mm": 2.094943820224719,
+     "laminate": {
+      "Ex": 31262.01371194304,
+      "Etheta": 16517.17971940402,
+      "Gxtheta": 5866.605041923549
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.955722002531971,
+      "case": "DB-IMPACT-ENERGY",
+      "location": "N compression, bending-compression side, +T",
+      "ply": "ply 5 TW (0/90)f"
+     }
+    },
+    "nominal": {
+     "stiffness": {
+      "EA": 9991040.891137965,
+      "EI_in_plane": 2382820347.14697,
+      "EI_lateral": 2382820347.14697,
+      "GJ": 876824641.1771232
+     },
+     "mass_total_g": 37.4367828009898,
+     "wall_mm": 1.6539030159668835,
+     "laminate": {
+      "Ex": 44048.157338956036,
+      "Etheta": 22861.116910496876,
+      "Gxtheta": 8105.8769691477255
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.918585388503122,
+      "case": "DB-IMPACT-ENERGY",
+      "location": "N compression, bending-compression side, +T",
+      "ply": "ply 3 UD 0"
+     }
+    },
+    "high": {
+     "stiffness": {
+      "EA": 10562827.358686948,
+      "EI_in_plane": 2488706093.0034003,
+      "EI_lateral": 2488706093.0034003,
+      "GJ": 897858203.4552487
+     },
+     "mass_total_g": 32.92643993086536,
+     "wall_mm": 1.396629213483146,
+     "laminate": {
+      "Ex": 55474.473548799935,
+      "Etheta": 28222.994274763863,
+      "Gxtheta": 10008.02563005605
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.8635576613240027,
+      "case": "DB-IMPACT-ENERGY",
+      "location": "N compression, bending-compression side, +T",
+      "ply": "ply 3 UD 0"
+     }
+    }
+   }
+  },
+  "CS": {
+   "name": "CS",
+   "count": 2,
+   "length_mm": 436.6,
+   "layup": "[(0/90)f/(±45)f/0₂/(±45)f/(0/90)f]",
+   "n_plies": 6,
+   "mandrel": {
+    "shape": "oval",
+    "width": 12.0,
+    "height": 24.0
+   },
+   "warnings": [],
+   "geometry": {
+    "wall_mm": 2.691760299625468,
+    "wall_by_case_mm": {
+     "low": 2.691760299625468,
+     "nominal": 2.1250739207569485,
+     "high": 1.7945068664169788
+    },
+    "R_over_t": 9.416098511200781,
+    "width_mm": 17.383520599250936,
+    "height_mm": 29.383520599250936,
+    "basis": "wall/OD from the low property case (thickest plies); see wall_by_case_mm"
+   },
+   "laminate": {
+    "Ex": 36909.126203643995,
+    "Etheta": 13525.928637711617,
+    "Gxtheta": 4715.359407356005,
+    "nu_xtheta": 0.3296387375596581,
+    "coupling": {
+     "unbalanced": false,
+     "unsymmetric": false,
+     "bend_twist": false,
+     "A16_rel": 2.5252833790968615e-17,
+     "B_rel": 1.3061887376498348e-17,
+     "D16_rel": 3.468537098129141e-17
+    },
+    "basis": "low property case (other cases under by_case)"
+   },
+   "stiffness": {
+    "EA": 6615460.4069942385,
+    "EI_in_plane": 514541078.6921948,
+    "EI_lateral": 208925870.772664,
+    "GJ": 71339386.68534993,
+    "smeared": {
+     "EA": 6615460.4069942385,
+     "EIy": 516288271.0448178,
+     "EIz": 210245149.76666304,
+     "GJ": 73330838.52223441
+    },
+    "plywise": {
+     "EA": 6615460.406994244,
+     "EIy": 514541078.6921948,
+     "EIz": 208925870.772664,
+     "GJ": 73330838.52223441
+    },
+    "basis": "lower of smeared (Ex·I) and ply-by-ply; lowest of the low/nominal/high property cases"
+   },
+   "mass": {
+    "g_per_m": 222.61165924528575,
+    "per_tube_g": 97.19225042649177,
+    "total_g": 194.38450085298354,
+    "basis": "c-c length REQ-G01-CS-LENGTH x count 2; property case low",
+    "property_case": "low"
+   },
+   "comparison": {
+    "EI_in_plane": {
+     "value": 514541078.6921948,
+     "target": 1246000000,
+     "ratio_target": 0.41295431676741157,
+     "floor": 1246000000,
+     "ratio_floor": 0.41295431676741157,
+     "property_case": "low"
+    },
+    "EI_lateral": {
+     "value": 208925870.772664,
+     "target": 505600000,
+     "ratio_target": 0.41322363681302215,
+     "floor": 505600000,
+     "ratio_floor": 0.41322363681302215,
+     "property_case": "low"
+    },
+    "GJ": {
+     "value": 71339386.68534993,
+     "target": 543300000,
+     "ratio_target": 0.13130754037428663,
+     "floor": 543300000,
+     "ratio_floor": 0.13130754037428663,
+     "property_case": "high"
+    },
+    "EA": {
+     "value": 6615460.4069942385,
+     "target": 13690000,
+     "ratio_target": 0.48323304652989324,
+     "floor": 13690000,
+     "ratio_floor": 0.48323304652989324,
+     "property_case": "low"
+    },
+    "mass": {
+     "value": 194.38450085298354,
+     "benchmark_mass": 444,
+     "ratio": 0.437802929849062,
+     "requirement": "REQ-G01-CS-MASS-REF",
+     "note": "soft reference only; never a limit",
+     "property_case": "low"
+    },
+    "benchmark": {
+     "name": "Life Gravel CS",
+     "ids": [
+      "BM-SET-COL-LIFE-GRAVEL"
+     ]
+    }
+   },
+   "stability_capacities": {
+    "Ncr": 183562.1140870055,
+    "Mcr": 690450.9472800592,
+    "Tcr": 245770.73604610766,
+    "M_brazier": 811415.7363110901,
+    "P_euler": 10817.440212742653,
+    "R": 25.345880149812736,
+    "R_over_t": 9.416098511200781,
+    "knockdown": {
+     "phi": 0.19178538737186954,
+     "axial": 0.8427610919065764,
+     "bending": 0.8724288104147696,
+     "torsion": 0.67
+    },
+    "classical_mode": {
+     "Nx": 3271.059907344158,
+     "m": 26,
+     "n": 0
+    }
+   },
+   "cases": [
+    {
+     "case": "DB-FMASS",
+     "kind": "impact",
+     "fos": 1.0,
+     "load_id": "REQ-G01-CS-LOAD-DB-FMASS",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 3750,
+      "T": 10000,
+      "M": 246000
+     },
+     "strain_margin": -0.9504545624200003,
+     "tsai_wu_margin": -0.8866020666300639,
+     "buckling_margin": 1.624241591668913
+    },
+    {
+     "case": "DB-FORK-REACTION",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-CS-LOAD-DB-FORK-REACTION",
+     "loads": {
+      "N_tension": 328,
+      "N_compression": 328,
+      "T": 839,
+      "M": 25600
+     },
+     "strain_margin": -0.7599401537183754,
+     "tsai_wu_margin": 0.09897852095956705,
+     "buckling_margin": 16.02345364220617
+    },
+    {
+     "case": "DB-HFAT",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-CS-LOAD-DB-HFAT",
+     "loads": {
+      "N_tension": 616,
+      "N_compression": 320,
+      "T": 1580,
+      "M": 48200
+     },
+     "strain_margin": -0.8697066880912407,
+     "tsai_wu_margin": -0.40353018274863717,
+     "buckling_margin": 8.243117230290789
+    },
+    {
+     "case": "DB-IMPACT-ENERGY",
+     "kind": "impact",
+     "fos": 1.0,
+     "load_id": "REQ-G01-CS-LOAD-DB-IMPACT-ENERGY",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 4040,
+      "T": 10800,
+      "M": 265000
+     },
+     "strain_margin": -0.954007095419679,
+     "tsai_wu_margin": -0.8947331249707303,
+     "buckling_margin": 1.4359356317021081
+    },
+    {
+     "case": "DB-PEDAL",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-CS-LOAD-DB-PEDAL",
+     "loads": {
+      "N_tension": 386,
+      "N_compression": 2070,
+      "T": 37000,
+      "M": 51600
+     },
+     "strain_margin": -0.9148773659123569,
+     "tsai_wu_margin": -0.5973303980616087,
+     "buckling_margin": 2.3404463328959464
+    },
+    {
+     "case": "DB-PEDAL-OVERLOAD",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-CS-LOAD-DB-PEDAL-OVERLOAD",
+     "loads": {
+      "N_tension": 1750,
+      "N_compression": 1100,
+      "T": 94400,
+      "M": 130000
+     },
+     "strain_margin": -0.9541788212584568,
+     "tsai_wu_margin": -0.8900538753755072,
+     "buckling_margin": 0.3513658341836725
+    },
+    {
+     "case": "DB-REAR-TRI",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-CS-LOAD-DB-REAR-TRI",
+     "loads": {
+      "N_tension": 616,
+      "N_compression": 0,
+      "T": 54.7,
+      "M": 1700
+     },
+     "strain_margin": 2.78331294637716,
+     "tsai_wu_margin": 16.319597436654398,
+     "buckling_margin": 267.58805510965766
+    },
+    {
+     "case": "DB-VFAT",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-CS-LOAD-DB-VFAT",
+     "loads": {
+      "N_tension": 312,
+      "N_compression": 0,
+      "T": 158,
+      "M": 9280
+     },
+     "strain_margin": -0.3069362059438392,
+     "tsai_wu_margin": 2.1731850307959144,
+     "buckling_margin": 48.488398019962204
+    },
+    {
+     "case": "R-BAR-CURB",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-CS-LOAD-R-BAR-CURB",
+     "loads": {
+      "N_tension": 30.6,
+      "N_compression": 0,
+      "T": 231,
+      "M": 7130
+     },
+     "strain_margin": 0.20273623353738635,
+     "tsai_wu_margin": 1.7529912889983517,
+     "buckling_margin": 63.03216159817022
+    },
+    {
+     "case": "R-BRAKE",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-CS-LOAD-R-BRAKE",
+     "loads": {
+      "N_tension": 36.7,
+      "N_compression": 64.7,
+      "T": 1210,
+      "M": 36900
+     },
+     "strain_margin": -0.7690725933646129,
+     "tsai_wu_margin": -0.4714220950890464,
+     "buckling_margin": 11.290449311922204
+    },
+    {
+     "case": "R-FORK-CURB",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-CS-LOAD-R-FORK-CURB",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 986,
+      "T": 2520,
+      "M": 77100
+     },
+     "strain_margin": -0.8937130593737825,
+     "tsai_wu_margin": -0.7567123957819613,
+     "buckling_margin": 4.653112893928191
+    },
+    {
+     "case": "R-FRONT-IMPACT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-CS-LOAD-R-FRONT-IMPACT",
+     "loads": {
+      "N_tension": 445,
+      "N_compression": 0,
+      "T": 504,
+      "M": 15500
+     },
+     "strain_margin": -0.44674133257280235,
+     "tsai_wu_margin": 0.26637429827212356,
+     "buckling_margin": 28.453059697820777
+    },
+    {
+     "case": "R-REAR-IMPACT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-CS-LOAD-R-REAR-IMPACT",
+     "loads": {
+      "N_tension": 1140,
+      "N_compression": 0,
+      "T": 821,
+      "M": 31200
+     },
+     "strain_margin": -0.7251439312461037,
+     "tsai_wu_margin": -0.37083157196329475,
+     "buckling_margin": 13.673469782760963
+    },
+    {
+     "case": "R-SADDLE",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-CS-LOAD-R-SADDLE",
+     "loads": {
+      "N_tension": 330,
+      "N_compression": 0,
+      "T": 55.3,
+      "M": 4100
+     },
+     "strain_margin": 1.0915876451516011,
+     "tsai_wu_margin": 3.788246108298205,
+     "buckling_margin": 111.10771515316081
+    },
+    {
+     "case": "R-SPRINT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-CS-LOAD-R-SPRINT",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 3600,
+      "T": 40100,
+      "M": 79400
+     },
+     "strain_margin": -0.9072723201936729,
+     "tsai_wu_margin": -0.7943282319292451,
+     "buckling_margin": 1.734464974947882
+    }
+   ],
+   "checks": [
+    {
+     "id": "STIFF-EI-IN-PLANE",
+     "requirement": "REQ-G01-CS-EI",
+     "margin": -0.5870456832325884,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "5.15e+08 vs target 1.25e+09 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EI-IN-PLANE",
+     "requirement": "REQ-G01-CS-STIFFNESS-FLOOR",
+     "margin": -0.5870456832325884,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "5.15e+08 vs floor 1.25e+09 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STIFF-EI-LATERAL",
+     "requirement": "REQ-G01-CS-EI",
+     "margin": -0.5867763631869778,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "2.09e+08 vs target 5.06e+08 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EI-LATERAL",
+     "requirement": "REQ-G01-CS-STIFFNESS-FLOOR",
+     "margin": -0.5867763631869778,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "2.09e+08 vs floor 5.06e+08 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STIFF-GJ",
+     "requirement": "REQ-G01-CS-GJ",
+     "margin": -0.8686924596257134,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "7.13e+07 vs target 5.43e+08 (benchmark equivalent)",
+     "property_case": "high"
+    },
+    {
+     "id": "FLOOR-GJ",
+     "requirement": "REQ-G01-CS-STIFFNESS-FLOOR",
+     "margin": -0.8686924596257134,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "7.13e+07 vs floor 5.43e+08 (benchmark thinnest section)",
+     "property_case": "high"
+    },
+    {
+     "id": "STIFF-EA",
+     "requirement": "REQ-G01-CS-EA",
+     "margin": -0.5167669534701067,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "6.62e+06 vs target 1.37e+07 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EA",
+     "requirement": "REQ-G01-CS-STIFFNESS-FLOOR",
+     "margin": -0.5167669534701067,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "6.62e+06 vs floor 1.37e+07 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STRAIN-ULT",
+     "requirement": "REQ-G01-CS-STRENGTH",
+     "margin": -0.9541788212584568,
+     "pass": false,
+     "case": "DB-PEDAL-OVERLOAD",
+     "location": "N compression, bending-compression side, -T",
+     "ply": "ply 5 TW (±45)f",
+     "detail": "eps1 = -11679 µε vs limit 535 µε (_ult)",
+     "property_case": "low"
+    },
+    {
+     "id": "STRAIN-FAT",
+     "requirement": "REQ-G01-CS-STRENGTH",
+     "margin": -0.9148773659123569,
+     "pass": false,
+     "case": "DB-PEDAL",
+     "location": "N compression, bending-compression side, -T",
+     "ply": "ply 5 TW (±45)f",
+     "detail": "eps1 = -3143 µε vs limit 268 µε (_fat)",
+     "property_case": "low"
+    },
+    {
+     "id": "TSAI-WU",
+     "requirement": "REQ-G01-CS-STRENGTH",
+     "margin": -0.8947331249707303,
+     "pass": false,
+     "case": "DB-IMPACT-ENERGY",
+     "location": "N compression, bending-compression side, +T",
+     "ply": "ply 6 TW (0/90)f",
+     "detail": "Tsai-Wu index 40.3 at FoS x load; strength ratio 0.105",
+     "property_case": "low"
+    },
+    {
+     "id": "BUCKLING-SHELL",
+     "requirement": "REQ-G01-CS-BUCKLING",
+     "margin": -0.18590881893061828,
+     "pass": false,
+     "case": "DB-PEDAL-OVERLOAD",
+     "location": "wall",
+     "ply": "",
+     "detail": "N/Ncr 0.0132 + M/Mcr 0.423 + (T/Tcr)^2 0.973",
+     "property_case": "high"
+    },
+    {
+     "id": "BRAZIER",
+     "requirement": "REQ-G01-CS-BUCKLING",
+     "margin": 1.0780509677707792,
+     "pass": true,
+     "case": "DB-IMPACT-ENERGY",
+     "location": "section",
+     "ply": "",
+     "detail": "M_brazier (knocked down) 5.51e+05 N·mm",
+     "property_case": "high"
+    },
+    {
+     "id": "COLUMN",
+     "requirement": "(additional)",
+     "margin": 1.003229669026417,
+     "pass": true,
+     "case": "R-SPRINT",
+     "location": "whole tube, pinned ends",
+     "ply": "",
+     "detail": "Euler 1.08e+04 N (no knockdown; additional check, not in requirements)",
+     "property_case": "low"
+    },
+    {
+     "id": "WALL-MIN",
+     "requirement": "REQ-G01-CS-WALL",
+     "margin": 0.47211391830761174,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "thinnest-case cured wall 1.795 mm vs minimum 1.219 mm",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-OUTER-FABRIC",
+     "requirement": "REQ-G01-CS-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "outermost ply is fabric",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-INNER-FABRIC",
+     "requirement": "REQ-G01-CS-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "innermost ply is fabric",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-10PCT",
+     "requirement": "REQ-G01-CS-WALL",
+     "margin": 0.3914011409489353,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "fractions 0: 58%, +45: 14%, -45: 14%, 90: 14% (lowest +45)",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-HOOP",
+     "requirement": "REQ-G01-CS-WALL",
+     "margin": 0.3914011409489353,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "hoop fraction 14% (>= 10 %)",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-R-OVER-T",
+     "requirement": "REQ-G01-CS-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "R/t = 9.4 < 10: thick-tube correction applied (ply-by-ply radii for stiffness and strain)",
+     "property_case": "geometry"
+    }
+   ],
+   "pass": false,
+   "governing": {
+    "id": "STRAIN-ULT",
+    "margin": -0.9541788212584568,
+    "case": "DB-PEDAL-OVERLOAD",
+    "location": "N compression, bending-compression side, -T",
+    "ply": "ply 5 TW (±45)f",
+    "property_case": "low"
+   },
+   "by_case": {
+    "low": {
+     "stiffness": {
+      "EA": 6615460.4069942385,
+      "EI_in_plane": 514541078.6921948,
+      "EI_lateral": 208925870.772664,
+      "GJ": 73330838.52223441
+     },
+     "mass_total_g": 194.38450085298354,
+     "wall_mm": 2.691760299625468,
+     "laminate": {
+      "Ex": 36909.126203643995,
+      "Etheta": 13525.928637711617,
+      "Gxtheta": 4715.359407356005
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.9541788212584568,
+      "case": "DB-PEDAL-OVERLOAD",
+      "location": "N compression, bending-compression side, -T",
+      "ply": "ply 5 TW (±45)f"
+     }
+    },
+    "nominal": {
+     "stiffness": {
+      "EA": 7201206.199422268,
+      "EI_in_plane": 531872017.04681844,
+      "EI_lateral": 209327109.8333807,
+      "GJ": 72486033.72525351
+     },
+     "mass_total_g": 158.78654809893885,
+     "wall_mm": 2.1250739207569485,
+     "laminate": {
+      "Ex": 52289.05364534284,
+      "Etheta": 18688.5408616081,
+      "Gxtheta": 6503.420048976839
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.913647374018892,
+      "case": "DB-IMPACT-ENERGY",
+      "location": "N compression, bending-compression side, +T",
+      "ply": "ply 4 UD 0"
+     }
+    },
+    "high": {
+     "stiffness": {
+      "EA": 7583420.32114479,
+      "EI_in_plane": 543269862.3666904,
+      "EI_lateral": 209796447.72587767,
+      "GJ": 71339386.68534993
+     },
+     "mass_total_g": 138.23285020201726,
+     "wall_mm": 1.7945068664169788,
+     "laminate": {
+      "Ex": 66269.75478867734,
+      "Etheta": 23057.070504315932,
+      "Gxtheta": 8033.081204427187
+     },
+     "governing": {
+      "id": "STIFF-GJ",
+      "margin": -0.8686924596257134,
+      "case": "",
+      "location": "",
+      "ply": ""
+     }
+    }
+   }
+  },
+  "SS": {
+   "name": "SS",
+   "count": 2,
+   "length_mm": 523.1,
+   "layup": "[(0/90)f/(±45)f/0/(±45)f/(0/90)f]",
+   "n_plies": 5,
+   "mandrel": {
+    "shape": "round",
+    "od": 11.0
+   },
+   "warnings": [],
+   "geometry": {
+    "wall_mm": 2.094943820224719,
+    "wall_by_case_mm": {
+     "low": 2.094943820224719,
+     "nominal": 1.6539030159668835,
+     "high": 1.3966292134831462
+    },
+    "R_over_t": 3.1253687315634218,
+    "od_mm": 15.189887640449438,
+    "basis": "wall/OD from the low property case (thickest plies); see wall_by_case_mm"
+   },
+   "laminate": {
+    "Ex": 31262.01371194304,
+    "Etheta": 16517.17971940402,
+    "Gxtheta": 5866.605041923549,
+    "nu_xtheta": 0.330062542068381,
+    "coupling": {
+     "unbalanced": false,
+     "unsymmetric": false,
+     "bend_twist": false,
+     "A16_rel": 3.760043927764156e-17,
+     "B_rel": 1.3665980794434663e-18,
+     "D16_rel": 3.009752926375188e-17
+    },
+    "basis": "low property case (other cases under by_case)"
+   },
+   "stiffness": {
+    "EA": 2694280.714982389,
+    "EI_in_plane": 58569963.365303636,
+    "EI_lateral": 58569963.365303636,
+    "GJ": 21102789.21951209,
+    "smeared": {
+     "EA": 2694280.7149823904,
+     "EIy": 59229162.134082526,
+     "EIz": 59229162.134082526,
+     "GJ": 22229796.48121453
+    },
+    "plywise": {
+     "EA": 2694280.714982389,
+     "EIy": 59013540.65874863,
+     "EIz": 59013540.65874863,
+     "GJ": 22071163.190261953
+    },
+    "basis": "lower of smeared (Ex·I) and ply-by-ply; lowest of the low/nominal/high property cases"
+   },
+   "mass": {
+    "g_per_m": 107.04034227743115,
+    "per_tube_g": 55.99280304532424,
+    "total_g": 111.98560609064847,
+    "basis": "c-c length REQ-G01-SS-LENGTH x count 2; property case low",
+    "property_case": "low"
+   },
+   "comparison": {
+    "EI_in_plane": {
+     "value": 58569963.365303636,
+     "target": 202900000,
+     "ratio_target": 0.28866418612766703,
+     "floor": 95180000,
+     "ratio_floor": 0.6153599849264934,
+     "property_case": "high"
+    },
+    "EI_lateral": {
+     "value": 58569963.365303636,
+     "target": 202900000,
+     "ratio_target": 0.28866418612766703,
+     "floor": 95180000,
+     "ratio_floor": 0.6153599849264934,
+     "property_case": "high"
+    },
+    "GJ": {
+     "value": 21102789.21951209,
+     "target": 130300000,
+     "ratio_target": 0.16195540460101374,
+     "floor": 73430000,
+     "ratio_floor": 0.2873864799061976,
+     "property_case": "high"
+    },
+    "EA": {
+     "value": 2694280.714982389,
+     "target": 6648000,
+     "ratio_target": 0.4052768825184099,
+     "floor": 5449000,
+     "ratio_floor": 0.4944541594755715,
+     "property_case": "low"
+    },
+    "mass": {
+     "value": 111.98560609064847,
+     "benchmark_mass": 260,
+     "ratio": 0.4307138695794172,
+     "requirement": "REQ-G01-SS-MASS-REF",
+     "note": "soft reference only; never a limit",
+     "property_case": "low"
+    },
+    "benchmark": {
+     "name": "Life Gravel SS",
+     "ids": [
+      "BM-COL-TZ160V560S116",
+      "BM-SET-COL-LIFE-GRAVEL"
+     ]
+    }
+   },
+   "stability_capacities": {
+    "Ncr": 310408.29200150893,
+    "Mcr": 912770.7277781426,
+    "Tcr": 448973.2297151238,
+    "M_brazier": 758143.6706711252,
+    "P_euler": 2128.5407907656195,
+    "R": 6.5474719101123595,
+    "R_over_t": 3.1253687315634218,
+    "knockdown": {
+     "phi": 0.11049195268285204,
+     "axial": 0.9057495756442988,
+     "bending": 0.9235326745793369,
+     "torsion": 0.67
+    },
+    "classical_mode": {
+     "Nx": 8330.511392614919,
+     "m": 73,
+     "n": 0
+    }
+   },
+   "cases": [
+    {
+     "case": "DB-FMASS",
+     "kind": "impact",
+     "fos": 1.0,
+     "load_id": "REQ-G01-SS-LOAD-DB-FMASS",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 558,
+      "T": 2370,
+      "M": 28700
+     },
+     "strain_margin": -0.8628111270425153,
+     "tsai_wu_margin": -0.6861352232595539,
+     "buckling_margin": 28.36124313774438
+    },
+    {
+     "case": "DB-FORK-REACTION",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-SS-LOAD-DB-FORK-REACTION",
+     "loads": {
+      "N_tension": 58.1,
+      "N_compression": 58.1,
+      "T": 192,
+      "M": 3080
+     },
+     "strain_margin": -0.35981256760402247,
+     "tsai_wu_margin": 1.9303081626994034,
+     "buckling_margin": 183.56265233449167
+    },
+    {
+     "case": "DB-HFAT",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-SS-LOAD-DB-HFAT",
+     "loads": {
+      "N_tension": 109,
+      "N_compression": 56.8,
+      "T": 361,
+      "M": 5790
+     },
+     "strain_margin": -0.650804162755148,
+     "tsai_wu_margin": 0.5983234182442216,
+     "buckling_margin": 99.64548419885693
+    },
+    {
+     "case": "DB-IMPACT-ENERGY",
+     "kind": "impact",
+     "fos": 1.0,
+     "load_id": "REQ-G01-SS-LOAD-DB-IMPACT-ENERGY",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 602,
+      "T": 2560,
+      "M": 30900
+     },
+     "strain_margin": -0.8725924294591588,
+     "tsai_wu_margin": -0.7085146864324854,
+     "buckling_margin": 26.263749581473135
+    },
+    {
+     "case": "DB-PEDAL",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-SS-LOAD-DB-PEDAL",
+     "loads": {
+      "N_tension": 204,
+      "N_compression": 1250,
+      "T": 2210,
+      "M": 22600
+     },
+     "strain_margin": -0.9206620157176604,
+     "tsai_wu_margin": -0.6370249474163414,
+     "buckling_margin": 21.518603161077326
+    },
+    {
+     "case": "DB-PEDAL-OVERLOAD",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-SS-LOAD-DB-PEDAL-OVERLOAD",
+     "loads": {
+      "N_tension": 1210,
+      "N_compression": 2620,
+      "T": 5290,
+      "M": 66300
+     },
+     "strain_margin": -0.9624666419228342,
+     "tsai_wu_margin": -0.9141187447714083,
+     "buckling_margin": 7.056000263394832
+    },
+    {
+     "case": "DB-REAR-TRI",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-SS-LOAD-DB-REAR-TRI",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 1160,
+      "T": 24.9,
+      "M": 574
+     },
+     "strain_margin": -0.4695442320191857,
+     "tsai_wu_margin": 1.3438192904218145,
+     "buckling_margin": 151.6750484778279
+    },
+    {
+     "case": "DB-VFAT",
+     "kind": "fatigue",
+     "fos": 1.0,
+     "load_id": "REQ-G01-SS-LOAD-DB-VFAT",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 631,
+      "T": 616,
+      "M": 20500
+     },
+     "strain_margin": -0.9068518285649231,
+     "tsai_wu_margin": -0.5734796435901072,
+     "buckling_margin": 26.13499883080633
+    },
+    {
+     "case": "R-BAR-CURB",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-SS-LOAD-R-BAR-CURB",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 62.5,
+      "T": 41.6,
+      "M": 679
+     },
+     "strain_margin": 2.2261556439535704,
+     "tsai_wu_margin": 6.384626581680906,
+     "buckling_margin": 697.6410476595432
+    },
+    {
+     "case": "R-BRAKE",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-SS-LOAD-R-BRAKE",
+     "loads": {
+      "N_tension": 138,
+      "N_compression": 64.8,
+      "T": 286,
+      "M": 4670
+     },
+     "strain_margin": -0.4292507964104878,
+     "tsai_wu_margin": 0.3062403344780944,
+     "buckling_margin": 122.45245814223738
+    },
+    {
+     "case": "R-FORK-CURB",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-SS-LOAD-R-FORK-CURB",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 175,
+      "T": 578,
+      "M": 9270
+     },
+     "strain_margin": -0.7164042741633911,
+     "tsai_wu_margin": -0.350953577028725,
+     "buckling_margin": 60.319003576113296
+    },
+    {
+     "case": "R-FRONT-IMPACT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-SS-LOAD-R-FRONT-IMPACT",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 845,
+      "T": 79.8,
+      "M": 1460
+     },
+     "strain_margin": -0.2886534199839199,
+     "tsai_wu_margin": 0.6081973555944455,
+     "buckling_margin": 152.9985883002507
+    },
+    {
+     "case": "R-REAR-IMPACT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-SS-LOAD-R-REAR-IMPACT",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 2220,
+      "T": 606,
+      "M": 20300
+     },
+     "strain_margin": -0.8961865586413084,
+     "tsai_wu_margin": -0.7623141104025559,
+     "buckling_margin": 21.63439351879735
+    },
+    {
+     "case": "R-SADDLE",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-SS-LOAD-R-SADDLE",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 642,
+      "T": 262,
+      "M": 8850
+     },
+     "strain_margin": -0.7409648736304361,
+     "tsai_wu_margin": -0.40693327825634873,
+     "buckling_margin": 55.53131634343988
+    },
+    {
+     "case": "R-SPRINT",
+     "kind": "static",
+     "fos": 1.5,
+     "load_id": "REQ-G01-SS-LOAD-R-SPRINT",
+     "loads": {
+      "N_tension": 0,
+      "N_compression": 1070,
+      "T": 3490,
+      "M": 21100
+     },
+     "strain_margin": -0.8853848414583623,
+     "tsai_wu_margin": -0.7382950453701039,
+     "buckling_margin": 22.25229913242818
+    }
+   ],
+   "checks": [
+    {
+     "id": "STIFF-EI-IN-PLANE",
+     "requirement": "REQ-G01-SS-EI",
+     "margin": -0.7113358138723329,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "5.86e+07 vs target 2.03e+08 (benchmark equivalent)",
+     "property_case": "high"
+    },
+    {
+     "id": "FLOOR-EI-IN-PLANE",
+     "requirement": "REQ-G01-SS-STIFFNESS-FLOOR",
+     "margin": -0.38464001507350665,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "5.86e+07 vs floor 9.52e+07 (benchmark thinnest section)",
+     "property_case": "high"
+    },
+    {
+     "id": "STIFF-EI-LATERAL",
+     "requirement": "REQ-G01-SS-EI",
+     "margin": -0.7113358138723329,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "5.86e+07 vs target 2.03e+08 (benchmark equivalent)",
+     "property_case": "high"
+    },
+    {
+     "id": "FLOOR-EI-LATERAL",
+     "requirement": "REQ-G01-SS-STIFFNESS-FLOOR",
+     "margin": -0.38464001507350665,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "5.86e+07 vs floor 9.52e+07 (benchmark thinnest section)",
+     "property_case": "high"
+    },
+    {
+     "id": "STIFF-GJ",
+     "requirement": "REQ-G01-SS-GJ",
+     "margin": -0.8380445953989862,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "2.11e+07 vs target 1.3e+08 (benchmark equivalent)",
+     "property_case": "high"
+    },
+    {
+     "id": "FLOOR-GJ",
+     "requirement": "REQ-G01-SS-STIFFNESS-FLOOR",
+     "margin": -0.7126135200938024,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "2.11e+07 vs floor 7.34e+07 (benchmark thinnest section)",
+     "property_case": "high"
+    },
+    {
+     "id": "STIFF-EA",
+     "requirement": "REQ-G01-SS-EA",
+     "margin": -0.5947231174815901,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "2.69e+06 vs target 6.65e+06 (benchmark equivalent)",
+     "property_case": "low"
+    },
+    {
+     "id": "FLOOR-EA",
+     "requirement": "REQ-G01-SS-STIFFNESS-FLOOR",
+     "margin": -0.5055458405244285,
+     "pass": false,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "2.69e+06 vs floor 5.45e+06 (benchmark thinnest section)",
+     "property_case": "low"
+    },
+    {
+     "id": "STRAIN-ULT",
+     "requirement": "REQ-G01-SS-STRENGTH",
+     "margin": -0.9624666419228342,
+     "pass": false,
+     "case": "DB-PEDAL-OVERLOAD",
+     "location": "N compression, bending-compression side, +T",
+     "ply": "ply 5 TW (0/90)f",
+     "detail": "eps1 = -14258 µε vs limit 535 µε (_ult)",
+     "property_case": "low"
+    },
+    {
+     "id": "STRAIN-FAT",
+     "requirement": "REQ-G01-SS-STRENGTH",
+     "margin": -0.9206620157176604,
+     "pass": false,
+     "case": "DB-PEDAL",
+     "location": "N compression, bending-compression side, +T",
+     "ply": "ply 5 TW (0/90)f",
+     "detail": "eps1 = -3373 µε vs limit 268 µε (_fat)",
+     "property_case": "low"
+    },
+    {
+     "id": "TSAI-WU",
+     "requirement": "REQ-G01-SS-STRENGTH",
+     "margin": -0.9141187447714083,
+     "pass": false,
+     "case": "DB-PEDAL-OVERLOAD",
+     "location": "N compression, bending-compression side, +T",
+     "ply": "ply 5 TW (0/90)f",
+     "detail": "Tsai-Wu index 59 at FoS x load; strength ratio 0.0859",
+     "property_case": "low"
+    },
+    {
+     "id": "BUCKLING-SHELL",
+     "requirement": "REQ-G01-SS-BUCKLING",
+     "margin": 4.85446486036242,
+     "pass": true,
+     "case": "DB-PEDAL-OVERLOAD",
+     "location": "wall",
+     "ply": "",
+     "detail": "N/Ncr 0.017 + M/Mcr 0.149 + (T/Tcr)^2 0.000842",
+     "property_case": "high"
+    },
+    {
+     "id": "BRAZIER",
+     "requirement": "REQ-G01-SS-BUCKLING",
+     "margin": 4.503423547052856,
+     "pass": true,
+     "case": "DB-PEDAL-OVERLOAD",
+     "location": "section",
+     "ply": "",
+     "detail": "M_brazier (knocked down) 5.47e+05 N·mm",
+     "property_case": "high"
+    },
+    {
+     "id": "COLUMN",
+     "requirement": "(additional)",
+     "margin": -0.46245762309658567,
+     "pass": false,
+     "case": "DB-PEDAL-OVERLOAD",
+     "location": "whole tube, pinned ends",
+     "ply": "",
+     "detail": "Euler 2.11e+03 N (no knockdown; additional check, not in requirements)",
+     "property_case": "high"
+    },
+    {
+     "id": "WALL-MIN",
+     "requirement": "REQ-G01-SS-WALL",
+     "margin": 0.1457171562618098,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "thinnest-case cured wall 1.397 mm vs minimum 1.219 mm",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-OUTER-FABRIC",
+     "requirement": "REQ-G01-SS-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "outermost ply is fabric",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-INNER-FABRIC",
+     "requirement": "REQ-G01-SS-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "innermost ply is fabric",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-10PCT",
+     "requirement": "REQ-G01-SS-WALL",
+     "margin": 0.7877893984088671,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "fractions 0: 46%, +45: 18%, -45: 18%, 90: 18% (lowest +45)",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-HOOP",
+     "requirement": "REQ-G01-SS-WALL",
+     "margin": 0.7877893984088671,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "hoop fraction 18% (>= 10 %)",
+     "property_case": "geometry"
+    },
+    {
+     "id": "WALL-R-OVER-T",
+     "requirement": "REQ-G01-SS-WALL",
+     "margin": 0.0,
+     "pass": true,
+     "case": "",
+     "location": "",
+     "ply": "",
+     "detail": "R/t = 3.1 < 10: thick-tube correction applied (ply-by-ply radii for stiffness and strain)",
+     "property_case": "geometry"
+    }
+   ],
+   "pass": false,
+   "governing": {
+    "id": "STRAIN-ULT",
+    "margin": -0.9624666419228342,
+    "case": "DB-PEDAL-OVERLOAD",
+    "location": "N compression, bending-compression side, +T",
+    "ply": "ply 5 TW (0/90)f",
+    "property_case": "low"
+   },
+   "by_case": {
+    "low": {
+     "stiffness": {
+      "EA": 2694280.714982389,
+      "EI_in_plane": 59013540.65874863,
+      "EI_lateral": 59013540.65874863,
+      "GJ": 22071163.190261953
+     },
+     "mass_total_g": 111.98560609064847,
+     "wall_mm": 2.094943820224719,
+     "laminate": {
+      "Ex": 31262.01371194304,
+      "Etheta": 16517.17971940402,
+      "Gxtheta": 5866.605041923549
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.9624666419228342,
+      "case": "DB-PEDAL-OVERLOAD",
+      "location": "N compression, bending-compression side, +T",
+      "ply": "ply 5 TW (0/90)f"
+     }
+    },
+    "nominal": {
+     "stiffness": {
+      "EA": 2896090.6982080787,
+      "EI_in_plane": 58799205.608665556,
+      "EI_lateral": 58799205.608665556,
+      "GJ": 21593521.944216974
+     },
+     "mass_total_g": 90.82484068570552,
+     "wall_mm": 1.6539030159668835,
+     "laminate": {
+      "Ex": 44048.157338956036,
+      "Etheta": 22861.116910496876,
+      "Gxtheta": 8105.8769691477255
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.929994769369804,
+      "case": "DB-PEDAL-OVERLOAD",
+      "location": "N compression, bending-compression side, +T",
+      "ply": "ply 3 UD 0"
+     }
+    },
+    "high": {
+     "stiffness": {
+      "EA": 3017364.6337258457,
+      "EI_in_plane": 58569963.365303636,
+      "EI_lateral": 58569963.365303636,
+      "GJ": 21102789.21951209
+     },
+     "mass_total_g": 78.72217656431094,
+     "wall_mm": 1.396629213483146,
+     "laminate": {
+      "Ex": 55474.473548799935,
+      "Etheta": 28222.994274763863,
+      "Gxtheta": 10008.02563005605
+     },
+     "governing": {
+      "id": "STRAIN-ULT",
+      "margin": -0.8858502378856241,
+      "case": "DB-PEDAL-OVERLOAD",
+      "location": "N compression, bending-compression side, +T",
+      "ply": "ply 3 UD 0"
+     }
+    }
+   }
+  }
+ },
+ "pass": false,
+ "frame_mass_g": 1016.0714606871575,
+ "elapsed_s": 0.31594671299990296
+}

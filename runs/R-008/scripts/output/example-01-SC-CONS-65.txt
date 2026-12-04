@@ -1,0 +1,28 @@
+Design DES-G01-EXAMPLE-01  (builds/gravel-01/designs/example-01.yaml)  build gravel-01
+Requirements: builds/gravel-01/requirements/tube-requirements.yaml
+Scenario SC-CONS-65: Brief R-007 conservative: design moisture, 65 °C (MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE)
+  -> 65 °C, resin moisture 3.9 %, PC80, matrix retention 0  [definition from design file scenario_definitions (requirements file has no machine-readable definition)]
+Property case: envelope   load factor: 1.0   FoS static/impact/fatigue/buckling: 1.5/1.0/1.0/1.5   KDAM 0.5  KFAT 0.5  strain cap 3000 µε
+Overrides: none (all defaults from the requirements file)
+Margins: MS = allowable / (applied x FoS) - 1; PASS when MS >= 0. 'case' = property case that governs (envelope: worst of low/nominal/high, each self-consistent).
+WARNING: NO ALLOWABLE in SC-CONS-65: temperature at/above the estimated wet Tg (matrix retention 0); every tube FAILS. See the strain-limit records for this scenario.
+
+====================================================================================================
+TT: FAIL (NO-ALLOWABLE)
+
+====================================================================================================
+DT: FAIL (NO-ALLOWABLE)
+
+====================================================================================================
+ST: FAIL (NO-ALLOWABLE)
+
+====================================================================================================
+HT: FAIL (NO-ALLOWABLE)
+
+====================================================================================================
+CS: FAIL (NO-ALLOWABLE)
+
+====================================================================================================
+SS: FAIL (NO-ALLOWABLE)
+
+Frame tube mass (sum of tubes x count): 0 g.   Overall: FAIL.   Evaluated in 0.017 s.

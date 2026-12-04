@@ -1,0 +1,213 @@
+Design DES-G01-EXAMPLE-01  (builds/gravel-01/designs/example-01.yaml)  build gravel-01
+Requirements: builds/gravel-01/requirements/tube-requirements.yaml
+Scenario SC-DEFAULT: D-020 default: LB2, 80 °C post-cure, light opaque finish, NOMINAL moisture, riding design temperature 60 °C
+  -> 60 °C, resin moisture 2.6 %, PC80, matrix retention 0.417  [definition from design file scenario_definitions (requirements file has no machine-readable definition)]
+Property case: envelope   load factor: 1.0   FoS static/impact/fatigue/buckling: 1.5/1.0/1.0/1.5   KDAM 0.5  KFAT 0.5  strain cap 3000 µε
+Overrides: none (all defaults from the requirements file)
+Margins: MS = allowable / (applied x FoS) - 1; PASS when MS >= 0. 'case' = property case that governs (envelope: worst of low/nominal/high, each self-consistent).
+
+====================================================================================================
+TT  x1   [(0/90)f/(±45)f/0₂/(±45)f/(0/90)f]  (6 plies, inside -> outside)   FAIL
+  mandrel OD 27.0 -> wall 2.692 mm (cases low/nom/high: 2.692/2.125/1.795), OD 32.38 mm, R/t 5.5
+  wall Ex 36909 MPa  Eθ 13526 MPa  Gxθ 4715 MPa  νxθ 0.330  balanced yes  symmetric yes
+  mass 312 g/m; 175 g per tube; 175 g total  (benchmark 248 g, ratio 0.706; soft reference only)
+  benchmark: Zona 31.7 TT [BM-COL-TZ317T650C106, BM-SET-COL-ZONA-GRAVEL-CX]
+  property           value      target   ratio       floor   ratio  case
+  EI_in_plane    1.028e+09   1.567e+09    0.66   1.253e+09    0.82  low
+  EI_lateral     1.028e+09   1.567e+09    0.66   1.253e+09    0.82  low
+  GJ             2.631e+08   1.087e+09    0.24   9.663e+08    0.27  low
+  EA             9.267e+06   1.162e+07    0.80   1.029e+07    0.90  low
+  check                    MS        case    governing load     ply                 location / detail
+  STIFF-EI-IN-PLANE    -0.344  FAIL  low                                            1.03e+09 vs target 1.57e+09 (benchmark equivalent)
+  FLOOR-EI-IN-PLANE     -0.18  FAIL  low                                            1.03e+09 vs floor 1.25e+09 (benchmark thinnest section)
+  STIFF-EI-LATERAL     -0.344  FAIL  low                                            1.03e+09 vs target 1.57e+09 (benchmark equivalent)
+  FLOOR-EI-LATERAL      -0.18  FAIL  low                                            1.03e+09 vs floor 1.25e+09 (benchmark thinnest section)
+  STIFF-GJ             -0.758  FAIL  low                                            2.63e+08 vs target 1.09e+09 (benchmark equivalent)
+  FLOOR-GJ             -0.728  FAIL  low                                            2.63e+08 vs floor 9.66e+08 (benchmark thinnest section)
+  STIFF-EA             -0.202  FAIL  low                                            9.27e+06 vs target 1.16e+07 (benchmark equivalent)
+  FLOOR-EA            -0.0994  FAIL  low                                            9.27e+06 vs floor 1.03e+07 (benchmark thinnest section)
+  STRAIN-ULT           -0.967  FAIL  low     DB-IMPACT-ENERGY   ply 6 TW (0/90)f    N compression, bending-compression side, +T; eps1 = -16243 µε vs limit 535 µε (_ult)
+  STRAIN-FAT           -0.915  FAIL  low     DB-HFAT            ply 6 TW (0/90)f    N compression, bending-compression side, +T; eps1 = -3134 µε vs limit 268 µε (_fat)
+  TSAI-WU              -0.925  FAIL  low     DB-IMPACT-ENERGY   ply 4 UD 0          N compression, bending-compression side, +T; Tsai-Wu index 51.4 at FoS x load; strength ratio 0.0752
+  BUCKLING-SHELL         0.75  PASS  high    DB-PEDAL-OVERLOAD                      wall; N/Ncr 0.00477 + M/Mcr 0.2 + (T/Tcr)^2 0.21
+  BRAZIER                1.05  PASS  high    DB-IMPACT-ENERGY                       section; M_brazier (knocked down) 2.11e+06 N·mm
+  COLUMN                 9.56  PASS  low     R-REAR-IMPACT                          whole tube, pinned ends; Euler 3.21e+04 N (no knockdown; additional check, not in requirements)
+  WALL-MIN              0.285  PASS  geometry                                       thinnest-case cured wall 1.795 mm vs minimum 1.397 mm
+  WALL-OUTER-FABRIC         0  PASS  geometry                                       outermost ply is fabric
+  WALL-INNER-FABRIC         0  PASS  geometry                                       innermost ply is fabric
+  WALL-10PCT            0.391  PASS  geometry                                       fractions 0: 58%, +45: 14%, -45: 14%, 90: 14% (lowest +45)
+  WALL-HOOP             0.391  PASS  geometry                                       hoop fraction 14% (>= 10 %)
+  WALL-R-OVER-T             0  PASS  geometry                                       R/t = 5.5 < 10: thick-tube correction applied (ply-by-ply radii for stiffness and strain)
+  Governing: STRAIN-ULT MS -0.967 (DB-IMPACT-ENERGY, property case low)
+
+====================================================================================================
+DT  x1   [(0/90)f/(±45)f/0₃/(±45)f/(0/90)f]  (7 plies, inside -> outside)   FAIL
+  mandrel OD 36.0 -> wall 3.289 mm (cases low/nom/high: 3.289/2.596/2.192), OD 42.58 mm, R/t 6.0
+  wall Ex 40507 MPa  Eθ 11529 MPa  Gxθ 3982 MPa  νxθ 0.329  balanced yes  symmetric yes
+  mass 504 g/m; 319 g per tube; 319 g total  (benchmark 363 g, ratio 0.878; soft reference only)
+  benchmark: Zona Adventure DT [BM-COL-TZ420D670C157, BM-SET-COL-ZONA-ADVENTURE]
+  property           value      target   ratio       floor   ratio  case
+  EI_in_plane    3.188e+09   3.636e+09    0.88   2.948e+09    1.08  low
+  EI_lateral     3.188e+09   3.636e+09    0.88   2.948e+09    1.08  low
+  GJ             6.281e+08   2.505e+09    0.25   2.274e+09    0.28  low
+  EA             1.644e+07   1.512e+07    1.09   1.369e+07    1.20  low
+  check                    MS        case    governing load     ply                 location / detail
+  STIFF-EI-IN-PLANE    -0.123  FAIL  low                                            3.19e+09 vs target 3.64e+09 (benchmark equivalent)
+  FLOOR-EI-IN-PLANE    0.0816  PASS  low                                            3.19e+09 vs floor 2.95e+09 (benchmark thinnest section)
+  STIFF-EI-LATERAL     -0.123  FAIL  low                                            3.19e+09 vs target 3.64e+09 (benchmark equivalent)
+  FLOOR-EI-LATERAL     0.0816  PASS  low                                            3.19e+09 vs floor 2.95e+09 (benchmark thinnest section)
+  STIFF-GJ             -0.749  FAIL  low                                            6.28e+08 vs target 2.5e+09 (benchmark equivalent)
+  FLOOR-GJ             -0.724  FAIL  low                                            6.28e+08 vs floor 2.27e+09 (benchmark thinnest section)
+  STIFF-EA             0.0874  PASS  low                                            1.64e+07 vs target 1.51e+07 (benchmark equivalent)
+  FLOOR-EA              0.201  PASS  low                                            1.64e+07 vs floor 1.37e+07 (benchmark thinnest section)
+  STRAIN-ULT           -0.967  FAIL  low     DB-IMPACT-ENERGY   ply 7 TW (0/90)f    N compression, bending-compression side, +T; eps1 = -16334 µε vs limit 535 µε (_ult)
+  STRAIN-FAT            -0.91  FAIL  low     DB-PEDAL           ply 6 TW (±45)f     N compression, bending-compression side, -T; eps1 = -2961 µε vs limit 268 µε (_fat)
+  TSAI-WU              -0.926  FAIL  low     DB-IMPACT-ENERGY   ply 5 UD 0          N compression, bending-compression side, +T; Tsai-Wu index 53.1 at FoS x load; strength ratio 0.0739
+  BUCKLING-SHELL         0.52  PASS  high    DB-PEDAL-OVERLOAD                      wall; N/Ncr 0 + M/Mcr 0.35 + (T/Tcr)^2 0.202
+  BRAZIER               0.748  PASS  high    DB-IMPACT-ENERGY                       section; M_brazier (knocked down) 4.16e+06 N·mm
+  COLUMN                 9.79  PASS  low     DB-IMPACT-ENERGY                       whole tube, pinned ends; Euler 7.87e+04 N (no knockdown; additional check, not in requirements)
+  WALL-MIN              0.569  PASS  geometry                                       thinnest-case cured wall 2.192 mm vs minimum 1.397 mm
+  WALL-OUTER-FABRIC         0  PASS  geometry                                       outermost ply is fabric
+  WALL-INNER-FABRIC         0  PASS  geometry                                       innermost ply is fabric
+  WALL-10PCT            0.139  PASS  geometry                                       fractions 0: 66%, +45: 11%, -45: 11%, 90: 11% (lowest +45)
+  WALL-HOOP             0.139  PASS  geometry                                       hoop fraction 11% (>= 10 %)
+  WALL-R-OVER-T             0  PASS  geometry                                       R/t = 6.0 < 10: thick-tube correction applied (ply-by-ply radii for stiffness and strain)
+  Governing: STRAIN-ULT MS -0.967 (DB-IMPACT-ENERGY, property case low)
+
+====================================================================================================
+ST  x1   [(0/90)f/(±45)f/0₂/(±45)f/(0/90)f]  (6 plies, inside -> outside)   FAIL
+  mandrel OD 27.4 -> wall 2.692 mm (cases low/nom/high: 2.692/2.125/1.795), OD 32.78 mm, R/t 5.6
+  wall Ex 36909 MPa  Eθ 13526 MPa  Gxθ 4715 MPa  νxθ 0.330  balanced yes  symmetric yes
+  mass 316 g/m; 171 g per tube; 171 g total  (benchmark 297 g, ratio 0.575; soft reference only)
+  benchmark: Zona Gravel ST [BM-COL-TZ286S550C101, BM-SET-COL-ZONA-GRAVEL-CX]
+  property           value      target   ratio       floor   ratio  case
+  EI_in_plane    1.069e+09   1.581e+09    0.68   1.087e+09    0.98  low
+  EI_lateral     1.069e+09   1.581e+09    0.68   1.087e+09    0.98  low
+  GJ             2.738e+08   1.061e+09    0.26   8.383e+08    0.33  low
+  EA             9.392e+06   1.405e+07    0.67   1.108e+07    0.85  low
+  check                    MS        case    governing load     ply                 location / detail
+  STIFF-EI-IN-PLANE    -0.324  FAIL  low                                            1.07e+09 vs target 1.58e+09 (benchmark equivalent)
+  FLOOR-EI-IN-PLANE   -0.0162  FAIL  low                                            1.07e+09 vs floor 1.09e+09 (benchmark thinnest section)
+  STIFF-EI-LATERAL     -0.324  FAIL  low                                            1.07e+09 vs target 1.58e+09 (benchmark equivalent)
+  FLOOR-EI-LATERAL    -0.0162  FAIL  low                                            1.07e+09 vs floor 1.09e+09 (benchmark thinnest section)
+  STIFF-GJ             -0.742  FAIL  low                                            2.74e+08 vs target 1.06e+09 (benchmark equivalent)
+  FLOOR-GJ             -0.673  FAIL  low                                            2.74e+08 vs floor 8.38e+08 (benchmark thinnest section)
+  STIFF-EA             -0.332  FAIL  low                                            9.39e+06 vs target 1.4e+07 (benchmark equivalent)
+  FLOOR-EA             -0.152  FAIL  low                                            9.39e+06 vs floor 1.11e+07 (benchmark thinnest section)
+  STRAIN-ULT           -0.946  FAIL  low     DB-PEDAL-OVERLOAD  ply 5 TW (±45)f     N compression, bending-compression side, -T; eps1 = -9900 µε vs limit 535 µε (_ult)
+  STRAIN-FAT           -0.882  FAIL  low     DB-PEDAL           ply 5 TW (±45)f     N compression, bending-compression side, -T; eps1 = -2270 µε vs limit 268 µε (_fat)
+  TSAI-WU              -0.874  FAIL  low     DB-PEDAL-OVERLOAD  ply 5 TW (±45)f     N compression, bending-compression side, +T; Tsai-Wu index 34.6 at FoS x load; strength ratio 0.126
+  BUCKLING-SHELL          1.2  PASS  high    DB-PEDAL-OVERLOAD                      wall; N/Ncr 0 + M/Mcr 0.227 + (T/Tcr)^2 0.103
+  BRAZIER                2.91  PASS  high    DB-PEDAL-OVERLOAD                      section; M_brazier (knocked down) 2.14e+06 N·mm
+  COLUMN                 36.5  PASS  low     DB-HFAT                                whole tube, pinned ends; Euler 3.62e+04 N (no knockdown; additional check, not in requirements)
+  WALL-MIN              0.285  PASS  geometry                                       thinnest-case cured wall 1.795 mm vs minimum 1.397 mm
+  WALL-OUTER-FABRIC         0  PASS  geometry                                       outermost ply is fabric
+  WALL-INNER-FABRIC         0  PASS  geometry                                       innermost ply is fabric
+  WALL-10PCT            0.391  PASS  geometry                                       fractions 0: 58%, +45: 14%, -45: 14%, 90: 14% (lowest +45)
+  WALL-HOOP             0.391  PASS  geometry                                       hoop fraction 14% (>= 10 %)
+  WALL-R-OVER-T             0  PASS  geometry                                       R/t = 5.6 < 10: thick-tube correction applied (ply-by-ply radii for stiffness and strain)
+  Governing: STRAIN-ULT MS -0.946 (DB-PEDAL-OVERLOAD, property case low)
+
+====================================================================================================
+HT  x1   [(0/90)f/(±45)f/0/(±45)f/(0/90)f]  (5 plies, inside -> outside)   FAIL
+  mandrel OD 42.0 -> wall 2.095 mm (cases low/nom/high: 2.095/1.654/1.397), OD 46.19 mm, R/t 10.5
+  wall Ex 31262 MPa  Eθ 16517 MPa  Gxθ 5867 MPa  νxθ 0.330  balanced yes  symmetric yes
+  mass 360 g/m; 45 g per tube; 45 g total  (benchmark 151 g, ratio 0.298; soft reference only)
+  benchmark: Life Gravel HT [BM-SET-COL-LIFE-GRAVEL]
+  property           value      target   ratio       floor   ratio  case
+  EI_in_plane    2.209e+09   8.216e+09    0.27   8.216e+09    0.27  low
+  EI_lateral     2.209e+09   8.216e+09    0.27   8.216e+09    0.27  low
+  GJ             8.289e+08   6.338e+09    0.13   6.338e+09    0.13  low
+  EA             9.073e+06   3.258e+07    0.28   3.258e+07    0.28  low
+  check                    MS        case    governing load     ply                 location / detail
+  STIFF-EI-IN-PLANE    -0.731  FAIL  low                                            2.21e+09 vs target 8.22e+09 (benchmark equivalent)
+  FLOOR-EI-IN-PLANE    -0.731  FAIL  low                                            2.21e+09 vs floor 8.22e+09 (benchmark thinnest section)
+  STIFF-EI-LATERAL     -0.731  FAIL  low                                            2.21e+09 vs target 8.22e+09 (benchmark equivalent)
+  FLOOR-EI-LATERAL     -0.731  FAIL  low                                            2.21e+09 vs floor 8.22e+09 (benchmark thinnest section)
+  STIFF-GJ             -0.869  FAIL  low                                            8.29e+08 vs target 6.34e+09 (benchmark equivalent)
+  FLOOR-GJ             -0.869  FAIL  low                                            8.29e+08 vs floor 6.34e+09 (benchmark thinnest section)
+  STIFF-EA             -0.722  FAIL  low                                            9.07e+06 vs target 3.26e+07 (benchmark equivalent)
+  FLOOR-EA             -0.722  FAIL  low                                            9.07e+06 vs floor 3.26e+07 (benchmark thinnest section)
+  STRAIN-ULT           -0.956  FAIL  low     DB-IMPACT-ENERGY   ply 5 TW (0/90)f    N compression, bending-compression side, +T; eps1 = -12086 µε vs limit 535 µε (_ult)
+  STRAIN-FAT           -0.888  FAIL  low     DB-REAR-TRI        ply 5 TW (0/90)f    N compression, bending-compression side, +T; eps1 = -2397 µε vs limit 268 µε (_fat)
+  TSAI-WU                -0.9  FAIL  low     DB-IMPACT-ENERGY   ply 3 UD 0          N compression, bending-compression side, +T; Tsai-Wu index 31.2 at FoS x load; strength ratio 0.0996
+  BUCKLING-SHELL       0.0562  PASS  high    DB-PEDAL-OVERLOAD                      wall; N/Ncr 0.00231 + M/Mcr 0.238 + (T/Tcr)^2 0.669
+  BRAZIER               0.566  PASS  high    DB-IMPACT-ENERGY                       section; M_brazier (knocked down) 1.77e+06 N·mm
+  COLUMN                  402  PASS  low     R-REAR-IMPACT                          whole tube, pinned ends; Euler 1.4e+06 N (no knockdown; additional check, not in requirements)
+  WALL-MIN          -0.000265  FAIL  geometry                                       thinnest-case cured wall 1.397 mm vs minimum 1.397 mm
+  WALL-OUTER-FABRIC         0  PASS  geometry                                       outermost ply is fabric
+  WALL-INNER-FABRIC         0  PASS  geometry                                       innermost ply is fabric
+  WALL-10PCT            0.788  PASS  geometry                                       fractions 0: 46%, +45: 18%, -45: 18%, 90: 18% (lowest +45)
+  WALL-HOOP             0.788  PASS  geometry                                       hoop fraction 18% (>= 10 %)
+  WALL-R-OVER-T             0  PASS  geometry                                       R/t = 10.5 >= 10
+  Governing: STRAIN-ULT MS -0.956 (DB-IMPACT-ENERGY, property case low)
+
+====================================================================================================
+CS  x2   [(0/90)f/(±45)f/0₂/(±45)f/(0/90)f]  (6 plies, inside -> outside)   FAIL
+  oval mandrel 12.0 w x 24.0 h -> wall 2.692 mm (cases low/nom/high: 2.692/2.125/1.795), outer 17.38 w x 29.38 h mm, R/t 9.4
+  wall Ex 36909 MPa  Eθ 13526 MPa  Gxθ 4715 MPa  νxθ 0.330  balanced yes  symmetric yes
+  mass 223 g/m; 97 g per tube; 194 g total  (benchmark 444 g, ratio 0.438; soft reference only)
+  benchmark: Life Gravel CS [BM-SET-COL-LIFE-GRAVEL]
+  property           value      target   ratio       floor   ratio  case
+  EI_in_plane    5.145e+08   1.246e+09    0.41   1.246e+09    0.41  low
+  EI_lateral     2.089e+08   5.056e+08    0.41   5.056e+08    0.41  low
+  GJ             7.134e+07   5.433e+08    0.13   5.433e+08    0.13  high
+  EA             6.615e+06   1.369e+07    0.48   1.369e+07    0.48  low
+  check                    MS        case    governing load     ply                 location / detail
+  STIFF-EI-IN-PLANE    -0.587  FAIL  low                                            5.15e+08 vs target 1.25e+09 (benchmark equivalent)
+  FLOOR-EI-IN-PLANE    -0.587  FAIL  low                                            5.15e+08 vs floor 1.25e+09 (benchmark thinnest section)
+  STIFF-EI-LATERAL     -0.587  FAIL  low                                            2.09e+08 vs target 5.06e+08 (benchmark equivalent)
+  FLOOR-EI-LATERAL     -0.587  FAIL  low                                            2.09e+08 vs floor 5.06e+08 (benchmark thinnest section)
+  STIFF-GJ             -0.869  FAIL  high                                           7.13e+07 vs target 5.43e+08 (benchmark equivalent)
+  FLOOR-GJ             -0.869  FAIL  high                                           7.13e+07 vs floor 5.43e+08 (benchmark thinnest section)
+  STIFF-EA             -0.517  FAIL  low                                            6.62e+06 vs target 1.37e+07 (benchmark equivalent)
+  FLOOR-EA             -0.517  FAIL  low                                            6.62e+06 vs floor 1.37e+07 (benchmark thinnest section)
+  STRAIN-ULT           -0.954  FAIL  low     DB-PEDAL-OVERLOAD  ply 5 TW (±45)f     N compression, bending-compression side, -T; eps1 = -11679 µε vs limit 535 µε (_ult)
+  STRAIN-FAT           -0.915  FAIL  low     DB-PEDAL           ply 5 TW (±45)f     N compression, bending-compression side, -T; eps1 = -3143 µε vs limit 268 µε (_fat)
+  TSAI-WU              -0.895  FAIL  low     DB-IMPACT-ENERGY   ply 6 TW (0/90)f    N compression, bending-compression side, +T; Tsai-Wu index 40.3 at FoS x load; strength ratio 0.105
+  BUCKLING-SHELL       -0.186  FAIL  high    DB-PEDAL-OVERLOAD                      wall; N/Ncr 0.0132 + M/Mcr 0.423 + (T/Tcr)^2 0.973
+  BRAZIER                1.08  PASS  high    DB-IMPACT-ENERGY                       section; M_brazier (knocked down) 5.51e+05 N·mm
+  COLUMN                    1  PASS  low     R-SPRINT                               whole tube, pinned ends; Euler 1.08e+04 N (no knockdown; additional check, not in requirements)
+  WALL-MIN              0.472  PASS  geometry                                       thinnest-case cured wall 1.795 mm vs minimum 1.219 mm
+  WALL-OUTER-FABRIC         0  PASS  geometry                                       outermost ply is fabric
+  WALL-INNER-FABRIC         0  PASS  geometry                                       innermost ply is fabric
+  WALL-10PCT            0.391  PASS  geometry                                       fractions 0: 58%, +45: 14%, -45: 14%, 90: 14% (lowest +45)
+  WALL-HOOP             0.391  PASS  geometry                                       hoop fraction 14% (>= 10 %)
+  WALL-R-OVER-T             0  PASS  geometry                                       R/t = 9.4 < 10: thick-tube correction applied (ply-by-ply radii for stiffness and strain)
+  Governing: STRAIN-ULT MS -0.954 (DB-PEDAL-OVERLOAD, property case low)
+
+====================================================================================================
+SS  x2   [(0/90)f/(±45)f/0/(±45)f/(0/90)f]  (5 plies, inside -> outside)   FAIL
+  mandrel OD 11.0 -> wall 2.095 mm (cases low/nom/high: 2.095/1.654/1.397), OD 15.19 mm, R/t 3.1
+  wall Ex 31262 MPa  Eθ 16517 MPa  Gxθ 5867 MPa  νxθ 0.330  balanced yes  symmetric yes
+  mass 107 g/m; 56 g per tube; 112 g total  (benchmark 260 g, ratio 0.431; soft reference only)
+  benchmark: Life Gravel SS [BM-COL-TZ160V560S116, BM-SET-COL-LIFE-GRAVEL]
+  property           value      target   ratio       floor   ratio  case
+  EI_in_plane    5.857e+07   2.029e+08    0.29   9.518e+07    0.62  high
+  EI_lateral     5.857e+07   2.029e+08    0.29   9.518e+07    0.62  high
+  GJ             2.110e+07   1.303e+08    0.16   7.343e+07    0.29  high
+  EA             2.694e+06   6.648e+06    0.41   5.449e+06    0.49  low
+  check                    MS        case    governing load     ply                 location / detail
+  STIFF-EI-IN-PLANE    -0.711  FAIL  high                                           5.86e+07 vs target 2.03e+08 (benchmark equivalent)
+  FLOOR-EI-IN-PLANE    -0.385  FAIL  high                                           5.86e+07 vs floor 9.52e+07 (benchmark thinnest section)
+  STIFF-EI-LATERAL     -0.711  FAIL  high                                           5.86e+07 vs target 2.03e+08 (benchmark equivalent)
+  FLOOR-EI-LATERAL     -0.385  FAIL  high                                           5.86e+07 vs floor 9.52e+07 (benchmark thinnest section)
+  STIFF-GJ             -0.838  FAIL  high                                           2.11e+07 vs target 1.3e+08 (benchmark equivalent)
+  FLOOR-GJ             -0.713  FAIL  high                                           2.11e+07 vs floor 7.34e+07 (benchmark thinnest section)
+  STIFF-EA             -0.595  FAIL  low                                            2.69e+06 vs target 6.65e+06 (benchmark equivalent)
+  FLOOR-EA             -0.506  FAIL  low                                            2.69e+06 vs floor 5.45e+06 (benchmark thinnest section)
+  STRAIN-ULT           -0.962  FAIL  low     DB-PEDAL-OVERLOAD  ply 5 TW (0/90)f    N compression, bending-compression side, +T; eps1 = -14258 µε vs limit 535 µε (_ult)
+  STRAIN-FAT           -0.921  FAIL  low     DB-PEDAL           ply 5 TW (0/90)f    N compression, bending-compression side, +T; eps1 = -3373 µε vs limit 268 µε (_fat)
+  TSAI-WU              -0.914  FAIL  low     DB-PEDAL-OVERLOAD  ply 5 TW (0/90)f    N compression, bending-compression side, +T; Tsai-Wu index 59 at FoS x load; strength ratio 0.0859
+  BUCKLING-SHELL         4.85  PASS  high    DB-PEDAL-OVERLOAD                      wall; N/Ncr 0.017 + M/Mcr 0.149 + (T/Tcr)^2 0.000842
+  BRAZIER                 4.5  PASS  high    DB-PEDAL-OVERLOAD                      section; M_brazier (knocked down) 5.47e+05 N·mm
+  COLUMN               -0.462  FAIL  high    DB-PEDAL-OVERLOAD                      whole tube, pinned ends; Euler 2.11e+03 N (no knockdown; additional check, not in requirements)
+  WALL-MIN              0.146  PASS  geometry                                       thinnest-case cured wall 1.397 mm vs minimum 1.219 mm
+  WALL-OUTER-FABRIC         0  PASS  geometry                                       outermost ply is fabric
+  WALL-INNER-FABRIC         0  PASS  geometry                                       innermost ply is fabric
+  WALL-10PCT            0.788  PASS  geometry                                       fractions 0: 46%, +45: 18%, -45: 18%, 90: 18% (lowest +45)
+  WALL-HOOP             0.788  PASS  geometry                                       hoop fraction 18% (>= 10 %)
+  WALL-R-OVER-T             0  PASS  geometry                                       R/t = 3.1 < 10: thick-tube correction applied (ply-by-ply radii for stiffness and strain)
+  Governing: STRAIN-ULT MS -0.962 (DB-PEDAL-OVERLOAD, property case low)
+
+Frame tube mass (sum of tubes x count): 1016 g.   Overall: FAIL.   Evaluated in 0.316 s.

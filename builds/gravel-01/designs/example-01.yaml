@@ -1,0 +1,52 @@
+design_id: DES-G01-EXAMPLE-01
+build: gravel-01
+run: R-008
+author_role: tube-analyst
+status: EXAMPLE ONLY - a simple starting candidate to exercise the evaluator. NOT optimised, NOT a proposal for build.
+description: >
+  Sensible-looking balanced, symmetric layups of 200 g twill (fabric inside and outside, (±45)f for torsion and
+  hoop/crush) around a core of 0° UD for bending, on mandrels sized so the cured OD lands near the steel benchmark
+  ODs (REQ-G01-<tube>-EI notes). Evaluate with:
+    python3 -m calcs.tube.evaluate gravel-01 builds/gravel-01/designs/example-01.yaml --scenario SC-DEFAULT
+conventions: plies listed INSIDE (mandrel) -> OUTSIDE; angle in degrees from the tube axis; a fabric ply at angle a
+  has warp at a and weft at a + 90, so [TW, 0] = (0/90)f and [TW, 45] = (±45)f. Lengths in mm.
+
+materials:
+  TW: {library: MAT-ECTW200, process: ST}   # Easy Composites 200 g 2x2 twill 3k, shrink-tape wet layup (D-009)
+  UD: {library: MAT-TBUD94, process: ST}    # TotalBoat 9.4 oz UD, shrink-tape wet layup
+
+# The requirements file (REQ-G01) lists its scenarios as prose only. These machine-readable definitions copy the
+# record IDs that generated the REQ-G01-STRAIN-<scenario>-* records (runs/R-007/scripts/make_requirements.py
+# SCENARIOS; TUBE-REQUIREMENTS.md s.2). The evaluator checks that they reproduce those strain records.
+scenario_definitions:
+  SC-RT:         {temp_id: MAT-WL-REF-TEMP,                        moisture_id: null,                            postcure: PC80}
+  SC-DEFAULT:    {temp_id: MAT-HEAT-RIDE-DESIGN-TEMP-REC,          moisture_id: MAT-HEAT-RESIN-MOISTURE-NOMINAL, postcure: PC80}
+  SC-CONS-60:    {temp_id: MAT-HEAT-RIDE-DESIGN-TEMP-REC,          moisture_id: MAT-HEAT-RESIN-MOISTURE-DESIGN,  postcure: PC80}
+  SC-CONS-65:    {temp_id: MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE, moisture_id: MAT-HEAT-RESIN-MOISTURE-DESIGN,  postcure: PC80}
+  SC-65-NOMINAL: {temp_id: MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE, moisture_id: MAT-HEAT-RESIN-MOISTURE-NOMINAL, postcure: PC80}
+
+tubes:
+  TT:   # benchmark Zona 31.7 TT
+    count: 1
+    mandrel: {shape: round, od: 27.0}
+    plies: [[TW, 0], [TW, 45], [UD, 0, 2], [TW, 45], [TW, 0]]
+  DT:   # benchmark Zona Adventure 42 mm DT
+    count: 1
+    mandrel: {shape: round, od: 36.0}
+    plies: [[TW, 0], [TW, 45], [UD, 0, 3], [TW, 45], [TW, 0]]
+  ST:   # benchmark Zona Gravel ST; 27.4 mm mandrel = benchmark bore for a 27.2 mm post (REQ-G01-SEATPOST-DIA)
+    count: 1
+    mandrel: {shape: round, od: 27.4}
+    plies: [[TW, 0], [TW, 45], [UD, 0, 2], [TW, 45], [TW, 0]]
+  HT:   # benchmark Life Gravel 46 x 1.1 HT; bearing seats are a joint item (G3), not checked here
+    count: 1
+    mandrel: {shape: round, od: 42.0}
+    plies: [[TW, 0], [TW, 45], [UD, 0], [TW, 45], [TW, 0]]
+  CS:   # benchmark Life Gravel 30 x 17 oval, long axis vertical (as assumed in REQ-G01-CS-EI); per stay
+    count: 2
+    mandrel: {shape: oval, width: 12.0, height: 24.0}
+    plies: [[TW, 0], [TW, 45], [UD, 0, 2], [TW, 45], [TW, 0]]
+  SS:   # benchmark 16 x 0.7 coned stay; per stay (uniform here, no cone)
+    count: 2
+    mandrel: {shape: round, od: 11.0}
+    plies: [[TW, 0], [TW, 45], [UD, 0], [TW, 45], [TW, 0]]
