@@ -35,3 +35,7 @@ Tie rule and labels in V07, V23, V27/V28; column aliasing in `plyprops.py`; benc
 ---
 ## CTO decisions (2026-12-03 ~22:55 ET) — D-024
 E1: keep RT default (owner's D-020/D-023 direction) but UI always shows HOT alongside. E2, E4: adopted into contract v1.1. E3: visible damageKnockdown input, default 1.0, with note. E5: contract references compare-engine.md. E6: add D-016 moduli record; density 7.8e-3. Rework-1 requested.
+
+---
+## Rework-1 report (commit 0996d66) — summary
+All seven v1.1 items in; 239 passed, 7 xfailed; bundle (95 KB) and 54 vectors regenerated. New file `library/benchmarks/target-moduli.yaml` (MAT-STEEL-TARGET-E/G 210000/81000; MAT-TI-TARGET-E/G 115000/45000; assumed). Buckling = min over low/nominal/high, each with its own geometry/stiffness; ties low→nominal→high. damageKnockdown multiplies allowable strains only (not buckling). Ply-by-ply EI/GJ/EA drive strains and buckling; smeared kept as `stiffnessSmeared`. Every vector has `otherCondition` (full output or `{available:false, reason}`; four PC40 vectors). Tolerant steel-road-mtb adapter. Number changes (v1.1/v1): EI 0.943–1.187, GJ 0.888–1.130, EA 0.981–1.064, Mcap 0.688–1.187, Tcap 0.888–1.130, NcapC 0.670–1.064, NcapT 0.981–1.064; symmetric everyday layups < 0.6 %; unsymmetric/angle-heavy 5–19 %; largest drops from buckling envelope (V45). Steel mass/m ×0.9936 (density). Contract updated by CTO for density and damageKnockdown wording.
