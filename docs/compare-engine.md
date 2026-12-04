@@ -194,6 +194,3 @@ Numbers must agree to a relative 1e-3, and labels, case names and booleans exact
 - **Strains still come from the smeared membrane laminate**, evaluated at the outer radius.
 - **Not checked:** ovalisation/Brazier, joints and fatigue.
 - **Torsional buckling uses the long-cylinder formula.** For short tubes (head tubes) the true buckling torque is higher, so the result is conservative there.
-
-## Symmetric (CTO addition, 2026-12-04, from R-011)
-A layup is `symmetric` when each ply k and its mirror ply n+1−k have equal thickness and equal rotated stiffness Q̄ (to 1e-9 relative). This is mechanical, not label-based: a twill ply at +45° equals one at −45° (fibres at θ and θ+90°), so `[TW 45 / TW −45]` is symmetric (vector V56). `balanced` uses the same mechanical comparison.
