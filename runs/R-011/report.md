@@ -36,3 +36,9 @@ Engine and page at contract v1.2: `node app/engine.test.js` passes all 59 vector
 ## CTO (2026-12-04 ~15:20 ET)
 Merged; on main: 10,177 JS checks pass, page smoke pass, 247 Python tests pass; bundle identical to R-010's. "Symmetric" definition added to compare-engine.md. Republished artifact (version 1796415021-772d); capabilities db+user carried over.
 CTO sweep (page engine, TT, PC80, room, DF 1.5): lightest layup reaching the band middle on EI and all strengths — low case: mandrel 44, 3 twill ±45 each side + 4 UD 0°, wall 4.63 mm, OD 53.3, 494 g; nominal case: mandrel 36, 2 twill ±45 each side + 3 UD 0°, wall 2.60 mm, OD 41.2, 233 g.
+
+---
+## R-011 rework (06e8ddd, D-027) — summary
+Click/tap/Enter/Space pins a mark's note (hover/focus previews); one pin at a time; closes on another pin, × (44 px), Escape, or click outside; survives re-renders (by benchmark id); marks are focusable buttons; first-time hint "click to pin · links open in a new tab" (remembered per browser); Sources list from `links` (https-only, target=_blank, rel=noopener noreferrer, labels via textContent, "(retrieved …)"); "no source link recorded" when empty; links also in steel table; no window.open/innerHTML. Engine unchanged (10,177 pass); smoke 3/3. Not browser-tested.
+## CTO (2026-12-04 15:25 ET)
+Merged R-010 then R-011 (kept R-010 bundle with links); on main: 63/63 benchmarks with links, 10,177 JS checks, page smoke, 249 Python tests pass. Republished version 1796415535-170d.

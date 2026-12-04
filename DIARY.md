@@ -7,6 +7,8 @@ For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, quest
 
 ---
 
+**2026-12-04 · 15:25** — Your request is live: click or tap any steel tube mark to pin its note; it now lists source links (maker spec pages, catalogues, the road/MTB label page, yield source) that open in a new tab. All 63 steel tubes have at least one link.
+
 **2026-12-04 · 16:20** — Page republished with road–MTB bands for all six tubes; its calculator matches the Python one on 10,177 checks. Sobering result: with the pessimistic material numbers, a top tube needs ~50 mm diameter and ~5 mm wall (~500 g) to match steel strength; with typical numbers, ~41 mm and 2.6 mm (~230 g, steel-like weight). Which one is true depends on your actual fiber content — a test panel would tell us.
 
 **2026-12-04 · 16:05** — Steel tube list verified and merged; oval steel chainstays now included (I spot-checked one independently — exact match), so every tube type has a road–MTB target band. Thin spots, shown on the page: the head-tube and chainstay-strength bands each rest on a single modern MTB tube.

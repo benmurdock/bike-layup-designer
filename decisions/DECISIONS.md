@@ -7,7 +7,7 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 ### D-027 · 2026-12-04 · Clickable source links on benchmark marks
 - **Decided by:** Owner — wants to click from a benchmark's note to its source to investigate personally.
 - **What:** bundle gets `links [{label, url}]` per benchmark (R-010 rework-4); page pins the detail note on click/tap and shows the links (R-011).
-- **Status:** In progress.
+- **Status:** Done — published 2026-12-04 (version 1796415535-170d); 63/63 benchmarks have links.
 
 ### D-026 · 2026-12-04 · Butted steel benchmarks are compared at their thinnest (centre) wall
 - **Decided by:** Owner — "We should be comparing against the thinner wall."
