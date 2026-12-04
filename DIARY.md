@@ -3,9 +3,11 @@
 Plain-language status, newest first. One short entry per session or step. Times are US Eastern.
 For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, questions in `builds/gravel-01/open-questions.md`.
 
-**Right now:** Page being updated to show the road–MTB band on every scale (all six tubes now have one), the twisting-buckle check and a realistic 4-ply starting example. Republish when its calculator matches all 59 test cases.
+**Right now:** Tube Layup Designer v1.2 is live: road–MTB bands on every scale, twisting-buckle check, realistic 4-ply starting example. Nothing running. Biggest open question: your real ply thickness/fiber content (a test panel would settle it).
 
 ---
+
+**2026-12-04 · 16:20** — Page republished with road–MTB bands for all six tubes; its calculator matches the Python one on 10,177 checks. Sobering result: with the pessimistic material numbers, a top tube needs ~50 mm diameter and ~5 mm wall (~500 g) to match steel strength; with typical numbers, ~41 mm and 2.6 mm (~230 g, steel-like weight). Which one is true depends on your actual fiber content — a test panel would tell us.
 
 **2026-12-04 · 16:05** — Steel tube list verified and merged; oval steel chainstays now included (I spot-checked one independently — exact match), so every tube type has a road–MTB target band. Thin spots, shown on the page: the head-tube and chainstay-strength bands each rest on a single modern MTB tube.
 
