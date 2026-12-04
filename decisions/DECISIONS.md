@@ -4,6 +4,17 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 
 ---
 
+### D-022 · 2026-12-03 · Ovens are out of scope; focus on the tube evaluator
+- **Decided by:** Owner — "Ovens are outside the scope. We are supposed to be focused on identifying a carbon layup... Cancel any work related to ovens."
+- **What:** All oven work stops. R-005 (oven guide) is archived unmerged on branch `run/R-005-test-engineer`; D-021 is withdrawn. Post-cure remains an analysis input (D-020). Priority is the core tool: evaluate candidate layups and tube diameters against requirements and benchmarks (R-008 onward).
+- **CTO note:** process lesson — check new work against the core product before commissioning it.
+- **Status:** Active.
+
+### D-021 · 2026-12-03 · Cheap oven: engineering acceptances
+- **Decided by:** CTO
+- **What:** (1) Accept two identical Inkbird ITC-308 controllers as main control and limit, because a third, different technology (KSD301 120 °C manual-reset thermal cut-out in the heater compartment) and a pre-run cross-check against an independent thermometer cover a common-mode controller fault. (2) Accept natural (uncontrolled) cool-down after the 80 °C soak; the LB2 TDS gives no cool-down requirement — revisit if the trial tube or rehearsal shows warping or print-through. (3) Room ≥ 15 °C is an operating rule. (4) One box for tubes and frame. (5) Default lug-mold practice: demold after ≥ 24 h and post-cure without molds; in-mold only with fully post-cured high-temperature printer resin after a rehearsal check.
+- **Status:** Withdrawn by D-022 (ovens out of scope).
+
 ### D-020 · 2026-12-03 · Heat is an analysis input, not a blocker
 - **Decided by:** Owner — "we're making an analysis tool; include that as part of the analysis; put in a post-cure toggle".
 - **What:** Post-cure schedule, resin, finish, ambient, sun exposure and moisture become user-selectable scenario inputs (`docs/tool-requirements.md`). Requirements and designs report margins per scenario; the owner chooses the scenario for each build. Heat no longer blocks G1.
