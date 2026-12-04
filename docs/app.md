@@ -46,6 +46,14 @@ The carbon result has the vector `expected` shape: `resolvedInputs`, `laminate`,
   - G gravel and U use not stated, drawn outside the band;
   - historical tubes, faded and unlabelled.
   A `*` on a label means the tube has notes: yield estimated, yield low confidence, availability unconfirmed, discipline re-tagged, section notes, or an oval section (shown as "oval 30×17", with the other axis's EI). Tap or hover a mark to read them. The steel table in "Steel tubes on these scales" lists every tube with its notes and provenance. Absent flags are not shown.
+- **Collapsible graphs (D-029):**
+  - **Header button:** each metric's header row is a real `<button>` (`aria-expanded`, `aria-controls`, at least 44 px tall), so click, tap, Enter and Space toggle it.
+  - **Collapsed row:** one compact line with the name, the carbon value, the other condition's value, the ratio to the band middle and its tube counts, and a chevron.
+  - **Show all / Hide all:** buttons above the graphs.
+  - **Remembered:** the collapsed set is kept in `localStorage` (`tube-layup-designer/collapsed-metrics/v1`, in try/catch), across tube tabs and visits; the default is all expanded.
+  - **Pinned notes:** collapsing a graph closes its pinned note.
+  - **Motion:** a 0.18 s height transition, turned off under `prefers-reduced-motion`. Collapsed bodies are `visibility: hidden`, so their marks leave the tab order.
+  - **Sticky readout:** the phone summary bar is unchanged.
 - **Benchmark notes (D-027):** hovering a mark (or focusing it with Tab) previews its note. Clicking or tapping a mark, or pressing Enter on it, pins the note.
   - **Unpinning:** the note stays until another mark is pinned, the × button is pressed, Escape is pressed, or the user clicks or taps anywhere outside the scales and notes. Using a control such as the stepper counts as clicking elsewhere; typing a value does not.
   - **One pin at a time:** only one note is pinned on the page. It stays pinned while the design is edited.
@@ -99,5 +107,5 @@ Everything read from storage, from an import or from the bundle is validated (`c
 
 - `node app/engine.test.js`: hand checks, plus 42 bundle bands recomputed independently from the benchmarks (counts, IDs, medians), plus all 59 vectors with their `otherCondition` and `bandRatios` (9,550 expected values). Everything passes.
 - `node runs/R-011/scripts/crosscheck.js`: the worst JS–Python difference is 4.6e-15. 57 round steel tubes recomputed in JS match the bundle to 1.2e-15.
-- `node runs/R-011/scripts/page_smoke.js`: all checks pass in all three runs, including pin, preview, Escape, click outside, Enter, the close button, persistence across edits, and link filtering (the sample bundle carries valid, `http:`, `javascript:` and empty links). The frame summary is also checked: selection, row and total weights against the engine, steel band totals, count limits, saving to the db mock (`frames/default`) or `localStorage`, a deleted design shown as missing, copy and import, and restore after a reload on the same storage.
+- `node runs/R-011/scripts/page_smoke.js`: all checks pass in all three runs, including pin, preview, Escape, click outside, Enter, the close button, persistence across edits, and link filtering (the sample bundle carries valid, `http:`, `javascript:` and empty links). The frame summary is also checked: selection, row and total weights against the engine, steel band totals, count limits, saving to the db mock (`frames/default`) or `localStorage`, a deleted design shown as missing, copy and import, and restore after a reload on the same storage. The collapsible graphs are also checked: buttons and ARIA, collapsing one, a pinned note closing, the collapsed row keeping its value, ratio and hot-day value, Hide all and Show all, persistence across a tube switch, and the collapsed set remembered after a reload.
 - Not checked without a browser: layout at 400 / 720 px, fonts, dark mode, focus styles, the sticky readout, the clipboard and the real `db` API. These need a human to look.

@@ -112,9 +112,21 @@ input[aria-invalid="true"]{ border-color: var(--warn); }
 .key.band{ width:18px; height:12px; background: var(--band); border:1px solid var(--line); }
 .key.ptr{ width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:9px solid var(--accent); }
 #result-error{ color: var(--warn); font-weight:500; margin: 8px 0; }
-.metric{ padding: 12px 0 8px; border-top: 1px solid var(--line); }
+.metric{ padding: 4px 0 8px; border-top: 1px solid var(--line); }
 .metric:first-child{ border-top: 0; }
-.m-head{ display:flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.m-head{ display:flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; width: 100%; min-height: 44px; padding: 8px 0 4px;
+  background: transparent; border: 0; border-radius: 6px; text-align: left; cursor: pointer; font-weight: 400; color: inherit; }
+.m-head:hover .m-label{ text-decoration: underline; text-underline-offset: 3px; }
+.m-chev{ display: inline-block; width: 1em; color: var(--muted); transition: transform .18s ease; }
+.metric.collapsed .m-chev{ transform: rotate(-90deg); }
+.m-other{ display: none; font-size: 13px; color: var(--muted); }
+.metric.collapsed .m-other{ display: inline; }
+.metric.collapsed{ padding-bottom: 0; }
+.m-body{ display: grid; grid-template-rows: 1fr; transition: grid-template-rows .18s ease, visibility 0s; }
+.m-body > .m-inner{ min-height: 0; overflow: hidden; }
+.metric.collapsed .m-body{ grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .18s ease, visibility 0s .18s; }
+@media (prefers-reduced-motion: reduce){ .m-body, .metric.collapsed .m-body, .m-chev{ transition: none; } }
+.metric-tools{ display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 2px; }
 .m-label{ font-weight: 500; }
 .m-sym{ color: var(--muted); font-size: 13px; }
 .m-val{ margin-left: auto; font-weight: 500; font-size: 17px; }
@@ -297,6 +309,10 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
         <span><i class="key ptr2"></i><span id="legend-ptr2">Same design, other condition</span></span>
       </div>
       <p id="result-error" class="hidden" role="alert"></p>
+      <div class="metric-tools">
+        <button type="button" id="metrics-show-all">Show all graphs</button>
+        <button type="button" id="metrics-hide-all">Hide all graphs</button>
+      </div>
       <div id="scales"></div>
       <details id="bench-details">
         <summary>Steel tubes on these scales</summary>
@@ -819,13 +835,37 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
   };
   const SIDE_TEXT = { tension: "tension side", compression: "compression side", positive: "twisting one way", negative: "twisting the other way" };
   const scaleEls = {};
+  // Collapsed metric panels (D-029): a view preference kept on this browser; default all expanded.
+  const COLLAPSE_KEY = "tube-layup-designer/collapsed-metrics/v1";
+  const collapsed = new Set();
+  try {
+    const v = JSON.parse(localStorage.getItem(COLLAPSE_KEY) || "[]");
+    if (Array.isArray(v)) v.forEach((k) => { if (Eng.METRICS.some((m) => m.key === k)) collapsed.add(k); });
+  } catch (e) { /* ignore */ }
+  function applyCollapsed(rec) {
+    const c = collapsed.has(rec.m.key);
+    rec.wrap.classList.toggle("collapsed", c);
+    rec.head.setAttribute("aria-expanded", c ? "false" : "true");
+  }
+  function setCollapsed(keys, on) {
+    for (const k of keys) {
+      if (on) collapsed.add(k); else collapsed.delete(k);
+      if (on && pin && pin.key === k) unpin();   // a pinned note on a hidden graph closes
+      if (scaleEls[k]) applyCollapsed(scaleEls[k]);
+    }
+    try { localStorage.setItem(COLLAPSE_KEY, JSON.stringify([...collapsed])); } catch (e) { /* ignore */ }
+  }
   function buildScales() {
     const host = $("scales");
     clear(host);
     for (const m of Eng.METRICS) {
       const val = el("span", { cls: "m-val" });
       const ratio = el("span", { cls: "m-ratio" });
-      const head = el("div", { cls: "m-head" }, el("span", { cls: "m-label", text: m.label }), el("span", { cls: "m-sym", text: m.sym }), val, ratio);
+      const other = el("span", { cls: "m-other", id: "metric-other-" + m.key });
+      const head = el("button", { type: "button", cls: "m-head", id: "metric-head-" + m.key, "aria-expanded": "true",
+          "aria-controls": "metric-body-" + m.key, title: "Hide or show this graph" },
+        el("span", { cls: "m-chev", "aria-hidden": "true", text: "▾" }),
+        el("span", { cls: "m-label", text: m.label }), el("span", { cls: "m-sym", text: m.sym }), val, other, ratio);
       const bandr = el("div", { cls: "bandr" });
       const mid = el("div", { cls: "mid" });
       const marks = el("div");
@@ -835,10 +875,14 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
       const labs = { r1: el("div", { cls: "lab-row r1" }), r2: el("div", { cls: "lab-row r2" }), m1: el("div", { cls: "lab-row m1" }), m2: el("div", { cls: "lab-row m2" }) };
       const scale = el("div", { cls: "scale", role: "img" }, labs.r1, labs.r2, track, labs.m1, labs.m2);
       const ends = el("div", { cls: "ends" }, el("span"), el("span"));
-      const detail = el("div", { cls: "m-detail" });
-      host.append(el("div", { cls: "metric", id: "metric-" + m.key }, head, scale, ends, detail));
-      const rec = { m, val, ratio, scale, track, bandr, mid, marks, ptr, ptr2, labs, ends, detail, pts: [], defaultDetail: null, sel: null };
+      const detail = el("div", { cls: "m-detail", id: "metric-detail-" + m.key });
+      const body = el("div", { cls: "m-body", id: "metric-body-" + m.key }, el("div", { cls: "m-inner" }, scale, ends, detail));
+      const wrap = el("div", { cls: "metric", id: "metric-" + m.key }, head, body);
+      host.append(wrap);
+      const rec = { m, val, ratio, other, head, wrap, scale, track, bandr, mid, marks, ptr, ptr2, labs, ends, detail, pts: [], defaultDetail: null, sel: null };
       scaleEls[m.key] = rec;
+      head.addEventListener("click", () => setCollapsed([m.key], !collapsed.has(m.key)));
+      applyCollapsed(rec);
       const nearest = (ev) => {
         const r = track.getBoundingClientRect();
         if (!r.width) return null;
@@ -1025,6 +1069,7 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
         rec.ptr.classList.remove("hidden");
         rec.ptr.style.left = X(cv) + "%";
         rec.val.textContent = fmt(cv * m.scale) + " " + m.unit;
+        rec.other.textContent = isFinite(ov) ? oth.label + " " + fmt(ov * m.scale) : oth.label + " n/a";
         const bi0 = mr.bandInfo || {};
         rec.ratio.textContent = mr.ratio !== null && isFinite(mr.ratio)
           ? fmtRatio(mr.ratio) + " band middle (" + (bi0.nRoad || 0) + "R/" + (bi0.nMtb || 0) + "M)" : "no road–MTB band";
@@ -1052,7 +1097,7 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
         };
       } else {
         rec.ptr.classList.add("hidden"); rec.ptr2.classList.add("hidden");
-        rec.val.textContent = "—"; rec.ratio.textContent = "";
+        rec.val.textContent = "—"; rec.ratio.textContent = ""; rec.other.textContent = "";
         rec.defaultDetail = null;
         rec.scale.setAttribute("aria-label", m.label + ": no result");
       }
@@ -1714,6 +1759,8 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
     $("loading").classList.add("hidden");
     $("app").classList.remove("hidden");
     buildScales();
+    $("metrics-show-all").addEventListener("click", () => setCollapsed(Eng.METRICS.map((m) => m.key), false));
+    $("metrics-hide-all").addEventListener("click", () => setCollapsed(Eng.METRICS.map((m) => m.key), true));
     wireEditor(); wireSaved(); wireCompare(); wireTransfer();
     renderAll();
     let rt = null;
