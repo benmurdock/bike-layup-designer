@@ -137,6 +137,15 @@ input[aria-invalid="true"]{ border-color: var(--warn); }
 .mark.hist{ opacity: .32; }
 .lab.both{ color: var(--ink); }
 .mark.sel{ outline: 2px solid var(--ink); outline-offset: 1px; }
+.mark{ cursor: pointer; }
+.mark:focus-visible{ outline: 2px solid var(--focus); outline-offset: 3px; }
+.m-detail a{ color: var(--ink); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.m-detail.pinned{ background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 4px 6px 10px; display: flex; gap: 6px; align-items: flex-start; }
+.m-detail .note-body{ flex: 1 1 auto; min-width: 0; }
+.m-detail .note-close{ flex: 0 0 44px; padding: 0; font-size: 20px; line-height: 1; background: transparent; }
+.m-detail .src{ margin: 2px 0 0; padding-left: 18px; }
+.m-detail .hint{ font-style: normal; color: var(--muted); }
+#bench-table a{ color: var(--ink); overflow-wrap: anywhere; }
 .pointer{
   position:absolute; top: -8px; bottom: -4px; width: 0; left: 50%;
   transition: left .38s cubic-bezier(.2,.8,.2,1);
@@ -750,36 +759,111 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
       host.append(el("div", { cls: "metric", id: "metric-" + m.key }, head, scale, ends, detail));
       const rec = { m, val, ratio, scale, track, bandr, mid, marks, ptr, ptr2, labs, ends, detail, pts: [], defaultDetail: null, sel: null };
       scaleEls[m.key] = rec;
-      const pick = (ev) => {
+      const nearest = (ev) => {
         const r = track.getBoundingClientRect();
-        if (!r.width) return;
+        if (!r.width) return null;
         const x = (ev.clientX - r.left) / r.width * 100;
         let best = null;
         for (const p of rec.pts) if (!best || Math.abs(p.x - x) < Math.abs(best.x - x)) best = p;
-        if (best && Math.abs(best.x - x) <= 6) showMark(rec, best); else restoreDetail(rec);
+        return best && Math.abs(best.x - x) <= 6 ? best : null;
       };
-      scale.addEventListener("click", pick);
-      scale.addEventListener("pointermove", (ev) => { if (ev.pointerType === "mouse") pick(ev); });
+      // Click/tap pins the nearest mark (a tap on the mark itself, or within reach of it); elsewhere on the scale unpins.
+      scale.addEventListener("click", (ev) => {
+        const hit = (ev.target && ev.target.__pt) || nearest(ev);
+        if (hit) pinMark(rec, hit); else unpin();
+      });
+      scale.addEventListener("pointermove", (ev) => {
+        if (ev.pointerType !== "mouse") return;
+        const hit = (ev.target && ev.target.__pt) || nearest(ev);
+        if (hit) preview(rec, hit); else restoreDetail(rec);
+      });
       scale.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") restoreDetail(rec); });
     }
   }
-  function showMark(rec, p) {
-    if (rec.sel) rec.sel.classList.remove("sel");
-    rec.sel = p.node; p.node.classList.add("sel");
+  // ---------- Benchmark notes: hover previews, click/tap/Enter pins (D-027) ----------
+  const HINT_KEY = "tube-layup-designer/pin-hint-seen";
+  let hintSeen = false;
+  try { hintSeen = localStorage.getItem(HINT_KEY) === "1"; } catch (e) { /* ignore */ }
+  let pin = null;   // { key: metric key, id: benchmark id } — one pinned note on the page
+  // Source links: only well-formed https:// URLs; label and date shown as text.
+  function safeLinks(r) {
+    const out = [];
+    for (const l of (Array.isArray(r && r.links) ? r.links : []).slice(0, 20)) {
+      if (!l || typeof l.url !== "string") continue;
+      const u = l.url.trim();
+      if (!/^https:\/\//i.test(u)) continue;
+      let ok = false;
+      try { ok = new URL(u).protocol === "https:"; } catch (e) { ok = false; }
+      if (!ok) continue;
+      out.push({ url: u, label: String(l.label || u).slice(0, 200), retrieved: l.retrieved ? String(l.retrieved).slice(0, 40) : "" });
+    }
+    return out;
+  }
+  function linkNodes(r) {
+    const links = safeLinks(r);
+    if (!links.length) return [el("span", { cls: "muted", text: "no source link recorded" })];
+    const nodes = [];
+    links.forEach((l, i) => {
+      if (i) nodes.push(" · ");
+      nodes.push(el("a", { href: l.url, target: "_blank", rel: "noopener noreferrer", text: l.label }));
+      if (l.retrieved) nodes.push(" (retrieved " + l.retrieved + ")");
+    });
+    return nodes;
+  }
+  function renderNote(rec, p, pinned) {
     clear(rec.detail);
+    rec.detail.classList.toggle("pinned", !!pinned);
     const notes = tubeNotes(p.s, rec.m.key);
-    rec.detail.append(el("b", { text: (p.label ? p.label + " " : "") + p.name }), " · " + DISC[p.disc].name + (p.s.era === "historical" ? ", historical" : "") +
+    const body = el("div", { cls: "note-body" },
+      el("b", { text: (p.label ? p.label + " " : "") + p.name }), " · " + DISC[p.disc].name + (p.s.era === "historical" ? ", historical" : "") +
       " · " + sectionText(p.s) + " · " + fmt(p.v * rec.m.scale) + " " + rec.m.unit + (rec.m.kind === "strength" ? " (yield)" : ""));
-    if (notes.length) rec.detail.append(el("br"), "Notes: " + notes.join("; "));
+    if (notes.length) body.append(el("br"), "Notes: " + notes.join("; "));
+    if (pinned) {
+      body.append(el("br"), "Sources: ", ...linkNodes(p.s.record));
+      rec.detail.append(body, el("button", { type: "button", cls: "note-close", id: "note-close-" + rec.m.key,
+        "aria-label": "Close note", title: "Close (Esc)", onclick: (ev) => { ev.stopPropagation(); unpin(); } }, "×"));
+    } else {
+      body.append(el("br"), el("i", { cls: "hint", text: hintSeen ? "Click to pin" : "Click to pin · links open in a new tab" }));
+      rec.detail.append(body);
+    }
+  }
+  function markSel(rec, node) {
+    for (const q of rec.pts) if (q.node !== node && (!rec.pinned || q.node !== rec.pinned.node)) q.node.classList.remove("sel");
+    if (node) node.classList.add("sel");
+  }
+  function preview(rec, p) { markSel(rec, p.node); renderNote(rec, p, false); }
+  function pinMark(rec, p) {
+    if (pin && pin.key !== rec.m.key) unpin();
+    pin = { key: rec.m.key, id: p.s.id };
+    rec.pinned = p;
+    for (const q of rec.pts) q.node.classList.remove("sel");
+    markSel(rec, p.node);
+    renderNote(rec, p, true);
+    if (!hintSeen) { hintSeen = true; try { localStorage.setItem(HINT_KEY, "1"); } catch (e) { /* ignore */ } }
+  }
+  function unpin() {
+    if (!pin) return;
+    const rec = scaleEls[pin.key];
+    pin = null;
+    if (rec) { rec.pinned = null; restoreDetail(rec); }
   }
   function restoreDetail(rec) {
-    if (rec.sel) { rec.sel.classList.remove("sel"); rec.sel = null; }
-    fillDefaultDetail(rec);
+    markSel(rec, null);
+    if (rec.pinned) { markSel(rec, rec.pinned.node); renderNote(rec, rec.pinned, true); }
+    else fillDefaultDetail(rec);
   }
   function fillDefaultDetail(rec) {
     clear(rec.detail);
+    rec.detail.classList.remove("pinned");
     if (rec.defaultDetail) rec.detail.append(...rec.defaultDetail());
   }
+  const insideCls = (n, cls) => { for (; n; n = n.parentNode) if (n.classList && n.classList.contains(cls)) return true; return false; };
+  document.addEventListener("click", (ev) => {
+    if (!pin) return;
+    if (insideCls(ev.target, "scale") || insideCls(ev.target, "m-detail")) return;
+    unpin();
+  });
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && pin) unpin(); });
   function placeLabels(rows, items, cls) {
     // items sorted by x; two rows; a label goes to row 2 if it would overlap row 1.
     const lastEnd = [-1e9, -1e9];
@@ -820,7 +904,7 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
     for (const m of Eng.METRICS) {
       const rec = scaleEls[m.key];
       const mr = res && res.metrics.find((x) => x.key === m.key);
-      clear(rec.marks); Object.values(rec.labs).forEach(clear); rec.pts = []; rec.sel = null;
+      clear(rec.marks); Object.values(rec.labs).forEach(clear); rec.pts = []; rec.sel = null; rec.pinned = null;
       const sv = steel.map((s) => s[m.steel]).filter((v) => v !== null && isFinite(v));
       const cv = mr ? mr.carbon : NaN, ov = mr && mr.other !== null ? mr.other : NaN;
       let lo, hi;
@@ -841,10 +925,15 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
       for (const s of steel) {
         const v = s[m.steel]; if (v === null || !isFinite(v)) continue;
         const x = X(v), disc = s.discipline, cls = DISC[disc].cls, hist = s.era === "historical";
-        const node = el("div", { cls: "mark " + cls + (hist ? " hist" : ""), style: "left:" + x.toFixed(2) + "%" });
-        rec.marks.append(node);
         const label = labelOf.get(s);
-        rec.pts.push({ x, v, node, disc, label, name: steelName(s), s });
+        const node = el("div", { cls: "mark " + cls + (hist ? " hist" : ""), style: "left:" + x.toFixed(2) + "%",
+          tabindex: "0", role: "button", "aria-label": (label ? label + " " : "") + steelName(s) + ", " + fmt(v * m.scale) + " " + m.unit + ". Press Enter to pin its note." });
+        rec.marks.append(node);
+        const pt = { x, v, node, disc, label, name: steelName(s), s };
+        node.__pt = pt;
+        node.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pinMark(rec, pt); } });
+        node.addEventListener("focus", () => { if (!rec.pinned) preview(rec, pt); });
+        rec.pts.push(pt);
         if (label) (DISC[disc].rows === "top" ? top : bottom).push({ x, text: label + (hasFlags(s) ? "*" : ""), cls });
       }
       top.sort((a, b) => a.x - b.x); bottom.sort((a, b) => a.x - b.x);
@@ -887,7 +976,10 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
         rec.defaultDetail = null;
         rec.scale.setAttribute("aria-label", m.label + ": no result");
       }
-      fillDefaultDetail(rec);
+      // Keep a pinned note pinned while the design is edited (same tube, same metric).
+      if (pin && pin.key === m.key) rec.pinned = rec.pts.find((q) => q.s.id === pin.id) || null;
+      if (pin && pin.key === m.key && !rec.pinned) pin = null;
+      restoreDetail(rec);
     }
   }
 
@@ -959,7 +1051,7 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
         el("td", { text: DISC[s.discipline].name + (s.era === "historical" ? ", historical" : "") + (r.useStated ? " (" + r.useStated + ")" : "") }),
         el("td", { cls: "num", text: sectionText(s) }),
         el("td", { cls: "num", text: y === null || y === undefined ? "none" : fmt(y) + (r.yieldEstimated ? " (est.)" : "") }),
-        el("td", { text: (notes.length ? notes.join("; ") + " · " : "") + status })));
+        el("td", null, (notes.length ? notes.join("; ") + " · " : "") + status, el("br"), "Sources: ", ...linkNodes(r))));
     }
     if (!res.steel.length) t.append(el("tr", null, el("td", { colspan: "6", text: "No steel tubes recorded for this tube type yet." })));
     if (B.benchmarkNote) t.append(el("tr", null, el("td", { colspan: "6", cls: "muted", text: String(B.benchmarkNote) })));

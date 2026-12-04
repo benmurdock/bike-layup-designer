@@ -46,6 +46,11 @@ The carbon result has the vector `expected` shape: `resolvedInputs`, `laminate`,
   - G gravel and U use not stated, drawn outside the band;
   - historical tubes, faded and unlabelled.
   A `*` on a label means the tube has notes: yield estimated, yield low confidence, availability unconfirmed, discipline re-tagged, section notes, or an oval section (shown as "oval 30×17", with the other axis's EI). Tap or hover a mark to read them. The steel table in "Steel tubes on these scales" lists every tube with its notes and provenance. Absent flags are not shown.
+- **Benchmark notes (D-027):** hovering a mark (or focusing it with Tab) previews its note. Clicking or tapping a mark, or pressing Enter on it, pins the note.
+  - **Unpinning:** the note stays until another mark is pinned, the × button is pressed, Escape is pressed, or the user clicks or taps anywhere outside the scales and notes. Using a control such as the stepper counts as clicking elsewhere; typing a value does not.
+  - **One pin at a time:** only one note is pinned on the page. It stays pinned while the design is edited.
+  - **First-time hint:** "click to pin · links open in a new tab" shows until the first pin; this is remembered in `localStorage`.
+  - **Sources:** a pinned note lists the benchmark's `links` (`[{label, url, retrieved?}]`) as plain `<a target="_blank" rel="noopener noreferrer">` links, with the label set as text. Only URLs that parse as `https:` are accepted; anything else is dropped. A missing or empty `links` shows "no source link recorded". The steel table lists the same links on each row.
 - **Editor:** mandrel diameter, ply list, presets, post-cure, condition. The assumptions panel holds the property set, design factor, damage knock-down, length, and the provenance of the ply data in use.
 - **Saved designs:** save, save as new, new, delete (tap twice), load, and compare two designs. **Copy and import:** JSON in the `tube-designs/1` format.
 
@@ -77,5 +82,5 @@ Everything read from storage, from an import or from the bundle is validated (`c
 
 - `node app/engine.test.js`: hand checks, plus 42 bundle bands recomputed independently from the benchmarks (counts, IDs, medians), plus all 59 vectors with their `otherCondition` and `bandRatios` (9,550 expected values). Everything passes.
 - `node runs/R-011/scripts/crosscheck.js`: the worst JS–Python difference is 4.6e-15. 57 round steel tubes recomputed in JS match the bundle to 1.2e-15.
-- `node runs/R-011/scripts/page_smoke.js`: all checks pass in all three runs.
+- `node runs/R-011/scripts/page_smoke.js`: all checks pass in all three runs, including pin, preview, Escape, click outside, Enter, the close button, persistence across edits, and link filtering (the sample bundle carries valid, `http:`, `javascript:` and empty links).
 - Not checked without a browser: layout at 400 / 720 px, fonts, dark mode, focus styles, the sticky readout, the clipboard and the real `db` API. These need a human to look.

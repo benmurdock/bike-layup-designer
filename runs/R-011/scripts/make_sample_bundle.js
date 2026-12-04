@@ -57,6 +57,15 @@ const bm = (id, tube, discipline, od, wall, yieldMPa, era) => ({
   yieldNote: yieldMPa === null ? "SAMPLE: no yield record" : undefined,
   provenance: SAMPLE_PROV
 });
+// A few sample source links (D-027) so the page's pinned notes and table can be exercised.
+// example.com is a reserved domain; the http: and javascript: entries must be rejected by the page.
+const SAMPLE_LINKS = {
+  "SAMPLE-TT-R-A": [{ label: "Sample maker page", url: "https://example.com/sample-tt-r-a", retrieved: "2026-12-04" },
+                    { label: "Sample retailer listing", url: "https://example.com/shop/tt-r-a" }],
+  "SAMPLE-TT-M-A": [{ label: "Insecure link (must be hidden)", url: "http://example.com/tt-m-a" },
+                    { label: "Script link (must be hidden)", url: "javascript:alert(1)" }],
+  "SAMPLE-TT-R-B": []
+};
 const benchmarks = [
   bm("TT-R-A", "TT", "road", 28.6, 0.5, 800), bm("TT-R-B", "TT", "road", 28.6, 0.6, 750), bm("TT-R-C", "TT", "road", 31.8, 0.5, 800),
   bm("TT-M-A", "TT", "mtb", 31.8, 0.7, 750), bm("TT-M-B", "TT", "mtb", 31.8, 0.8, 700),
@@ -106,6 +115,8 @@ const bundle = {
   benchmarks,
   benchmarksSkipped: []
 };
+
+for (const bmk of benchmarks) if (SAMPLE_LINKS[bmk.id]) bmk.links = SAMPLE_LINKS[bmk.id];
 
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(bundle, null, 1) + "\n");
