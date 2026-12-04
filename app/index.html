@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tube Layup Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<style>
+/* VOICE: plain, exact, workshop-calm; numbers with units, no hype.
+   IDEA: a precision instrument that reads your carbon tube against real steel tubes.
+   PICTURE: one long horizontal scale per metric; steel road and MTB marks, the band between, an orange pointer for your design.
+   COLOUR: aluminium #e9eaec ground, black ink, orange #ff4f00 pointer only, night #141517; road slate, MTB ochre.
+   TYPE: Geist 500 for headings and readouts, Geist 400 for text; tabular numerals.
+   LAYOUT: one column; title, tube picker, slim sticky readout, scales, then controls below; stacks cleanly to 400 px. */
+:root{
+  color-scheme: light dark;
+  --bg: light-dark(#e9eaec, #141517);
+  --panel: light-dark(#f3f4f5, #1b1c1f);
+  --ink: light-dark(#0c0c0d, #ecedef);
+  --muted: light-dark(#53565c, #a4a7ae);
+  --line: light-dark(#c4c7cc, #3a3c42);
+  --track: light-dark(#9a9da3, #5d6067);
+  --band: light-dark(rgba(12,12,13,.09), rgba(236,237,239,.10));
+  --road: light-dark(#35597d, #8db3da);
+  --mtb: light-dark(#7d6420, #d4b964);
+  --accent: #ff4f00;
+  --warn: light-dark(#8a2f00, #ffb08a);
+  --focus: light-dark(#0c0c0d, #ffffff);
+}
+:root[data-theme="dark"]{ color-scheme: dark; }
+:root[data-theme="light"]{ color-scheme: light; }
+@supports not (color: light-dark(#000, #fff)){
+  :root{ --bg:#e9eaec; --panel:#f3f4f5; --ink:#0c0c0d; --muted:#53565c; --line:#c4c7cc; --track:#9a9da3;
+    --band:rgba(12,12,13,.09); --road:#35597d; --mtb:#7d6420; --warn:#8a2f00; --focus:#0c0c0d; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#141517; --panel:#1b1c1f; --ink:#ecedef; --muted:#a4a7ae; --line:#3a3c42;
+      --track:#5d6067; --band:rgba(236,237,239,.10); --road:#8db3da; --mtb:#d4b964; --warn:#ffb08a; --focus:#fff; }
+  }
+  :root[data-theme="dark"]{ --bg:#141517; --panel:#1b1c1f; --ink:#ecedef; --muted:#a4a7ae; --line:#3a3c42;
+    --track:#5d6067; --band:rgba(236,237,239,.10); --road:#8db3da; --mtb:#d4b964; --warn:#ffb08a; --focus:#fff; }
+}
+*{ box-sizing: border-box; }
+html{ -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body{
+  margin:0; background: var(--bg); color: var(--ink);
+  font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; font-weight:400;
+  font-size: 15px; line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+h1,h2,h3{ font-weight:500; margin:0; letter-spacing: -0.01em; }
+h1{ font-size: 22px; }
+h2{ font-size: 17px; margin-bottom: 10px; }
+h3{ font-size: 15px; }
+p{ margin: 0 0 8px; }
+.wrap{ max-width: 980px; margin: 0 auto; padding: 0 16px; }
+header.top{ padding: 18px 0 10px; }
+.notice{ font-size: 14px; color: var(--warn); margin: 6px 0 0; }
+.muted{ color: var(--muted); }
+.small{ font-size: 13px; }
+button, input, select, textarea{ font: inherit; color: inherit; }
+input, select, textarea{ font-size:16px; }
+button{
+  min-height:44px; min-width:44px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--panel); cursor: pointer; font-weight: 500;
+}
+button:disabled{ opacity:.45; cursor: not-allowed; }
+button.primary{ background: var(--ink); color: var(--bg); border-color: var(--ink); }
+input[type="number"], input[type="text"], select, textarea{
+  min-height:44px; border:1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 0 10px;
+}
+textarea{ width:100%; min-height: 110px; padding: 10px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+:focus-visible{ outline: 2px solid var(--focus); outline-offset: 2px; }
+input[aria-invalid="true"]{ border-color: var(--warn); }
+.hidden{ display:none !important; }
+#loading{ padding: 40px 0; font-size: 16px; }
+#load-error{ color: var(--warn); }
+
+/* Tube picker */
+#tube-picker{ display:grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 6px 0 4px; }
+#tube-picker button{ padding: 4px 2px; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.15; }
+#tube-picker button .n{ font-size: 12px; font-weight:400; color: var(--muted); }
+#tube-picker button[aria-selected="true"]{ background: var(--ink); color: var(--bg); border-color: var(--ink); }
+#tube-picker button[aria-selected="true"] .n{ color: inherit; opacity:.75; }
+#tube-title{ margin: 8px 0 0; }
+
+/* Sticky slim summary */
+#summary{
+  position: sticky; top: 0; z-index: 10; background: var(--bg);
+  border-bottom: 1px solid var(--line); padding: 8px 0 7px; margin-bottom: 6px;
+}
+#sum-line1{ display:flex; flex-wrap: wrap; gap: 4px 14px; font-weight:500; font-size: 15px; }
+#sum-line2{ display:flex; flex-wrap: wrap; gap: 2px 12px; font-size: 13px; color: var(--muted); margin-top: 2px; }
+#sum-line2 b{ font-weight:500; color: var(--ink); }
+.tag{ display:inline-block; font-size: 12px; font-weight:500; padding: 1px 7px; border-radius: 999px; border:1px solid var(--line); color: var(--muted); }
+
+/* Result scales */
+#basis{ font-size: 13px; color: var(--muted); margin: 8px 0 4px; }
+.legend{ display:flex; flex-wrap:wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.key{ display:inline-block; vertical-align: middle; margin-right: 6px; }
+.key.road{ width:3px; height:14px; background: var(--road); }
+.key.mtb{ width:3px; height:14px; background: var(--mtb); }
+.key.band{ width:18px; height:12px; background: var(--band); border:1px solid var(--line); }
+.key.ptr{ width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:9px solid var(--accent); }
+#result-error{ color: var(--warn); font-weight:500; margin: 8px 0; }
+.metric{ padding: 12px 0 8px; border-top: 1px solid var(--line); }
+.metric:first-child{ border-top: 0; }
+.m-head{ display:flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.m-label{ font-weight: 500; }
+.m-sym{ color: var(--muted); font-size: 13px; }
+.m-val{ margin-left: auto; font-weight: 500; font-size: 17px; }
+.m-ratio{ font-size: 13px; color: var(--muted); min-width: 9.5em; text-align: right; }
+.scale{ position: relative; height: 84px; margin: 4px 6px 0; touch-action: manipulation; cursor: crosshair; }
+.lab-row{ position:absolute; left:0; right:0; height: 14px; font-size: 11px; line-height: 14px; }
+.lab-row.r1{ top: 0; } .lab-row.r2{ top: 13px; } .lab-row.m1{ top: 57px; } .lab-row.m2{ top: 70px; }
+.lab{ position:absolute; transform: translateX(-50%); white-space: nowrap; }
+.lab.road{ color: var(--road); } .lab.mtb{ color: var(--mtb); }
+.track{ position:absolute; left:0; right:0; top: 28px; height: 28px; }
+.axis{ position:absolute; left:0; right:0; top: 13px; height: 2px; background: var(--track); }
+.bandr{ position:absolute; top:0; bottom:0; background: var(--band); border-left:1px solid var(--line); border-right:1px solid var(--line); }
+.mid{ position:absolute; top:3px; bottom:3px; width:0; border-left: 1px dashed var(--muted); }
+.mark{ position:absolute; width:3px; margin-left:-1.5px; height: 13px; }
+.mark.road{ top: 0; background: var(--road); }
+.mark.mtb{ top: 15px; background: var(--mtb); }
+.mark.sel{ outline: 2px solid var(--ink); outline-offset: 1px; }
+.pointer{
+  position:absolute; top: -8px; bottom: -4px; width: 0; left: 50%;
+  transition: left .38s cubic-bezier(.2,.8,.2,1);
+}
+.pointer::before{ content:""; position:absolute; left:-1.5px; top: 8px; bottom: 0; width:3px; background: var(--accent); }
+.pointer::after{ content:""; position:absolute; left:-7px; top:0; border-left:7px solid transparent; border-right:7px solid transparent; border-top:10px solid var(--accent); }
+@media (prefers-reduced-motion: reduce){ .pointer{ transition: none; } }
+.ends{ display:flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin: 0 6px; }
+.m-detail{ font-size: 13px; color: var(--muted); margin-top: 2px; min-height: 1.45em; }
+.m-detail b{ color: var(--ink); font-weight:500; }
+
+/* Panels and controls */
+section.panel{ margin: 18px 0; padding: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.row{ display:flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.field{ display:flex; flex-direction:column; gap: 4px; margin-bottom: 12px; }
+.field > label, .field > .lbl, fieldset legend{ font-weight: 500; }
+fieldset{ border:0; padding:0; margin: 0 0 12px; min-width: 0; }
+#design-name{ width: 100%; }
+.stepper{ display:flex; gap: 6px; align-items:center; }
+.stepper input{ width: 7.5em; text-align: center; }
+.seg{ display:flex; flex-wrap: wrap; gap: 6px; }
+.seg label{ position: relative; }
+.seg input{ position:absolute; opacity:0; width:1px; height:1px; }
+.seg span{ display:inline-flex; align-items:center; min-height:44px; padding: 0 14px; border:1px solid var(--line); border-radius: 8px; background: var(--bg); cursor:pointer; font-weight:500; }
+.seg input:checked + span{ background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.seg input:focus-visible + span{ outline: 2px solid var(--focus); outline-offset: 2px; }
+.seg input:disabled + span{ opacity:.45; cursor: not-allowed; text-decoration: line-through; }
+.note{ font-size: 13px; color: var(--muted); margin-top: 6px; }
+#ply-list{ list-style:none; margin: 0 0 8px; padding: 0; }
+#ply-list li{ display:flex; flex-wrap: wrap; align-items:center; gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+#ply-list li:last-child{ border-bottom: 0; }
+.pn{ width: 2.4em; color: var(--muted); font-size: 13px; }
+.pn small{ display:block; font-size: 11px; }
+.ply-mat{ width: 7.2em; }
+.ply-ang{ width: 5.6em; text-align:center; }
+.deg{ color: var(--muted); margin-left: -2px; }
+.acts{ display:flex; gap: 4px; margin-left: auto; }
+.acts button{ padding: 0; width: 44px; display:inline-flex; align-items:center; justify-content:center; }
+.acts svg{ width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#notation{ font-weight: 500; overflow-wrap: anywhere; }
+.presets{ display:flex; flex-wrap: wrap; gap: 6px; }
+details{ margin-top: 6px; }
+summary{ cursor:pointer; font-weight:500; min-height: 44px; display:flex; align-items:center; }
+.explain{ font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+.prov{ font-size: 13px; margin: 4px 0 0; padding-left: 18px; }
+#saved-list{ list-style:none; padding: 0; margin: 8px 0 0; }
+#saved-list li{ display:flex; flex-wrap: wrap; align-items:center; gap: 6px 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+#saved-list .nm{ font-weight: 500; }
+#saved-list .meta{ font-size: 13px; color: var(--muted); flex: 1 1 200px; }
+#saved-list li.current .nm::after{ content:" (in editor)"; font-weight:400; color: var(--muted); font-size: 13px; }
+#save-status, #transfer-status{ font-size: 13px; color: var(--muted); min-height: 1.4em; }
+.tbl-wrap{ overflow-x: auto; }
+table{ border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td{ text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th{ font-weight: 500; }
+td.num, th.num{ text-align: right; }
+.grid2{ display:grid; grid-template-columns: 1fr; gap: 0 22px; }
+@media (min-width: 860px){
+  .grid2{ grid-template-columns: 1.15fr 1fr; }
+}
+@media (max-width: 599px){
+  .wrap{ padding: 0 10px; }
+  h1{ font-size: 20px; }
+  .m-ratio{ min-width: 0; width: 100%; text-align: left; }
+  .m-val{ margin-left: 0; }
+  section.panel{ padding: 12px 10px; }
+  .acts{ margin-left: 2.4em; }
+}
+footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Tube Layup Designer</h1>
+    <p class="muted small">Carbon tube layups compared with steel road and mountain-bike tubes.</p>
+    <p id="data-notice" class="notice hidden"></p>
+    <p id="store-notice" class="notice hidden"></p>
+  </header>
+
+  <div id="loading" role="status">Loading tube data…</div>
+  <p id="load-error" class="hidden" role="alert"></p>
+
+  <main id="app" class="hidden">
+    <nav id="tube-picker" role="tablist" aria-label="Tube"></nav>
+    <h2 id="tube-title"></h2>
+
+    <div id="summary" aria-live="polite">
+      <div id="sum-line1"></div>
+      <div id="sum-line2"></div>
+    </div>
+
+    <section id="result" aria-label="Result">
+      <p id="basis"></p>
+      <div class="legend" aria-hidden="true">
+        <span><i class="key road"></i>Road steel (R1, R2…)</span>
+        <span><i class="key mtb"></i>MTB steel (M1, M2…)</span>
+        <span><i class="key band"></i>Road–MTB band, dashed = middle</span>
+        <span><i class="key ptr"></i>Your carbon design</span>
+      </div>
+      <p id="result-error" class="hidden" role="alert"></p>
+      <div id="scales"></div>
+      <details id="bench-details">
+        <summary>Steel tubes on these scales</summary>
+        <div class="tbl-wrap"><table id="bench-table"></table></div>
+      </details>
+    </section>
+
+    <section class="panel" id="editor" aria-label="Design editor">
+      <h2>Design</h2>
+      <div class="field">
+        <label for="design-name">Name</label>
+        <input id="design-name" type="text" maxlength="80" autocomplete="off">
+        <div id="design-state" class="note"></div>
+      </div>
+      <div class="grid2">
+        <div>
+          <div class="field">
+            <label for="mandrel-od">Mandrel diameter (tube inside), mm</label>
+            <div class="stepper">
+              <button type="button" id="od-minus" aria-label="Mandrel diameter minus 0.5 mm">−</button>
+              <input id="mandrel-od" type="number" inputmode="decimal" step="0.1" min="5" max="80">
+              <button type="button" id="od-plus" aria-label="Mandrel diameter plus 0.5 mm">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="plies-label">Ply schedule, inside → outside</span>
+            <div id="notation" aria-live="polite"></div>
+            <ol id="ply-list" aria-labelledby="plies-label"></ol>
+            <div class="presets" id="presets"></div>
+          </div>
+        </div>
+        <div>
+          <fieldset id="pc-group">
+            <legend>Post-cure</legend>
+            <div class="seg" id="pc-seg"></div>
+            <p class="note" id="pc-note"></p>
+          </fieldset>
+          <fieldset id="cond-group">
+            <legend>Condition</legend>
+            <div class="seg" id="cond-seg"></div>
+            <p class="note" id="cond-note"></p>
+          </fieldset>
+          <details id="assumptions">
+            <summary>Assumptions</summary>
+            <fieldset>
+              <legend>Ply property set</legend>
+              <div class="seg" id="case-seg"></div>
+              <p class="explain" id="case-note"></p>
+            </fieldset>
+            <div class="field">
+              <label for="design-factor">Design factor</label>
+              <input id="design-factor" type="number" inputmode="decimal" step="0.05" min="1" max="5" style="width:7em">
+              <p class="explain">Every carbon strength is divided by this number before it is drawn. Steel marks are the steel tube's yield point with no factor. A factor of 1.5 means the carbon tube must reach 1.5 times the steel yield load before its first ply fails.</p>
+            </div>
+            <div class="field">
+              <label for="tube-length">Tube length for weight, mm</label>
+              <input id="tube-length" type="number" inputmode="decimal" step="5" min="10" max="2000" style="width:7em">
+              <p class="explain" id="length-note"></p>
+            </div>
+            <div class="field">
+              <span class="lbl">Where the ply numbers come from</span>
+              <ul class="prov" id="prov-list"></ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="saved" aria-label="Saved designs">
+      <h2 id="saved-title">Saved designs</h2>
+      <div class="row">
+        <button type="button" id="save-btn" class="primary">Save</button>
+        <button type="button" id="save-as-btn">Save as new</button>
+        <button type="button" id="new-btn">New design</button>
+        <button type="button" id="delete-btn">Delete</button>
+      </div>
+      <p class="note">To rename, change the name above and press Save.</p>
+      <div id="save-status" role="status"></div>
+      <ul id="saved-list"></ul>
+    </section>
+
+    <section class="panel" id="compare" aria-label="Compare designs">
+      <h2>Compare two designs</h2>
+      <div class="row">
+        <label for="cmp-a" class="small">A</label>
+        <select id="cmp-a"></select>
+        <label for="cmp-b" class="small">B</label>
+        <select id="cmp-b"></select>
+      </div>
+      <div class="tbl-wrap"><table id="cmp-table"></table></div>
+    </section>
+
+    <section class="panel" id="transfer" aria-label="Copy and import">
+      <h2>Copy and import</h2>
+      <div class="row">
+        <button type="button" id="copy-json">Copy all designs (JSON)</button>
+      </div>
+      <textarea id="export-text" class="hidden" readonly aria-label="All designs as JSON"></textarea>
+      <div class="field">
+        <label for="import-text">Import designs: paste JSON or choose a file</label>
+        <textarea id="import-text" spellcheck="false"></textarea>
+        <div class="row">
+          <button type="button" id="import-btn">Import pasted JSON</button>
+          <input type="file" id="import-file" accept=".json,application/json" aria-label="Import from file">
+        </div>
+      </div>
+      <div id="transfer-status" role="status"></div>
+    </section>
+
+    <footer>
+      <p>What this does not cover: joints and lugs, impact damage, fatigue, torsional buckling, ovalisation. A design that looks good here is a candidate, not a safe tube; no frame is ridden before it passes its proof tests.</p>
+      <p id="foot-data"></p>
+    </footer>
+  </main>
+</div>
+
+<script src="engine.js"></script>
+<script>
+{
+  "use strict";
+  const Eng = window.LayupEngine;
+  const $ = (id) => document.getElementById(id);
+  const TUBE_ORDER = ["TT", "DT", "ST", "HT", "CS", "SS"];
+  const TUBE_NAMES = { TT: "Top tube", DT: "Down tube", ST: "Seat tube", HT: "Head tube", CS: "Chainstay", SS: "Seatstay" };
+  const LS_KEY = "tube-layup-designer/designs/v1";
+  const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+
+  let B = null;                 // bundle
+  let store = null;             // storage adapter
+  const S = { tube: "TT", work: {}, saved: [], cmpA: "", cmpB: "", lastResult: null };
+
+  // ---------- DOM helpers (all data goes in via textContent) ----------
+  function el(tag, attrs, ...kids) {
+    const n = document.createElement(tag);
+    if (attrs) for (const k of Object.keys(attrs)) {
+      const v = attrs[k];
+      if (v === null || v === undefined || v === false) continue;
+      if (k === "text") n.textContent = String(v);
+      else if (k === "cls") n.className = v;
+      else if (k === "style") n.setAttribute("style", v);
+      else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : String(v));
+    }
+    for (const c of kids) if (c !== null && c !== undefined) n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    return n;
+  }
+  const clear = (n) => { while (n.firstChild) n.removeChild(n.firstChild); };
+  const nf3 = new Intl.NumberFormat("en", { maximumSignificantDigits: 3 });
+  const nf2 = new Intl.NumberFormat("en", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+  function fmt(v) {
+    if (v === null || v === undefined || !isFinite(v)) return "—";
+    return Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("en") : nf3.format(v);
+  }
+  const fmtMm = (v) => isFinite(v) ? (Math.round(v * 100) / 100).toString() : "—";
+  const fmtAng = (a) => (a < 0 ? "−" + Math.abs(a) : String(a));
+  const SUBS = "₀₁₂₃₄₅₆₇₈₉";
+  const sub = (n) => String(n).split("").map((d) => SUBS[+d]).join("");
+  const newId = () => "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const withTimeout = (p, ms, what) => Promise.race([
+    Promise.resolve(p),
+    new Promise((_, rej) => setTimeout(() => rej(new Error(what + " timed out")), ms))
+  ]);
+
+  // ---------- Bundle ----------
+  async function fetchJSON(url, ms) {
+    const ctl = typeof AbortController === "function" ? new AbortController() : null;
+    const t = setTimeout(() => ctl && ctl.abort(), ms);
+    try {
+      const r = await fetch(url, ctl ? { signal: ctl.signal, cache: "no-cache" } : { cache: "no-cache" });
+      if (!r.ok) throw new Error(url + ": HTTP " + r.status);
+      return await r.json();
+    } finally { clearTimeout(t); }
+  }
+  async function loadBundle() {
+    try {
+      const b = await fetchJSON("data/bundle.json", 15000);
+      return { b, file: "data/bundle.json" };
+    } catch (e) {
+      const b = await fetchJSON("data/bundle.sample.json", 15000);
+      b.sample = true;
+      return { b, file: "data/bundle.sample.json" };
+    }
+  }
+  function prepareBundle(b) {
+    if (!b || typeof b !== "object" || !b.plyProps) throw new Error("The data file has no ply properties");
+    if (!Array.isArray(b.tubes) || !b.tubes.length) b.tubes = TUBE_ORDER.map((id) => ({ id, name: TUBE_NAMES[id] }));
+    b.tubes.sort((x, y) => TUBE_ORDER.indexOf(x.id) - TUBE_ORDER.indexOf(y.id));
+    if (!Array.isArray(b.materials) || !b.materials.length) {
+      b.materials = Object.keys(b.plyProps).map((id) => ({ id, name: id, short: id, fabric: id === "TW" }));
+    }
+    if (!Array.isArray(b.postcures) || !b.postcures.length) {
+      const any = b.plyProps[Object.keys(b.plyProps)[0]] || {};
+      b.postcures = Object.keys(any).map((id) => ({ id, label: id, available: true }));
+    }
+    if (!Array.isArray(b.conditions) || !b.conditions.length) b.conditions = [{ id: "RT", label: "Room" }, { id: "HOT", label: "Hot day" }];
+    if (!Array.isArray(b.cases) || !b.cases.length) b.cases = [{ id: "low", label: "Low" }, { id: "nominal", label: "Nominal" }, { id: "high", label: "High" }];
+    if (!Array.isArray(b.benchmarks)) b.benchmarks = [];
+    b.defaults = Object.assign({ postcure: "PC80", condition: "RT", case: "low", designFactor: 1.5 }, b.defaults || {});
+    return b;
+  }
+  const tubeDef = (id) => B.tubes.find((t) => t.id === id) || { id, name: TUBE_NAMES[id] || id };
+  const matDef = (id) => B.materials.find((m) => m.id === id) || { id, short: id, name: id };
+  const pcAvailable = (id) => { const p = B.postcures.find((x) => x.id === id); return !!p && p.available !== false; };
+
+  // ---------- Designs ----------
+  function benchOD(tube) {
+    const ods = B.benchmarks.filter((x) => x.tube === tube).map((x) => +x.OD).filter(isFinite).sort((a, b) => a - b);
+    return ods.length ? ods[Math.floor(ods.length / 2)] : 30;
+  }
+  function starter(tube, example) {
+    const tw = B.materials.find((m) => m.fabric) || B.materials[0];
+    const ud = B.materials.find((m) => !m.fabric) || B.materials[0];
+    const od = Math.max(6, Math.round((benchOD(tube) - 3) * 2) / 2);
+    return {
+      id: null, tube, example: !!example,
+      name: example ? "Example: twill skins, 4 × 0° UD" : "Untitled " + tube,
+      mandrelOD: od,
+      plies: [{ material: tw.id, angle: 45 }, { material: ud.id, angle: 0 }, { material: ud.id, angle: 0 },
+              { material: ud.id, angle: 0 }, { material: ud.id, angle: 0 }, { material: tw.id, angle: 45 }],
+      postcure: B.defaults.postcure, condition: B.defaults.condition, case: B.defaults.case,
+      designFactor: B.defaults.designFactor, length: null
+    };
+  }
+  // Clean any design that came from storage or import. Returns null if unusable.
+  function cleanDesign(d) {
+    if (!d || typeof d !== "object") return null;
+    const tube = String(d.tube || "");
+    if (!B.tubes.some((t) => t.id === tube)) return null;
+    if (!Array.isArray(d.plies)) return null;
+    const mats = new Set(B.materials.map((m) => m.id));
+    const plies = d.plies.filter((p) => p && mats.has(String(p.material)) && isFinite(+p.angle) && Math.abs(+p.angle) <= 90)
+      .slice(0, 60).map((p) => ({ material: String(p.material), angle: +p.angle }));
+    if (!plies.length) return null;
+    const od = +d.mandrelOD;
+    if (!(od > 0 && od < 200)) return null;
+    const df = +d.designFactor;
+    const len = d.length === null || d.length === undefined || d.length === "" ? null : +d.length;
+    return {
+      id: typeof d.id === "string" && ID_RE.test(d.id) ? d.id : newId(),
+      tube, name: String(d.name || "Untitled").slice(0, 80), example: false,
+      mandrelOD: od, plies,
+      postcure: B.postcures.some((p) => p.id === d.postcure) ? d.postcure : B.defaults.postcure,
+      condition: B.conditions.some((c) => c.id === d.condition) ? d.condition : B.defaults.condition,
+      case: B.cases.some((c) => c.id === d.case) ? d.case : B.defaults.case,
+      designFactor: df >= 1 && df <= 10 ? df : B.defaults.designFactor,
+      length: len > 0 && len < 5000 ? len : null,
+      updated: typeof d.updated === "string" ? d.updated.slice(0, 40) : new Date().toISOString()
+    };
+  }
+  const designFields = (d) => JSON.stringify({ n: d.name, o: d.mandrelOD, p: d.plies, pc: d.postcure, c: d.condition,
+    k: d.case, f: d.designFactor, l: d.length });
+  function W() { return S.work[S.tube]; }
+  function setWork(tube, design, savedId) {
+    const d = JSON.parse(JSON.stringify(design));
+    S.work[tube] = { d, savedId: savedId || null, base: designFields(d) };
+  }
+  const isDirty = () => W().base !== designFields(W().d);
+  const savedFor = (tube) => S.saved.filter((x) => x.tube === tube).sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
+
+  // ---------- Storage ----------
+  function normaliseDocs(res) {
+    const out = [];
+    const take = (x, key) => {
+      let d = x, id = key;
+      if (x && typeof x.data === "function") { d = x.data(); id = x.id || key; }
+      else if (x && x.data && typeof x.data === "object" && !x.plies) { d = x.data; id = x.id || key; }
+      if (d && typeof d === "object") out.push(Object.assign({}, d, { id: d.id || id }));
+    };
+    if (!res) return out;
+    if (Array.isArray(res)) res.forEach((x) => take(x));
+    else if (Array.isArray(res.docs)) res.docs.forEach((x) => take(x));
+    else if (typeof res.forEach === "function") res.forEach((x) => take(x));
+    else if (typeof res === "object") Object.keys(res).forEach((k) => take(res[k], k));
+    return out;
+  }
+  function remoteStore(col) {
+    const ref = (id) => (typeof col.doc === "function" ? col.doc(id) : null);
+    return {
+      kind: "db",
+      async list() {
+        let res, err;
+        if (typeof col.get === "function") {
+          try { res = await withTimeout(col.get(), 10000, "Loading saved designs"); } catch (e) { err = e; }
+        }
+        if ((res === undefined || err) && typeof col.onSnapshot === "function") {
+          res = await withTimeout(new Promise((resolve, reject) => {
+            let unsub = null;
+            unsub = col.onSnapshot((snap) => {
+              resolve(snap);
+              setTimeout(() => { try { if (typeof unsub === "function") unsub(); } catch (e) { /* ignore */ } }, 0);
+            }, reject);
+          }), 10000, "Loading saved designs");
+          err = null;
+        }
+        if (err) throw err;
+        return normaliseDocs(res);
+      },
+      async write(id, data) {
+        const r = ref(id);
+        if (r && typeof r.set === "function") return withTimeout(r.set(data), 10000, "Saving");
+        if (typeof col.set === "function") return withTimeout(col.set(id, data), 10000, "Saving");
+        throw new Error("This database has no set()");
+      },
+      async remove(id) {
+        const r = ref(id);
+        if (r && typeof r.delete === "function") return withTimeout(r.delete(), 10000, "Deleting");
+        if (typeof col.delete === "function") return withTimeout(col.delete(id), 10000, "Deleting");
+        throw new Error("This database has no delete()");
+      }
+    };
+  }
+  function localStore() {
+    let ok = true, mem = {};
+    const read = () => {
+      if (!ok) return mem;
+      try { return JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { ok = false; return mem; }
+    };
+    const save = (all) => {
+      mem = all;
+      if (!ok) return;
+      try { localStorage.setItem(LS_KEY, JSON.stringify(all)); } catch (e) { ok = false; }
+    };
+    try { localStorage.getItem(LS_KEY); } catch (e) { ok = false; }
+    return {
+      kind: "local", get persistent() { return ok; },
+      async list() { const all = read(); return Object.keys(all).map((k) => Object.assign({}, all[k], { id: k })); },
+      async write(id, data) { const all = read(); all[id] = data; save(all); },
+      async remove(id) { const all = read(); delete all[id]; save(all); }
+    };
+  }
+  async function makeStore() {
+    const cl = (typeof globalThis !== "undefined" && globalThis.claude) || window.claude;
+    if (cl && typeof cl.use === "function") {
+      try {
+        const db = await withTimeout(cl.use("db"), 10000, "Database");
+        if (db && typeof db.collection === "function") {
+          const user = await withTimeout(cl.use("user"), 10000, "User");
+          const uid = user && typeof user.id === "function" ? await withTimeout(user.id(), 10000, "User id") : null;
+          if (uid !== null && uid !== undefined && String(uid).length) {
+            return remoteStore(db.collection("data/users/" + String(uid) + "/designs"));
+          }
+        }
+      } catch (e) { /* fall back to this browser */ }
+    }
+    return localStore();
+  }
+  // One write at a time per document, and only when the content changed.
+  const chains = new Map(), lastJson = new Map();
+  function queue(id, op) {
+    const p = (chains.get(id) || Promise.resolve()).then(op, op);
+    chains.set(id, p.catch(() => {}));
+    return p;
+  }
+  function persist(design) {
+    const doc = Object.assign({ schema: "tube-design/1" }, design);
+    delete doc.example;
+    const json = JSON.stringify(doc);
+    return queue(design.id, async () => {
+      if (lastJson.get(design.id) === json) return;
+      await store.write(design.id, JSON.parse(json));
+      lastJson.set(design.id, json);
+    });
+  }
+  function unpersist(id) {
+    return queue(id, async () => { await store.remove(id); lastJson.delete(id); });
+  }
+  function storeNotice() {
+    const n = $("store-notice");
+    if (store.kind === "db") { n.classList.add("hidden"); return; }
+    n.textContent = store.persistent ? "Designs are saved on this browser only. Use Copy all designs to keep a copy."
+      : "Designs cannot be saved in this browser; they last until the page is closed. Use Copy all designs to keep them.";
+    n.classList.remove("hidden");
+  }
+
+  // ---------- Compute ----------
+  function inputsFor(d) {
+    return { tube: d.tube, mandrelOD: d.mandrelOD, plies: d.plies, postcure: d.postcure, condition: d.condition,
+             case: d.case, designFactor: d.designFactor, length: d.length };
+  }
+  function compute(d) { return Eng.compare(inputsFor(d), B); }
+
+  // ---------- Tube picker ----------
+  function renderPicker() {
+    const nav = $("tube-picker");
+    clear(nav);
+    for (const t of B.tubes) {
+      const n = savedFor(t.id).length;
+      nav.append(el("button", {
+        type: "button", role: "tab", id: "tube-" + t.id, "aria-selected": t.id === S.tube ? "true" : "false",
+        title: t.name || TUBE_NAMES[t.id], "aria-label": (t.name || t.id) + ", " + n + " saved",
+        onclick: () => selectTube(t.id)
+      }, el("span", { text: t.id }), el("span", { cls: "n", text: n + " saved" })));
+    }
+    $("tube-title").textContent = tubeDef(S.tube).name || S.tube;
+    $("saved-title").textContent = "Saved " + (tubeDef(S.tube).name || S.tube).toLowerCase() + " designs";
+  }
+  function selectTube(id) {
+    S.tube = id;
+    if (!S.work[id]) {
+      const list = savedFor(id);
+      if (list.length) setWork(id, list[0], list[0].id); else setWork(id, starter(id, false), null);
+    }
+    S.cmpA = ""; S.cmpB = "";
+    renderAll();
+  }
+
+  // ---------- Scales ----------
+  const scaleEls = {};
+  function buildScales() {
+    const host = $("scales");
+    clear(host);
+    for (const m of Eng.METRICS) {
+      const val = el("span", { cls: "m-val" });
+      const ratio = el("span", { cls: "m-ratio" });
+      const head = el("div", { cls: "m-head" }, el("span", { cls: "m-label", text: m.label }), el("span", { cls: "m-sym", text: m.sym }), val, ratio);
+      const bandr = el("div", { cls: "bandr" });
+      const mid = el("div", { cls: "mid" });
+      const marks = el("div");
+      const ptr = el("div", { cls: "pointer", "aria-hidden": "true" });
+      const track = el("div", { cls: "track" }, el("div", { cls: "axis" }), bandr, mid, marks, ptr);
+      const labs = { r1: el("div", { cls: "lab-row r1" }), r2: el("div", { cls: "lab-row r2" }), m1: el("div", { cls: "lab-row m1" }), m2: el("div", { cls: "lab-row m2" }) };
+      const scale = el("div", { cls: "scale", role: "img" }, labs.r1, labs.r2, track, labs.m1, labs.m2);
+      const ends = el("div", { cls: "ends" }, el("span"), el("span"));
+      const detail = el("div", { cls: "m-detail" });
+      const wrap = el("div", { cls: "metric", id: "metric-" + m.key }, head, scale, ends, detail);
+      host.append(wrap);
+      const rec = { m, val, ratio, scale, track, bandr, mid, marks, ptr, labs, ends, detail, pts: [], defaultDetail: null, sel: null };
+      scaleEls[m.key] = rec;
+      const pick = (ev) => {
+        const r = track.getBoundingClientRect();
+        if (!r.width) return;
+        const x = (ev.clientX - r.left) / r.width * 100;
+        let best = null;
+        for (const p of rec.pts) if (!best || Math.abs(p.x - x) < Math.abs(best.x - x)) best = p;
+        if (best && Math.abs(best.x - x) <= 6) showMark(rec, best); else restoreDetail(rec);
+      };
+      scale.addEventListener("click", pick);
+      scale.addEventListener("pointermove", (ev) => { if (ev.pointerType === "mouse") pick(ev); });
+      scale.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") restoreDetail(rec); });
+    }
+  }
+  function showMark(rec, p) {
+    if (rec.sel) rec.sel.classList.remove("sel");
+    rec.sel = p.node; p.node.classList.add("sel");
+    clear(rec.detail);
+    if (p.kind === "carbon") { fillDefaultDetail(rec); return; }
+    rec.detail.append(el("b", { text: p.label + " " + p.name }), " · " + fmtMm(p.OD) + " × " + fmtMm(p.t) + " mm · " +
+      fmt(p.v * rec.m.scale) + " " + rec.m.unit + (rec.m.kind === "strength" ? " (yield)" : ""));
+  }
+  function restoreDetail(rec) {
+    if (rec.sel) { rec.sel.classList.remove("sel"); rec.sel = null; }
+    fillDefaultDetail(rec);
+  }
+  function fillDefaultDetail(rec) {
+    clear(rec.detail);
+    const f = rec.defaultDetail;
+    if (!f) return;
+    rec.detail.append(...f());
+  }
+  function placeLabels(rows, items, cls) {
+    // items: [{x, text}] sorted by x. Two rows; a label goes to row 2 if it would overlap row 1.
+    const lastEnd = [-1e9, -1e9];
+    const W = Math.max(rows[0].getBoundingClientRect().width || 600, 200);
+    for (const it of items) {
+      const half = (it.text.length * 6.5 + 6) / 2 / W * 100;
+      let r = it.x - half >= lastEnd[0] ? 0 : (it.x - half >= lastEnd[1] ? 1 : 0);
+      lastEnd[r] = it.x + half;
+      rows[r].append(el("span", { cls: "lab " + cls, style: "left:" + it.x.toFixed(2) + "%", text: it.text }));
+    }
+  }
+  function governText(g) {
+    if (!g) return "";
+    if (g.mode === "local buckling") return "Governed by local buckling of the wall (compression side)";
+    const mat = matDef(g.material);
+    return "Governed by ply " + g.ply + " (" + (mat.short || g.material) + " " + fmtAng(g.angle) + "°), " + g.mode + (g.side ? ", " + g.side : "");
+  }
+  function renderScales(res) {
+    const steel = res ? res.steel : [];
+    const road = steel.filter((s) => s.category === "road"), mtb = steel.filter((s) => s.category === "mtb");
+    const labelOf = new Map();
+    road.forEach((s, i) => labelOf.set(s, "R" + (i + 1)));
+    mtb.forEach((s, i) => labelOf.set(s, "M" + (i + 1)));
+    for (const m of Eng.METRICS) {
+      const rec = scaleEls[m.key];
+      const mr = res && res.metrics.find((x) => x.key === m.key);
+      clear(rec.marks); Object.values(rec.labs).forEach(clear); rec.pts = []; rec.sel = null;
+      const sv = steel.map((s) => s[m.key]).filter(isFinite);
+      const cv = mr ? mr.carbon : NaN;
+      let lo, hi;
+      if (sv.length) { lo = Math.min(...sv) * 0.6; hi = Math.max(...sv) * 1.4; }
+      else if (isFinite(cv)) { lo = cv * 0.5; hi = cv * 1.5; } else { lo = 0; hi = 1; }
+      if (isFinite(cv)) { if (cv < lo) lo = cv * 0.9; if (cv > hi) hi = cv * 1.1; }
+      lo = Math.max(0, lo);
+      const X = (v) => Math.min(100, Math.max(0, (v - lo) / (hi - lo) * 100));
+      rec.ends.children[0].textContent = fmt(lo * m.scale);
+      rec.ends.children[1].textContent = fmt(hi * m.scale) + " " + m.unit;
+      if (mr && mr.band) {
+        rec.bandr.style.left = X(mr.band.low) + "%";
+        rec.bandr.style.width = Math.max(0.4, X(mr.band.high) - X(mr.band.low)) + "%";
+        rec.mid.style.left = X(mr.band.middle) + "%";
+        rec.bandr.classList.remove("hidden"); rec.mid.classList.remove("hidden");
+      } else { rec.bandr.classList.add("hidden"); rec.mid.classList.add("hidden"); }
+      const roadLabs = [], mtbLabs = [];
+      for (const s of steel) {
+        const v = s[m.key]; if (!isFinite(v)) continue;
+        const x = X(v), cat = s.category === "mtb" ? "mtb" : "road";
+        const node = el("div", { cls: "mark " + cat, style: "left:" + x.toFixed(2) + "%" });
+        rec.marks.append(node);
+        const label = labelOf.get(s) || "?";
+        rec.pts.push({ x, v, node, kind: cat, label, name: s.name || s.id, OD: s.OD, t: s.t });
+        (cat === "road" ? roadLabs : mtbLabs).push({ x, text: label });
+      }
+      roadLabs.sort((a, b) => a.x - b.x); mtbLabs.sort((a, b) => a.x - b.x);
+      placeLabels([rec.labs.r1, rec.labs.r2], roadLabs, "road");
+      placeLabels([rec.labs.m1, rec.labs.m2], mtbLabs, "mtb");
+      if (isFinite(cv)) {
+        rec.ptr.classList.remove("hidden");
+        rec.ptr.style.left = X(cv) + "%";
+        rec.val.textContent = fmt(cv * m.scale) + " " + m.unit;
+        rec.ratio.textContent = mr.ratio !== null && isFinite(mr.ratio) ? nf2.format(mr.ratio) + "× band middle" : "no steel tubes";
+        const where = mr.band ? (cv < mr.band.low ? "below the band" : cv > mr.band.high ? "above the band" : "inside the band") : "";
+        rec.scale.setAttribute("aria-label", m.label + ": your design " + fmt(cv * m.scale) + " " + m.unit + ", " + where +
+          (mr.band ? ", band " + fmt(mr.band.low * m.scale) + " to " + fmt(mr.band.high * m.scale) + " " + m.unit : ""));
+        rec.defaultDetail = () => {
+          const parts = [];
+          if (mr.band) parts.push(el("b", { text: where.charAt(0).toUpperCase() + where.slice(1) }),
+            " · road median " + fmt(mr.band.roadMedian * m.scale) + ", MTB median " + fmt(mr.band.mtbMedian * m.scale));
+          if (mr.governing) parts.push(el("br"), governText(mr.governing));
+          return parts;
+        };
+      } else {
+        rec.ptr.classList.add("hidden");
+        rec.val.textContent = "—"; rec.ratio.textContent = "";
+        rec.defaultDetail = null;
+        rec.scale.setAttribute("aria-label", m.label + ": no result");
+      }
+      fillDefaultDetail(rec);
+    }
+  }
+
+  // ---------- Result, summary, benchmarks ----------
+  function renderResult() {
+    const d = W().d;
+    let res = null, err = null;
+    try { res = compute(d); } catch (e) { err = e.message || String(e); }
+    S.lastResult = res;
+    const errEl = $("result-error");
+    if (err) { errEl.textContent = "Cannot compute this design: " + err; errEl.classList.remove("hidden"); }
+    else errEl.classList.add("hidden");
+    renderScales(res);
+    // summary
+    const l1 = $("sum-line1"), l2 = $("sum-line2");
+    clear(l1); clear(l2);
+    l1.append(el("span", { text: d.name || "Untitled" }));
+    if (d.example) l1.append(el("span", { cls: "tag", text: "example" }));
+    if (!d.example && (isDirty() || !W().savedId)) l1.append(el("span", { cls: "tag", text: W().savedId ? "unsaved changes" : "not saved" }));
+    if (res) {
+      const c = res.carbon;
+      l1.append(el("span", { text: "OD " + fmtMm(c.OD) + " mm" }), el("span", { text: "wall " + fmtMm(c.t) + " mm" }),
+        el("span", { text: c.tubeMass !== null ? fmt(c.tubeMass) + " g (" + fmt(c.length) + " mm)" : fmt(c.massPerMetre) + " g/m" }));
+      for (const mr of res.metrics) {
+        l2.append(el("span", null, mr.sym + " ", el("b", { text: mr.ratio !== null && isFinite(mr.ratio) ? nf2.format(mr.ratio) + "×" : "—" })));
+      }
+      l2.append(el("span", { text: "(ratio to band middle)" }));
+    }
+    const pc = B.postcures.find((p) => p.id === d.postcure), cond = B.conditions.find((c) => c.id === d.condition);
+    const kase = B.cases.find((c) => c.id === d.case);
+    $("basis").textContent = "Steel marks are the yield capacity of each steel tube, no factor. The orange pointer is your carbon tube: first-ply failure or local buckling, divided by design factor " +
+      d.designFactor + ", using " + ((kase && kase.label) || d.case).toLowerCase() + " ply properties, " +
+      ((pc && pc.label) || d.postcure) + " post-cure, " + ((cond && cond.label) || d.condition).toLowerCase() + " condition.";
+    renderBenchTable(res);
+    renderProv(res);
+    renderCompare();
+  }
+  function renderBenchTable(res) {
+    const t = $("bench-table");
+    clear(t);
+    t.append(el("tr", null, el("th", { text: "Mark" }), el("th", { text: "Tube" }), el("th", { cls: "num", text: "OD × wall, mm" }),
+      el("th", { cls: "num", text: "Yield, MPa" }), el("th", { text: "Data status" })));
+    if (!res) return;
+    let ri = 0, mi = 0;
+    for (const s of res.steel) {
+      const r = s.record || {};
+      const lab = s.category === "mtb" ? "M" + (++mi) : "R" + (++ri);
+      t.append(el("tr", null, el("td", { text: lab }), el("td", { text: (s.name || s.id) + (r.maker && r.maker !== "sample" ? " (" + r.maker + ")" : "") }),
+        el("td", { cls: "num", text: fmtMm(s.OD) + " × " + fmtMm(s.t) }), el("td", { cls: "num", text: fmt(r.sy !== undefined ? r.sy : r.yield) }),
+        el("td", { text: [r.status, r.confidence ? r.confidence + " confidence" : null].filter(Boolean).join(", ") + (r.source ? " · " + r.source : "") })));
+    }
+    if (!res.steel.length) t.append(el("tr", null, el("td", { colspan: "5", text: "No steel tubes recorded for this tube type yet." })));
+  }
+  function renderProv(res) {
+    const ul = $("prov-list");
+    clear(ul);
+    if (!res) return;
+    const used = new Set(W().d.plies.map((p) => p.material));
+    for (const mid of used) {
+      const p = res.used.props[mid] || {};
+      ul.append(el("li", { text: (matDef(mid).name || mid) + ": " + [p.status || "status not given", p.confidence ? p.confidence + " confidence" : null].filter(Boolean).join(", ") +
+        (p.ids ? " · " + [].concat(p.ids).join(", ") : "") + (p.source ? " · " + p.source : "") }));
+    }
+    const ms = B.metals && B.metals.steel;
+    ul.append(el("li", { text: "Steel: E " + fmt((ms && ms.E) || 210000) + " MPa, G " + fmt((ms && ms.G) || 81000) + " MPa (D-016)" + (ms && ms.source ? " · " + ms.source : "") }));
+  }
+
+  // ---------- Editor ----------
+  const ICONS = {
+    up: "M12 19V5M5 12l7-7 7 7", down: "M12 5v14M5 12l7 7 7-7",
+    dup: "M8 8h11v11H8zM5 16V5h11", del: "M6 6l12 12M18 6L6 18"
+  };
+  function icon(name) {
+    const NS = "http://www.w3.org/2000/svg";
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+    const p = document.createElementNS(NS, "path"); p.setAttribute("d", ICONS[name]); s.append(p);
+    return s;
+  }
+  function notation(plies) {
+    const parts = [];
+    for (let i = 0; i < plies.length;) {
+      const p = plies[i]; let n = 1;
+      while (i + n < plies.length && plies[i + n].material === p.material && plies[i + n].angle === p.angle) n++;
+      const fab = matDef(p.material).fabric;
+      let s = fab ? "(" + fmtAng(p.angle) + ")f" : fmtAng(p.angle);
+      if (n > 1) s += sub(n);
+      parts.push(s); i += n;
+    }
+    return "[" + parts.join("/") + "]  ·  f = twill fabric, others UD";
+  }
+  function renderPlies() {
+    const d = W().d, ol = $("ply-list");
+    clear(ol);
+    d.plies.forEach((p, i) => {
+      const sel = el("select", { cls: "ply-mat", id: "ply-mat-" + i, "data-i": i, "aria-label": "Ply " + (i + 1) + " material" });
+      for (const m of B.materials) sel.append(el("option", { value: m.id, text: m.short || m.name || m.id, selected: m.id === p.material }));
+      const ang = el("input", { type: "number", cls: "ply-ang", id: "ply-ang-" + i, "data-i": i, step: "5", min: "-90", max: "90",
+        inputmode: "numeric", value: p.angle, "aria-label": "Ply " + (i + 1) + " angle, degrees from tube axis" });
+      const pos = i === 0 ? "inside" : i === d.plies.length - 1 ? "outside" : null;
+      const btn = (act, label, dis) => { const b = el("button", { type: "button", "data-act": act, "data-i": i, "aria-label": label + " ply " + (i + 1), title: label, disabled: dis }); b.append(icon(act)); return b; };
+      ol.append(el("li", null,
+        el("span", { cls: "pn" }, String(i + 1), pos ? el("small", { text: pos }) : null),
+        sel, ang, el("span", { cls: "deg", text: "°" }),
+        el("span", { cls: "acts" }, btn("up", "Move in", i === 0), btn("down", "Move out", i === d.plies.length - 1),
+          btn("dup", "Duplicate", false), btn("del", "Remove", d.plies.length <= 1))));
+    });
+    $("notation").textContent = notation(d.plies);
+  }
+  function seg(host, name, options, current, onPick) {
+    clear(host);
+    for (const o of options) {
+      const inp = el("input", { type: "radio", name, id: name + "-" + o.id, value: o.id, checked: o.id === current, disabled: o.available === false });
+      inp.addEventListener("change", () => { if (inp.checked) onPick(o.id); });
+      host.append(el("label", { for: name + "-" + o.id, title: o.available === false ? (o.reason || "Unavailable") : (o.note || "") }, inp, el("span", { text: o.label || o.id })));
+    }
+  }
+  function renderEditor() {
+    const d = W().d;
+    const nm = $("design-name");
+    if (document.activeElement !== nm) nm.value = d.name;
+    const od = $("mandrel-od");
+    if (document.activeElement !== od) { od.value = d.mandrelOD; od.removeAttribute("aria-invalid"); }
+    renderPlies();
+    seg($("pc-seg"), "postcure", B.postcures, d.postcure, (id) => { d.postcure = id; changed(false); });
+    seg($("cond-seg"), "condition", B.conditions, d.condition, (id) => { d.condition = id; changed(false); });
+    seg($("case-seg"), "case", B.cases, d.case, (id) => { d.case = id; changed(false); });
+    const df = $("design-factor"); if (document.activeElement !== df) { df.value = d.designFactor; df.removeAttribute("aria-invalid"); }
+    const len = $("tube-length"); if (document.activeElement !== len) len.value = d.length === null ? "" : d.length;
+    len.placeholder = String(tubeDef(S.tube).typicalLength || "");
+    $("length-note").textContent = "Only changes the tube weight shown. Empty = typical " + (tubeDef(S.tube).name || S.tube).toLowerCase() +
+      " length" + (tubeDef(S.tube).typicalLength ? " (" + tubeDef(S.tube).typicalLength + " mm)." : ".");
+    renderNotes();
+    const st = $("design-state");
+    st.textContent = d.example ? "This is an example design. Change it and save it to keep it." :
+      W().savedId ? (isDirty() ? "Saved design with unsaved changes." : "Saved.") : "Not saved yet.";
+  }
+  function renderNotes() {
+    const d = W().d;
+    const pc = B.postcures.find((p) => p.id === d.postcure);
+    const unavailable = B.postcures.filter((p) => p.available === false).map((p) => (p.label || p.id) + " is unavailable: " + (p.reason || "no data") );
+    $("pc-note").textContent = (B.postcureNote || "Post-cure sets how hot the resin can get before it softens; a hotter post-cure keeps more strength and stiffness on a hot day.") +
+      (pc && pc.note ? " " + pc.note : "") + (unavailable.length ? " " + unavailable.join(" ") : "");
+    const c = B.conditions.find((x) => x.id === d.condition);
+    $("cond-note").textContent = (c && c.note) || "";
+    const k = B.cases.find((x) => x.id === d.case);
+    $("case-note").textContent = "Each ply property has a range. " + ((k && k.note) || "") + " Use Low for safety decisions.";
+  }
+  // Called after any edit. structural=true re-renders the ply list.
+  function changed(structural) {
+    if (structural) renderPlies(); else $("notation").textContent = notation(W().d.plies);
+    renderResult();
+    const st = $("design-state");
+    const d = W().d;
+    st.textContent = d.example ? "This is an example design. Change it and save it to keep it." :
+      W().savedId ? (isDirty() ? "Saved design with unsaved changes." : "Saved.") : "Not saved yet.";
+  }
+  function numInput(inp, lo, hi, apply) {
+    const v = inp.value === "" ? NaN : Number(inp.value);
+    if (!(v >= lo && v <= hi)) { inp.setAttribute("aria-invalid", "true"); return; }
+    inp.removeAttribute("aria-invalid");
+    apply(v);
+  }
+  function wireEditor() {
+    $("design-name").addEventListener("input", (e) => { W().d.name = e.target.value.slice(0, 80); changed(false); });
+    $("mandrel-od").addEventListener("input", (e) => numInput(e.target, 3, 120, (v) => { W().d.mandrelOD = v; changed(false); }));
+    const step = (dlt) => {
+      const d = W().d;
+      d.mandrelOD = Math.max(3, Math.round((d.mandrelOD + dlt) * 10) / 10);
+      $("mandrel-od").value = d.mandrelOD; $("mandrel-od").removeAttribute("aria-invalid");
+      changed(false);
+    };
+    $("od-minus").addEventListener("click", () => step(-0.5));
+    $("od-plus").addEventListener("click", () => step(0.5));
+    $("design-factor").addEventListener("input", (e) => numInput(e.target, 1, 5, (v) => { W().d.designFactor = v; changed(false); }));
+    $("tube-length").addEventListener("input", (e) => {
+      if (e.target.value === "") { e.target.removeAttribute("aria-invalid"); W().d.length = null; changed(false); return; }
+      numInput(e.target, 10, 3000, (v) => { W().d.length = v; changed(false); });
+    });
+    const ol = $("ply-list");
+    ol.addEventListener("change", (e) => {
+      const i = +e.target.getAttribute("data-i");
+      if (e.target.classList.contains("ply-mat")) { W().d.plies[i].material = e.target.value; changed(false); }
+    });
+    ol.addEventListener("input", (e) => {
+      if (!e.target.classList.contains("ply-ang")) return;
+      const i = +e.target.getAttribute("data-i");
+      numInput(e.target, -90, 90, (v) => { W().d.plies[i].angle = v; changed(false); });
+    });
+    ol.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-act]");
+      if (!b) return;
+      const i = +b.getAttribute("data-i"), act = b.getAttribute("data-act"), P = W().d.plies;
+      let focusId = null;
+      if (act === "up" && i > 0) { [P[i - 1], P[i]] = [P[i], P[i - 1]]; focusId = i - 1; }
+      else if (act === "down" && i < P.length - 1) { [P[i + 1], P[i]] = [P[i], P[i + 1]]; focusId = i + 1; }
+      else if (act === "dup") { P.splice(i + 1, 0, Object.assign({}, P[i])); focusId = i + 1; }
+      else if (act === "del" && P.length > 1) { P.splice(i, 1); focusId = Math.min(i, P.length - 1); }
+      else return;
+      changed(true);
+      const again = ol.querySelector('button[data-act="' + act + '"][data-i="' + focusId + '"]:not([disabled])') || $("ply-ang-" + focusId);
+      if (again) again.focus();
+    });
+    const tw = () => (B.materials.find((m) => m.fabric) || B.materials[0]).id;
+    const ud = () => (B.materials.find((m) => !m.fabric) || B.materials[0]).id;
+    const presets = [
+      { id: "preset-tw45", label: "+ ±45 twill", plies: () => [{ material: tw(), angle: 45 }] },
+      { id: "preset-tw0", label: "+ 0/90 twill", plies: () => [{ material: tw(), angle: 0 }] },
+      { id: "preset-ud0", label: "+ 0° UD", plies: () => [{ material: ud(), angle: 0 }] },
+      { id: "preset-ud90", label: "+ 90° UD hoop", plies: () => [{ material: ud(), angle: 90 }] },
+      { id: "preset-ud45", label: "+ ±45 UD pair", plies: () => [{ material: ud(), angle: 45 }, { material: ud(), angle: -45 }] }
+    ];
+    const host = $("presets");
+    for (const p of presets) host.append(el("button", { type: "button", id: p.id, title: "Add to the outside", onclick: () => {
+      W().d.plies.push(...p.plies()); changed(true);
+    } }, p.label));
+  }
+
+  // ---------- Saved designs ----------
+  let deleteArmed = null;
+  function status(msg) { $("save-status").textContent = msg; }
+  function renderSaved() {
+    const ul = $("saved-list");
+    clear(ul);
+    const list = savedFor(S.tube);
+    if (!list.length) ul.append(el("li", { cls: "muted", text: "No saved designs for this tube yet." }));
+    for (const s of list) {
+      let meta = "";
+      try {
+        const r = compute(s);
+        meta = "OD " + fmtMm(r.carbon.OD) + " mm · wall " + fmtMm(r.carbon.t) + " mm · " + s.plies.length + " plies · EI " +
+          nf2.format(r.metrics[0].ratio) + "×";
+      } catch (e) { meta = s.plies.length + " plies · cannot compute: " + e.message; }
+      ul.append(el("li", { cls: s.id === W().savedId ? "current" : null },
+        el("span", { cls: "nm", text: s.name }),
+        el("span", { cls: "meta", text: meta }),
+        el("button", { type: "button", id: "load-" + s.id, "aria-label": "Load " + s.name, onclick: () => loadSaved(s.id) }, "Load")));
+    }
+    const del = $("delete-btn");
+    del.disabled = !W().savedId;
+    if (!deleteArmed) del.textContent = "Delete";
+  }
+  function loadSaved(id) {
+    const s = S.saved.find((x) => x.id === id);
+    if (!s) return;
+    setWork(S.tube, s, s.id);
+    status("Loaded “" + s.name + "”." + "");
+    renderAll();
+  }
+  function snapshot(id) {
+    const d = W().d;
+    return { id, tube: S.tube, name: (d.name || "Untitled").slice(0, 80), mandrelOD: d.mandrelOD,
+      plies: d.plies.map((p) => ({ material: p.material, angle: p.angle })), postcure: d.postcure, condition: d.condition,
+      case: d.case, designFactor: d.designFactor, length: d.length, updated: new Date().toISOString() };
+  }
+  async function doSave(asNew) {
+    const w = W();
+    if (!asNew && w.savedId === null) asNew = true;
+    if (asNew && w.savedId && w.d.name === (S.saved.find((x) => x.id === w.savedId) || {}).name) w.d.name = w.d.name + " (copy)";
+    if (w.d.example) { w.d.example = false; if (/^Example: /.test(w.d.name)) w.d.name = w.d.name.replace(/^Example: /, ""); }
+    const doc = snapshot(asNew ? newId() : w.savedId);
+    const i = S.saved.findIndex((x) => x.id === doc.id);
+    if (i >= 0) S.saved[i] = doc; else S.saved.push(doc);
+    setWork(S.tube, doc, doc.id);
+    renderAll();
+    status("Saving…");
+    try { await persist(doc); status("Saved “" + doc.name + "”" + (store.kind === "db" ? "." : " on this browser.")); }
+    catch (e) { status("Save failed: " + (e.message || e) + ". Your design is still here; use Copy all designs to keep it."); }
+  }
+  async function doDelete() {
+    const w = W(), id = w.savedId;
+    if (!id) return;
+    const del = $("delete-btn");
+    if (deleteArmed !== id) {
+      deleteArmed = id; del.textContent = "Tap again to delete";
+      setTimeout(() => { if (deleteArmed === id) { deleteArmed = null; del.textContent = "Delete"; } }, 4000);
+      return;
+    }
+    deleteArmed = null;
+    const s = S.saved.find((x) => x.id === id);
+    S.saved = S.saved.filter((x) => x.id !== id);
+    w.savedId = null; w.base = "";
+    renderAll();
+    status("Deleting…");
+    try { await unpersist(id); status("Deleted “" + (s ? s.name : id) + "”. It is still in the editor until you change it."); }
+    catch (e) { status("Delete failed: " + (e.message || e)); }
+  }
+  function wireSaved() {
+    $("save-btn").addEventListener("click", () => doSave(false));
+    $("save-as-btn").addEventListener("click", () => doSave(true));
+    $("new-btn").addEventListener("click", () => { setWork(S.tube, starter(S.tube, false), null); status("New design started."); renderAll(); $("design-name").focus(); });
+    $("delete-btn").addEventListener("click", doDelete);
+  }
+
+  // ---------- Compare ----------
+  function renderCompare() {
+    const list = savedFor(S.tube);
+    const opts = [{ id: "__editor", name: "Editor: " + (W().d.name || "Untitled") }].concat(list.map((s) => ({ id: s.id, name: s.name })));
+    if (!opts.some((o) => o.id === S.cmpA)) S.cmpA = "__editor";
+    if (!opts.some((o) => o.id === S.cmpB) || S.cmpB === S.cmpA) S.cmpB = (opts.find((o) => o.id !== S.cmpA) || opts[0]).id;
+    for (const [sid, cur] of [["cmp-a", S.cmpA], ["cmp-b", S.cmpB]]) {
+      const s = $(sid);
+      clear(s);
+      for (const o of opts) s.append(el("option", { value: o.id, text: o.name, selected: o.id === cur }));
+    }
+    const t = $("cmp-table");
+    clear(t);
+    const get = (id) => id === "__editor" ? W().d : list.find((x) => x.id === id);
+    const run = (d) => { try { return d ? compute(d) : null; } catch (e) { return null; } };
+    const A = run(get(S.cmpA)), Bv = run(get(S.cmpB));
+    if (opts.length < 2) { t.append(el("tr", null, el("td", { text: "Save a design for this tube to compare it with the editor." }))); return; }
+    t.append(el("tr", null, el("th", { text: "" }), el("th", { cls: "num", text: "A" }), el("th", { cls: "num", text: "B" }), el("th", { cls: "num", text: "B ÷ A" })));
+    const row = (label, a, b, unit, scale) => t.append(el("tr", null, el("td", { text: label + (unit ? ", " + unit : "") }),
+      el("td", { cls: "num", text: fmt(a * scale) }), el("td", { cls: "num", text: fmt(b * scale) }),
+      el("td", { cls: "num", text: isFinite(a) && isFinite(b) && a ? nf2.format(b / a) : "—" })));
+    const val = (r, f) => (r ? f(r) : NaN);
+    row("OD", val(A, (r) => r.carbon.OD), val(Bv, (r) => r.carbon.OD), "mm", 1);
+    row("Wall", val(A, (r) => r.carbon.t), val(Bv, (r) => r.carbon.t), "mm", 1);
+    row("Tube weight", val(A, (r) => r.carbon.tubeMass), val(Bv, (r) => r.carbon.tubeMass), "g", 1);
+    for (const m of Eng.METRICS) row(m.label, val(A, (r) => r.carbon[m.key]), val(Bv, (r) => r.carbon[m.key]), m.unit, m.scale);
+  }
+  function wireCompare() {
+    $("cmp-a").addEventListener("change", (e) => { S.cmpA = e.target.value; renderCompare(); });
+    $("cmp-b").addEventListener("change", (e) => { S.cmpB = e.target.value; renderCompare(); });
+  }
+
+  // ---------- Copy and import ----------
+  function tstatus(msg) { $("transfer-status").textContent = msg; }
+  function wireTransfer() {
+    $("copy-json").addEventListener("click", async () => {
+      const text = JSON.stringify({ schema: "tube-designs/1", exported: new Date().toISOString(),
+        designs: S.saved.map((s) => Object.assign({}, s)) }, null, 1);
+      const ta = $("export-text");
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("no clipboard");
+        await navigator.clipboard.writeText(text);
+        ta.classList.add("hidden");
+        tstatus("Copied " + S.saved.length + " designs to the clipboard.");
+      } catch (e) {
+        ta.value = text; ta.classList.remove("hidden"); ta.focus(); ta.select();
+        tstatus("The clipboard is not available here. The text is selected below; copy it by hand.");
+      }
+    });
+    const importText = async (text) => {
+      let data;
+      try { data = JSON.parse(text); } catch (e) { tstatus("That is not valid JSON: " + e.message); return; }
+      const arr = Array.isArray(data) ? data : data && Array.isArray(data.designs) ? data.designs : data && data.plies ? [data] : null;
+      if (!arr) { tstatus("No designs found. Expected a list of designs or {\"designs\": [...]}."); return; }
+      let ok = 0, bad = 0;
+      const writes = [];
+      for (const raw of arr.slice(0, 500)) {
+        const d = cleanDesign(raw);
+        if (!d) { bad++; continue; }
+        const i = S.saved.findIndex((x) => x.id === d.id);
+        if (i >= 0) S.saved[i] = d; else S.saved.push(d);
+        writes.push(persist(d)); ok++;
+      }
+      renderAll();
+      tstatus("Importing " + ok + " designs…");
+      const results = await Promise.allSettled(writes);
+      const failed = results.filter((r) => r.status === "rejected").length;
+      tstatus("Imported " + ok + " design" + (ok === 1 ? "" : "s") + (bad ? ", skipped " + bad + " that were not valid" : "") +
+        (failed ? ". " + failed + " could not be saved." : "."));
+    };
+    $("import-btn").addEventListener("click", () => importText($("import-text").value));
+    $("import-file").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      if (f.size > 2e6) { tstatus("That file is too large."); return; }
+      const r = new FileReader();
+      r.onload = () => importText(String(r.result || ""));
+      r.onerror = () => tstatus("Could not read that file.");
+      r.readAsText(f);
+      e.target.value = "";
+    });
+  }
+
+  // ---------- All ----------
+  function renderAll() {
+    renderPicker();
+    renderEditor();
+    renderResult();
+    renderSaved();
+  }
+
+  async function start() {
+    try {
+      if (!Eng) throw new Error("engine.js did not load");
+      const got = await loadBundle();
+      B = prepareBundle(got.b);
+      if (B.sample) {
+        const n = $("data-notice");
+        n.textContent = "Sample data: the steel tubes and ply properties shown are invented placeholders for testing the page, not real tubes or measured values. Do not use these results.";
+        n.classList.remove("hidden");
+      }
+      $("foot-data").textContent = "Data: " + got.file + (B.generated ? ", generated " + B.generated : "") + ". Method: " + (B.method || Eng.METHOD_VERSION) + ".";
+    } catch (e) {
+      $("loading").classList.add("hidden");
+      const le = $("load-error");
+      le.textContent = "Could not load the tube data (" + (e.message || e) + "). Reload the page to try again.";
+      le.classList.remove("hidden");
+      return;
+    }
+    $("loading").textContent = "Loading saved designs…";
+    try { store = await makeStore(); } catch (e) { store = localStore(); }
+    try {
+      const docs = await store.list();
+      S.saved = docs.map(cleanDesign).filter(Boolean);
+      S.saved.forEach((d) => lastJson.set(d.id, JSON.stringify(Object.assign({ schema: "tube-design/1" }, d))));
+    } catch (e) {
+      S.saved = [];
+      const n = $("store-notice");
+      n.textContent = "Saved designs could not be loaded (" + (e.message || e) + "). New saves may still work.";
+      n.classList.remove("hidden");
+    }
+    if (!$("store-notice").textContent) storeNotice();
+    // Open in a working state: top tube, latest saved design or the example.
+    S.tube = B.tubes.some((t) => t.id === "TT") ? "TT" : B.tubes[0].id;
+    const tt = savedFor(S.tube);
+    if (tt.length) setWork(S.tube, tt[0], tt[0].id); else setWork(S.tube, starter(S.tube, true), null);
+    $("loading").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    buildScales();
+    wireEditor(); wireSaved(); wireCompare(); wireTransfer();
+    renderAll();
+    let rt = null;
+    window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => renderScales(S.lastResult), 150); });
+  }
+  start();
+}
+</script>
+</body>
+</html>

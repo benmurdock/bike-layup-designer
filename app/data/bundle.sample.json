@@ -1,0 +1,1099 @@
+{
+ "schema": "tube-bundle/1",
+ "sample": true,
+ "notice": "SAMPLE DATA — invented numbers for testing the page. Not for design.",
+ "method": "docs/comparison-method.md v1",
+ "generated": "2026-12-03",
+ "generator": "runs/R-011/scripts/make_sample_bundle.js",
+ "defaults": {
+  "postcure": "PC80",
+  "condition": "RT",
+  "case": "low",
+  "designFactor": 1.5
+ },
+ "tubes": [
+  {
+   "id": "TT",
+   "name": "Top tube",
+   "typicalLength": 560
+  },
+  {
+   "id": "DT",
+   "name": "Down tube",
+   "typicalLength": 640
+  },
+  {
+   "id": "ST",
+   "name": "Seat tube",
+   "typicalLength": 520
+  },
+  {
+   "id": "HT",
+   "name": "Head tube",
+   "typicalLength": 150
+  },
+  {
+   "id": "CS",
+   "name": "Chainstay",
+   "typicalLength": 430
+  },
+  {
+   "id": "SS",
+   "name": "Seatstay",
+   "typicalLength": 520
+  }
+ ],
+ "materials": [
+  {
+   "id": "TW",
+   "name": "Twill fabric",
+   "short": "Twill",
+   "fabric": true,
+   "note": "Woven: fibres at the angle and at angle + 90°. Angle = warp direction."
+  },
+  {
+   "id": "UD",
+   "name": "Unidirectional",
+   "short": "UD",
+   "fabric": false,
+   "note": "All fibres at the ply angle."
+  }
+ ],
+ "postcures": [
+  {
+   "id": "PC40",
+   "label": "40 °C",
+   "available": true,
+   "tgOnset": 69,
+   "note": "Resin softens from about 69 °C (datasheet Tg onset)."
+  },
+  {
+   "id": "PC60",
+   "label": "60 °C",
+   "available": true,
+   "tgOnset": 90,
+   "note": "Resin softens from about 90 °C (datasheet Tg onset)."
+  },
+  {
+   "id": "PC80",
+   "label": "80 °C",
+   "available": true,
+   "tgOnset": 100,
+   "note": "Resin softens from about 100 °C (datasheet Tg onset)."
+  },
+  {
+   "id": "RTONLY",
+   "label": "Room temp only",
+   "available": false,
+   "reason": "No datasheet basis for a room-temperature-only cure."
+  }
+ ],
+ "postcureNote": "Post-cure sets how hot the resin can get before it softens. A hotter post-cure keeps more strength and stiffness on a hot day.",
+ "conditions": [
+  {
+   "id": "RT",
+   "label": "Room",
+   "note": "Room temperature, dry."
+  },
+  {
+   "id": "HOT",
+   "label": "Hot day",
+   "note": "Frame at 60 °C with nominal moisture (R-004 heat model)."
+  }
+ ],
+ "cases": [
+  {
+   "id": "low",
+   "label": "Low",
+   "note": "Conservative end of each ply property range (default)."
+  },
+  {
+   "id": "nominal",
+   "label": "Nominal",
+   "note": "Best estimate of each ply property."
+  },
+  {
+   "id": "high",
+   "label": "High",
+   "note": "Optimistic end of each range. Not for safety decisions."
+  }
+ ],
+ "metals": {
+  "steel": {
+   "E": 210000,
+   "G": 81000,
+   "rho": 0.00785,
+   "source": "D-016; docs/comparison-method.md"
+  }
+ },
+ "plyProps": {
+  "TW": {
+   "PC80": {
+    "RT": {
+     "low": {
+      "E1": 47840,
+      "E2": 47840,
+      "G12": 3312,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.008,
+      "e1c": 0.006,
+      "e2t": 0.008,
+      "e2c": 0.006,
+      "g12": 0.012,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "nominal": {
+      "E1": 52000,
+      "E2": 52000,
+      "G12": 3600,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.01,
+      "e1c": 0.0075,
+      "e2t": 0.01,
+      "e2c": 0.0075,
+      "g12": 0.015,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "high": {
+      "E1": 54600,
+      "E2": 54600,
+      "G12": 3780,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.011,
+      "e1c": 0.00825,
+      "e2t": 0.011,
+      "e2c": 0.00825,
+      "g12": 0.0165,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     }
+    },
+    "HOT": {
+     "low": {
+      "E1": 47840,
+      "E2": 47840,
+      "G12": 2484,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.008,
+      "e1c": 0.00525,
+      "e2t": 0.008,
+      "e2c": 0.00525,
+      "g12": 0.009,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "nominal": {
+      "E1": 52000,
+      "E2": 52000,
+      "G12": 2700,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.01,
+      "e1c": 0.006562,
+      "e2t": 0.01,
+      "e2c": 0.006562,
+      "g12": 0.01125,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "high": {
+      "E1": 54600,
+      "E2": 54600,
+      "G12": 2835,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.011,
+      "e1c": 0.007219,
+      "e2t": 0.011,
+      "e2c": 0.007219,
+      "g12": 0.01238,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     }
+    }
+   },
+   "PC60": {
+    "RT": {
+     "low": {
+      "E1": 47840,
+      "E2": 47840,
+      "G12": 3213,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.008,
+      "e1c": 0.00591,
+      "e2t": 0.008,
+      "e2c": 0.00591,
+      "g12": 0.01164,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "nominal": {
+      "E1": 52000,
+      "E2": 52000,
+      "G12": 3492,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.01,
+      "e1c": 0.007387,
+      "e2t": 0.01,
+      "e2c": 0.007387,
+      "g12": 0.01455,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "high": {
+      "E1": 54600,
+      "E2": 54600,
+      "G12": 3667,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.011,
+      "e1c": 0.008126,
+      "e2t": 0.011,
+      "e2c": 0.008126,
+      "g12": 0.01601,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     }
+    },
+    "HOT": {
+     "low": {
+      "E1": 47840,
+      "E2": 47840,
+      "G12": 2053,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.008,
+      "e1c": 0.00486,
+      "e2t": 0.008,
+      "e2c": 0.00486,
+      "g12": 0.00744,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "nominal": {
+      "E1": 52000,
+      "E2": 52000,
+      "G12": 2232,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.01,
+      "e1c": 0.006075,
+      "e2t": 0.01,
+      "e2c": 0.006075,
+      "g12": 0.0093,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "high": {
+      "E1": 54600,
+      "E2": 54600,
+      "G12": 2344,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.011,
+      "e1c": 0.006683,
+      "e2t": 0.011,
+      "e2c": 0.006683,
+      "g12": 0.01023,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     }
+    }
+   },
+   "PC40": {
+    "RT": {
+     "low": {
+      "E1": 47840,
+      "E2": 47840,
+      "G12": 3047,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.008,
+      "e1c": 0.00576,
+      "e2t": 0.008,
+      "e2c": 0.00576,
+      "g12": 0.01104,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "nominal": {
+      "E1": 52000,
+      "E2": 52000,
+      "G12": 3312,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.01,
+      "e1c": 0.0072,
+      "e2t": 0.01,
+      "e2c": 0.0072,
+      "g12": 0.0138,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "high": {
+      "E1": 54600,
+      "E2": 54600,
+      "G12": 3478,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.011,
+      "e1c": 0.00792,
+      "e2t": 0.011,
+      "e2c": 0.00792,
+      "g12": 0.01518,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     }
+    },
+    "HOT": {
+     "low": {
+      "E1": 47840,
+      "E2": 47840,
+      "G12": 1159,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.008,
+      "e1c": 0.00405,
+      "e2t": 0.008,
+      "e2c": 0.00405,
+      "g12": 0.0042,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "nominal": {
+      "E1": 52000,
+      "E2": 52000,
+      "G12": 1260,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.01,
+      "e1c": 0.005063,
+      "e2t": 0.01,
+      "e2c": 0.005063,
+      "g12": 0.00525,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "high": {
+      "E1": 54600,
+      "E2": 54600,
+      "G12": 1323,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "e1t": 0.011,
+      "e1c": 0.005569,
+      "e2t": 0.011,
+      "e2c": 0.005569,
+      "g12": 0.005775,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     }
+    }
+   }
+  },
+  "UD": {
+   "PC80": {
+    "RT": {
+     "low": {
+      "E1": 92000,
+      "E2": 6440,
+      "G12": 3312,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.0096,
+      "e1c": 0.0064,
+      "e2t": 0.0036,
+      "e2c": 0.012,
+      "g12": 0.0128,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "nominal": {
+      "E1": 100000,
+      "E2": 7000,
+      "G12": 3600,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.012,
+      "e1c": 0.008,
+      "e2t": 0.0045,
+      "e2c": 0.015,
+      "g12": 0.016,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "high": {
+      "E1": 105000,
+      "E2": 7350,
+      "G12": 3780,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.0132,
+      "e1c": 0.0088,
+      "e2t": 0.00495,
+      "e2c": 0.0165,
+      "g12": 0.0176,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     }
+    },
+    "HOT": {
+     "low": {
+      "E1": 92000,
+      "E2": 4830,
+      "G12": 2484,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.0096,
+      "e1c": 0.0056,
+      "e2t": 0.0027,
+      "e2c": 0.009,
+      "g12": 0.0096,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "nominal": {
+      "E1": 100000,
+      "E2": 5250,
+      "G12": 2700,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.012,
+      "e1c": 0.007,
+      "e2t": 0.003375,
+      "e2c": 0.01125,
+      "g12": 0.012,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "high": {
+      "E1": 105000,
+      "E2": 5513,
+      "G12": 2835,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.0132,
+      "e1c": 0.0077,
+      "e2t": 0.003713,
+      "e2c": 0.01238,
+      "g12": 0.0132,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     }
+    }
+   },
+   "PC60": {
+    "RT": {
+     "low": {
+      "E1": 92000,
+      "E2": 6247,
+      "G12": 3213,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.0096,
+      "e1c": 0.006304,
+      "e2t": 0.003492,
+      "e2c": 0.01164,
+      "g12": 0.01242,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "nominal": {
+      "E1": 100000,
+      "E2": 6790,
+      "G12": 3492,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.012,
+      "e1c": 0.00788,
+      "e2t": 0.004365,
+      "e2c": 0.01455,
+      "g12": 0.01552,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "high": {
+      "E1": 105000,
+      "E2": 7130,
+      "G12": 3667,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.0132,
+      "e1c": 0.008668,
+      "e2t": 0.004802,
+      "e2c": 0.01601,
+      "g12": 0.01707,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     }
+    },
+    "HOT": {
+     "low": {
+      "E1": 92000,
+      "E2": 3993,
+      "G12": 2053,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.0096,
+      "e1c": 0.005184,
+      "e2t": 0.002232,
+      "e2c": 0.00744,
+      "g12": 0.007936,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "nominal": {
+      "E1": 100000,
+      "E2": 4340,
+      "G12": 2232,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.012,
+      "e1c": 0.00648,
+      "e2t": 0.00279,
+      "e2c": 0.0093,
+      "g12": 0.00992,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "high": {
+      "E1": 105000,
+      "E2": 4557,
+      "G12": 2344,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.0132,
+      "e1c": 0.007128,
+      "e2t": 0.003069,
+      "e2c": 0.01023,
+      "g12": 0.01091,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     }
+    }
+   },
+   "PC40": {
+    "RT": {
+     "low": {
+      "E1": 92000,
+      "E2": 5925,
+      "G12": 3047,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.0096,
+      "e1c": 0.006144,
+      "e2t": 0.003312,
+      "e2c": 0.01104,
+      "g12": 0.01178,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "nominal": {
+      "E1": 100000,
+      "E2": 6440,
+      "G12": 3312,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.012,
+      "e1c": 0.00768,
+      "e2t": 0.00414,
+      "e2c": 0.0138,
+      "g12": 0.01472,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "high": {
+      "E1": 105000,
+      "E2": 6762,
+      "G12": 3478,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.0132,
+      "e1c": 0.008448,
+      "e2t": 0.004554,
+      "e2c": 0.01518,
+      "g12": 0.01619,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     }
+    },
+    "HOT": {
+     "low": {
+      "E1": 92000,
+      "E2": 2254,
+      "G12": 1159,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.0096,
+      "e1c": 0.00432,
+      "e2t": 0.00126,
+      "e2c": 0.0042,
+      "g12": 0.00448,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "nominal": {
+      "E1": 100000,
+      "E2": 2450,
+      "G12": 1260,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.012,
+      "e1c": 0.0054,
+      "e2t": 0.001575,
+      "e2c": 0.00525,
+      "g12": 0.0056,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     },
+     "high": {
+      "E1": 105000,
+      "E2": 2573,
+      "G12": 1323,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "e1t": 0.0132,
+      "e1c": 0.00594,
+      "e2t": 0.001733,
+      "e2c": 0.005775,
+      "g12": 0.00616,
+      "status": "assumed",
+      "confidence": "low",
+      "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+     }
+    }
+   }
+  }
+ },
+ "benchmarks": [
+  {
+   "id": "SAMPLE-TT-R-A",
+   "name": "Sample road A",
+   "maker": "sample",
+   "tube": "TT",
+   "category": "road",
+   "material": "steel",
+   "OD": 28.6,
+   "wall": 0.5,
+   "sy": 800,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-TT-R-B",
+   "name": "Sample road B",
+   "maker": "sample",
+   "tube": "TT",
+   "category": "road",
+   "material": "steel",
+   "OD": 28.6,
+   "wall": 0.6,
+   "sy": 750,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-TT-R-C",
+   "name": "Sample road C",
+   "maker": "sample",
+   "tube": "TT",
+   "category": "road",
+   "material": "steel",
+   "OD": 31.8,
+   "wall": 0.5,
+   "sy": 800,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-TT-M-A",
+   "name": "Sample MTB A",
+   "maker": "sample",
+   "tube": "TT",
+   "category": "mtb",
+   "material": "steel",
+   "OD": 31.8,
+   "wall": 0.7,
+   "sy": 750,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-TT-M-B",
+   "name": "Sample MTB B",
+   "maker": "sample",
+   "tube": "TT",
+   "category": "mtb",
+   "material": "steel",
+   "OD": 31.8,
+   "wall": 0.8,
+   "sy": 700,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-DT-R-A",
+   "name": "Sample road A",
+   "maker": "sample",
+   "tube": "DT",
+   "category": "road",
+   "material": "steel",
+   "OD": 31.8,
+   "wall": 0.6,
+   "sy": 800,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-DT-R-B",
+   "name": "Sample road B",
+   "maker": "sample",
+   "tube": "DT",
+   "category": "road",
+   "material": "steel",
+   "OD": 34.9,
+   "wall": 0.5,
+   "sy": 800,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-DT-M-A",
+   "name": "Sample MTB A",
+   "maker": "sample",
+   "tube": "DT",
+   "category": "mtb",
+   "material": "steel",
+   "OD": 34.9,
+   "wall": 0.8,
+   "sy": 750,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-DT-M-B",
+   "name": "Sample MTB B",
+   "maker": "sample",
+   "tube": "DT",
+   "category": "mtb",
+   "material": "steel",
+   "OD": 38.1,
+   "wall": 0.7,
+   "sy": 750,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-ST-R-A",
+   "name": "Sample road A",
+   "maker": "sample",
+   "tube": "ST",
+   "category": "road",
+   "material": "steel",
+   "OD": 28.6,
+   "wall": 0.6,
+   "sy": 750,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-ST-R-B",
+   "name": "Sample road B",
+   "maker": "sample",
+   "tube": "ST",
+   "category": "road",
+   "material": "steel",
+   "OD": 28.6,
+   "wall": 0.5,
+   "sy": 800,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-ST-M-A",
+   "name": "Sample MTB A",
+   "maker": "sample",
+   "tube": "ST",
+   "category": "mtb",
+   "material": "steel",
+   "OD": 28.6,
+   "wall": 0.8,
+   "sy": 700,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-ST-M-B",
+   "name": "Sample MTB B",
+   "maker": "sample",
+   "tube": "ST",
+   "category": "mtb",
+   "material": "steel",
+   "OD": 31.8,
+   "wall": 0.7,
+   "sy": 750,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-HT-R-A",
+   "name": "Sample road A",
+   "maker": "sample",
+   "tube": "HT",
+   "category": "road",
+   "material": "steel",
+   "OD": 36,
+   "wall": 1,
+   "sy": 700,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-HT-R-B",
+   "name": "Sample road B",
+   "maker": "sample",
+   "tube": "HT",
+   "category": "road",
+   "material": "steel",
+   "OD": 34,
+   "wall": 1.1,
+   "sy": 700,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-HT-M-A",
+   "name": "Sample MTB A",
+   "maker": "sample",
+   "tube": "HT",
+   "category": "mtb",
+   "material": "steel",
+   "OD": 44,
+   "wall": 1.2,
+   "sy": 700,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-HT-M-B",
+   "name": "Sample MTB B",
+   "maker": "sample",
+   "tube": "HT",
+   "category": "mtb",
+   "material": "steel",
+   "OD": 44,
+   "wall": 1.5,
+   "sy": 650,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-CS-R-A",
+   "name": "Sample road A",
+   "maker": "sample",
+   "tube": "CS",
+   "category": "road",
+   "material": "steel",
+   "OD": 22.2,
+   "wall": 0.7,
+   "sy": 750,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-CS-R-B",
+   "name": "Sample road B",
+   "maker": "sample",
+   "tube": "CS",
+   "category": "road",
+   "material": "steel",
+   "OD": 19,
+   "wall": 0.8,
+   "sy": 750,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-CS-M-A",
+   "name": "Sample MTB A",
+   "maker": "sample",
+   "tube": "CS",
+   "category": "mtb",
+   "material": "steel",
+   "OD": 22.2,
+   "wall": 0.9,
+   "sy": 700,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-CS-M-B",
+   "name": "Sample MTB B",
+   "maker": "sample",
+   "tube": "CS",
+   "category": "mtb",
+   "material": "steel",
+   "OD": 25.4,
+   "wall": 0.8,
+   "sy": 700,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-SS-R-A",
+   "name": "Sample road A",
+   "maker": "sample",
+   "tube": "SS",
+   "category": "road",
+   "material": "steel",
+   "OD": 16,
+   "wall": 0.7,
+   "sy": 750,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-SS-R-B",
+   "name": "Sample road B",
+   "maker": "sample",
+   "tube": "SS",
+   "category": "road",
+   "material": "steel",
+   "OD": 14,
+   "wall": 0.8,
+   "sy": 750,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-SS-M-A",
+   "name": "Sample MTB A",
+   "maker": "sample",
+   "tube": "SS",
+   "category": "mtb",
+   "material": "steel",
+   "OD": 16,
+   "wall": 0.9,
+   "sy": 700,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  },
+  {
+   "id": "SAMPLE-SS-M-B",
+   "name": "Sample MTB B",
+   "maker": "sample",
+   "tube": "SS",
+   "category": "mtb",
+   "material": "steel",
+   "OD": 19,
+   "wall": 0.8,
+   "sy": 700,
+   "status": "assumed",
+   "confidence": "low",
+   "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented, not a real tube)"
+  }
+ ]
+}

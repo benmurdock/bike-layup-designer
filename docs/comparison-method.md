@@ -1,4 +1,4 @@
-# Tube comparison method (v1) — the contract between the Python reference and the web app
+# Tube comparison method (v1.1) — the contract between the Python reference and the web app
 
 Owner spec (D-023): pick a tube, pick a diameter and a layup schedule, see how it compares with **steel road and mountain-bike tubes** sold to framebuilders. No standards-based load cases. Post-cure is a toggle with a note. Lugs/joints out of scope.
 
@@ -9,9 +9,10 @@ Two independent implementations of this document must agree: Python (`calcs/comp
 - `mandrelOD` (mm) = tube inner diameter.
 - `plies`: ordered list, **inside → outside**: `{material: "TW" | "UD", angle: degrees}`. For the twill (fabric) ply the angle is the warp direction.
 - `postcure`: one of the bundle's post-cure options (default `PC80`).
-- `condition`: `RT` (room temperature, dry) or `HOT` (hot day: 60 °C frame, nominal moisture). Default `RT`.
+- `condition`: `RT` (room temperature, dry) or `HOT` (hot day: 60 °C frame, nominal moisture). Default `RT`. **The UI always also shows the other condition's result** (e.g. a secondary pointer), so the hot-day loss is never hidden (v1.1, D-024).
 - `case`: `low` | `nominal` | `high` ply-property set (default `low`).
 - `designFactor`: number ≥ 1 dividing all carbon capacities (default 1.5).
+- `damageKnockdown`: number in (0, 1] multiplying all ply allowable strains (default 1.0 = none), shown in the UI with a note that carbon loses compressive strength after hidden impact damage (v1.1, D-024).
 - `length` (mm): for tube mass only (default = typical length for the tube).
 
 ## Ply properties (from the bundle)
@@ -26,7 +27,8 @@ For each material × post-cure × condition × case: E1, E2, G12 (MPa), ν12, pl
 ## Section
 - ID = mandrelOD; OD = ID + 2t; R = OD/2 (outer radius); Rm = (OD+ID)/4.
 - I = π(OD⁴ − ID⁴)/64; J = 2I; Area = π(OD² − ID²)/4.
-- **EI = Ex·I; GJ = Gxθ·J; EA = Ex·Area.**
+- **Stiffness is summed ply by ply (v1.1, D-024)**, because walls are thick (Rm/t often < 10): each ply k is a ring with its own Ik, Jk, Ak. Ply in-laminate axial modulus Ex,k = Q̄11,k + Q̄12,k·εθ/εx + Q̄16,k·γ/εx under the laminate's Nx-only strain state; ply shear modulus Gk = (Q̄16,k·εx + Q̄26,k·εθ + Q̄66,k·γ)/γ under the Nxθ-only strain state. **EI = Σ Ex,k·Ik; EA = Σ Ex,k·Ak; GJ = Σ Gk·Jk.** (For a single-material isotropic tube this equals E·I, G·J.)
+- Smeared Ex, Gxθ remain the basis for strain under load: εx = M·R/EI, γ = T·R/GJ, εx = N/EA using the ply-by-ply EI/GJ/EA.
 - Mass per metre (g/m) = 1000 · Σ ρk · π((ri,k+tk)² − ri,k²), where ri,k is ply k's inner radius; tube mass = mass per metre × length/1000.
 
 ## Strength capacity (first-ply failure, max-strain criterion)
@@ -36,6 +38,7 @@ Laminate mid-plane strains from unit membrane loads per unit width {Nx, Nθ, Nx�
 - **Axial force N:** εx = N/EA; strain state from a·{Nx,0,0} scaled. Tension and compression separately.
 - For each ply, transform {εx, εθ, γxθ} to ply axes {ε1, ε2, γ12}; failure index = max(ε1/ε1t or |ε1|/ε1c by sign, ε2/ε2t or |ε2|/ε2c by sign, |γ12|/γ12). The load that brings the worst ply to index 1 is the strength capacity.
 - **Local buckling (compression side), simplified orthotropic:** critical axial strain εcr = γk · 0.6 · (t/Rm) · √(Eθ/Ex), with knock-down γk = 1 − 0.901·(1 − e^(−φ)), φ = √(Rm/t)/16 (axial) and γk = 1 − 0.731·(1 − e^(−φ)) (bending). Buckling capacities: Mcr = εcr,bend·EI/R; Ncr = εcr,axial·EA.
+- **Buckling uses the worst of the low, nominal and high property cases** (thinner walls buckle sooner, so `low` is not conservative for buckling); strength uses the selected case (v1.1, D-024).
 - **Reported carbon capacities** = min(strength, buckling where applicable) ÷ designFactor:
   - Mcap (bending), Tcap (torque), Ncap,c (axial compression), Ncap,t (axial tension).
 - Report which ply and which mode governs each.
@@ -50,3 +53,6 @@ For the selected tube: EI, GJ, EA, mass per metre, Mcap, Tcap, Ncap,c of the car
 
 ## Post-cure note
 LB2 softening temperature depends on post-cure (TDS Tg onset 69 °C after 40 °C, 90 °C after 60 °C, 100 °C after 80 °C). The `HOT` condition uses the R-004 heat model (60 °C, nominal moisture). Post-cure options with no datasheet basis (room temperature only) are shown as unavailable with that reason.
+
+## Details fixed in v1.1
+Bundle and test-vector schemas, rotation sign convention, 1-based ply numbering from the inside, `mode`/`failureMode` label vocabulary, tie rule, dimensionless strains, zero-strain index, and steel section rules (tapered, bulge, oval, min wall) are as defined in `docs/compare-engine.md` (a document, not code; the JS implementer may read it).
