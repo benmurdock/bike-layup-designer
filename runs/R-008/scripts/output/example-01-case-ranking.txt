@@ -1,0 +1,86 @@
+SC-DEFAULT: margin of each check in each property case; '*' marks the worst (used by the default envelope).
+tube check                      low   nominal      high  worst
+TT   STIFF-EI-IN-PLANE       -0.344    -0.309    -0.287  low
+TT   FLOOR-EI-IN-PLANE        -0.18    -0.136    -0.108  low
+TT   STIFF-EI-LATERAL        -0.344    -0.309    -0.287  low
+TT   FLOOR-EI-LATERAL         -0.18    -0.136    -0.108  low
+TT   STIFF-GJ                -0.758    -0.752     -0.75  low
+TT   FLOOR-GJ                -0.728    -0.721    -0.719  low
+TT   STIFF-EA                -0.202    -0.125   -0.0742  low
+TT   FLOOR-EA               -0.0994   -0.0119    0.0455  low
+TT   STRAIN-ULT              -0.967    -0.939    -0.898  low
+TT   STRAIN-FAT              -0.915    -0.842    -0.736  low
+TT   TSAI-WU                 -0.925    -0.879    -0.798  low
+TT   BUCKLING-SHELL            1.71      1.13      0.75  high  <-- not low
+TT   BRAZIER                   1.78      1.35      1.05  high  <-- not low
+TT   COLUMN                    9.56      10.1      10.5  low
+DT   STIFF-EI-IN-PLANE       -0.123   -0.0694   -0.0329  low
+DT   FLOOR-EI-IN-PLANE       0.0816     0.148     0.193  low
+DT   STIFF-EI-LATERAL        -0.123   -0.0694   -0.0329  low
+DT   FLOOR-EI-LATERAL        0.0816     0.148     0.193  low
+DT   STIFF-GJ                -0.749    -0.742     -0.74  low
+DT   FLOOR-GJ                -0.724    -0.716    -0.713  low
+DT   STIFF-EA                0.0874     0.198     0.273  low
+DT   FLOOR-EA                 0.201     0.323     0.406  low
+DT   STRAIN-ULT              -0.967     -0.94    -0.899  low
+DT   STRAIN-FAT               -0.91    -0.819    -0.695  low
+DT   TSAI-WU                 -0.926     -0.88    -0.799  low
+DT   BUCKLING-SHELL            1.28     0.823      0.52  high  <-- not low
+DT   BRAZIER                   1.36     0.998     0.748  high  <-- not low
+DT   COLUMN                    9.79      10.5      10.9  low
+ST   STIFF-EI-IN-PLANE       -0.324    -0.287    -0.263  low
+ST   FLOOR-EI-IN-PLANE      -0.0162    0.0371    0.0719  low
+ST   STIFF-EI-LATERAL        -0.324    -0.287    -0.263  low
+ST   FLOOR-EI-LATERAL       -0.0162    0.0371    0.0719  low
+ST   STIFF-GJ                -0.742    -0.735    -0.733  low
+ST   FLOOR-GJ                -0.673    -0.665    -0.663  low
+ST   STIFF-EA                -0.332    -0.266    -0.224  low
+ST   FLOOR-EA                -0.152   -0.0698   -0.0156  low
+ST   STRAIN-ULT              -0.946    -0.892    -0.817  low
+ST   STRAIN-FAT              -0.882    -0.771    -0.617  low
+ST   TSAI-WU                 -0.874    -0.782    -0.651  low
+ST   BUCKLING-SHELL            2.34      1.65       1.2  high  <-- not low
+ST   BRAZIER                   4.29      3.48      2.91  high  <-- not low
+ST   COLUMN                    36.5      38.6      39.9  low
+HT   STIFF-EI-IN-PLANE       -0.731     -0.71    -0.697  low
+HT   FLOOR-EI-IN-PLANE       -0.731     -0.71    -0.697  low
+HT   STIFF-EI-LATERAL        -0.731     -0.71    -0.697  low
+HT   FLOOR-EI-LATERAL        -0.731     -0.71    -0.697  low
+HT   STIFF-GJ                -0.869    -0.862    -0.858  low
+HT   FLOOR-GJ                -0.869    -0.862    -0.858  low
+HT   STIFF-EA                -0.722    -0.693    -0.676  low
+HT   FLOOR-EA                -0.722    -0.693    -0.676  low
+HT   STRAIN-ULT              -0.956    -0.919    -0.864  low
+HT   STRAIN-FAT              -0.888    -0.795    -0.656  low
+HT   TSAI-WU                   -0.9    -0.838    -0.729  low
+HT   BUCKLING-SHELL           0.693     0.302    0.0562  high  <-- not low
+HT   BRAZIER                   1.12     0.796     0.566  high  <-- not low
+HT   COLUMN                     402       433       453  low
+CS   STIFF-EI-IN-PLANE       -0.587    -0.573    -0.564  low
+CS   FLOOR-EI-IN-PLANE       -0.587    -0.573    -0.564  low
+CS   STIFF-EI-LATERAL        -0.587    -0.586    -0.585  low
+CS   FLOOR-EI-LATERAL        -0.587    -0.586    -0.585  low
+CS   STIFF-GJ                -0.865    -0.867    -0.869  high  <-- not low
+CS   FLOOR-GJ                -0.865    -0.867    -0.869  high  <-- not low
+CS   STIFF-EA                -0.517    -0.474    -0.446  low
+CS   FLOOR-EA                -0.517    -0.474    -0.446  low
+CS   STRAIN-ULT              -0.954    -0.914    -0.858  low
+CS   STRAIN-FAT              -0.915    -0.835    -0.726  low
+CS   TSAI-WU                 -0.895    -0.828    -0.717  low
+CS   BUCKLING-SHELL           0.351    0.0231    -0.186  high  <-- not low
+CS   BRAZIER                   2.06      1.46      1.08  high  <-- not low
+CS   COLUMN                       1      1.01      1.01  low
+SS   STIFF-EI-IN-PLANE       -0.709     -0.71    -0.711  high  <-- not low
+SS   FLOOR-EI-IN-PLANE        -0.38    -0.382    -0.385  high  <-- not low
+SS   STIFF-EI-LATERAL        -0.709     -0.71    -0.711  high  <-- not low
+SS   FLOOR-EI-LATERAL         -0.38    -0.382    -0.385  high  <-- not low
+SS   STIFF-GJ                -0.831    -0.834    -0.838  high  <-- not low
+SS   FLOOR-GJ                -0.699    -0.706    -0.713  high  <-- not low
+SS   STIFF-EA                -0.595    -0.564    -0.546  low
+SS   FLOOR-EA                -0.506    -0.469    -0.446  low
+SS   STRAIN-ULT              -0.962     -0.93    -0.886  low
+SS   STRAIN-FAT              -0.921    -0.852    -0.759  low
+SS   TSAI-WU                 -0.914    -0.861    -0.774  low
+SS   BUCKLING-SHELL            7.06      5.77      4.85  high  <-- not low
+SS   BRAZIER                   6.62      5.36       4.5  high  <-- not low
+SS   COLUMN                  -0.458     -0.46    -0.462  high  <-- not low

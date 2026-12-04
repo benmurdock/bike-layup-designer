@@ -1,0 +1,147 @@
+Minimum margin per tube (all checks) and minimum stiffness / strain margins, by scenario, property case and load factor (1.3 = sensitivity case of REQ-G01-<tube>-LOAD-GOVERNING notes). SC-CONS-65 has no allowable and is omitted.
+
+scenario       case       LF  tube   min MS  governing       case                 stiff MS strain MS  result
+SC-RT          low       1.0  TT     -0.919  STRAIN-ULT      DB-IMPACT-ENERGY       -0.719    -0.919  FAIL
+SC-RT          low       1.0  DT      -0.92  STRAIN-ULT      DB-IMPACT-ENERGY         -0.7     -0.92  FAIL
+SC-RT          low       1.0  ST     -0.856  STRAIN-ULT      DB-PEDAL-OVERLOAD        -0.7    -0.856  FAIL
+SC-RT          low       1.0  HT      -0.89  STRAIN-ULT      DB-IMPACT-ENERGY       -0.853     -0.89  FAIL
+SC-RT          low       1.0  CS     -0.887  STRAIN-ULT      DB-IMPACT-ENERGY       -0.843    -0.887  FAIL
+SC-RT          low       1.0  SS     -0.907  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.809    -0.907  FAIL
+SC-RT          low       1.3  TT     -0.938  STRAIN-ULT      DB-IMPACT-ENERGY       -0.719    -0.938  FAIL
+SC-RT          low       1.3  DT     -0.938  STRAIN-ULT      DB-IMPACT-ENERGY         -0.7    -0.938  FAIL
+SC-RT          low       1.3  ST     -0.889  STRAIN-ULT      DB-PEDAL-OVERLOAD        -0.7    -0.889  FAIL
+SC-RT          low       1.3  HT     -0.915  STRAIN-ULT      DB-IMPACT-ENERGY       -0.853    -0.915  FAIL
+SC-RT          low       1.3  CS     -0.913  STRAIN-ULT      DB-IMPACT-ENERGY       -0.843    -0.913  FAIL
+SC-RT          low       1.3  SS     -0.928  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.809    -0.928  FAIL
+SC-RT          nominal   1.0  TT     -0.851  STRAIN-ULT      DB-IMPACT-ENERGY       -0.716    -0.851  FAIL
+SC-RT          nominal   1.0  DT     -0.853  STRAIN-ULT      DB-IMPACT-ENERGY       -0.697    -0.853  FAIL
+SC-RT          nominal   1.0  ST     -0.717  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.697    -0.717  FAIL
+SC-RT          nominal   1.0  HT     -0.846  STIFF-GJ                               -0.846    -0.799  FAIL
+SC-RT          nominal   1.0  CS     -0.847  STIFF-GJ                               -0.847    -0.789  FAIL
+SC-RT          nominal   1.0  SS     -0.827  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.816    -0.827  FAIL
+SC-RT          nominal   1.3  TT     -0.886  STRAIN-ULT      DB-IMPACT-ENERGY       -0.716    -0.886  FAIL
+SC-RT          nominal   1.3  DT     -0.887  STRAIN-ULT      DB-IMPACT-ENERGY       -0.697    -0.887  FAIL
+SC-RT          nominal   1.3  ST     -0.782  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.697    -0.782  FAIL
+SC-RT          nominal   1.3  HT     -0.846  STIFF-GJ                               -0.846    -0.846  FAIL
+SC-RT          nominal   1.3  CS     -0.847  STIFF-GJ                               -0.847    -0.838  FAIL
+SC-RT          nominal   1.3  SS     -0.867  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.816    -0.867  FAIL
+SC-RT          high      1.0  TT     -0.782  STRAIN-ULT      DB-IMPACT-ENERGY       -0.715    -0.782  FAIL
+SC-RT          high      1.0  DT     -0.782  STRAIN-ULT      DB-IMPACT-ENERGY       -0.695    -0.782  FAIL
+SC-RT          high      1.0  ST     -0.696  STIFF-GJ                               -0.696    -0.634  FAIL
+SC-RT          high      1.0  HT     -0.843  STIFF-GJ                               -0.843    -0.701  FAIL
+SC-RT          high      1.0  CS      -0.85  STIFF-GJ                                -0.85    -0.703  FAIL
+SC-RT          high      1.0  SS     -0.821  STIFF-GJ                               -0.821    -0.761  FAIL
+SC-RT          high      1.3  TT     -0.833  STRAIN-ULT      DB-IMPACT-ENERGY       -0.715    -0.833  FAIL
+SC-RT          high      1.3  DT     -0.832  STRAIN-ULT      DB-IMPACT-ENERGY       -0.695    -0.832  FAIL
+SC-RT          high      1.3  ST     -0.718  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.696    -0.718  FAIL
+SC-RT          high      1.3  HT     -0.843  STIFF-GJ                               -0.843     -0.77  FAIL
+SC-RT          high      1.3  CS      -0.85  STIFF-GJ                                -0.85    -0.772  FAIL
+SC-RT          high      1.3  SS     -0.821  STIFF-GJ                               -0.821    -0.816  FAIL
+SC-DEFAULT     low       1.0  TT     -0.967  STRAIN-ULT      DB-IMPACT-ENERGY       -0.758    -0.967  FAIL
+SC-DEFAULT     low       1.0  DT     -0.967  STRAIN-ULT      DB-IMPACT-ENERGY       -0.749    -0.967  FAIL
+SC-DEFAULT     low       1.0  ST     -0.946  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.742    -0.946  FAIL
+SC-DEFAULT     low       1.0  HT     -0.956  STRAIN-ULT      DB-IMPACT-ENERGY       -0.869    -0.956  FAIL
+SC-DEFAULT     low       1.0  CS     -0.954  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.865    -0.954  FAIL
+SC-DEFAULT     low       1.0  SS     -0.962  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.831    -0.962  FAIL
+SC-DEFAULT     low       1.3  TT     -0.975  STRAIN-ULT      DB-IMPACT-ENERGY       -0.758    -0.975  FAIL
+SC-DEFAULT     low       1.3  DT     -0.975  STRAIN-ULT      DB-IMPACT-ENERGY       -0.749    -0.975  FAIL
+SC-DEFAULT     low       1.3  ST     -0.958  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.742    -0.958  FAIL
+SC-DEFAULT     low       1.3  HT     -0.966  STRAIN-ULT      DB-IMPACT-ENERGY       -0.869    -0.966  FAIL
+SC-DEFAULT     low       1.3  CS     -0.965  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.865    -0.965  FAIL
+SC-DEFAULT     low       1.3  SS     -0.971  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.831    -0.971  FAIL
+SC-DEFAULT     nominal   1.0  TT     -0.939  STRAIN-ULT      DB-IMPACT-ENERGY       -0.752    -0.939  FAIL
+SC-DEFAULT     nominal   1.0  DT      -0.94  STRAIN-ULT      DB-IMPACT-ENERGY       -0.742     -0.94  FAIL
+SC-DEFAULT     nominal   1.0  ST     -0.892  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.735    -0.892  FAIL
+SC-DEFAULT     nominal   1.0  HT     -0.919  STRAIN-ULT      DB-IMPACT-ENERGY       -0.862    -0.919  FAIL
+SC-DEFAULT     nominal   1.0  CS     -0.914  STRAIN-ULT      DB-IMPACT-ENERGY       -0.867    -0.914  FAIL
+SC-DEFAULT     nominal   1.0  SS      -0.93  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.834     -0.93  FAIL
+SC-DEFAULT     nominal   1.3  TT     -0.953  STRAIN-ULT      DB-IMPACT-ENERGY       -0.752    -0.953  FAIL
+SC-DEFAULT     nominal   1.3  DT     -0.954  STRAIN-ULT      DB-IMPACT-ENERGY       -0.742    -0.954  FAIL
+SC-DEFAULT     nominal   1.3  ST     -0.917  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.735    -0.917  FAIL
+SC-DEFAULT     nominal   1.3  HT     -0.937  STRAIN-ULT      DB-IMPACT-ENERGY       -0.862    -0.937  FAIL
+SC-DEFAULT     nominal   1.3  CS     -0.934  STRAIN-ULT      DB-IMPACT-ENERGY       -0.867    -0.934  FAIL
+SC-DEFAULT     nominal   1.3  SS     -0.946  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.834    -0.946  FAIL
+SC-DEFAULT     high      1.0  TT     -0.898  STRAIN-ULT      DB-IMPACT-ENERGY        -0.75    -0.898  FAIL
+SC-DEFAULT     high      1.0  DT     -0.899  STRAIN-ULT      DB-IMPACT-ENERGY        -0.74    -0.899  FAIL
+SC-DEFAULT     high      1.0  ST     -0.817  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.733    -0.817  FAIL
+SC-DEFAULT     high      1.0  HT     -0.864  STRAIN-ULT      DB-IMPACT-ENERGY       -0.858    -0.864  FAIL
+SC-DEFAULT     high      1.0  CS     -0.869  STIFF-GJ                               -0.869    -0.858  FAIL
+SC-DEFAULT     high      1.0  SS     -0.886  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.838    -0.886  FAIL
+SC-DEFAULT     high      1.3  TT     -0.922  STRAIN-ULT      DB-IMPACT-ENERGY        -0.75    -0.922  FAIL
+SC-DEFAULT     high      1.3  DT     -0.922  STRAIN-ULT      DB-IMPACT-ENERGY        -0.74    -0.922  FAIL
+SC-DEFAULT     high      1.3  ST     -0.859  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.733    -0.859  FAIL
+SC-DEFAULT     high      1.3  HT     -0.895  STRAIN-ULT      DB-IMPACT-ENERGY       -0.858    -0.895  FAIL
+SC-DEFAULT     high      1.3  CS      -0.89  STRAIN-ULT      DB-IMPACT-ENERGY       -0.869     -0.89  FAIL
+SC-DEFAULT     high      1.3  SS     -0.912  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.838    -0.912  FAIL
+SC-CONS-60     low       1.0  TT     -0.984  STRAIN-ULT      DB-IMPACT-ENERGY       -0.774    -0.984  FAIL
+SC-CONS-60     low       1.0  DT     -0.985  STRAIN-ULT      DB-IMPACT-ENERGY       -0.769    -0.985  FAIL
+SC-CONS-60     low       1.0  ST     -0.975  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.759    -0.975  FAIL
+SC-CONS-60     low       1.0  HT     -0.979  STRAIN-ULT      DB-IMPACT-ENERGY       -0.876    -0.979  FAIL
+SC-CONS-60     low       1.0  CS     -0.979  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.874    -0.979  FAIL
+SC-CONS-60     low       1.0  SS     -0.982  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.839    -0.982  FAIL
+SC-CONS-60     low       1.3  TT     -0.988  STRAIN-ULT      DB-IMPACT-ENERGY       -0.774    -0.988  FAIL
+SC-CONS-60     low       1.3  DT     -0.988  STRAIN-ULT      DB-IMPACT-ENERGY       -0.769    -0.988  FAIL
+SC-CONS-60     low       1.3  ST     -0.981  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.759    -0.981  FAIL
+SC-CONS-60     low       1.3  HT     -0.984  STRAIN-ULT      DB-IMPACT-ENERGY       -0.876    -0.984  FAIL
+SC-CONS-60     low       1.3  CS     -0.984  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.874    -0.984  FAIL
+SC-CONS-60     low       1.3  SS     -0.986  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.839    -0.986  FAIL
+SC-CONS-60     nominal   1.0  TT     -0.971  STRAIN-ULT      DB-IMPACT-ENERGY       -0.767    -0.971  FAIL
+SC-CONS-60     nominal   1.0  DT     -0.972  STRAIN-ULT      DB-IMPACT-ENERGY       -0.761    -0.972  FAIL
+SC-CONS-60     nominal   1.0  ST     -0.951  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.751    -0.951  FAIL
+SC-CONS-60     nominal   1.0  HT     -0.962  STRAIN-ULT      DB-IMPACT-ENERGY       -0.868    -0.962  FAIL
+SC-CONS-60     nominal   1.0  CS      -0.96  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.875     -0.96  FAIL
+SC-CONS-60     nominal   1.0  SS     -0.967  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.842    -0.967  FAIL
+SC-CONS-60     nominal   1.3  TT     -0.978  STRAIN-ULT      DB-IMPACT-ENERGY       -0.767    -0.978  FAIL
+SC-CONS-60     nominal   1.3  DT     -0.978  STRAIN-ULT      DB-IMPACT-ENERGY       -0.761    -0.978  FAIL
+SC-CONS-60     nominal   1.3  ST     -0.962  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.751    -0.962  FAIL
+SC-CONS-60     nominal   1.3  HT     -0.971  STRAIN-ULT      DB-IMPACT-ENERGY       -0.868    -0.971  FAIL
+SC-CONS-60     nominal   1.3  CS     -0.969  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.875    -0.969  FAIL
+SC-CONS-60     nominal   1.3  SS     -0.975  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.842    -0.975  FAIL
+SC-CONS-60     high      1.0  TT     -0.952  STRAIN-ULT      DB-IMPACT-ENERGY       -0.765    -0.952  FAIL
+SC-CONS-60     high      1.0  DT     -0.952  STRAIN-ULT      DB-IMPACT-ENERGY       -0.759    -0.952  FAIL
+SC-CONS-60     high      1.0  ST     -0.916  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.749    -0.916  FAIL
+SC-CONS-60     high      1.0  HT     -0.936  STRAIN-ULT      DB-IMPACT-ENERGY       -0.865    -0.936  FAIL
+SC-CONS-60     high      1.0  CS     -0.933  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.877    -0.933  FAIL
+SC-CONS-60     high      1.0  SS     -0.946  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.845    -0.946  FAIL
+SC-CONS-60     high      1.3  TT     -0.963  STRAIN-ULT      DB-IMPACT-ENERGY       -0.765    -0.963  FAIL
+SC-CONS-60     high      1.3  DT     -0.963  STRAIN-ULT      DB-IMPACT-ENERGY       -0.759    -0.963  FAIL
+SC-CONS-60     high      1.3  ST     -0.936  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.749    -0.936  FAIL
+SC-CONS-60     high      1.3  HT      -0.95  STRAIN-ULT      DB-IMPACT-ENERGY       -0.865     -0.95  FAIL
+SC-CONS-60     high      1.3  CS     -0.948  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.877    -0.948  FAIL
+SC-CONS-60     high      1.3  SS     -0.959  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.845    -0.959  FAIL
+SC-65-NOMINAL  low       1.0  TT     -0.974  STRAIN-ULT      DB-IMPACT-ENERGY       -0.764    -0.974  FAIL
+SC-65-NOMINAL  low       1.0  DT     -0.974  STRAIN-ULT      DB-IMPACT-ENERGY       -0.757    -0.974  FAIL
+SC-65-NOMINAL  low       1.0  ST     -0.958  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.748    -0.958  FAIL
+SC-65-NOMINAL  low       1.0  HT     -0.965  STRAIN-ULT      DB-IMPACT-ENERGY       -0.872    -0.965  FAIL
+SC-65-NOMINAL  low       1.0  CS     -0.964  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.868    -0.964  FAIL
+SC-65-NOMINAL  low       1.0  SS      -0.97  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.834     -0.97  FAIL
+SC-65-NOMINAL  low       1.3  TT      -0.98  STRAIN-ULT      DB-IMPACT-ENERGY       -0.764     -0.98  FAIL
+SC-65-NOMINAL  low       1.3  DT      -0.98  STRAIN-ULT      DB-IMPACT-ENERGY       -0.757     -0.98  FAIL
+SC-65-NOMINAL  low       1.3  ST     -0.968  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.748    -0.968  FAIL
+SC-65-NOMINAL  low       1.3  HT     -0.973  STRAIN-ULT      DB-IMPACT-ENERGY       -0.872    -0.973  FAIL
+SC-65-NOMINAL  low       1.3  CS     -0.973  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.868    -0.973  FAIL
+SC-65-NOMINAL  low       1.3  SS     -0.977  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.834    -0.977  FAIL
+SC-65-NOMINAL  nominal   1.0  TT     -0.952  STRAIN-ULT      DB-IMPACT-ENERGY       -0.758    -0.952  FAIL
+SC-65-NOMINAL  nominal   1.0  DT     -0.952  STRAIN-ULT      DB-IMPACT-ENERGY        -0.75    -0.952  FAIL
+SC-65-NOMINAL  nominal   1.0  ST     -0.916  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.742    -0.916  FAIL
+SC-65-NOMINAL  nominal   1.0  HT     -0.936  STRAIN-ULT      DB-IMPACT-ENERGY       -0.864    -0.936  FAIL
+SC-65-NOMINAL  nominal   1.0  CS     -0.932  STRAIN-ULT      DB-IMPACT-ENERGY        -0.87    -0.932  FAIL
+SC-65-NOMINAL  nominal   1.0  SS     -0.945  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.837    -0.945  FAIL
+SC-65-NOMINAL  nominal   1.3  TT     -0.963  STRAIN-ULT      DB-IMPACT-ENERGY       -0.758    -0.963  FAIL
+SC-65-NOMINAL  nominal   1.3  DT     -0.963  STRAIN-ULT      DB-IMPACT-ENERGY        -0.75    -0.963  FAIL
+SC-65-NOMINAL  nominal   1.3  ST     -0.935  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.742    -0.935  FAIL
+SC-65-NOMINAL  nominal   1.3  HT     -0.951  STRAIN-ULT      DB-IMPACT-ENERGY       -0.864    -0.951  FAIL
+SC-65-NOMINAL  nominal   1.3  CS     -0.948  STRAIN-ULT      DB-IMPACT-ENERGY        -0.87    -0.948  FAIL
+SC-65-NOMINAL  nominal   1.3  SS     -0.958  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.837    -0.958  FAIL
+SC-65-NOMINAL  high      1.0  TT      -0.92  STRAIN-ULT      DB-IMPACT-ENERGY       -0.756     -0.92  FAIL
+SC-65-NOMINAL  high      1.0  DT      -0.92  STRAIN-ULT      DB-IMPACT-ENERGY       -0.747     -0.92  FAIL
+SC-65-NOMINAL  high      1.0  ST     -0.857  STRAIN-ULT      DB-PEDAL-OVERLOAD       -0.74    -0.857  FAIL
+SC-65-NOMINAL  high      1.0  HT     -0.892  STRAIN-ULT      DB-IMPACT-ENERGY       -0.861    -0.892  FAIL
+SC-65-NOMINAL  high      1.0  CS     -0.887  STRAIN-ULT      DB-IMPACT-ENERGY       -0.872    -0.887  FAIL
+SC-65-NOMINAL  high      1.0  SS      -0.91  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.841     -0.91  FAIL
+SC-65-NOMINAL  high      1.3  TT     -0.938  STRAIN-ULT      DB-IMPACT-ENERGY       -0.756    -0.938  FAIL
+SC-65-NOMINAL  high      1.3  DT     -0.938  STRAIN-ULT      DB-IMPACT-ENERGY       -0.747    -0.938  FAIL
+SC-65-NOMINAL  high      1.3  ST      -0.89  STRAIN-ULT      DB-PEDAL-OVERLOAD       -0.74     -0.89  FAIL
+SC-65-NOMINAL  high      1.3  HT     -0.917  STRAIN-ULT      DB-IMPACT-ENERGY       -0.861    -0.917  FAIL
+SC-65-NOMINAL  high      1.3  CS     -0.913  STRAIN-ULT      DB-IMPACT-ENERGY       -0.872    -0.913  FAIL
+SC-65-NOMINAL  high      1.3  SS     -0.931  STRAIN-ULT      DB-PEDAL-OVERLOAD      -0.841    -0.931  FAIL

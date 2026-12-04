@@ -1,0 +1,2802 @@
+title: Per-tube requirements, gravel-01
+run: R-007
+gate: G1
+author_role: chief-engineer
+generated_by: runs/R-007/scripts/make_requirements.py
+how_to_regenerate: python3 runs/R-007/scripts/make_requirements.py  (from the repository root)
+status: PROPOSED for G1. FoS, strain-limit factors and scenario choice need owner approval; values marked assumed need human expert review.
+units: N, mm, MPa, N·mm, g, °C; EI, GJ in N·mm²; EA in N; strain in µε
+axes: Tube x axial; 'in_plane' bending = frame X-Z plane, 'lateral' = frame X-Y plane (docs/glossary.md). Ply axes 1/2/3.
+scenarios:
+  SC-RT: Room temperature, dry, LB2 PC80 (test-lab condition; not a riding scenario)
+  SC-DEFAULT: 'D-020 default: LB2, 80 °C post-cure, light opaque finish, NOMINAL moisture, riding design temperature 60 °C'
+  SC-CONS-60: 'D-020 conservative as worded in D-020 (design moisture, 40 °C ambient -> 60 °C riding): equals the library HWR records'
+  SC-CONS-65: 'Brief R-007 conservative: design moisture, 65 °C (MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE)'
+  SC-65-NOMINAL: 'Information only: nominal moisture at 65 °C'
+records:
+- id: REQ-G01-BASIS-STEEL-E
+  quantity: steel Young's modulus for stiffness targets
+  value: 210000
+  units: MPa
+  status: literature
+  confidence: medium
+  source: 'decisions/DECISIONS.md D-016 (CTO, applying owner rule D-014 to library/verification/VER-001.md escalation table: ''E = 210 GPa, G
+    = 81 GPa'')'
+  notes: Upper end of the verifier's sourced 200-210 GPa range. No MAT- record holds this value yet (consistency finding C-03). Real-tube description
+    values (205 GPa) are not used for targets.
+- id: REQ-G01-BASIS-STEEL-G
+  quantity: steel shear modulus for stiffness targets
+  value: 81000
+  units: MPa
+  status: literature
+  confidence: medium
+  source: decisions/DECISIONS.md D-016; library/verification/VER-001.md
+  notes: Carried separately from E (D-016).
+- id: REQ-G01-FOS-STATIC
+  quantity: factor of safety on static design loads (riding cases R-* and static standard case DB-PEDAL-OVERLOAD)
+  value: 1.5
+  units: '-'
+  status: literature
+  confidence: medium
+  source: 14 CFR 25.303 (ultimate load = 1.5 x limit load), the usual composites-practice ultimate factor; not retrieved in this run (no web access)
+    - confirm at G1 expert review
+  notes: PROPOSAL for owner approval at G1. Applied to loads; strains at FoS x load are checked against REQ-G01-STRAIN-* ultimate limits built
+    from low-case (stacked worst) ply properties, which stand in for statistically based (B-basis) allowables that we do not have.
+- id: REQ-G01-FOS-IMPACT-SCREEN
+  quantity: factor of safety on impact-screening loads (DB-IMPACT-ENERGY, DB-FMASS)
+  value: 1.0
+  units: '-'
+  status: assumed
+  confidence: low
+  source: 'Project proposal. Basis: loads-method.md s.4 item 2 states the screening force is high (rigid fork, all energy stored elastically);
+    this run''s steel calibration (output/steel_calibration.txt) shows the proven steel benchmark tubes exceed yield under the screening loads,
+    so the screen is not calibrated against real frames.'
+  notes: 'PROPOSAL. Alternative for the owner: 1.5 (= REQ-G01-FOS-STATIC). With 1.0 the physical falling-mass and falling-frame tests (G4) are
+    the pass criterion, and this check only screens.'
+- id: REQ-G01-FOS-FATIGUE
+  quantity: factor of safety on fatigue design loads (DB-PEDAL, DB-HFAT, DB-VFAT, DB-REAR-TRI, DB-FORK-REACTION)
+  value: 1.0
+  units: '-'
+  status: assumed
+  confidence: low
+  source: 'Project proposal: the fatigue loads already combine the highest public force with the highest public cycle count (library/standards/README.md
+    s.3a); life and scatter margin is put in the strain limit through REQ-G01-KFAT.'
+  notes: PROPOSAL. Equivalent to a factor of 1/REQ-G01-KFAT against the ultimate strain limit.
+- id: REQ-G01-FOS-BUCKLING
+  quantity: factor of safety on loads for local/shell buckling (all static and fatigue-peak cases)
+  value: 1.5
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: Same as REQ-G01-FOS-STATIC; buckling is sudden, so the impact-screening relief (REQ-G01-FOS-IMPACT-SCREEN) is NOT applied to fatigue
+    peaks.
+  notes: PROPOSAL. Impact-screening cases use REQ-G01-FOS-IMPACT-SCREEN for buckling as for strain. Knockdown per REQ-G01-BUCKLING-KNOCKDOWN.
+- id: REQ-G01-KDAM
+  quantity: impact-damage (barely visible impact damage) knockdown on ply failure strains
+  value: 0.5
+  units: '-'
+  status: assumed
+  confidence: low
+  source: 'Engineering judgement, composites practice: barely visible impact damage commonly reduces the compressive strength of untoughened epoxy
+    laminates by about half (CMH-17 Vol. 3 damage-tolerance guidance; not retrieved in this run). Applied to tension, compression and shear (conservative).'
+  notes: PROPOSAL. Replace with compression-after-impact data from trial-tube offcuts (Q-13). Gravel use (rock strikes on DT and CS) makes impact
+    damage likely.
+- id: REQ-G01-KFAT
+  quantity: fatigue strain-limit fraction of the ultimate strain limit (covers 1e5 test cycles extended to ~1e8 service cycles)
+  value: 0.5
+  units: '-'
+  status: assumed
+  confidence: low
+  source: 'Engineering judgement: woven/wet-layup carbon-epoxy in compression- and matrix-dominated fatigue loses a few percent of strength per
+    decade of cycles (general composites literature; not retrieved); library/standards/README.md s.3 ''not conservative'' item 1 (TUHH ~1000x
+    service cycles).'
+  notes: PROPOSAL. Applied to the strain at the peak of each fatigue cycle (minimum load 0 or fully reversed, per loads-method.md).
+- id: REQ-G01-STRAIN-CAP
+  quantity: absolute cap on any fibre-direction design strain (damage-tolerance practice)
+  value: 3000
+  units: µε
+  status: literature
+  confidence: low
+  source: Aerospace damage-tolerant design practice limits ultimate design strain to roughly 3000-4000 µε (e.g. Baker, Dutton & Kelly, Composite
+    Materials for Aircraft Structures, 2nd ed., AIAA 2004; Niu, Composite Airframe Structures, 1992); not retrieved in this run. Lower end taken
+    (D-002, D-014).
+  notes: Never governs with the current low-case ply data (their failure strains x REQ-G01-KDAM are lower); kept so better material data can never
+    raise the limit above practice.
+- id: REQ-G01-BUCKLING-KNOCKDOWN
+  quantity: imperfection knockdown for shell buckling of tubes
+  value: 'NASA SP-8007: axial gamma = 1 - 0.901(1 - exp(-phi)), bending gamma = 1 - 0.731(1 - exp(-phi)), phi = sqrt(R/t)/16; torsion gamma =
+    0.67'
+  units: '-'
+  status: literature
+  confidence: medium
+  source: NASA SP-8007 'Buckling of thin-walled circular cylinders' (1965/1968, rev. 2020), as also named in .claude/skills/composite-tube-analysis/SKILL.md
+    s.6; formulas from that document, not retrieved in this run
+  notes: Tube analyst implements with the scenario's low-case laminate stiffness and states the R/t used. Confirm the torsion value at G1 expert
+    review.
+- id: REQ-G01-CLEARANCE-TYRE
+  quantity: minimum clearance between tyre and any tube
+  value: 6
+  units: mm
+  status: assumed
+  confidence: low
+  source: 'Typical framebuilding practice (owner: tyre and drivetrain specifics not needed, D-010); not a standard value'
+  notes: Owner may set a different value; mud clearance on gravel argues for more, not less.
+- id: REQ-G01-TYRE-WIDTH
+  quantity: design tyre width for clearance checks
+  low: 40
+  nominal: 40
+  high: 45
+  units: mm
+  status: assumed
+  confidence: low
+  source: 40 mm from GEO-G01-WHEEL-R basis (700x40 in the reference frame data); 45 mm upper value = typical endurance-gravel maximum, assumed
+  notes: Clearance requirements are computed for 'high' (D-014).
+- id: REQ-G01-SEATPOST-DIA
+  quantity: seatpost diameter (seat tube bore at the top)
+  value: 27.2
+  units: mm
+  status: assumed
+  confidence: low
+  source: Most common round gravel seatpost size; Columbus Life/Zona seat tubes listed in BM-COL-TL286S635C104 / BM-COL-TZ286S550C101 have a 27.4
+    mm bore (computed), consistent with a 27.2 mm post
+  notes: Owner to confirm (Q-15).
+- id: REQ-G01-HEADSET-BORES
+  quantity: head-tube bearing bore options for a straight 1-1/8 in steerer (D-015)
+  value:
+    EC34: 34.0
+    ZS44: 44.0
+    IS42 (bearing OD): 41.8
+  units: mm
+  status: literature
+  confidence: medium
+  source: S.H.I.S. headset naming (number = cup bore in mm for EC/ZS); IS42 = 41.8 mm angular-contact bearing OD; typical values, not retrieved
+    in this run
+  notes: Choice belongs to the owner/joints specialist (Q-16). The bearing seat is a joint/insert item (G3).
+- id: REQ-G01-JOINT-EDGE-ALLOWANCE
+  quantity: minimum head-tube length kept free above the TT footprint and below the DT footprint (headset cups and lug edge)
+  value: 10
+  units: mm
+  status: assumed
+  confidence: low
+  source: Engineering judgement; to be replaced by the joints specialist's lug geometry (G3)
+  notes: ''
+- id: REQ-G01-STRAIN-SC-RT-TW
+  quantity: design strain limits (ply axes), TW ply, scenario SC-RT
+  value:
+    eps1_t_ult: 2520
+    eps1_c_ult: 1270
+    gamma12_ult: 4040
+    eps2_t_ult: 2520
+    eps2_c_ult: 1270
+    eps1_t_fat: 1260
+    eps1_c_fat: 635
+    gamma12_fat: 2020
+    eps2_t_fat: 1260
+    eps2_c_fat: 635
+  units: µε
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py strain_limits(); ply properties calcs/materials/ply_model.py ply_case(''TW'',''ST'',''low'',''HWR'')
+    with temperature MAT-WL-REF-TEMP and moisture dry (0 %), LB2 PC80; factors REQ-G01-KDAM, REQ-G01-KFAT, cap REQ-G01-STRAIN-CAP'
+  notes: 'Room temperature, dry, LB2 PC80 (test-lab condition; not a riding scenario). Matrix retention 1.0. ''_ult'' applies to strains at FoS
+    x static/impact design load; ''_fat'' to strains at the peak of each fatigue cycle. eps1 = fibre direction (for twill, eps2 is also a fibre
+    direction: use eps1 limits for both). gamma12 = in-plane ply shear strain. eps2 limits apply to UD only. PROPOSAL (D-003) for owner approval.'
+- id: REQ-G01-STRAIN-SC-RT-UD
+  quantity: design strain limits (ply axes), UD ply, scenario SC-RT
+  value:
+    eps1_t_ult: 2470
+    eps1_c_ult: 1390
+    gamma12_ult: 4040
+    eps2_t_ult: 2200
+    eps2_c_ult: 3050
+    eps1_t_fat: 1230
+    eps1_c_fat: 694
+    gamma12_fat: 2020
+    eps2_t_fat: 1100
+    eps2_c_fat: 1530
+  units: µε
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py strain_limits(); ply properties calcs/materials/ply_model.py ply_case(''UD'',''ST'',''low'',''HWR'')
+    with temperature MAT-WL-REF-TEMP and moisture dry (0 %), LB2 PC80; factors REQ-G01-KDAM, REQ-G01-KFAT, cap REQ-G01-STRAIN-CAP'
+  notes: 'Room temperature, dry, LB2 PC80 (test-lab condition; not a riding scenario). Matrix retention 1.0. ''_ult'' applies to strains at FoS
+    x static/impact design load; ''_fat'' to strains at the peak of each fatigue cycle. eps1 = fibre direction (for twill, eps2 is also a fibre
+    direction: use eps1 limits for both). gamma12 = in-plane ply shear strain. eps2 limits apply to UD only. PROPOSAL (D-003) for owner approval.'
+- id: REQ-G01-STRAIN-SC-DEFAULT-TW
+  quantity: design strain limits (ply axes), TW ply, scenario SC-DEFAULT
+  value:
+    eps1_t_ult: 2570
+    eps1_c_ult: 535
+    gamma12_ult: 3800
+    eps2_t_ult: 2570
+    eps2_c_ult: 535
+    eps1_t_fat: 1280
+    eps1_c_fat: 268
+    gamma12_fat: 1900
+    eps2_t_fat: 1280
+    eps2_c_fat: 268
+  units: µε
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py strain_limits(); ply properties calcs/materials/ply_model.py ply_case(''TW'',''ST'',''low'',''HWR'')
+    with temperature MAT-HEAT-RIDE-DESIGN-TEMP-REC and moisture MAT-HEAT-RESIN-MOISTURE-NOMINAL, LB2 PC80; factors REQ-G01-KDAM, REQ-G01-KFAT,
+    cap REQ-G01-STRAIN-CAP'
+  notes: 'D-020 default: LB2, 80 °C post-cure, light opaque finish, NOMINAL moisture, riding design temperature 60 °C. Matrix retention 0.417.
+    ''_ult'' applies to strains at FoS x static/impact design load; ''_fat'' to strains at the peak of each fatigue cycle. eps1 = fibre direction
+    (for twill, eps2 is also a fibre direction: use eps1 limits for both). gamma12 = in-plane ply shear strain. eps2 limits apply to UD only.
+    PROPOSAL (D-003) for owner approval.'
+- id: REQ-G01-STRAIN-SC-DEFAULT-UD
+  quantity: design strain limits (ply axes), UD ply, scenario SC-DEFAULT
+  value:
+    eps1_t_ult: 2510
+    eps1_c_ult: 584
+    gamma12_ult: 3800
+    eps2_t_ult: 1830
+    eps2_c_ult: 2540
+    eps1_t_fat: 1260
+    eps1_c_fat: 292
+    gamma12_fat: 1900
+    eps2_t_fat: 916
+    eps2_c_fat: 1270
+  units: µε
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py strain_limits(); ply properties calcs/materials/ply_model.py ply_case(''UD'',''ST'',''low'',''HWR'')
+    with temperature MAT-HEAT-RIDE-DESIGN-TEMP-REC and moisture MAT-HEAT-RESIN-MOISTURE-NOMINAL, LB2 PC80; factors REQ-G01-KDAM, REQ-G01-KFAT,
+    cap REQ-G01-STRAIN-CAP'
+  notes: 'D-020 default: LB2, 80 °C post-cure, light opaque finish, NOMINAL moisture, riding design temperature 60 °C. Matrix retention 0.417.
+    ''_ult'' applies to strains at FoS x static/impact design load; ''_fat'' to strains at the peak of each fatigue cycle. eps1 = fibre direction
+    (for twill, eps2 is also a fibre direction: use eps1 limits for both). gamma12 = in-plane ply shear strain. eps2 limits apply to UD only.
+    PROPOSAL (D-003) for owner approval.'
+- id: REQ-G01-STRAIN-SC-CONS-60-TW
+  quantity: design strain limits (ply axes), TW ply, scenario SC-CONS-60
+  value:
+    eps1_t_ult: 2580
+    eps1_c_ult: 256
+    gamma12_ult: 3720
+    eps2_t_ult: 2580
+    eps2_c_ult: 256
+    eps1_t_fat: 1290
+    eps1_c_fat: 128
+    gamma12_fat: 1860
+    eps2_t_fat: 1290
+    eps2_c_fat: 128
+  units: µε
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py strain_limits(); ply properties calcs/materials/ply_model.py ply_case(''TW'',''ST'',''low'',''HWR'')
+    with temperature MAT-HEAT-RIDE-DESIGN-TEMP-REC and moisture MAT-HEAT-RESIN-MOISTURE-DESIGN, LB2 PC80; factors REQ-G01-KDAM, REQ-G01-KFAT,
+    cap REQ-G01-STRAIN-CAP'
+  notes: 'D-020 conservative as worded in D-020 (design moisture, 40 °C ambient -> 60 °C riding): equals the library HWR records. Matrix retention
+    0.198. ''_ult'' applies to strains at FoS x static/impact design load; ''_fat'' to strains at the peak of each fatigue cycle. eps1 = fibre
+    direction (for twill, eps2 is also a fibre direction: use eps1 limits for both). gamma12 = in-plane ply shear strain. eps2 limits apply to
+    UD only. PROPOSAL (D-003) for owner approval.'
+- id: REQ-G01-STRAIN-SC-CONS-60-UD
+  quantity: design strain limits (ply axes), UD ply, scenario SC-CONS-60
+  value:
+    eps1_t_ult: 2530
+    eps1_c_ult: 279
+    gamma12_ult: 3720
+    eps2_t_ult: 1680
+    eps2_c_ult: 2340
+    eps1_t_fat: 1260
+    eps1_c_fat: 139
+    gamma12_fat: 1860
+    eps2_t_fat: 842
+    eps2_c_fat: 1170
+  units: µε
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py strain_limits(); ply properties calcs/materials/ply_model.py ply_case(''UD'',''ST'',''low'',''HWR'')
+    with temperature MAT-HEAT-RIDE-DESIGN-TEMP-REC and moisture MAT-HEAT-RESIN-MOISTURE-DESIGN, LB2 PC80; factors REQ-G01-KDAM, REQ-G01-KFAT,
+    cap REQ-G01-STRAIN-CAP'
+  notes: 'D-020 conservative as worded in D-020 (design moisture, 40 °C ambient -> 60 °C riding): equals the library HWR records. Matrix retention
+    0.198. ''_ult'' applies to strains at FoS x static/impact design load; ''_fat'' to strains at the peak of each fatigue cycle. eps1 = fibre
+    direction (for twill, eps2 is also a fibre direction: use eps1 limits for both). gamma12 = in-plane ply shear strain. eps2 limits apply to
+    UD only. PROPOSAL (D-003) for owner approval.'
+- id: REQ-G01-STRAIN-SC-CONS-65-TW
+  quantity: design strain limits, TW ply, scenario SC-CONS-65
+  value: null
+  units: µε
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py strain_limits(); ply properties calcs/materials/ply_model.py ply_case(''TW'',''ST'',''low'',''HWR'')
+    with temperature MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE and moisture MAT-HEAT-RESIN-MOISTURE-DESIGN, LB2 PC80; factors REQ-G01-KDAM, REQ-G01-KFAT,
+    cap REQ-G01-STRAIN-CAP'
+  notes: 'NO ALLOWABLE: scenario temperature is at or above the estimated wet Tg (matrix retention 0.0); the model gives zero matrix properties.
+    Design cannot be shown safe in this scenario with LB2 PC80. ESCALATED. Brief R-007 conservative: design moisture, 65 °C (MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE)'
+- id: REQ-G01-STRAIN-SC-CONS-65-UD
+  quantity: design strain limits, UD ply, scenario SC-CONS-65
+  value: null
+  units: µε
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py strain_limits(); ply properties calcs/materials/ply_model.py ply_case(''UD'',''ST'',''low'',''HWR'')
+    with temperature MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE and moisture MAT-HEAT-RESIN-MOISTURE-DESIGN, LB2 PC80; factors REQ-G01-KDAM, REQ-G01-KFAT,
+    cap REQ-G01-STRAIN-CAP'
+  notes: 'NO ALLOWABLE: scenario temperature is at or above the estimated wet Tg (matrix retention 0.0); the model gives zero matrix properties.
+    Design cannot be shown safe in this scenario with LB2 PC80. ESCALATED. Brief R-007 conservative: design moisture, 65 °C (MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE)'
+- id: REQ-G01-STRAIN-SC-65-NOMINAL-TW
+  quantity: design strain limits (ply axes), TW ply, scenario SC-65-NOMINAL
+  value:
+    eps1_t_ult: 2570
+    eps1_c_ult: 424
+    gamma12_ult: 3770
+    eps2_t_ult: 2570
+    eps2_c_ult: 424
+    eps1_t_fat: 1290
+    eps1_c_fat: 212
+    gamma12_fat: 1880
+    eps2_t_fat: 1290
+    eps2_c_fat: 212
+  units: µε
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py strain_limits(); ply properties calcs/materials/ply_model.py ply_case(''TW'',''ST'',''low'',''HWR'')
+    with temperature MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE and moisture MAT-HEAT-RESIN-MOISTURE-NOMINAL, LB2 PC80; factors REQ-G01-KDAM, REQ-G01-KFAT,
+    cap REQ-G01-STRAIN-CAP'
+  notes: 'Information only: nominal moisture at 65 °C. Matrix retention 0.329. ''_ult'' applies to strains at FoS x static/impact design load;
+    ''_fat'' to strains at the peak of each fatigue cycle. eps1 = fibre direction (for twill, eps2 is also a fibre direction: use eps1 limits
+    for both). gamma12 = in-plane ply shear strain. eps2 limits apply to UD only. PROPOSAL (D-003) for owner approval.'
+- id: REQ-G01-STRAIN-SC-65-NOMINAL-UD
+  quantity: design strain limits (ply axes), UD ply, scenario SC-65-NOMINAL
+  value:
+    eps1_t_ult: 2520
+    eps1_c_ult: 463
+    gamma12_ult: 3770
+    eps2_t_ult: 1770
+    eps2_c_ult: 2460
+    eps1_t_fat: 1260
+    eps1_c_fat: 231
+    gamma12_fat: 1880
+    eps2_t_fat: 887
+    eps2_c_fat: 1230
+  units: µε
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py strain_limits(); ply properties calcs/materials/ply_model.py ply_case(''UD'',''ST'',''low'',''HWR'')
+    with temperature MAT-HEAT-RIDE-DESIGN-TEMP-CONSERVATIVE and moisture MAT-HEAT-RESIN-MOISTURE-NOMINAL, LB2 PC80; factors REQ-G01-KDAM, REQ-G01-KFAT,
+    cap REQ-G01-STRAIN-CAP'
+  notes: 'Information only: nominal moisture at 65 °C. Matrix retention 0.329. ''_ult'' applies to strains at FoS x static/impact design load;
+    ''_fat'' to strains at the peak of each fatigue cycle. eps1 = fibre direction (for twill, eps2 is also a fibre direction: use eps1 limits
+    for both). gamma12 = in-plane ply shear strain. eps2 limits apply to UD only. PROPOSAL (D-003) for owner approval.'
+- id: REQ-G01-TT-EI
+  quantity: TT bending stiffness target (in-plane = frame X-Z plane; lateral = out of plane)
+  value:
+    in_plane: 1567000000
+    lateral: 1567000000
+  units: N·mm²
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-ZONA-GRAVEL-CX, BM-COL-TZ317T650C106;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Zona 31.7 TT (Columbus row (datasheet); link to the Zona Gravel/CX set TT (31.7, walls not listed) is an inference: it is
+    the only Zona 31.7 TT row). Compliance-equivalent uniform stiffness over the benchmark''s full butt/taper profile: EI = max over moment shapes
+    {uniform, linear from either end, antisymmetric} (D-014: the shape that weights the thick butts most); GJ and EA use uniform torque/axial
+    force. The carbon tube must meet this as its length-equivalent stiffness AND have no section below REQ-..-FLOOR. Shape results in-plane: {''uniform'':
+    1409000000, ''linear_end1'': 1380000000, ''linear_end2'': 1517000000, ''antisymmetric'': 1567000000}.'
+- id: REQ-G01-TT-GJ
+  quantity: TT torsional stiffness target
+  value: 1087000000
+  units: N·mm²
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-ZONA-GRAVEL-CX, BM-COL-TZ317T650C106;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Zona 31.7 TT. Uniform-torque equivalent.'
+- id: REQ-G01-TT-EA
+  quantity: TT axial stiffness target
+  value: 11620000
+  units: N
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-ZONA-GRAVEL-CX, BM-COL-TZ317T650C106;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Zona 31.7 TT. Uniform-force equivalent.'
+- id: REQ-G01-TT-STIFFNESS-FLOOR
+  quantity: TT minimum section stiffness anywhere along the tube (benchmark thinnest section)
+  value:
+    EI_in_plane: 1253000000
+    EI_lateral: 1253000000
+    GJ: 966300000
+    EA: 10290000
+  units: N·mm² (EI, GJ); N (EA)
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-ZONA-GRAVEL-CX, BM-COL-TZ317T650C106;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: Benchmark thinnest section at OD 31.7 mm, wall 0.5 mm.
+- id: REQ-G01-TT-MASS-REF
+  quantity: TT steel benchmark mass over this build's centre-to-centre length (soft target, priority 3)
+  value: 248
+  units: g
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-ZONA-GRAVEL-CX, BM-COL-TZ317T650C106;
+    moduli REQ-G01-BASIS-STEEL-E/-G; density MAT-STEEL-4130-DENSITY-LIT; length REQ-G01-TT-LENGTH'
+  notes: Mean benchmark mass per mm x c-c length. Weight ranks last (CLAUDE.md); this is NOT a limit and must never be used to relax a strength,
+    stability or wall requirement.
+- id: REQ-G01-TT-LENGTH
+  quantity: TT centre-to-centre length in the working geometry
+  value: 561.7
+  units: mm
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py geometry() using calcs/frame/geometry.py frame_points; inputs GEO-G01-REACH, GEO-G01-STACK,
+    GEO-G01-STA, GEO-G01-ST-LENGTH, GEO-G01-TT-HT-OFFSET, GEO-G01-TT-ST-OFFSET'
+  notes: Node-to-node; free (exposed) length = this minus lug lengths (G3). Junction offsets are 0 in the working geometry.
+- id: REQ-G01-TT-LOAD-DB-PEDAL
+  quantity: TT design loads, loads-method case DB-PEDAL
+  value:
+    N_tension: 0
+    N_compression: 796
+    T: 65700
+    M: 117000
+    N_range: 796
+    T_range: 130000
+    M_range: 226000
+    cycles: 120000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-PEDAL-S2-F, LC-TBIS-RACE-PEDAL-S1-N,
+    LC-ISO-RACE-PEDAL-CRANK, LC-ISO-RACE-PEDAL-ANGLE, LC-ISO-RACE-PEDAL-Q, LC-ISO-RACE-PEDAL-TILT, LC-ISO-RACE-PEDAL-RC, LC-ISO-RACE-PEDAL-TIE'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.999, ''T'': 0.921, ''M'': 1.02}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-RACE-PEDAL-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-TT-LOAD-DB-PEDAL-OVERLOAD
+  quantity: TT design loads, loads-method case DB-PEDAL-OVERLOAD
+  value:
+    N_tension: 0
+    N_compression: 1080
+    T: 231000
+    M: 317000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-EFBE-GRAVITY-PEDAL-MAX, LC-EFBE-GRAVITY-PEDAL-MAX-CRANK,
+    LC-EFBE-GRAVITY-PEDAL-MAX-ANGLE, LC-ISO-RACE-PEDAL-CRANK, LC-ISO-RACE-PEDAL-Q'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.999, ''T'': 0.911, ''M'': 1.07}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-TT-LOAD-DB-REAR-TRI
+  quantity: TT design loads, loads-method case DB-REAR-TRI
+  value:
+    N_tension: 0
+    N_compression: 1770
+    T: 0
+    M: 8950
+    N_range: 1770
+    T_range: 0
+    M_range: 8950
+    cycles: 100000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-REAR-TRI-FAT-F, LC-TBIS-REAR-TRI-FAT-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.999, ''T'': 1.0, ''M'': 0.956}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-REAR-TRI-FAT-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-TT-LOAD-DB-HFAT
+  quantity: TT design loads, loads-method case DB-HFAT
+  value:
+    N_tension: 64.5
+    N_compression: 124
+    T: 0
+    M: 198000
+    N_range: 188
+    T_range: 0
+    M_range: 301000
+    cycles: 120000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-HFAT-S2-FFWD, LC-TBIS-RACE-HFAT-S2-F,
+    LC-TBIS-RACE-HFAT-S1-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.03, ''N_compression'': 1.03, ''T'': 0.459, ''M'': 0.932}. Components may
+    come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state.
+    Cycles = LC-TBIS-RACE-HFAT-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-TT-LOAD-DB-VFAT
+  quantity: TT design loads, loads-method case DB-VFAT
+  value:
+    N_tension: 0
+    N_compression: 284
+    T: 0
+    M: 100000
+    N_range: 284
+    T_range: 0
+    M_range: 100000
+    cycles: 60000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-RACE-VFAT-S2-F, LC-TBIS-RACE-VFAT-S1-N,
+    LC-ISO-RACE-VFAT-H3, LC-ISO-RACE-VFAT-OFFSET'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.02, ''T'': 1.0, ''M'': 1.03}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-RACE-VFAT-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-TT-LOAD-DB-FMASS
+  quantity: TT design loads, loads-method case DB-FMASS
+  value:
+    N_tension: 637
+    N_compression: 104
+    T: 0
+    M: 959000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-ISO-RACE-FMASS-MASS, LC-ISO-MTB-FMASS-DROP'
+  notes: 'impact case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.48, ''N_compression'': 0.459, ''T'': 0.705, ''M'': 1.35}. Components may
+    come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-TT-LOAD-DB-IMPACT-ENERGY
+  quantity: TT design loads, loads-method case DB-IMPACT-ENERGY
+  value:
+    N_tension: 686
+    N_compression: 112
+    T: 0
+    M: 1030000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-FMASS-S2-E'
+  notes: 'impact case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.48, ''N_compression'': 0.459, ''T'': 0.705, ''M'': 1.35}. Components may
+    come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-TT-LOAD-DB-FORK-REACTION
+  quantity: TT design loads, loads-method case DB-FORK-REACTION
+  value:
+    N_tension: 65.9
+    N_compression: 65.9
+    T: 0
+    M: 105000
+    N_range: 132
+    T_range: 0
+    M_range: 211000
+    cycles: 100000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-FORK-FAT-S2, LC-TBIS-MTB-FORK-FAT-S2-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.03, ''N_compression'': 1.03, ''T'': 1.0, ''M'': 0.932}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-MTB-FORK-FAT-S2-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-TT-LOAD-R-SPRINT
+  quantity: TT design loads, loads-method case R-SPRINT
+  value:
+    N_tension: 0
+    N_compression: 955
+    T: 41600
+    M: 45900
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-SPRINT-PEDAL-F, LC-RIDE-SPRINT-TORQUE,
+    LC-RIDE-SPRINT-TORQUE-SD, GEO-G01-CRANK, GEO-G01-CHAINRING'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.997, ''T'': 0.926, ''M'': 1.03}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-TT-LOAD-R-SADDLE
+  quantity: TT design loads, loads-method case R-SADDLE
+  value:
+    N_tension: 0
+    N_compression: 409
+    T: 0
+    M: 42200
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-SEAT-SERVICE'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.01, ''T'': 1.0, ''M'': 1.03}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-TT-LOAD-R-BAR-CURB
+  quantity: TT design loads, loads-method case R-BAR-CURB
+  value:
+    N_tension: 0
+    N_compression: 113
+    T: 0
+    M: 23300
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-BAR-CURB'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.0, ''T'': 1.0, ''M'': 0.942}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-TT-LOAD-R-FORK-CURB
+  quantity: TT design loads, loads-method case R-FORK-CURB
+  value:
+    N_tension: 198
+    N_compression: 0
+    T: 0
+    M: 317000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-FORK-CURB'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.03, ''N_compression'': 1.0, ''T'': 0.459, ''M'': 0.932}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-TT-LOAD-R-FRONT-IMPACT
+  quantity: TT design loads, loads-method case R-FRONT-IMPACT
+  value:
+    N_tension: 0
+    N_compression: 1320
+    T: 0
+    M: 52100
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-OFFROAD-FRONT, GEO-G01-RIDER-POSTURES'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.999, ''T'': 1.0, ''M'': 0.948}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-TT-LOAD-R-REAR-IMPACT
+  quantity: TT design loads, loads-method case R-REAR-IMPACT
+  value:
+    N_tension: 0
+    N_compression: 2030
+    T: 0
+    M: 130000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-OFFROAD-REAR, GEO-G01-RIDER-POSTURES'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.0, ''T'': 1.0, ''M'': 0.99}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-TT-LOAD-R-BRAKE
+  quantity: TT design loads, loads-method case R-BRAKE
+  value:
+    N_tension: 316
+    N_compression: 0
+    T: 0
+    M: 155000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-BRAKE-DECEL-PITCHOVER, GEO-G01-BAR-FRACTIONS,
+    GEO-G01-BIKE-MASS'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.01, ''N_compression'': 1.0, ''T'': 2.08, ''M'': 0.931}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-TT-LOAD-GOVERNING
+  quantity: TT governing design loads by kind [value, case]
+  value:
+    static:
+      N_tension:
+      - 316
+      - R-BRAKE
+      N_compression:
+      - 2030
+      - R-REAR-IMPACT
+      T:
+      - 231000
+      - DB-PEDAL-OVERLOAD
+      M:
+      - 317000
+      - DB-PEDAL-OVERLOAD
+    impact:
+      N_tension:
+      - 686
+      - DB-IMPACT-ENERGY
+      N_compression:
+      - 112
+      - DB-IMPACT-ENERGY
+      T:
+      - 0
+      - DB-IMPACT-ENERGY
+      M:
+      - 1030000
+      - DB-IMPACT-ENERGY
+    fatigue:
+      N_tension:
+      - 65.9
+      - DB-FORK-REACTION
+      N_compression:
+      - 1770
+      - DB-REAR-TRI
+      T:
+      - 65700
+      - DB-PEDAL
+      M:
+      - 198000
+      - DB-HFAT
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py from REQ-G01-TT-LOAD-*'
+  notes: 'Apply REQ-G01-FOS-STATIC to static, REQ-G01-FOS-IMPACT-SCREEN to impact, REQ-G01-FOS-FATIGUE to fatigue. Sensitivity case: x1.3 on all
+    (README s.3c), report only.'
+- id: REQ-G01-TT-STRENGTH
+  quantity: TT strength requirement
+  value: 'For every case in REQ-G01-TT-LOAD-* and every scenario SC-DEFAULT and the conservative scenario chosen by the owner: ply strains (all
+    plies, critical points around the circumference, butt and centre sections) at FoS x load <= REQ-G01-STRAIN-<scenario>-<TW|UD> (_ult for static/impact,
+    _fat for fatigue peaks); Tsai-Wu failure index at FoS x load <= 1 with the scenario''s low-case strengths (secondary). Report also SC-RT and
+    the x1.3 sensitivity case.'
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: D-003 (strain limit primary, Tsai-Wu secondary); REQ-G01-FOS-*; REQ-G01-STRAIN-*
+  notes: Low-case stiffness of the scenario must be used for strain (lower modulus -> higher strain).
+- id: REQ-G01-TT-BUCKLING
+  quantity: TT local/shell buckling requirement
+  value: Interaction sum N/Ncr + M/Mcr + (T/Tcr)^2 <= 1 at FoS_buckling x load for every static and fatigue-peak case (FoS_impact for impact screening),
+    with knocked-down classical critical loads from the scenario's low-case laminate stiffness; Brazier ovalisation moment >= FoS x M with the
+    same knockdown.
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: REQ-G01-FOS-BUCKLING, REQ-G01-BUCKLING-KNOCKDOWN, skill composite-tube-analysis s.6
+  notes: Interaction form is a conservative linear/quadratic rule (assumed); the tube analyst may use a published interaction with citation.
+- id: REQ-G01-TT-WALL
+  quantity: TT minimum wall and impact/outer-ply rules
+  value:
+    min_cured_wall_mm: 1.397
+    outer_ply: one twill (0/90)f or (±45)f fabric ply outermost over the whole length
+    inner_ply: one fabric ply innermost (mandrel side)
+    min_fraction_each_direction: at least 10 % of plies (by thickness) in each of 0, +45, -45 and 90 directions; a (0/90)f twill ply counts half
+      to 0 and half to 90, a (±45)f ply half to each of ±45
+    hoop_content: hoop (90 or fabric weft) fibres >= 10 % of thickness everywhere (ovalisation, clamp and crush resistance)
+    R_over_t: '>= 10 for thin-wall CLT, else thick-tube correction (skill composite-tube-analysis s.2)'
+  units: mm / plies
+  status: literature
+  confidence: low
+  source: library/benchmarks/carbon-tubes.yaml thinnest commercial carbon bicycle tube of the same class (BM-RWC-46679); composites practice (10
+    % rule)
+  notes: 'Wall minimum is the thinnest commercial (prepreg) tube of the class; our wet-layup plies carry less fibre per mm, so this is a floor,
+    not a target. '
+- id: REQ-G01-DT-EI
+  quantity: DT bending stiffness target (in-plane = frame X-Z plane; lateral = out of plane)
+  value:
+    in_plane: 3636000000
+    lateral: 3636000000
+  units: N·mm²
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-ZONA-ADVENTURE, BM-COL-TZ420D670C157;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Zona Adventure DT (Set lists a 42 x 670 Zona DT without walls; the only Zona 42 x 670 Columbus row is used (inference, labelled
+    in the library)). Compliance-equivalent uniform stiffness over the benchmark''s full butt/taper profile: EI = max over moment shapes {uniform,
+    linear from either end, antisymmetric} (D-014: the shape that weights the thick butts most); GJ and EA use uniform torque/axial force. The
+    carbon tube must meet this as its length-equivalent stiffness AND have no section below REQ-..-FLOOR. Shape results in-plane: {''uniform'':
+    3247000000, ''linear_end1'': 3246000000, ''linear_end2'': 3432000000, ''antisymmetric'': 3636000000}.'
+- id: REQ-G01-DT-GJ
+  quantity: DT torsional stiffness target
+  value: 2505000000
+  units: N·mm²
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-ZONA-ADVENTURE, BM-COL-TZ420D670C157;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Zona Adventure DT. Uniform-torque equivalent.'
+- id: REQ-G01-DT-EA
+  quantity: DT axial stiffness target
+  value: 15120000
+  units: N
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-ZONA-ADVENTURE, BM-COL-TZ420D670C157;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Zona Adventure DT. Uniform-force equivalent.'
+- id: REQ-G01-DT-STIFFNESS-FLOOR
+  quantity: DT minimum section stiffness anywhere along the tube (benchmark thinnest section)
+  value:
+    EI_in_plane: 2948000000
+    EI_lateral: 2948000000
+    GJ: 2274000000
+    EA: 13690000
+  units: N·mm² (EI, GJ); N (EA)
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-ZONA-ADVENTURE, BM-COL-TZ420D670C157;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: Benchmark thinnest section at OD 42.0 mm, wall 0.5 mm.
+- id: REQ-G01-DT-MASS-REF
+  quantity: DT steel benchmark mass over this build's centre-to-centre length (soft target, priority 3)
+  value: 363
+  units: g
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-ZONA-ADVENTURE, BM-COL-TZ420D670C157;
+    moduli REQ-G01-BASIS-STEEL-E/-G; density MAT-STEEL-4130-DENSITY-LIT; length REQ-G01-DT-LENGTH'
+  notes: Mean benchmark mass per mm x c-c length. Weight ranks last (CLAUDE.md); this is NOT a limit and must never be used to relax a strength,
+    stability or wall requirement.
+- id: REQ-G01-DT-LENGTH
+  quantity: DT centre-to-centre length in the working geometry
+  value: 632.4
+  units: mm
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py geometry() using calcs/frame/geometry.py frame_points; inputs GEO-G01-REACH, GEO-G01-STACK,
+    GEO-G01-HTA, GEO-G01-HT-LENGTH, GEO-G01-DT-HT-OFFSET'
+  notes: Node-to-node; free (exposed) length = this minus lug lengths (G3). Junction offsets are 0 in the working geometry.
+- id: REQ-G01-DT-LOAD-DB-PEDAL
+  quantity: DT design loads, loads-method case DB-PEDAL
+  value:
+    N_tension: 1110
+    N_compression: 0
+    T: 144000
+    M: 256000
+    N_range: 1110
+    T_range: 284000
+    M_range: 511000
+    cycles: 120000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-PEDAL-S2-F, LC-TBIS-RACE-PEDAL-S1-N,
+    LC-ISO-RACE-PEDAL-CRANK, LC-ISO-RACE-PEDAL-ANGLE, LC-ISO-RACE-PEDAL-Q, LC-ISO-RACE-PEDAL-TILT, LC-ISO-RACE-PEDAL-RC, LC-ISO-RACE-PEDAL-TIE'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.0, ''T'': 0.998, ''M'': 1.01}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-RACE-PEDAL-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-DT-LOAD-DB-PEDAL-OVERLOAD
+  quantity: DT design loads, loads-method case DB-PEDAL-OVERLOAD
+  value:
+    N_tension: 1500
+    N_compression: 0
+    T: 410000
+    M: 1050000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-EFBE-GRAVITY-PEDAL-MAX, LC-EFBE-GRAVITY-PEDAL-MAX-CRANK,
+    LC-EFBE-GRAVITY-PEDAL-MAX-ANGLE, LC-ISO-RACE-PEDAL-CRANK, LC-ISO-RACE-PEDAL-Q'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.0, ''T'': 1.04, ''M'': 1.01}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-DT-LOAD-DB-REAR-TRI
+  quantity: DT design loads, loads-method case DB-REAR-TRI
+  value:
+    N_tension: 2460
+    N_compression: 0
+    T: 0
+    M: 45300
+    N_range: 2460
+    T_range: 0
+    M_range: 45300
+    cycles: 100000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-REAR-TRI-FAT-F, LC-TBIS-REAR-TRI-FAT-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.0, ''T'': 1.0, ''M'': 0.955}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-REAR-TRI-FAT-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-DT-LOAD-DB-HFAT
+  quantity: DT design loads, loads-method case DB-HFAT
+  value:
+    N_tension: 1300
+    N_compression: 677
+    T: 0
+    M: 349000
+    N_range: 1980
+    T_range: 0
+    M_range: 531000
+    cycles: 120000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-HFAT-S2-FFWD, LC-TBIS-RACE-HFAT-S2-F,
+    LC-TBIS-RACE-HFAT-S1-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.983, ''N_compression'': 0.983, ''T'': 0.497, ''M'': 1.03}. Components may
+    come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state.
+    Cycles = LC-TBIS-RACE-HFAT-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-DT-LOAD-DB-VFAT
+  quantity: DT design loads, loads-method case DB-VFAT
+  value:
+    N_tension: 471
+    N_compression: 0
+    T: 0
+    M: 39800
+    N_range: 471
+    T_range: 0
+    M_range: 39800
+    cycles: 60000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-RACE-VFAT-S2-F, LC-TBIS-RACE-VFAT-S1-N,
+    LC-ISO-RACE-VFAT-H3, LC-ISO-RACE-VFAT-OFFSET'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.02, ''N_compression'': 1.0, ''T'': 1.0, ''M'': 1.08}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-RACE-VFAT-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-DT-LOAD-DB-FMASS
+  quantity: DT design loads, loads-method case DB-FMASS
+  value:
+    N_tension: 0
+    N_compression: 6760
+    T: 0
+    M: 2200000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-ISO-RACE-FMASS-MASS, LC-ISO-MTB-FMASS-DROP'
+  notes: 'impact case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.45, ''T'': 0.631, ''M'': 1.5}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-DT-LOAD-DB-IMPACT-ENERGY
+  quantity: DT design loads, loads-method case DB-IMPACT-ENERGY
+  value:
+    N_tension: 0
+    N_compression: 7290
+    T: 0
+    M: 2380000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-FMASS-S2-E'
+  notes: 'impact case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.45, ''T'': 0.6, ''M'': 1.5}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-DT-LOAD-DB-FORK-REACTION
+  quantity: DT design loads, loads-method case DB-FORK-REACTION
+  value:
+    N_tension: 693
+    N_compression: 693
+    T: 0
+    M: 186000
+    N_range: 1390
+    T_range: 0
+    M_range: 372000
+    cycles: 100000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-FORK-FAT-S2, LC-TBIS-MTB-FORK-FAT-S2-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.983, ''N_compression'': 0.983, ''T'': 0.497, ''M'': 1.03}. Components may
+    come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state.
+    Cycles = LC-TBIS-MTB-FORK-FAT-S2-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-DT-LOAD-R-SPRINT
+  quantity: DT design loads, loads-method case R-SPRINT
+  value:
+    N_tension: 1420
+    N_compression: 0
+    T: 101000
+    M: 138000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-SPRINT-PEDAL-F, LC-RIDE-SPRINT-TORQUE,
+    LC-RIDE-SPRINT-TORQUE-SD, GEO-G01-CRANK, GEO-G01-CHAINRING'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.999, ''N_compression'': 1.0, ''T'': 0.988, ''M'': 1.02}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-DT-LOAD-R-SADDLE
+  quantity: DT design loads, loads-method case R-SADDLE
+  value:
+    N_tension: 599
+    N_compression: 0
+    T: 0
+    M: 14600
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-SEAT-SERVICE'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.01, ''N_compression'': 1.0, ''T'': 1.0, ''M'': 0.923}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-DT-LOAD-R-BAR-CURB
+  quantity: DT design loads, loads-method case R-BAR-CURB
+  value:
+    N_tension: 65.5
+    N_compression: 0
+    T: 0
+    M: 53300
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-BAR-CURB'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.96, ''N_compression'': 1.0, ''T'': 1.0, ''M'': 1.01}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-DT-LOAD-R-FORK-CURB
+  quantity: DT design loads, loads-method case R-FORK-CURB
+  value:
+    N_tension: 0
+    N_compression: 2080
+    T: 0
+    M: 559000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-FORK-CURB'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.983, ''T'': 0.497, ''M'': 1.03}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-DT-LOAD-R-FRONT-IMPACT
+  quantity: DT design loads, loads-method case R-FRONT-IMPACT
+  value:
+    N_tension: 1690
+    N_compression: 0
+    T: 0
+    M: 128000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-OFFROAD-FRONT, GEO-G01-RIDER-POSTURES'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.997, ''N_compression'': 1.0, ''T'': 0.438, ''M'': 1.0}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-DT-LOAD-R-REAR-IMPACT
+  quantity: DT design loads, loads-method case R-REAR-IMPACT
+  value:
+    N_tension: 2860
+    N_compression: 0
+    T: 0
+    M: 170000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-OFFROAD-REAR, GEO-G01-RIDER-POSTURES'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.0, ''T'': 0.422, ''M'': 0.979}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-DT-LOAD-R-BRAKE
+  quantity: DT design loads, loads-method case R-BRAKE
+  value:
+    N_tension: 0
+    N_compression: 326
+    T: 0
+    M: 266000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-BRAKE-DECEL-PITCHOVER, GEO-G01-BAR-FRACTIONS,
+    GEO-G01-BIKE-MASS'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.95, ''T'': 1.25, ''M'': 1.03}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-DT-LOAD-GOVERNING
+  quantity: DT governing design loads by kind [value, case]
+  value:
+    static:
+      N_tension:
+      - 2860
+      - R-REAR-IMPACT
+      N_compression:
+      - 2080
+      - R-FORK-CURB
+      T:
+      - 410000
+      - DB-PEDAL-OVERLOAD
+      M:
+      - 1050000
+      - DB-PEDAL-OVERLOAD
+    impact:
+      N_tension:
+      - 0
+      - DB-FMASS
+      N_compression:
+      - 7290
+      - DB-IMPACT-ENERGY
+      T:
+      - 0
+      - DB-IMPACT-ENERGY
+      M:
+      - 2380000
+      - DB-IMPACT-ENERGY
+    fatigue:
+      N_tension:
+      - 2460
+      - DB-REAR-TRI
+      N_compression:
+      - 693
+      - DB-FORK-REACTION
+      T:
+      - 144000
+      - DB-PEDAL
+      M:
+      - 349000
+      - DB-HFAT
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py from REQ-G01-DT-LOAD-*'
+  notes: 'Apply REQ-G01-FOS-STATIC to static, REQ-G01-FOS-IMPACT-SCREEN to impact, REQ-G01-FOS-FATIGUE to fatigue. Sensitivity case: x1.3 on all
+    (README s.3c), report only.'
+- id: REQ-G01-DT-STRENGTH
+  quantity: DT strength requirement
+  value: 'For every case in REQ-G01-DT-LOAD-* and every scenario SC-DEFAULT and the conservative scenario chosen by the owner: ply strains (all
+    plies, critical points around the circumference, butt and centre sections) at FoS x load <= REQ-G01-STRAIN-<scenario>-<TW|UD> (_ult for static/impact,
+    _fat for fatigue peaks); Tsai-Wu failure index at FoS x load <= 1 with the scenario''s low-case strengths (secondary). Report also SC-RT and
+    the x1.3 sensitivity case.'
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: D-003 (strain limit primary, Tsai-Wu secondary); REQ-G01-FOS-*; REQ-G01-STRAIN-*
+  notes: Low-case stiffness of the scenario must be used for strain (lower modulus -> higher strain).
+- id: REQ-G01-DT-BUCKLING
+  quantity: DT local/shell buckling requirement
+  value: Interaction sum N/Ncr + M/Mcr + (T/Tcr)^2 <= 1 at FoS_buckling x load for every static and fatigue-peak case (FoS_impact for impact screening),
+    with knocked-down classical critical loads from the scenario's low-case laminate stiffness; Brazier ovalisation moment >= FoS x M with the
+    same knockdown.
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: REQ-G01-FOS-BUCKLING, REQ-G01-BUCKLING-KNOCKDOWN, skill composite-tube-analysis s.6
+  notes: Interaction form is a conservative linear/quadratic rule (assumed); the tube analyst may use a published interaction with citation.
+- id: REQ-G01-DT-WALL
+  quantity: DT minimum wall and impact/outer-ply rules
+  value:
+    min_cured_wall_mm: 1.397
+    outer_ply: one twill (0/90)f or (±45)f fabric ply outermost over the whole length
+    inner_ply: one fabric ply innermost (mandrel side)
+    min_fraction_each_direction: at least 10 % of plies (by thickness) in each of 0, +45, -45 and 90 directions; a (0/90)f twill ply counts half
+      to 0 and half to 90, a (±45)f ply half to each of ±45
+    hoop_content: hoop (90 or fabric weft) fibres >= 10 % of thickness everywhere (ovalisation, clamp and crush resistance)
+    R_over_t: '>= 10 for thin-wall CLT, else thick-tube correction (skill composite-tube-analysis s.2)'
+  units: mm / plies
+  status: literature
+  confidence: low
+  source: library/benchmarks/carbon-tubes.yaml thinnest commercial carbon bicycle tube of the same class (BM-RWC-46679); composites practice (10
+    % rule)
+  notes: 'Wall minimum is the thinnest commercial (prepreg) tube of the class; our wet-layup plies carry less fibre per mm, so this is a floor,
+    not a target. Rock-strike exposure (underside of DT, CS): add at least one extra fabric ply locally or a sacrificial guard; impact knockdown
+    REQ-G01-KDAM applies regardless. '
+- id: REQ-G01-ST-EI
+  quantity: ST bending stiffness target (in-plane = frame X-Z plane; lateral = out of plane)
+  value:
+    in_plane: 1581000000
+    lateral: 1581000000
+  units: N·mm²
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-ZONA-GRAVEL-CX, BM-COL-TZ286S550C101;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Zona Gravel ST (Set ST ZON113550 ''likely'' this row (inference, library)). Compliance-equivalent uniform stiffness over
+    the benchmark''s full butt/taper profile: EI = max over moment shapes {uniform, linear from either end, antisymmetric} (D-014: the shape that
+    weights the thick butts most); GJ and EA use uniform torque/axial force. The carbon tube must meet this as its length-equivalent stiffness
+    AND have no section below REQ-..-FLOOR. Shape results in-plane: {''uniform'': 1375000000, ''linear_end1'': 1367000000, ''linear_end2'': 1480000000,
+    ''antisymmetric'': 1581000000}.'
+- id: REQ-G01-ST-GJ
+  quantity: ST torsional stiffness target
+  value: 1061000000
+  units: N·mm²
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-ZONA-GRAVEL-CX, BM-COL-TZ286S550C101;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Zona Gravel ST. Uniform-torque equivalent.'
+- id: REQ-G01-ST-EA
+  quantity: ST axial stiffness target
+  value: 14050000
+  units: N
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-ZONA-GRAVEL-CX, BM-COL-TZ286S550C101;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Zona Gravel ST. Uniform-force equivalent.'
+- id: REQ-G01-ST-STIFFNESS-FLOOR
+  quantity: ST minimum section stiffness anywhere along the tube (benchmark thinnest section)
+  value:
+    EI_in_plane: 1087000000
+    EI_lateral: 1087000000
+    GJ: 838300000
+    EA: 11080000
+  units: N·mm² (EI, GJ); N (EA)
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-ZONA-GRAVEL-CX, BM-COL-TZ286S550C101;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: Benchmark thinnest section at OD 28.6 mm, wall 0.6 mm.
+- id: REQ-G01-ST-MASS-REF
+  quantity: ST steel benchmark mass over this build's centre-to-centre length (soft target, priority 3)
+  value: 297
+  units: g
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-ZONA-GRAVEL-CX, BM-COL-TZ286S550C101;
+    moduli REQ-G01-BASIS-STEEL-E/-G; density MAT-STEEL-4130-DENSITY-LIT; length REQ-G01-ST-LENGTH'
+  notes: Mean benchmark mass per mm x c-c length. Weight ranks last (CLAUDE.md); this is NOT a limit and must never be used to relax a strength,
+    stability or wall requirement.
+- id: REQ-G01-ST-LENGTH
+  quantity: ST centre-to-centre length in the working geometry
+  value: 540.0
+  units: mm
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py geometry() using calcs/frame/geometry.py frame_points; inputs GEO-G01-ST-LENGTH, GEO-G01-STA'
+  notes: Node-to-node; free (exposed) length = this minus lug lengths (G3). Junction offsets are 0 in the working geometry.
+- id: REQ-G01-ST-LOAD-DB-PEDAL
+  quantity: ST design loads, loads-method case DB-PEDAL
+  value:
+    N_tension: 879
+    N_compression: 0
+    T: 53400
+    M: 141000
+    N_range: 879
+    T_range: 101000
+    M_range: 274000
+    cycles: 120000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-PEDAL-S2-F, LC-TBIS-RACE-PEDAL-S1-N,
+    LC-ISO-RACE-PEDAL-CRANK, LC-ISO-RACE-PEDAL-ANGLE, LC-ISO-RACE-PEDAL-Q, LC-ISO-RACE-PEDAL-TILT, LC-ISO-RACE-PEDAL-RC, LC-ISO-RACE-PEDAL-TIE'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.99, ''N_compression'': 1.0, ''T'': 0.796, ''M'': 0.787}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-RACE-PEDAL-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-ST-LOAD-DB-PEDAL-OVERLOAD
+  quantity: ST design loads, loads-method case DB-PEDAL-OVERLOAD
+  value:
+    N_tension: 1190
+    N_compression: 0
+    T: 163000
+    M: 365000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-EFBE-GRAVITY-PEDAL-MAX, LC-EFBE-GRAVITY-PEDAL-MAX-CRANK,
+    LC-EFBE-GRAVITY-PEDAL-MAX-ANGLE, LC-ISO-RACE-PEDAL-CRANK, LC-ISO-RACE-PEDAL-Q'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.989, ''N_compression'': 1.0, ''T'': 0.814, ''M'': 0.777}. Components may
+    come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-ST-LOAD-DB-REAR-TRI
+  quantity: ST design loads, loads-method case DB-REAR-TRI
+  value:
+    N_tension: 1890
+    N_compression: 0
+    T: 0
+    M: 8900
+    N_range: 1890
+    T_range: 0
+    M_range: 8900
+    cycles: 100000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-REAR-TRI-FAT-F, LC-TBIS-REAR-TRI-FAT-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.998, ''N_compression'': 1.0, ''T'': 1.0, ''M'': 0.801}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-REAR-TRI-FAT-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-ST-LOAD-DB-HFAT
+  quantity: ST design loads, loads-method case DB-HFAT
+  value:
+    N_tension: 334
+    N_compression: 643
+    T: 0
+    M: 109000
+    N_range: 977
+    T_range: 0
+    M_range: 166000
+    cycles: 120000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-HFAT-S2-FFWD, LC-TBIS-RACE-HFAT-S2-F,
+    LC-TBIS-RACE-HFAT-S1-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.864, ''N_compression'': 0.864, ''T'': 1.0, ''M'': 0.802}. Components may
+    come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state.
+    Cycles = LC-TBIS-RACE-HFAT-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-ST-LOAD-DB-VFAT
+  quantity: ST design loads, loads-method case DB-VFAT
+  value:
+    N_tension: 0
+    N_compression: 555
+    T: 0
+    M: 122000
+    N_range: 555
+    T_range: 0
+    M_range: 122000
+    cycles: 60000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-RACE-VFAT-S2-F, LC-TBIS-RACE-VFAT-S1-N,
+    LC-ISO-RACE-VFAT-H3, LC-ISO-RACE-VFAT-OFFSET'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.999, ''T'': 1.0, ''M'': 0.948}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-RACE-VFAT-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-ST-LOAD-DB-FMASS
+  quantity: ST design loads, loads-method case DB-FMASS
+  value:
+    N_tension: 3040
+    N_compression: 0
+    T: 0
+    M: 475000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-ISO-RACE-FMASS-MASS, LC-ISO-MTB-FMASS-DROP'
+  notes: 'impact case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.28, ''N_compression'': 1.0, ''T'': 0.717, ''M'': 1.16}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-ST-LOAD-DB-IMPACT-ENERGY
+  quantity: ST design loads, loads-method case DB-IMPACT-ENERGY
+  value:
+    N_tension: 3270
+    N_compression: 0
+    T: 0
+    M: 512000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-FMASS-S2-E'
+  notes: 'impact case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.28, ''N_compression'': 1.0, ''T'': 0.887, ''M'': 1.16}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-ST-LOAD-DB-FORK-REACTION
+  quantity: ST design loads, loads-method case DB-FORK-REACTION
+  value:
+    N_tension: 342
+    N_compression: 342
+    T: 0
+    M: 58000
+    N_range: 684
+    T_range: 0
+    M_range: 116000
+    cycles: 100000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-FORK-FAT-S2, LC-TBIS-MTB-FORK-FAT-S2-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.864, ''N_compression'': 0.864, ''T'': 1.0, ''M'': 0.802}. Components may
+    come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state.
+    Cycles = LC-TBIS-MTB-FORK-FAT-S2-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-ST-LOAD-R-SPRINT
+  quantity: ST design loads, loads-method case R-SPRINT
+  value:
+    N_tension: 1070
+    N_compression: 0
+    T: 41000
+    M: 143000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-SPRINT-PEDAL-F, LC-RIDE-SPRINT-TORQUE,
+    LC-RIDE-SPRINT-TORQUE-SD, GEO-G01-CRANK, GEO-G01-CHAINRING'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.992, ''N_compression'': 1.0, ''T'': 0.749, ''M'': 0.803}. Components may
+    come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-ST-LOAD-R-SADDLE
+  quantity: ST design loads, loads-method case R-SADDLE
+  value:
+    N_tension: 0
+    N_compression: 595
+    T: 0
+    M: 51500
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-SEAT-SERVICE'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.999, ''T'': 1.0, ''M'': 0.947}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-ST-LOAD-R-BAR-CURB
+  quantity: ST design loads, loads-method case R-BAR-CURB
+  value:
+    N_tension: 75.9
+    N_compression: 0
+    T: 0
+    M: 15700
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-BAR-CURB'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.15, ''N_compression'': 1.0, ''T'': 1.0, ''M'': 0.781}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-ST-LOAD-R-FORK-CURB
+  quantity: ST design loads, loads-method case R-FORK-CURB
+  value:
+    N_tension: 1030
+    N_compression: 0
+    T: 0
+    M: 174000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-FORK-CURB'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.864, ''N_compression'': 1.0, ''T'': 1.0, ''M'': 0.802}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-ST-LOAD-R-FRONT-IMPACT
+  quantity: ST design loads, loads-method case R-FRONT-IMPACT
+  value:
+    N_tension: 1340
+    N_compression: 0
+    T: 0
+    M: 36400
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-OFFROAD-FRONT, GEO-G01-RIDER-POSTURES'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.01, ''N_compression'': 1.0, ''T'': 1.0, ''M'': 0.783}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-ST-LOAD-R-REAR-IMPACT
+  quantity: ST design loads, loads-method case R-REAR-IMPACT
+  value:
+    N_tension: 0
+    N_compression: 600
+    T: 0
+    M: 116000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-OFFROAD-REAR, GEO-G01-RIDER-POSTURES'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.944, ''T'': 1.0, ''M'': 0.946}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-ST-LOAD-R-BRAKE
+  quantity: ST design loads, loads-method case R-BRAKE
+  value:
+    N_tension: 471
+    N_compression: 57.3
+    T: 0
+    M: 83800
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-BRAKE-DECEL-PITCHOVER, GEO-G01-BAR-FRACTIONS,
+    GEO-G01-BIKE-MASS'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.857, ''N_compression'': ''new'', ''T'': 0.626, ''M'': 0.805}. Components
+    may come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-ST-LOAD-GOVERNING
+  quantity: ST governing design loads by kind [value, case]
+  value:
+    static:
+      N_tension:
+      - 1340
+      - R-FRONT-IMPACT
+      N_compression:
+      - 600
+      - R-REAR-IMPACT
+      T:
+      - 163000
+      - DB-PEDAL-OVERLOAD
+      M:
+      - 365000
+      - DB-PEDAL-OVERLOAD
+    impact:
+      N_tension:
+      - 3270
+      - DB-IMPACT-ENERGY
+      N_compression:
+      - 0
+      - DB-FMASS
+      T:
+      - 0
+      - DB-IMPACT-ENERGY
+      M:
+      - 512000
+      - DB-IMPACT-ENERGY
+    fatigue:
+      N_tension:
+      - 1890
+      - DB-REAR-TRI
+      N_compression:
+      - 643
+      - DB-HFAT
+      T:
+      - 53400
+      - DB-PEDAL
+      M:
+      - 141000
+      - DB-PEDAL
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py from REQ-G01-ST-LOAD-*'
+  notes: 'Apply REQ-G01-FOS-STATIC to static, REQ-G01-FOS-IMPACT-SCREEN to impact, REQ-G01-FOS-FATIGUE to fatigue. Sensitivity case: x1.3 on all
+    (README s.3c), report only.'
+- id: REQ-G01-ST-STRENGTH
+  quantity: ST strength requirement
+  value: 'For every case in REQ-G01-ST-LOAD-* and every scenario SC-DEFAULT and the conservative scenario chosen by the owner: ply strains (all
+    plies, critical points around the circumference, butt and centre sections) at FoS x load <= REQ-G01-STRAIN-<scenario>-<TW|UD> (_ult for static/impact,
+    _fat for fatigue peaks); Tsai-Wu failure index at FoS x load <= 1 with the scenario''s low-case strengths (secondary). Report also SC-RT and
+    the x1.3 sensitivity case.'
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: D-003 (strain limit primary, Tsai-Wu secondary); REQ-G01-FOS-*; REQ-G01-STRAIN-*
+  notes: Low-case stiffness of the scenario must be used for strain (lower modulus -> higher strain).
+- id: REQ-G01-ST-BUCKLING
+  quantity: ST local/shell buckling requirement
+  value: Interaction sum N/Ncr + M/Mcr + (T/Tcr)^2 <= 1 at FoS_buckling x load for every static and fatigue-peak case (FoS_impact for impact screening),
+    with knocked-down classical critical loads from the scenario's low-case laminate stiffness; Brazier ovalisation moment >= FoS x M with the
+    same knockdown.
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: REQ-G01-FOS-BUCKLING, REQ-G01-BUCKLING-KNOCKDOWN, skill composite-tube-analysis s.6
+  notes: Interaction form is a conservative linear/quadratic rule (assumed); the tube analyst may use a published interaction with citation.
+- id: REQ-G01-ST-WALL
+  quantity: ST minimum wall and impact/outer-ply rules
+  value:
+    min_cured_wall_mm: 1.397
+    outer_ply: one twill (0/90)f or (±45)f fabric ply outermost over the whole length
+    inner_ply: one fabric ply innermost (mandrel side)
+    min_fraction_each_direction: at least 10 % of plies (by thickness) in each of 0, +45, -45 and 90 directions; a (0/90)f twill ply counts half
+      to 0 and half to 90, a (±45)f ply half to each of ±45
+    hoop_content: hoop (90 or fabric weft) fibres >= 10 % of thickness everywhere (ovalisation, clamp and crush resistance)
+    R_over_t: '>= 10 for thin-wall CLT, else thick-tube correction (skill composite-tube-analysis s.2)'
+  units: mm / plies
+  status: literature
+  confidence: low
+  source: library/benchmarks/carbon-tubes.yaml thinnest commercial carbon bicycle tube of the same class (BM-RWC-46679); composites practice (10
+    % rule)
+  notes: 'Wall minimum is the thinnest commercial (prepreg) tube of the class; our wet-layup plies carry less fibre per mm, so this is a floor,
+    not a target. Seat-clamp zone (top of ST): local reinforcement so the clamp cannot crush the tube; clamp torque and crush check at G2/G3;
+    never clamp the frame in a workstand on any tube (operating rule). '
+- id: REQ-G01-HT-EI
+  quantity: HT bending stiffness target (in-plane = frame X-Z plane; lateral = out of plane)
+  value:
+    in_plane: 8216000000
+    lateral: 8216000000
+  units: N·mm²
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-LIFE-GRAVEL; moduli
+    REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Life Gravel HT (Set listing (literature)). Compliance-equivalent uniform stiffness over the benchmark''s full butt/taper
+    profile: EI = max over moment shapes {uniform, linear from either end, antisymmetric} (D-014: the shape that weights the thick butts most);
+    GJ and EA use uniform torque/axial force. The carbon tube must meet this as its length-equivalent stiffness AND have no section below REQ-..-FLOOR.
+    Shape results in-plane: {''uniform'': 8216000000, ''linear_end1'': 8216000000, ''linear_end2'': 8216000000, ''antisymmetric'': 8216000000}.'
+- id: REQ-G01-HT-GJ
+  quantity: HT torsional stiffness target
+  value: 6338000000
+  units: N·mm²
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-LIFE-GRAVEL; moduli
+    REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Life Gravel HT. Uniform-torque equivalent.'
+- id: REQ-G01-HT-EA
+  quantity: HT axial stiffness target
+  value: 32580000
+  units: N
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-LIFE-GRAVEL; moduli
+    REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Life Gravel HT. Uniform-force equivalent.'
+- id: REQ-G01-HT-STIFFNESS-FLOOR
+  quantity: HT minimum section stiffness anywhere along the tube (benchmark thinnest section)
+  value:
+    EI_in_plane: 8216000000
+    EI_lateral: 8216000000
+    GJ: 6338000000
+    EA: 32580000
+  units: N·mm² (EI, GJ); N (EA)
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-LIFE-GRAVEL; moduli
+    REQ-G01-BASIS-STEEL-E/-G'
+  notes: Benchmark thinnest section at OD 46.0 mm, wall 1.1 mm.
+- id: REQ-G01-HT-MASS-REF
+  quantity: HT steel benchmark mass over this build's centre-to-centre length (soft target, priority 3)
+  value: 151
+  units: g
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-LIFE-GRAVEL; moduli
+    REQ-G01-BASIS-STEEL-E/-G; density MAT-STEEL-4130-DENSITY-LIT; length REQ-G01-HT-LENGTH'
+  notes: Mean benchmark mass per mm x c-c length. Weight ranks last (CLAUDE.md); this is NOT a limit and must never be used to relax a strength,
+    stability or wall requirement.
+- id: REQ-G01-HT-LENGTH
+  quantity: HT centre-to-centre length in the working geometry
+  value: 125.0
+  units: mm
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py geometry() using calcs/frame/geometry.py frame_points; inputs GEO-G01-HT-LENGTH, GEO-G01-HTA'
+  notes: Node-to-node; free (exposed) length = this minus lug lengths (G3). Junction offsets are 0 in the working geometry.
+- id: REQ-G01-HT-LOAD-DB-PEDAL
+  quantity: HT design loads, loads-method case DB-PEDAL
+  value:
+    N_tension: 0
+    N_compression: 205
+    T: 104000
+    M: 140000
+    N_range: 205
+    T_range: 201000
+    M_range: 205000
+    cycles: 120000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-PEDAL-S2-F, LC-TBIS-RACE-PEDAL-S1-N,
+    LC-ISO-RACE-PEDAL-CRANK, LC-ISO-RACE-PEDAL-ANGLE, LC-ISO-RACE-PEDAL-Q, LC-ISO-RACE-PEDAL-TILT, LC-ISO-RACE-PEDAL-RC, LC-ISO-RACE-PEDAL-TIE'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.973, ''T'': 1.03, ''M'': 0.983}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-RACE-PEDAL-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-HT-LOAD-DB-PEDAL-OVERLOAD
+  quantity: HT design loads, loads-method case DB-PEDAL-OVERLOAD
+  value:
+    N_tension: 0
+    N_compression: 281
+    T: 279000
+    M: 319000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-EFBE-GRAVITY-PEDAL-MAX, LC-EFBE-GRAVITY-PEDAL-MAX-CRANK,
+    LC-EFBE-GRAVITY-PEDAL-MAX-ANGLE, LC-ISO-RACE-PEDAL-CRANK, LC-ISO-RACE-PEDAL-Q'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.97, ''T'': 1.09, ''M'': 0.988}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-HT-LOAD-DB-REAR-TRI
+  quantity: HT design loads, loads-method case DB-REAR-TRI
+  value:
+    N_tension: 0
+    N_compression: 408
+    T: 0
+    M: 225000
+    N_range: 408
+    T_range: 0
+    M_range: 225000
+    cycles: 100000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-REAR-TRI-FAT-F, LC-TBIS-REAR-TRI-FAT-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.988, ''T'': 1.0, ''M'': 1.0}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-REAR-TRI-FAT-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-HT-LOAD-DB-HFAT
+  quantity: HT design loads, loads-method case DB-HFAT
+  value:
+    N_tension: 495
+    N_compression: 257
+    T: 0
+    M: 223000
+    N_range: 752
+    T_range: 0
+    M_range: 339000
+    cycles: 120000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-HFAT-S2-FFWD, LC-TBIS-RACE-HFAT-S2-F,
+    LC-TBIS-RACE-HFAT-S1-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.91, ''N_compression'': 0.91, ''T'': 0.584, ''M'': 0.938}. Components may
+    come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state.
+    Cycles = LC-TBIS-RACE-HFAT-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-HT-LOAD-DB-VFAT
+  quantity: HT design loads, loads-method case DB-VFAT
+  value:
+    N_tension: 152
+    N_compression: 0
+    T: 0
+    M: 66600
+    N_range: 152
+    T_range: 0
+    M_range: 66600
+    cycles: 60000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-RACE-VFAT-S2-F, LC-TBIS-RACE-VFAT-S1-N,
+    LC-ISO-RACE-VFAT-H3, LC-ISO-RACE-VFAT-OFFSET'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.04, ''N_compression'': 1.0, ''T'': 1.0, ''M'': 1.05}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-RACE-VFAT-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-HT-LOAD-DB-FMASS
+  quantity: HT design loads, loads-method case DB-FMASS
+  value:
+    N_tension: 0
+    N_compression: 2300
+    T: 0
+    M: 1050000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-ISO-RACE-FMASS-MASS, LC-ISO-MTB-FMASS-DROP'
+  notes: 'impact case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.33, ''T'': 0.573, ''M'': 1.36}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-HT-LOAD-DB-IMPACT-ENERGY
+  quantity: HT design loads, loads-method case DB-IMPACT-ENERGY
+  value:
+    N_tension: 0
+    N_compression: 2480
+    T: 0
+    M: 1130000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-FMASS-S2-E'
+  notes: 'impact case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.33, ''T'': 0.573, ''M'': 1.36}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-HT-LOAD-DB-FORK-REACTION
+  quantity: HT design loads, loads-method case DB-FORK-REACTION
+  value:
+    N_tension: 263
+    N_compression: 263
+    T: 0
+    M: 119000
+    N_range: 526
+    T_range: 0
+    M_range: 237000
+    cycles: 100000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-FORK-FAT-S2, LC-TBIS-MTB-FORK-FAT-S2-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.91, ''N_compression'': 0.91, ''T'': 0.584, ''M'': 0.938}. Components may
+    come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state.
+    Cycles = LC-TBIS-MTB-FORK-FAT-S2-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-HT-LOAD-R-SPRINT
+  quantity: HT design loads, loads-method case R-SPRINT
+  value:
+    N_tension: 556
+    N_compression: 0
+    T: 84600
+    M: 171000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-SPRINT-PEDAL-F, LC-RIDE-SPRINT-TORQUE,
+    LC-RIDE-SPRINT-TORQUE-SD, GEO-G01-CRANK, GEO-G01-CHAINRING'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.01, ''N_compression'': 1.0, ''T'': 1.02, ''M'': 1.0}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-HT-LOAD-R-SADDLE
+  quantity: HT design loads, loads-method case R-SADDLE
+  value:
+    N_tension: 0
+    N_compression: 33.6
+    T: 0
+    M: 63100
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-SEAT-SERVICE'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.934, ''T'': 1.0, ''M'': 1.02}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-HT-LOAD-R-BAR-CURB
+  quantity: HT design loads, loads-method case R-BAR-CURB
+  value:
+    N_tension: 0
+    N_compression: 669
+    T: 0
+    M: 79800
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-BAR-CURB'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.0, ''T'': 1.0, ''M'': 0.983}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-HT-LOAD-R-FORK-CURB
+  quantity: HT design loads, loads-method case R-FORK-CURB
+  value:
+    N_tension: 0
+    N_compression: 791
+    T: 0
+    M: 356000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-FORK-CURB'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.91, ''T'': 0.584, ''M'': 0.938}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-HT-LOAD-R-FRONT-IMPACT
+  quantity: HT design loads, loads-method case R-FRONT-IMPACT
+  value:
+    N_tension: 0
+    N_compression: 1560
+    T: 0
+    M: 245000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-OFFROAD-FRONT, GEO-G01-RIDER-POSTURES'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.0, ''T'': 1.0, ''M'': 0.992}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-HT-LOAD-R-REAR-IMPACT
+  quantity: HT design loads, loads-method case R-REAR-IMPACT
+  value:
+    N_tension: 0
+    N_compression: 2310
+    T: 0
+    M: 441000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-OFFROAD-REAR, GEO-G01-RIDER-POSTURES'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.0, ''T'': 0.489, ''M'': 0.994}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-HT-LOAD-R-BRAKE
+  quantity: HT design loads, loads-method case R-BRAKE
+  value:
+    N_tension: 0
+    N_compression: 918
+    T: 0
+    M: 145000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-BRAKE-DECEL-PITCHOVER, GEO-G01-BAR-FRACTIONS,
+    GEO-G01-BIKE-MASS'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.964, ''T'': 1.66, ''M'': 0.926}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-HT-LOAD-GOVERNING
+  quantity: HT governing design loads by kind [value, case]
+  value:
+    static:
+      N_tension:
+      - 556
+      - R-SPRINT
+      N_compression:
+      - 2310
+      - R-REAR-IMPACT
+      T:
+      - 279000
+      - DB-PEDAL-OVERLOAD
+      M:
+      - 441000
+      - R-REAR-IMPACT
+    impact:
+      N_tension:
+      - 0
+      - DB-FMASS
+      N_compression:
+      - 2480
+      - DB-IMPACT-ENERGY
+      T:
+      - 0
+      - DB-IMPACT-ENERGY
+      M:
+      - 1130000
+      - DB-IMPACT-ENERGY
+    fatigue:
+      N_tension:
+      - 495
+      - DB-HFAT
+      N_compression:
+      - 408
+      - DB-REAR-TRI
+      T:
+      - 104000
+      - DB-PEDAL
+      M:
+      - 225000
+      - DB-REAR-TRI
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py from REQ-G01-HT-LOAD-*'
+  notes: 'Apply REQ-G01-FOS-STATIC to static, REQ-G01-FOS-IMPACT-SCREEN to impact, REQ-G01-FOS-FATIGUE to fatigue. Sensitivity case: x1.3 on all
+    (README s.3c), report only.'
+- id: REQ-G01-HT-STRENGTH
+  quantity: HT strength requirement
+  value: 'For every case in REQ-G01-HT-LOAD-* and every scenario SC-DEFAULT and the conservative scenario chosen by the owner: ply strains (all
+    plies, critical points around the circumference, butt and centre sections) at FoS x load <= REQ-G01-STRAIN-<scenario>-<TW|UD> (_ult for static/impact,
+    _fat for fatigue peaks); Tsai-Wu failure index at FoS x load <= 1 with the scenario''s low-case strengths (secondary). Report also SC-RT and
+    the x1.3 sensitivity case.'
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: D-003 (strain limit primary, Tsai-Wu secondary); REQ-G01-FOS-*; REQ-G01-STRAIN-*
+  notes: Low-case stiffness of the scenario must be used for strain (lower modulus -> higher strain).
+- id: REQ-G01-HT-BUCKLING
+  quantity: HT local/shell buckling requirement
+  value: Interaction sum N/Ncr + M/Mcr + (T/Tcr)^2 <= 1 at FoS_buckling x load for every static and fatigue-peak case (FoS_impact for impact screening),
+    with knocked-down classical critical loads from the scenario's low-case laminate stiffness; Brazier ovalisation moment >= FoS x M with the
+    same knockdown.
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: REQ-G01-FOS-BUCKLING, REQ-G01-BUCKLING-KNOCKDOWN, skill composite-tube-analysis s.6
+  notes: Interaction form is a conservative linear/quadratic rule (assumed); the tube analyst may use a published interaction with citation.
+- id: REQ-G01-HT-WALL
+  quantity: HT minimum wall and impact/outer-ply rules
+  value:
+    min_cured_wall_mm: 1.397
+    outer_ply: one twill (0/90)f or (±45)f fabric ply outermost over the whole length
+    inner_ply: one fabric ply innermost (mandrel side)
+    min_fraction_each_direction: at least 10 % of plies (by thickness) in each of 0, +45, -45 and 90 directions; a (0/90)f twill ply counts half
+      to 0 and half to 90, a (±45)f ply half to each of ±45
+    hoop_content: hoop (90 or fabric weft) fibres >= 10 % of thickness everywhere (ovalisation, clamp and crush resistance)
+    R_over_t: '>= 10 for thin-wall CLT, else thick-tube correction (skill composite-tube-analysis s.2)'
+  units: mm / plies
+  status: literature
+  confidence: low
+  source: library/benchmarks/carbon-tubes.yaml thinnest commercial carbon bicycle tube of the same class (BM-RWC-46679); composites practice (10
+    % rule)
+  notes: 'Wall minimum is the thinnest commercial (prepreg) tube of the class; our wet-layup plies carry less fibre per mm, so this is a floor,
+    not a target. Bearing seats: the HT bore must stay round under headset preload and fork loads; bearing cups/inserts are a G3 interface. '
+- id: REQ-G01-CS-EI
+  quantity: CS bending stiffness target (in-plane = frame X-Z plane; lateral = out of plane)
+  value:
+    in_plane: 1246000000
+    lateral: 505600000
+  units: N·mm²
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-LIFE-GRAVEL; moduli
+    REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Life Gravel CS (oval) (Set listing: oval, uniform wall, no taper data -> uniform full section (higher stiffness, D-014).
+    ASSUMED: long oval axis vertical (frame X-Z plane)). Compliance-equivalent uniform stiffness over the benchmark''s full butt/taper profile:
+    EI = max over moment shapes {uniform, linear from either end, antisymmetric} (D-014: the shape that weights the thick butts most); GJ and
+    EA use uniform torque/axial force. The carbon tube must meet this as its length-equivalent stiffness AND have no section below REQ-..-FLOOR.
+    Shape results in-plane: {''uniform'': 1246000000, ''linear_end1'': 1246000000, ''linear_end2'': 1246000000, ''antisymmetric'': 1246000000}.'
+- id: REQ-G01-CS-GJ
+  quantity: CS torsional stiffness target
+  value: 543300000
+  units: N·mm²
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-LIFE-GRAVEL; moduli
+    REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Life Gravel CS (oval). Uniform-torque equivalent.'
+- id: REQ-G01-CS-EA
+  quantity: CS axial stiffness target
+  value: 13690000
+  units: N
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-LIFE-GRAVEL; moduli
+    REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Life Gravel CS (oval). Uniform-force equivalent.'
+- id: REQ-G01-CS-STIFFNESS-FLOOR
+  quantity: CS minimum section stiffness anywhere along the tube (benchmark thinnest section)
+  value:
+    EI_in_plane: 1246000000
+    EI_lateral: 505600000
+    GJ: 543300000
+    EA: 13690000
+  units: N·mm² (EI, GJ); N (EA)
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-LIFE-GRAVEL; moduli
+    REQ-G01-BASIS-STEEL-E/-G'
+  notes: Benchmark thinnest section at OD 30.0 mm, wall 0.9 mm.
+- id: REQ-G01-CS-MASS-REF
+  quantity: CS steel benchmark mass over this build's centre-to-centre length (soft target, priority 3)
+  value: 444
+  units: g
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-LIFE-GRAVEL; moduli
+    REQ-G01-BASIS-STEEL-E/-G; density MAT-STEEL-4130-DENSITY-LIT; length REQ-G01-CS-LENGTH'
+  notes: Pair of stays. Mean benchmark mass per mm x c-c length. Weight ranks last (CLAUDE.md); this is NOT a limit and must never be used to
+    relax a strength, stability or wall requirement.
+- id: REQ-G01-CS-LENGTH
+  quantity: CS centre-to-centre length in the working geometry
+  value: 436.6
+  units: mm
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py geometry() using calcs/frame/geometry.py frame_points; inputs GEO-G01-CS-LENGTH, GEO-G01-BB-DROP,
+    GEO-G01-BB-WIDTH, GEO-G01-REAR-OLD'
+  notes: Node-to-node; free (exposed) length = this minus lug lengths (G3). Junction offsets are 0 in the working geometry.
+- id: REQ-G01-CS-LOAD-DB-PEDAL
+  quantity: CS design loads, loads-method case DB-PEDAL
+  value:
+    N_tension: 386
+    N_compression: 2070
+    T: 37000
+    M: 51600
+    N_range: 2070
+    T_range: 64900
+    M_range: 70700
+    cycles: 120000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-PEDAL-S2-F, LC-TBIS-RACE-PEDAL-S1-N,
+    LC-ISO-RACE-PEDAL-CRANK, LC-ISO-RACE-PEDAL-ANGLE, LC-ISO-RACE-PEDAL-Q, LC-ISO-RACE-PEDAL-TILT, LC-ISO-RACE-PEDAL-RC, LC-ISO-RACE-PEDAL-TIE'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.13, ''N_compression'': 1.02, ''T'': 1.64, ''M'': 1.18}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-RACE-PEDAL-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-CS-LOAD-DB-PEDAL-OVERLOAD
+  quantity: CS design loads, loads-method case DB-PEDAL-OVERLOAD
+  value:
+    N_tension: 1750
+    N_compression: 1100
+    T: 94400
+    M: 130000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-EFBE-GRAVITY-PEDAL-MAX, LC-EFBE-GRAVITY-PEDAL-MAX-CRANK,
+    LC-EFBE-GRAVITY-PEDAL-MAX-ANGLE, LC-ISO-RACE-PEDAL-CRANK, LC-ISO-RACE-PEDAL-Q'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.09, ''N_compression'': 1.15, ''T'': 1.64, ''M'': 1.18}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-CS-LOAD-DB-REAR-TRI
+  quantity: CS design loads, loads-method case DB-REAR-TRI
+  value:
+    N_tension: 616
+    N_compression: 0
+    T: 54.7
+    M: 1700
+    N_range: 616
+    T_range: 54.7
+    M_range: 1700
+    cycles: 100000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-REAR-TRI-FAT-F, LC-TBIS-REAR-TRI-FAT-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.0, ''T'': 1.54, ''M'': 1.53}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-REAR-TRI-FAT-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-CS-LOAD-DB-HFAT
+  quantity: CS design loads, loads-method case DB-HFAT
+  value:
+    N_tension: 616
+    N_compression: 320
+    T: 1580
+    M: 48200
+    N_range: 936
+    T_range: 2400
+    M_range: 73300
+    cycles: 120000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-HFAT-S2-FFWD, LC-TBIS-RACE-HFAT-S2-F,
+    LC-TBIS-RACE-HFAT-S1-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.04, ''N_compression'': 1.04, ''T'': 1.78, ''M'': 1.79}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-RACE-HFAT-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-CS-LOAD-DB-VFAT
+  quantity: CS design loads, loads-method case DB-VFAT
+  value:
+    N_tension: 312
+    N_compression: 0
+    T: 158
+    M: 9280
+    N_range: 312
+    T_range: 158
+    M_range: 9280
+    cycles: 60000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-RACE-VFAT-S2-F, LC-TBIS-RACE-VFAT-S1-N,
+    LC-ISO-RACE-VFAT-H3, LC-ISO-RACE-VFAT-OFFSET'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.992, ''N_compression'': 1.0, ''T'': 1.97, ''M'': 1.46}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-RACE-VFAT-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-CS-LOAD-DB-FMASS
+  quantity: CS design loads, loads-method case DB-FMASS
+  value:
+    N_tension: 0
+    N_compression: 3750
+    T: 10000
+    M: 246000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-ISO-RACE-FMASS-MASS, LC-ISO-MTB-FMASS-DROP'
+  notes: 'impact case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.5, ''T'': 2.39, ''M'': 2.61}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-CS-LOAD-DB-IMPACT-ENERGY
+  quantity: CS design loads, loads-method case DB-IMPACT-ENERGY
+  value:
+    N_tension: 0
+    N_compression: 4040
+    T: 10800
+    M: 265000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-FMASS-S2-E'
+  notes: 'impact case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.5, ''T'': 2.39, ''M'': 2.61}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-CS-LOAD-DB-FORK-REACTION
+  quantity: CS design loads, loads-method case DB-FORK-REACTION
+  value:
+    N_tension: 328
+    N_compression: 328
+    T: 839
+    M: 25600
+    N_range: 655
+    T_range: 1680
+    M_range: 51300
+    cycles: 100000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-FORK-FAT-S2, LC-TBIS-MTB-FORK-FAT-S2-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.04, ''N_compression'': 1.04, ''T'': 1.78, ''M'': 1.79}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-MTB-FORK-FAT-S2-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-CS-LOAD-R-SPRINT
+  quantity: CS design loads, loads-method case R-SPRINT
+  value:
+    N_tension: 0
+    N_compression: 3600
+    T: 40100
+    M: 79400
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-SPRINT-PEDAL-F, LC-RIDE-SPRINT-TORQUE,
+    LC-RIDE-SPRINT-TORQUE-SD, GEO-G01-CRANK, GEO-G01-CHAINRING'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.995, ''T'': 1.59, ''M'': 1.18}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-CS-LOAD-R-SADDLE
+  quantity: CS design loads, loads-method case R-SADDLE
+  value:
+    N_tension: 330
+    N_compression: 0
+    T: 55.3
+    M: 4100
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-SEAT-SERVICE'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.997, ''N_compression'': 1.0, ''T'': 1.9, ''M'': 1.47}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-CS-LOAD-R-BAR-CURB
+  quantity: CS design loads, loads-method case R-BAR-CURB
+  value:
+    N_tension: 30.6
+    N_compression: 0
+    T: 231
+    M: 7130
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-BAR-CURB'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.12, ''N_compression'': 1.0, ''T'': 1.73, ''M'': 1.73}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-CS-LOAD-R-FORK-CURB
+  quantity: CS design loads, loads-method case R-FORK-CURB
+  value:
+    N_tension: 0
+    N_compression: 986
+    T: 2520
+    M: 77100
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-FORK-CURB'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.04, ''T'': 1.78, ''M'': 1.79}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-CS-LOAD-R-FRONT-IMPACT
+  quantity: CS design loads, loads-method case R-FRONT-IMPACT
+  value:
+    N_tension: 445
+    N_compression: 0
+    T: 504
+    M: 15500
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-OFFROAD-FRONT, GEO-G01-RIDER-POSTURES'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.01, ''N_compression'': 1.0, ''T'': 1.72, ''M'': 1.72}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-CS-LOAD-R-REAR-IMPACT
+  quantity: CS design loads, loads-method case R-REAR-IMPACT
+  value:
+    N_tension: 1140
+    N_compression: 0
+    T: 821
+    M: 31200
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-OFFROAD-REAR, GEO-G01-RIDER-POSTURES'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.0, ''T'': 1.63, ''M'': 1.55}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-CS-LOAD-R-BRAKE
+  quantity: CS design loads, loads-method case R-BRAKE
+  value:
+    N_tension: 36.7
+    N_compression: 64.7
+    T: 1210
+    M: 36900
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-BRAKE-DECEL-PITCHOVER, GEO-G01-BAR-FRACTIONS,
+    GEO-G01-BIKE-MASS'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.739, ''N_compression'': 1.33, ''T'': 1.78, ''M'': 1.8}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-CS-LOAD-GOVERNING
+  quantity: CS governing design loads by kind [value, case]
+  value:
+    static:
+      N_tension:
+      - 1750
+      - DB-PEDAL-OVERLOAD
+      N_compression:
+      - 3600
+      - R-SPRINT
+      T:
+      - 94400
+      - DB-PEDAL-OVERLOAD
+      M:
+      - 130000
+      - DB-PEDAL-OVERLOAD
+    impact:
+      N_tension:
+      - 0
+      - DB-FMASS
+      N_compression:
+      - 4040
+      - DB-IMPACT-ENERGY
+      T:
+      - 10800
+      - DB-IMPACT-ENERGY
+      M:
+      - 265000
+      - DB-IMPACT-ENERGY
+    fatigue:
+      N_tension:
+      - 616
+      - DB-REAR-TRI
+      N_compression:
+      - 2070
+      - DB-PEDAL
+      T:
+      - 37000
+      - DB-PEDAL
+      M:
+      - 51600
+      - DB-PEDAL
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py from REQ-G01-CS-LOAD-*'
+  notes: 'Apply REQ-G01-FOS-STATIC to static, REQ-G01-FOS-IMPACT-SCREEN to impact, REQ-G01-FOS-FATIGUE to fatigue. Sensitivity case: x1.3 on all
+    (README s.3c), report only.'
+- id: REQ-G01-CS-STRENGTH
+  quantity: CS strength requirement
+  value: 'For every case in REQ-G01-CS-LOAD-* and every scenario SC-DEFAULT and the conservative scenario chosen by the owner: ply strains (all
+    plies, critical points around the circumference, butt and centre sections) at FoS x load <= REQ-G01-STRAIN-<scenario>-<TW|UD> (_ult for static/impact,
+    _fat for fatigue peaks); Tsai-Wu failure index at FoS x load <= 1 with the scenario''s low-case strengths (secondary). Report also SC-RT and
+    the x1.3 sensitivity case.'
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: D-003 (strain limit primary, Tsai-Wu secondary); REQ-G01-FOS-*; REQ-G01-STRAIN-*
+  notes: Low-case stiffness of the scenario must be used for strain (lower modulus -> higher strain).
+- id: REQ-G01-CS-BUCKLING
+  quantity: CS local/shell buckling requirement
+  value: Interaction sum N/Ncr + M/Mcr + (T/Tcr)^2 <= 1 at FoS_buckling x load for every static and fatigue-peak case (FoS_impact for impact screening),
+    with knocked-down classical critical loads from the scenario's low-case laminate stiffness; Brazier ovalisation moment >= FoS x M with the
+    same knockdown.
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: REQ-G01-FOS-BUCKLING, REQ-G01-BUCKLING-KNOCKDOWN, skill composite-tube-analysis s.6
+  notes: Interaction form is a conservative linear/quadratic rule (assumed); the tube analyst may use a published interaction with citation.
+- id: REQ-G01-CS-WALL
+  quantity: CS minimum wall and impact/outer-ply rules
+  value:
+    min_cured_wall_mm: 1.219
+    outer_ply: one twill (0/90)f or (±45)f fabric ply outermost over the whole length
+    inner_ply: one fabric ply innermost (mandrel side)
+    min_fraction_each_direction: at least 10 % of plies (by thickness) in each of 0, +45, -45 and 90 directions; a (0/90)f twill ply counts half
+      to 0 and half to 90, a (±45)f ply half to each of ±45
+    hoop_content: hoop (90 or fabric weft) fibres >= 10 % of thickness everywhere (ovalisation, clamp and crush resistance)
+    R_over_t: '>= 10 for thin-wall CLT, else thick-tube correction (skill composite-tube-analysis s.2)'
+  units: mm / plies
+  status: literature
+  confidence: low
+  source: library/benchmarks/carbon-tubes.yaml thinnest commercial carbon bicycle tube of the same class (BM-RWC-45231-DL); composites practice
+    (10 % rule)
+  notes: 'Wall minimum is the thinnest commercial (prepreg) tube of the class; our wet-layup plies carry less fibre per mm, so this is a floor,
+    not a target. Rock-strike exposure (underside of DT, CS): add at least one extra fabric ply locally or a sacrificial guard; impact knockdown
+    REQ-G01-KDAM applies regardless. '
+- id: REQ-G01-SS-EI
+  quantity: SS bending stiffness target (in-plane = frame X-Z plane; lateral = out of plane)
+  value:
+    in_plane: 202900000
+    lateral: 202900000
+  units: N·mm²
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-LIFE-GRAVEL, BM-COL-TZ160V560S116;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Life Gravel SS (Zona 16 x 0.7, coned) (Set tube; section and cone from the matched Columbus row (VER-001: justified). Cone
+    assumed at the dropout end, constant wall). Compliance-equivalent uniform stiffness over the benchmark''s full butt/taper profile: EI = max
+    over moment shapes {uniform, linear from either end, antisymmetric} (D-014: the shape that weights the thick butts most); GJ and EA use uniform
+    torque/axial force. The carbon tube must meet this as its length-equivalent stiffness AND have no section below REQ-..-FLOOR. Shape results
+    in-plane: {''uniform'': 168900000, ''linear_end1'': 202900000, ''linear_end2'': 137300000, ''antisymmetric'': 150100000}.'
+- id: REQ-G01-SS-GJ
+  quantity: SS torsional stiffness target
+  value: 130300000
+  units: N·mm²
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-LIFE-GRAVEL, BM-COL-TZ160V560S116;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Life Gravel SS (Zona 16 x 0.7, coned). Uniform-torque equivalent.'
+- id: REQ-G01-SS-EA
+  quantity: SS axial stiffness target
+  value: 6648000
+  units: N
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-LIFE-GRAVEL, BM-COL-TZ160V560S116;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: 'Benchmark: Life Gravel SS (Zona 16 x 0.7, coned). Uniform-force equivalent.'
+- id: REQ-G01-SS-STIFFNESS-FLOOR
+  quantity: SS minimum section stiffness anywhere along the tube (benchmark thinnest section)
+  value:
+    EI_in_plane: 95180000
+    EI_lateral: 95180000
+    GJ: 73430000
+    EA: 5449000
+  units: N·mm² (EI, GJ); N (EA)
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-LIFE-GRAVEL, BM-COL-TZ160V560S116;
+    moduli REQ-G01-BASIS-STEEL-E/-G'
+  notes: Benchmark thinnest section at OD 12.5 mm, wall 0.7 mm.
+- id: REQ-G01-SS-MASS-REF
+  quantity: SS steel benchmark mass over this build's centre-to-centre length (soft target, priority 3)
+  value: 260
+  units: g
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py section_targets() with calcs/sections/tube.py; benchmark BM-SET-COL-LIFE-GRAVEL, BM-COL-TZ160V560S116;
+    moduli REQ-G01-BASIS-STEEL-E/-G; density MAT-STEEL-4130-DENSITY-LIT; length REQ-G01-SS-LENGTH'
+  notes: Pair of stays. Mean benchmark mass per mm x c-c length. Weight ranks last (CLAUDE.md); this is NOT a limit and must never be used to
+    relax a strength, stability or wall requirement.
+- id: REQ-G01-SS-LENGTH
+  quantity: SS centre-to-centre length in the working geometry
+  value: 523.1
+  units: mm
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py geometry() using calcs/frame/geometry.py frame_points; inputs GEO-G01-ST-LENGTH, GEO-G01-STA,
+    GEO-G01-CS-LENGTH, GEO-G01-BB-DROP, GEO-G01-REAR-OLD, GEO-G01-SS-ST-OFFSET'
+  notes: Node-to-node; free (exposed) length = this minus lug lengths (G3). Junction offsets are 0 in the working geometry.
+- id: REQ-G01-SS-LOAD-DB-PEDAL
+  quantity: SS design loads, loads-method case DB-PEDAL
+  value:
+    N_tension: 204
+    N_compression: 1250
+    T: 2210
+    M: 22600
+    N_range: 1330
+    T_range: 3290
+    M_range: 39700
+    cycles: 120000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-PEDAL-S2-F, LC-TBIS-RACE-PEDAL-S1-N,
+    LC-ISO-RACE-PEDAL-CRANK, LC-ISO-RACE-PEDAL-ANGLE, LC-ISO-RACE-PEDAL-Q, LC-ISO-RACE-PEDAL-TILT, LC-ISO-RACE-PEDAL-RC, LC-ISO-RACE-PEDAL-TIE'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': ''new'', ''N_compression'': 1.23, ''T'': 0.759, ''M'': 1.0}. Components may
+    come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state.
+    Cycles = LC-TBIS-RACE-PEDAL-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-SS-LOAD-DB-PEDAL-OVERLOAD
+  quantity: SS design loads, loads-method case DB-PEDAL-OVERLOAD
+  value:
+    N_tension: 1210
+    N_compression: 2620
+    T: 5290
+    M: 66300
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-EFBE-GRAVITY-PEDAL-MAX, LC-EFBE-GRAVITY-PEDAL-MAX-CRANK,
+    LC-EFBE-GRAVITY-PEDAL-MAX-ANGLE, LC-ISO-RACE-PEDAL-CRANK, LC-ISO-RACE-PEDAL-Q'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 2.65, ''N_compression'': 1.4, ''T'': 0.807, ''M'': 1.17}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-SS-LOAD-DB-REAR-TRI
+  quantity: SS design loads, loads-method case DB-REAR-TRI
+  value:
+    N_tension: 0
+    N_compression: 1160
+    T: 24.9
+    M: 574
+    N_range: 1160
+    T_range: 24.9
+    M_range: 574
+    cycles: 100000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-REAR-TRI-FAT-F, LC-TBIS-REAR-TRI-FAT-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.0, ''T'': 1.05, ''M'': 1.03}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-REAR-TRI-FAT-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-SS-LOAD-DB-HFAT
+  quantity: SS design loads, loads-method case DB-HFAT
+  value:
+    N_tension: 109
+    N_compression: 56.8
+    T: 361
+    M: 5790
+    N_range: 166
+    T_range: 549
+    M_range: 8810
+    cycles: 120000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-HFAT-S2-FFWD, LC-TBIS-RACE-HFAT-S2-F,
+    LC-TBIS-RACE-HFAT-S1-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.726, ''N_compression'': 0.726, ''T'': 1.15, ''M'': 1.33}. Components may
+    come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state.
+    Cycles = LC-TBIS-RACE-HFAT-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-SS-LOAD-DB-VFAT
+  quantity: SS design loads, loads-method case DB-VFAT
+  value:
+    N_tension: 0
+    N_compression: 631
+    T: 616
+    M: 20500
+    N_range: 631
+    T_range: 616
+    M_range: 20500
+    cycles: 60000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-RACE-VFAT-S2-F, LC-TBIS-RACE-VFAT-S1-N,
+    LC-ISO-RACE-VFAT-H3, LC-ISO-RACE-VFAT-OFFSET'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.01, ''T'': 1.1, ''M'': 1.25}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state. Cycles
+    = LC-TBIS-RACE-VFAT-S1-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-SS-LOAD-DB-FMASS
+  quantity: SS design loads, loads-method case DB-FMASS
+  value:
+    N_tension: 0
+    N_compression: 558
+    T: 2370
+    M: 28700
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-ISO-RACE-FMASS-MASS, LC-ISO-MTB-FMASS-DROP'
+  notes: 'impact case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.03, ''T'': 1.36, ''M'': 0.951}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-SS-LOAD-DB-IMPACT-ENERGY
+  quantity: SS design loads, loads-method case DB-IMPACT-ENERGY
+  value:
+    N_tension: 0
+    N_compression: 602
+    T: 2560
+    M: 30900
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-FMASS-S2-E'
+  notes: 'impact case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.03, ''T'': 1.36, ''M'': 0.951}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-SS-LOAD-DB-FORK-REACTION
+  quantity: SS design loads, loads-method case DB-FORK-REACTION
+  value:
+    N_tension: 58.1
+    N_compression: 58.1
+    T: 192
+    M: 3080
+    N_range: 116
+    T_range: 384
+    M_range: 6160
+    cycles: 100000
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-TBIS-MTB-FORK-FAT-S2, LC-TBIS-MTB-FORK-FAT-S2-N'
+  notes: 'fatigue case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 0.726, ''N_compression'': 0.726, ''T'': 1.15, ''M'': 1.33}. Components may
+    come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end. Ranges include the unloaded state.
+    Cycles = LC-TBIS-MTB-FORK-FAT-S2-N (accelerated-test count, not service life: REQ-G01-KFAT).'
+- id: REQ-G01-SS-LOAD-R-SPRINT
+  quantity: SS design loads, loads-method case R-SPRINT
+  value:
+    N_tension: 0
+    N_compression: 1070
+    T: 3490
+    M: 21100
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-SPRINT-PEDAL-F, LC-RIDE-SPRINT-TORQUE,
+    LC-RIDE-SPRINT-TORQUE-SD, GEO-G01-CRANK, GEO-G01-CHAINRING'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.851, ''T'': 0.752, ''M'': 0.806}. Components may
+    come from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-SS-LOAD-R-SADDLE
+  quantity: SS design loads, loads-method case R-SADDLE
+  value:
+    N_tension: 0
+    N_compression: 642
+    T: 262
+    M: 8850
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-SEAT-SERVICE'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.01, ''T'': 1.09, ''M'': 1.24}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-SS-LOAD-R-BAR-CURB
+  quantity: SS design loads, loads-method case R-BAR-CURB
+  value:
+    N_tension: 0
+    N_compression: 62.5
+    T: 41.6
+    M: 679
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-BAR-CURB'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.13, ''T'': 1.19, ''M'': 1.41}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-SS-LOAD-R-FORK-CURB
+  quantity: SS design loads, loads-method case R-FORK-CURB
+  value:
+    N_tension: 0
+    N_compression: 175
+    T: 578
+    M: 9270
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-FORK-CURB'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 0.726, ''T'': 1.15, ''M'': 1.33}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-SS-LOAD-R-FRONT-IMPACT
+  quantity: SS design loads, loads-method case R-FRONT-IMPACT
+  value:
+    N_tension: 0
+    N_compression: 845
+    T: 79.8
+    M: 1460
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-OFFROAD-FRONT, GEO-G01-RIDER-POSTURES'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.01, ''T'': 1.21, ''M'': 1.46}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-SS-LOAD-R-REAR-IMPACT
+  quantity: SS design loads, loads-method case R-REAR-IMPACT
+  value:
+    N_tension: 0
+    N_compression: 2220
+    T: 606
+    M: 20300
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-OFFROAD-REAR, GEO-G01-RIDER-POSTURES'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.0, ''N_compression'': 1.01, ''T'': 1.09, ''M'': 1.21}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-SS-LOAD-R-BRAKE
+  quantity: SS design loads, loads-method case R-BRAKE
+  value:
+    N_tension: 138
+    N_compression: 64.8
+    T: 286
+    M: 4670
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: calcs/frame/run_build.py via runs/R-007/scripts/make_requirements.py; load records LC-RIDE-BRAKE-DECEL-PITCHOVER, GEO-G01-BAR-FRACTIONS,
+    GEO-G01-BIKE-MASS'
+  notes: 'static case. Envelope of 13 stiffness variants (Appendix A, loads-method.md) and of a rerun with benchmark-stiffness sections (runs/R-007/scripts/output/geometry-benchmark-sections.yaml);
+    the larger is kept (D-014). Rerun/AppA ratios: {''N_tension'': 1.36, ''N_compression'': 0.645, ''T'': 1.14, ''M'': 1.31}. Components may come
+    from different sub-cases; combining them is conservative. M = resultant bending moment at a tube end.'
+- id: REQ-G01-SS-LOAD-GOVERNING
+  quantity: SS governing design loads by kind [value, case]
+  value:
+    static:
+      N_tension:
+      - 1210
+      - DB-PEDAL-OVERLOAD
+      N_compression:
+      - 2620
+      - DB-PEDAL-OVERLOAD
+      T:
+      - 5290
+      - DB-PEDAL-OVERLOAD
+      M:
+      - 66300
+      - DB-PEDAL-OVERLOAD
+    impact:
+      N_tension:
+      - 0
+      - DB-FMASS
+      N_compression:
+      - 602
+      - DB-IMPACT-ENERGY
+      T:
+      - 2560
+      - DB-IMPACT-ENERGY
+      M:
+      - 30900
+      - DB-IMPACT-ENERGY
+    fatigue:
+      N_tension:
+      - 204
+      - DB-PEDAL
+      N_compression:
+      - 1250
+      - DB-PEDAL
+      T:
+      - 2210
+      - DB-PEDAL
+      M:
+      - 22600
+      - DB-PEDAL
+  units: N (axial), N·mm (T, M)
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py from REQ-G01-SS-LOAD-*'
+  notes: 'Apply REQ-G01-FOS-STATIC to static, REQ-G01-FOS-IMPACT-SCREEN to impact, REQ-G01-FOS-FATIGUE to fatigue. Sensitivity case: x1.3 on all
+    (README s.3c), report only.'
+- id: REQ-G01-SS-STRENGTH
+  quantity: SS strength requirement
+  value: 'For every case in REQ-G01-SS-LOAD-* and every scenario SC-DEFAULT and the conservative scenario chosen by the owner: ply strains (all
+    plies, critical points around the circumference, butt and centre sections) at FoS x load <= REQ-G01-STRAIN-<scenario>-<TW|UD> (_ult for static/impact,
+    _fat for fatigue peaks); Tsai-Wu failure index at FoS x load <= 1 with the scenario''s low-case strengths (secondary). Report also SC-RT and
+    the x1.3 sensitivity case.'
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: D-003 (strain limit primary, Tsai-Wu secondary); REQ-G01-FOS-*; REQ-G01-STRAIN-*
+  notes: Low-case stiffness of the scenario must be used for strain (lower modulus -> higher strain).
+- id: REQ-G01-SS-BUCKLING
+  quantity: SS local/shell buckling requirement
+  value: Interaction sum N/Ncr + M/Mcr + (T/Tcr)^2 <= 1 at FoS_buckling x load for every static and fatigue-peak case (FoS_impact for impact screening),
+    with knocked-down classical critical loads from the scenario's low-case laminate stiffness; Brazier ovalisation moment >= FoS x M with the
+    same knockdown.
+  units: '-'
+  status: assumed
+  confidence: medium
+  source: REQ-G01-FOS-BUCKLING, REQ-G01-BUCKLING-KNOCKDOWN, skill composite-tube-analysis s.6
+  notes: Interaction form is a conservative linear/quadratic rule (assumed); the tube analyst may use a published interaction with citation.
+- id: REQ-G01-SS-WALL
+  quantity: SS minimum wall and impact/outer-ply rules
+  value:
+    min_cured_wall_mm: 1.219
+    outer_ply: one twill (0/90)f or (±45)f fabric ply outermost over the whole length
+    inner_ply: one fabric ply innermost (mandrel side)
+    min_fraction_each_direction: at least 10 % of plies (by thickness) in each of 0, +45, -45 and 90 directions; a (0/90)f twill ply counts half
+      to 0 and half to 90, a (±45)f ply half to each of ±45
+    hoop_content: hoop (90 or fabric weft) fibres >= 10 % of thickness everywhere (ovalisation, clamp and crush resistance)
+    R_over_t: '>= 10 for thin-wall CLT, else thick-tube correction (skill composite-tube-analysis s.2)'
+  units: mm / plies
+  status: literature
+  confidence: low
+  source: library/benchmarks/carbon-tubes.yaml thinnest commercial carbon bicycle tube of the same class (BM-RWC-45231-DL); composites practice
+    (10 % rule)
+  notes: 'Wall minimum is the thinnest commercial (prepreg) tube of the class; our wet-layup plies carry less fibre per mm, so this is a floor,
+    not a target. '
+- id: REQ-G01-GEO-ANGLES
+  quantity: angles between tube axes (working geometry)
+  value:
+    HT-TT: 77.32
+    HT-DT: 62.55
+    ST-TT: 78.72
+    ST-DT: 61.15
+    ST-SS: 48.96
+    CS-SS: 67.95
+    ST-CS (3D): 63.24
+  units: deg
+  status: estimated
+  confidence: medium
+  source: 'calc: runs/R-007/scripts/make_requirements.py geometry(); inputs GEO-G01-*'
+  notes: Acute angle between centrelines. Coping and lug design (G3) use these.
+- id: REQ-G01-GEO-HT-FOOTPRINT
+  quantity: 'head tube: TT + DT footprints along the HT axis must fit the HT length minus two edge allowances'
+  value:
+    available: 105.0
+    benchmark_TT_plus_DT_footprint: 79.82
+    rule: OD_TT/sin(HT-TT) + OD_DT/sin(HT-DT) <= available
+  units: mm
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py; GEO-G01-HT-LENGTH, REQ-G01-GEO-ANGLES, REQ-G01-JOINT-EDGE-ALLOWANCE'
+  notes: Junction offsets in the working geometry are 0 (centrelines meet at the HT ends); real positions follow from the lug design.
+- id: REQ-G01-GEO-HT-BORE
+  quantity: head tube bore
+  value: HT bearing seats per the chosen headset standard for a straight 1-1/8 in steerer; HT OD >= bore + 2 x min wall (REQ-G01-HT-WALL)
+  units: mm
+  status: assumed
+  confidence: low
+  source: D-015; REQ-G01-HEADSET-BORES
+  notes: Q-16.
+- id: REQ-G01-GEO-ST-BORE
+  quantity: seat tube bore at the top
+  value: ST bore = seatpost diameter (+ fit clearance per post maker) for at least the seatpost minimum insertion length plus the clamp zone
+  units: mm
+  status: assumed
+  confidence: low
+  source: REQ-G01-SEATPOST-DIA
+  notes: Q-15. Seat clamp OD must match the ST top OD.
+- id: REQ-G01-GEO-CLEARANCE
+  quantity: tube size limits from tyre clearance
+  value:
+    tyre_high:
+      ST_max_OD_near_tyre: 62.1
+      ST_axis_to_rear_axle: 388
+      CS_max_width_at_tyre_crown: 25.5
+      CS_centre_offset_at_tyre_crown: 41.3
+      SS_max_width_at_tyre_crown: -10.3
+      SS_centre_offset_at_tyre_crown: 23.4
+    tyre_nominal:
+      ST_max_OD_near_tyre: 62.1
+      ST_axis_to_rear_axle: 388
+      CS_max_width_at_tyre_crown: 30.5
+      CS_centre_offset_at_tyre_crown: 41.3
+      SS_max_width_at_tyre_crown: -5.29
+      SS_centre_offset_at_tyre_crown: 23.4
+  units: mm
+  status: estimated
+  confidence: low
+  source: 'calc: runs/R-007/scripts/make_requirements.py clearances(); GEO-G01-WHEEL-R, GEO-G01-REAR-OLD, GEO-G01-BB-WIDTH, REQ-G01-TYRE-WIDTH
+    (high and nominal), REQ-G01-CLEARANCE-TYRE'
+  notes: 'Straight stays assumed. *_max_width_at_tyre_crown = allowed stay width (lateral) where the stay passes the tyre''s outer radius; a negative
+    value means straight stays meeting at the ST centreline (as modelled) cannot clear the tyre: stays must be bent or attach to the sides of
+    the ST with a spread. Chainring/chainstay clearance (drive side) and fork-crown/DT clearance are NOT computed (drivetrain not specified, D-010)
+    - G2 check.'
+- id: REQ-G01-GEO-BB
+  quantity: BB shell interface (T47, purchased steel shell, D-010)
+  value: DT, ST and both CS must fit on the shell length GEO-G01-BB-WIDTH with lug edge allowances; DT OD at the BB <= shell length minus 2 x
+    REQ-G01-JOINT-EDGE-ALLOWANCE; shell OD from the purchased part drawing (joints specialist, G3)
+  units: mm
+  status: assumed
+  confidence: low
+  source: D-010; GEO-G01-BB-WIDTH (assumed 68)
+  notes: Owner to supply shell part number/drawing (Q-17).
+- id: REQ-G01-INTERFACE-JOINTS
+  quantity: loads handed to the joints specialist
+  value: 'Every tube-end load in REQ-G01-<tube>-LOAD-* is a joint load for the lug at that end (moments are member-end values). Joints presumed
+    weakest (CLAUDE.md): lugs designed for the loads AND for the actual (not benchmark) tube stiffness (D-014 caveat). BB shell: sum of DT, ST,
+    CS end loads plus bearing loads; HT: TT, DT end loads plus headset/fork loads (G3). The 10 mm permanent-set criterion of the EFBe overload
+    (G1 item 7) applies to the frame incl. joints.'
+  units: N, N·mm
+  status: estimated
+  confidence: low
+  source: REQ-G01-<tube>-LOAD-* (member-end values)
+  notes: No joint allowables are set here.

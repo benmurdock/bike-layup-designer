@@ -1,0 +1,46 @@
+# Published reference data used ONLY by the calcs/laminate and calcs/tube validation tests.
+# Not design data. Units: MPa, mm, g/mm³. Run R-008 (tube-analyst), 2026-12-03.
+# No web access in R-008: textbook values below are quoted from memory of the cited editions
+# ("not retrieved"). Each is cross-checked internally: the code reproduces every published
+# derived number (Q, Q-bar, invariants) from the published inputs to the published precision,
+# which would not happen if an input were misremembered. Verifier: confirm against the books.
+records:
+  - id: REF-KAW-T300-5208
+    quantity: T300/5208 graphite/epoxy lamina, Kaw Examples 2.6-2.7 (Q and Q-bar of a 60 deg lamina)
+    inputs: {E1: 181000, E2: 10300, nu12: 0.28, G12: 7170}
+    expected:
+      Q:    {Q11: 181800, Q12: 2897, Q22: 10350, Q66: 7170}
+      Qbar_60: {Q11: 23650, Q12: 32460, Q22: 109400, Q16: 20050, Q26: 54190, Q66: 36740}
+    tolerance_rel: 0.001
+    status: literature
+    confidence: medium
+    source: "A. K. Kaw, Mechanics of Composite Materials, 2nd ed., CRC Press 2006, Ch. 2 Examples 2.6 and 2.7 (values in GPa there; converted x1000). Not retrieved in R-008."
+  - id: REF-TSAI-T300-5208-INVARIANTS
+    quantity: T300/5208 stiffness invariants and quasi-isotropic laminate modulus
+    inputs: {E1: 181000, E2: 10300, nu12: 0.28, G12: 7170}
+    expected: {U1: 76370, U4: 22610, U5: 26880, Ex_quasi_isotropic: 69700, Gxy_quasi_isotropic: 26880}
+    tolerance_rel: 0.002
+    status: literature
+    confidence: medium
+    source: "S. W. Tsai and H. T. Hahn, Introduction to Composite Materials, Technomic 1980, Ch. 5 (T300/5208 invariants, GPa); quasi-isotropic E = U1(1-(U4/U1)^2), G = U5. Not retrieved in R-008."
+  - id: REF-PREPREG-AS4-3501-6
+    quantity: typical standard-modulus carbon/epoxy UD prepreg ply (stands in for Rock West's undisclosed UTS50/EHM32 plies)
+    E1: 142000
+    E2: 10300
+    G12: 7200
+    nu12: 0.27
+    density: 0.00158
+    status: literature
+    confidence: low
+    source: "I. M. Daniel and O. Ishai, Engineering Mechanics of Composite Materials, 2nd ed., OUP 2006, Table of unidirectional properties (AS4/3501-6, Vf ~0.63). Not retrieved in R-008."
+    notes: "AS4 (231 GPa fibre) is the same standard-modulus class as Tenax UTS50 (240 GPa). Rock West's ply properties and Vf are not published (carbon-tubes.yaml gaps), so this is a typical-prepreg check of OUR CLT path, not a reproduction of theirs. Density: typical prepreg laminate at Vf ~0.6 (1.55-1.60 g/cm³), nominal taken."
+  - id: REF-EGLASS-WOVEN-SCRIM
+    quantity: typical E-glass/epoxy woven ply (Rock West 46679 inner 120-style scrim)
+    E1: 20000
+    E2: 20000
+    G12: 4000
+    nu12: 0.13
+    density: 0.0019
+    status: assumed
+    confidence: low
+    source: "Engineering judgement: typical E-glass woven/epoxy ply, Vf ~0.45 (order-of-magnitude; the scrim is ~10 % of the wall)."

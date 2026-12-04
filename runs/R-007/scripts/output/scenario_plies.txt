@@ -1,0 +1,30 @@
+SC-RT TW: {"vf": 0.3, "void_pct": 10.0, "matrix_retention": 1.0, "E2_chamis": 4493, "E2_halpin_tsai": 4134, "G12_chamis": 1846, "G12_halpin_tsai": 1545, "E1": 32470, "E2": 32470, "G12": 1545, "nu12": 0.03647, "Xt": 163.9, "Xc": 82.53, "Yt": 163.9, "Yc": 82.53, "S12": 12.47, "t_ply": 0.3745, "density": 1.242, "eps1t_ue": 5049, "eps1c_ue": 2542}
+SC-RT UD: {"vf": 0.3, "void_pct": 10.0, "matrix_retention": 1.0, "E2_chamis": 4493, "E2_halpin_tsai": 4134, "G12_chamis": 1846, "G12_halpin_tsai": 1545, "E1": 57690, "E2": 4134, "G12": 1545, "nu12": 0.3167, "Xt": 284.8, "Xc": 160.1, "Yt": 18.21, "Yc": 25.25, "S12": 12.47, "t_ply": 0.5968, "density": 1.242, "eps1t_ue": 4937, "eps1c_ue": 2776}
+SC-DEFAULT TW: {"vf": 0.3, "void_pct": 10.0, "matrix_retention": 0.4165, "E2_chamis": 2074, "E2_halpin_tsai": 2008, "G12_chamis": 804.6, "G12_halpin_tsai": 674.3, "E1": 30960, "E2": 30960, "G12": 674.3, "nu12": 0.01854, "Xt": 158.8, "Xc": 33.13, "Yt": 158.8, "Yc": 33.13, "S12": 5.129, "t_ply": 0.3745, "density": 1.242, "eps1t_ue": 5130, "eps1c_ue": 1070}
+SC-DEFAULT UD: {"vf": 0.3, "void_pct": 10.0, "matrix_retention": 0.4165, "E2_chamis": 2074, "E2_halpin_tsai": 2008, "G12_chamis": 804.6, "G12_halpin_tsai": 674.3, "E1": 56730, "E2": 2008, "G12": 674.3, "nu12": 0.3167, "Xt": 284.8, "Xc": 66.25, "Yt": 7.355, "Yc": 10.2, "S12": 5.129, "t_ply": 0.5968, "density": 1.242, "eps1t_ue": 5021, "eps1c_ue": 1168}
+SC-CONS-60 TW: {"vf": 0.3, "void_pct": 10.0, "matrix_retention": 0.1982, "E2_chamis": 1028, "E2_halpin_tsai": 1026, "G12_chamis": 389.6, "G12_halpin_tsai": 326.8, "E1": 30300, "E2": 30300, "G12": 326.8, "nu12": 0.009669, "Xt": 156.4, "Xc": 15.49, "Yt": 156.4, "Yc": 15.49, "S12": 2.428, "t_ply": 0.3745, "density": 1.242, "eps1t_ue": 5161, "eps1c_ue": 511.3}
+SC-CONS-60 UD: {"vf": 0.3, "void_pct": 10.0, "matrix_retention": 0.1982, "E2_chamis": 1028, "E2_halpin_tsai": 1026, "G12_chamis": 389.6, "G12_halpin_tsai": 326.8, "E1": 56370, "E2": 1026, "G12": 326.8, "nu12": 0.3167, "Xt": 284.8, "Xc": 31.44, "Yt": 3.458, "Yc": 4.795, "S12": 2.428, "t_ply": 0.5968, "density": 1.242, "eps1t_ue": 5053, "eps1c_ue": 557.7}
+SC-CONS-65 TW: {"matrix_retention": 0}
+SC-CONS-65 UD: {"matrix_retention": 0}
+SC-65-NOMINAL TW: {"vf": 0.3, "void_pct": 10.0, "matrix_retention": 0.3295, "E2_chamis": 1667, "E2_halpin_tsai": 1632, "G12_chamis": 640.9, "G12_halpin_tsai": 537.3, "E1": 30700, "E2": 30700, "G12": 537.3, "nu12": 0.01519, "Xt": 157.9, "Xc": 26.03, "Yt": 157.9, "Yc": 26.03, "S12": 4.049, "t_ply": 0.3745, "density": 1.242, "eps1t_ue": 5142, "eps1c_ue": 848.0}
+SC-65-NOMINAL UD: {"vf": 0.3, "void_pct": 10.0, "matrix_retention": 0.3295, "E2_chamis": 1667, "E2_halpin_tsai": 1632, "G12_chamis": 640.9, "G12_halpin_tsai": 537.3, "E1": 56590, "E2": 1632, "G12": 537.3, "nu12": 0.3167, "Xt": 284.8, "Xc": 52.35, "Yt": 5.791, "Yc": 8.03, "S12": 4.049, "t_ply": 0.5968, "density": 1.242, "eps1t_ue": 5034, "eps1c_ue": 925.1}
+
+HWR library check (computed SC-CONS-60 vs library HWR low case):
+TW EPS1C: 511.3 vs 511.0
+TW EPS1T: 5161 vs 5160.0
+TW S12: 2.428 vs 2.43
+TW G12: 326.8 vs 326.8
+UD EPS1C: 557.7 vs 558.0
+UD EPS1T: 5053 vs 5050.0
+UD S12: 2.428 vs 2.43
+UD G12: 326.8 vs 326.8
+
+SC-RT (PC80) vs library RTD (PC60) low case:
+TW EPS1C: 2542 vs 2520.0 (+0.9 %)
+TW EPS1T: 5049 vs 5040.0 (+0.2 %)
+TW S12: 12.47 vs 12.3 (+1.4 %)
+TW G12: 1545 vs 1628.0 (-5.1 %)
+UD EPS1C: 2776 vs 2740.0 (+1.3 %)
+UD EPS1T: 4937 vs 4930.0 (+0.1 %)
+UD S12: 12.47 vs 12.3 (+1.4 %)
+UD G12: 1545 vs 1628.0 (-5.1 %)

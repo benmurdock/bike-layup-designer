@@ -1,0 +1,46 @@
+# Metal moduli used to compute BENCHMARK stiffness (targets) - project decision D-016.
+# Added in R-010 rework-1 (tube-analyst) at the CTO's request (D-024, E6), so that code cites
+# a record ID instead of retyping the decision's numbers. Frame-agnostic (not build-specific).
+#
+# These are deliberately the HIGH end of the published ranges (owner rule D-014: a higher modulus
+# gives a stiffer benchmark, which is harder for the carbon tube to match). They are NOT the
+# values to use for describing a real metal tube; D-016 gives 205/80 GPa (steel) and 100/44 GPa
+# (Ti) for that, labelled as such. Source ranges: library/benchmarks/metal-grades.yaml
+# (MAT-REYNOLDS-STEEL-E, MAT-STEEL-4130-E-LIT, MAT-STEEL-4130-G-LIT, MAT-TI3AL25V-E-*, MAT-TI3AL25V-G)
+# and library/verification/VER-001.md.
+
+schema_version: 0
+run: R-010
+records:
+  - id: MAT-STEEL-TARGET-E
+    quantity: "Young's modulus of CrMo / carbon steel for benchmark (target) stiffness"
+    value: 210000
+    units: MPa
+    status: assumed
+    confidence: medium
+    source: "decisions/DECISIONS.md D-016 (CTO, applying owner rule D-014 to VER-001 escalations 1-2)"
+    notes: "210 GPa: upper end of the sourced range (MAT-STEEL-4130-E-LIT 190 GPa, MAT-REYNOLDS-STEEL-E 207 GPa, handbook 200-210 GPa). Conservative (high) for target-setting. Human check against MMPDS/ASM is open (G1 item 1). Stainless grades are not covered (D-016)."
+  - id: MAT-STEEL-TARGET-G
+    quantity: "shear modulus of CrMo / carbon steel for benchmark (target) stiffness"
+    value: 81000
+    units: MPa
+    status: assumed
+    confidence: medium
+    source: "decisions/DECISIONS.md D-016"
+    notes: "81 GPa, carried separately from E (not derived from Poisson's ratio). Compare MAT-STEEL-4130-G-LIT (73 GPa)."
+  - id: MAT-TI-TARGET-E
+    quantity: "Young's modulus of Ti-3Al-2.5V cold-worked tube for benchmark (target) stiffness"
+    value: 115000
+    units: MPa
+    status: assumed
+    confidence: low
+    source: "decisions/DECISIONS.md D-016 (Reynolds value MAT-TI3AL25V-E-REYNOLDS kept under D-014)"
+    notes: "Alloy producers give 95-105 GPa (MAT-TI3AL25V-E-TIMET) and 100 GPa (MAT-TI3AL25V-E-ALLEIMA-CWSR); 115 GPa is the highest published value, kept because it is the harder target."
+  - id: MAT-TI-TARGET-G
+    quantity: "shear modulus of Ti-3Al-2.5V for benchmark (target) stiffness"
+    value: 45000
+    units: MPa
+    status: assumed
+    confidence: medium
+    source: "decisions/DECISIONS.md D-016 (upper value of MAT-TI3AL25V-G)"
+    notes: "Carried separately from E."
