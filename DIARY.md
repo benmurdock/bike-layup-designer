@@ -7,6 +7,8 @@ For details: decisions in `decisions/DECISIONS.md`, agent work in `runs/`, quest
 
 ---
 
+**2026-12-04 · 16:02** — Graphs on the tube view now collapse to one line each (name, value, hot-day value, ratio to steel) so you can focus on a few metrics; Show all / Hide all; your choice is remembered.
+
 **2026-12-04 · 15:45** — Frame summary is live: a "Frame" button after SS lets you pick one saved design per tube, set lengths and counts, and see total tube weight next to a typical steel tubeset for the same lengths. Your selections are saved.
 
 **2026-12-04 · 15:25** — Your request is live: click or tap any steel tube mark to pin its note; it now lists source links (maker spec pages, catalogues, the road/MTB label page, yield source) that open in a new tab. All 63 steel tubes have at least one link.

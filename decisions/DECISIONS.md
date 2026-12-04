@@ -7,7 +7,7 @@ Newest first. Each entry: ID · date · decision · decided by · why · alterna
 ### D-029 · 2026-12-04 · Collapsible metric graphs
 - **Decided by:** Owner — hide/reveal each graph while still seeing the metric.
 - **What:** each metric collapses to a one-line row (name, value, hot-day value, ratio to band middle); Show all / Hide all; preference remembered per browser. Build: R-011 rework-3.
-- **Status:** In progress.
+- **Status:** Done — published 2026-12-04 (version 1796418102-c345).
 
 ### D-028 · 2026-12-04 · Frame summary view
 - **Decided by:** Owner — a button after TT…SS to pick saved tube layups, set a length for each, and total the weight.
