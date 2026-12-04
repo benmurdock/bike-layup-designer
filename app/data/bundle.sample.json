@@ -1,0 +1,1341 @@
+{
+ "schema": "compare-bundle/1",
+ "sample": true,
+ "notice": "SAMPLE DATA — invented numbers for testing the page. Not for design.",
+ "method": "docs/comparison-method.md v1.1",
+ "generated": "2026-12-03",
+ "generator": "runs/R-011/scripts/make_sample_bundle.js",
+ "defaults": {
+  "postcure": "PC80",
+  "condition": "RT",
+  "case": "low",
+  "designFactor": 1.5
+ },
+ "units": {
+  "length": "mm",
+  "modulus": "MPa",
+  "density": "g/mm^3",
+  "strain": "mm/mm",
+  "EI": "N*mm^2",
+  "GJ": "N*mm^2",
+  "EA": "N"
+ },
+ "materials": {
+  "TW": {
+   "label": "Twill fabric",
+   "id": "SAMPLE-TW",
+   "process": "ST"
+  },
+  "UD": {
+   "label": "Unidirectional",
+   "id": "SAMPLE-UD",
+   "process": "ST"
+  }
+ },
+ "postcures": [
+  {
+   "id": "PC40",
+   "label": "40 °C",
+   "available": true,
+   "tgOnsetC": 69,
+   "hotAvailable": false,
+   "note": "SAMPLE: resin softens from about 69 °C; no hot-day strength.",
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "PC60",
+   "label": "60 °C",
+   "available": true,
+   "tgOnsetC": 90,
+   "hotAvailable": true,
+   "note": "SAMPLE: resin softens from about 90 °C.",
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "PC80",
+   "label": "80 °C",
+   "available": true,
+   "tgOnsetC": 100,
+   "hotAvailable": true,
+   "note": "SAMPLE: resin softens from about 100 °C.",
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "RT-ONLY",
+   "label": "Room temp only",
+   "available": false,
+   "hotAvailable": false,
+   "reason": "No datasheet basis for a room-temperature-only cure."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "RT",
+   "label": "Room",
+   "tempC": 23,
+   "moisturePct": 0,
+   "provenance": {
+    "ids": []
+   }
+  },
+  {
+   "id": "HOT",
+   "label": "Hot day",
+   "tempC": 60,
+   "moisturePct": 1.5,
+   "provenance": {
+    "ids": []
+   }
+  }
+ ],
+ "cases": [
+  "low",
+  "nominal",
+  "high"
+ ],
+ "plyProps": {
+  "PC80": {
+   "RT": {
+    "low": {
+     "TW": {
+      "available": true,
+      "E1": 46800,
+      "E2": 46800,
+      "G12": 3240,
+      "nu12": 0.05,
+      "t": 0.275,
+      "rho": 0.0014,
+      "eps1t": 0.008,
+      "eps1c": 0.006,
+      "eps2t": 0.008,
+      "eps2c": 0.006,
+      "gamma12": 0.012,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 90000,
+      "E2": 6300,
+      "G12": 3240,
+      "nu12": 0.3,
+      "t": 0.352,
+      "rho": 0.00145,
+      "eps1t": 0.0096,
+      "eps1c": 0.0064,
+      "eps2t": 0.0036,
+      "eps2c": 0.012,
+      "gamma12": 0.0128,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     }
+    },
+    "nominal": {
+     "TW": {
+      "available": true,
+      "E1": 52000,
+      "E2": 52000,
+      "G12": 3600,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "eps1t": 0.01,
+      "eps1c": 0.0075,
+      "eps2t": 0.01,
+      "eps2c": 0.0075,
+      "gamma12": 0.015,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 100000,
+      "E2": 7000,
+      "G12": 3600,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "eps1t": 0.012,
+      "eps1c": 0.008,
+      "eps2t": 0.0045,
+      "eps2c": 0.015,
+      "gamma12": 0.016,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     }
+    },
+    "high": {
+     "TW": {
+      "available": true,
+      "E1": 54600,
+      "E2": 54600,
+      "G12": 3780,
+      "nu12": 0.05,
+      "t": 0.2375,
+      "rho": 0.0014,
+      "eps1t": 0.011,
+      "eps1c": 0.00825,
+      "eps2t": 0.011,
+      "eps2c": 0.00825,
+      "gamma12": 0.0165,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 105000,
+      "E2": 7350,
+      "G12": 3780,
+      "nu12": 0.3,
+      "t": 0.304,
+      "rho": 0.00145,
+      "eps1t": 0.0132,
+      "eps1c": 0.0088,
+      "eps2t": 0.00495,
+      "eps2c": 0.0165,
+      "gamma12": 0.0176,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     }
+    }
+   },
+   "HOT": {
+    "low": {
+     "TW": {
+      "available": true,
+      "E1": 46800,
+      "E2": 46800,
+      "G12": 1782,
+      "nu12": 0.05,
+      "t": 0.275,
+      "rho": 0.0014,
+      "eps1t": 0.008,
+      "eps1c": 0.00411,
+      "eps2t": 0.008,
+      "eps2c": 0.00411,
+      "gamma12": 0.0066,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 90000,
+      "E2": 3465,
+      "G12": 1782,
+      "nu12": 0.3,
+      "t": 0.352,
+      "rho": 0.00145,
+      "eps1t": 0.0096,
+      "eps1c": 0.004384,
+      "eps2t": 0.00198,
+      "eps2c": 0.0066,
+      "gamma12": 0.00704,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     }
+    },
+    "nominal": {
+     "TW": {
+      "available": true,
+      "E1": 52000,
+      "E2": 52000,
+      "G12": 1980,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "eps1t": 0.01,
+      "eps1c": 0.005138,
+      "eps2t": 0.01,
+      "eps2c": 0.005138,
+      "gamma12": 0.00825,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 100000,
+      "E2": 3850,
+      "G12": 1980,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "eps1t": 0.012,
+      "eps1c": 0.00548,
+      "eps2t": 0.002475,
+      "eps2c": 0.00825,
+      "gamma12": 0.0088,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     }
+    },
+    "high": {
+     "TW": {
+      "available": true,
+      "E1": 54600,
+      "E2": 54600,
+      "G12": 2079,
+      "nu12": 0.05,
+      "t": 0.2375,
+      "rho": 0.0014,
+      "eps1t": 0.011,
+      "eps1c": 0.005651,
+      "eps2t": 0.011,
+      "eps2c": 0.005651,
+      "gamma12": 0.009075,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 105000,
+      "E2": 4043,
+      "G12": 2079,
+      "nu12": 0.3,
+      "t": 0.304,
+      "rho": 0.00145,
+      "eps1t": 0.0132,
+      "eps1c": 0.006028,
+      "eps2t": 0.002723,
+      "eps2c": 0.009075,
+      "gamma12": 0.00968,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     }
+    }
+   }
+  },
+  "PC60": {
+   "RT": {
+    "low": {
+     "TW": {
+      "available": true,
+      "E1": 46800,
+      "E2": 46800,
+      "G12": 3143,
+      "nu12": 0.05,
+      "t": 0.275,
+      "rho": 0.0014,
+      "eps1t": 0.008,
+      "eps1c": 0.005874,
+      "eps2t": 0.008,
+      "eps2c": 0.005874,
+      "gamma12": 0.01164,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 90000,
+      "E2": 6111,
+      "G12": 3143,
+      "nu12": 0.3,
+      "t": 0.352,
+      "rho": 0.00145,
+      "eps1t": 0.0096,
+      "eps1c": 0.006266,
+      "eps2t": 0.003492,
+      "eps2c": 0.01164,
+      "gamma12": 0.01242,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     }
+    },
+    "nominal": {
+     "TW": {
+      "available": true,
+      "E1": 52000,
+      "E2": 52000,
+      "G12": 3492,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "eps1t": 0.01,
+      "eps1c": 0.007342,
+      "eps2t": 0.01,
+      "eps2c": 0.007342,
+      "gamma12": 0.01455,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 100000,
+      "E2": 6790,
+      "G12": 3492,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "eps1t": 0.012,
+      "eps1c": 0.007832,
+      "eps2t": 0.004365,
+      "eps2c": 0.01455,
+      "gamma12": 0.01552,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     }
+    },
+    "high": {
+     "TW": {
+      "available": true,
+      "E1": 54600,
+      "E2": 54600,
+      "G12": 3667,
+      "nu12": 0.05,
+      "t": 0.2375,
+      "rho": 0.0014,
+      "eps1t": 0.011,
+      "eps1c": 0.008077,
+      "eps2t": 0.011,
+      "eps2c": 0.008077,
+      "gamma12": 0.01601,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 105000,
+      "E2": 7130,
+      "G12": 3667,
+      "nu12": 0.3,
+      "t": 0.304,
+      "rho": 0.00145,
+      "eps1t": 0.0132,
+      "eps1c": 0.008615,
+      "eps2t": 0.004802,
+      "eps2c": 0.01601,
+      "gamma12": 0.01707,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     }
+    }
+   },
+   "HOT": {
+    "low": {
+     "TW": {
+      "available": true,
+      "E1": 46800,
+      "E2": 46800,
+      "G12": 1458,
+      "nu12": 0.05,
+      "t": 0.275,
+      "rho": 0.0014,
+      "eps1t": 0.008,
+      "eps1c": 0.00369,
+      "eps2t": 0.008,
+      "eps2c": 0.00369,
+      "gamma12": 0.0054,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 90000,
+      "E2": 2835,
+      "G12": 1458,
+      "nu12": 0.3,
+      "t": 0.352,
+      "rho": 0.00145,
+      "eps1t": 0.0096,
+      "eps1c": 0.003936,
+      "eps2t": 0.00162,
+      "eps2c": 0.0054,
+      "gamma12": 0.00576,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     }
+    },
+    "nominal": {
+     "TW": {
+      "available": true,
+      "E1": 52000,
+      "E2": 52000,
+      "G12": 1620,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "eps1t": 0.01,
+      "eps1c": 0.004612,
+      "eps2t": 0.01,
+      "eps2c": 0.004612,
+      "gamma12": 0.00675,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 100000,
+      "E2": 3150,
+      "G12": 1620,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "eps1t": 0.012,
+      "eps1c": 0.00492,
+      "eps2t": 0.002025,
+      "eps2c": 0.00675,
+      "gamma12": 0.0072,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     }
+    },
+    "high": {
+     "TW": {
+      "available": true,
+      "E1": 54600,
+      "E2": 54600,
+      "G12": 1701,
+      "nu12": 0.05,
+      "t": 0.2375,
+      "rho": 0.0014,
+      "eps1t": 0.011,
+      "eps1c": 0.005074,
+      "eps2t": 0.011,
+      "eps2c": 0.005074,
+      "gamma12": 0.007425,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 105000,
+      "E2": 3308,
+      "G12": 1701,
+      "nu12": 0.3,
+      "t": 0.304,
+      "rho": 0.00145,
+      "eps1t": 0.0132,
+      "eps1c": 0.005412,
+      "eps2t": 0.002228,
+      "eps2c": 0.007425,
+      "gamma12": 0.00792,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     }
+    }
+   }
+  },
+  "PC40": {
+   "RT": {
+    "low": {
+     "TW": {
+      "available": true,
+      "E1": 46800,
+      "E2": 46800,
+      "G12": 2981,
+      "nu12": 0.05,
+      "t": 0.275,
+      "rho": 0.0014,
+      "eps1t": 0.008,
+      "eps1c": 0.005664,
+      "eps2t": 0.008,
+      "eps2c": 0.005664,
+      "gamma12": 0.01104,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 90000,
+      "E2": 5796,
+      "G12": 2981,
+      "nu12": 0.3,
+      "t": 0.352,
+      "rho": 0.00145,
+      "eps1t": 0.0096,
+      "eps1c": 0.006042,
+      "eps2t": 0.003312,
+      "eps2c": 0.01104,
+      "gamma12": 0.01178,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     }
+    },
+    "nominal": {
+     "TW": {
+      "available": true,
+      "E1": 52000,
+      "E2": 52000,
+      "G12": 3312,
+      "nu12": 0.05,
+      "t": 0.25,
+      "rho": 0.0014,
+      "eps1t": 0.01,
+      "eps1c": 0.00708,
+      "eps2t": 0.01,
+      "eps2c": 0.00708,
+      "gamma12": 0.0138,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 100000,
+      "E2": 6440,
+      "G12": 3312,
+      "nu12": 0.3,
+      "t": 0.32,
+      "rho": 0.00145,
+      "eps1t": 0.012,
+      "eps1c": 0.007552,
+      "eps2t": 0.00414,
+      "eps2c": 0.0138,
+      "gamma12": 0.01472,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     }
+    },
+    "high": {
+     "TW": {
+      "available": true,
+      "E1": 54600,
+      "E2": 54600,
+      "G12": 3478,
+      "nu12": 0.05,
+      "t": 0.2375,
+      "rho": 0.0014,
+      "eps1t": 0.011,
+      "eps1c": 0.007788,
+      "eps2t": 0.011,
+      "eps2c": 0.007788,
+      "gamma12": 0.01518,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     },
+     "UD": {
+      "available": true,
+      "E1": 105000,
+      "E2": 6762,
+      "G12": 3478,
+      "nu12": 0.3,
+      "t": 0.304,
+      "rho": 0.00145,
+      "eps1t": 0.0132,
+      "eps1c": 0.008307,
+      "eps2t": 0.004554,
+      "eps2c": 0.01518,
+      "gamma12": 0.01619,
+      "provenance": {
+       "status": "assumed",
+       "confidence": "low",
+       "ids": [],
+       "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+      }
+     }
+    }
+   },
+   "HOT": {
+    "low": {
+     "available": false,
+     "reason": "SAMPLE: resin has no strength on a hot day after this post-cure"
+    },
+    "nominal": {
+     "available": false,
+     "reason": "SAMPLE: resin has no strength on a hot day after this post-cure"
+    },
+    "high": {
+     "available": false,
+     "reason": "SAMPLE: resin has no strength on a hot day after this post-cure"
+    }
+   }
+  }
+ },
+ "tubes": [
+  {
+   "id": "TT",
+   "label": "Top tube",
+   "typicalLength": 560
+  },
+  {
+   "id": "DT",
+   "label": "Down tube",
+   "typicalLength": 640
+  },
+  {
+   "id": "ST",
+   "label": "Seat tube",
+   "typicalLength": 520
+  },
+  {
+   "id": "HT",
+   "label": "Head tube",
+   "typicalLength": 150
+  },
+  {
+   "id": "CS",
+   "label": "Chainstay",
+   "typicalLength": 430
+  },
+  {
+   "id": "SS",
+   "label": "Seatstay",
+   "typicalLength": 520
+  }
+ ],
+ "benchmarks": [
+  {
+   "id": "SAMPLE-TT-R-A",
+   "tube": "TT",
+   "discipline": "road",
+   "family": "Sample road A",
+   "material": "steel",
+   "od": 28.6,
+   "wall": 0.5,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 800,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-TT-R-B",
+   "tube": "TT",
+   "discipline": "road",
+   "family": "Sample road B",
+   "material": "steel",
+   "od": 28.6,
+   "wall": 0.6,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 750,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-TT-R-C",
+   "tube": "TT",
+   "discipline": "road",
+   "family": "Sample road C",
+   "material": "steel",
+   "od": 31.8,
+   "wall": 0.5,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 800,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-TT-M-A",
+   "tube": "TT",
+   "discipline": "mtb",
+   "family": "Sample mtb A",
+   "material": "steel",
+   "od": 31.8,
+   "wall": 0.7,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 750,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-TT-M-B",
+   "tube": "TT",
+   "discipline": "mtb",
+   "family": "Sample mtb B",
+   "material": "steel",
+   "od": 31.8,
+   "wall": 0.8,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 700,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-TT-G-A",
+   "tube": "TT",
+   "discipline": "gravel",
+   "family": "Sample gravel A",
+   "material": "steel",
+   "od": 31.8,
+   "wall": 0.6,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 750,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-TT-U-A",
+   "tube": "TT",
+   "discipline": null,
+   "family": "Sample unclassified A",
+   "material": "steel",
+   "od": 30,
+   "wall": 0.6,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": null,
+   "yieldNote": "SAMPLE: no yield record",
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-DT-R-A",
+   "tube": "DT",
+   "discipline": "road",
+   "family": "Sample road A",
+   "material": "steel",
+   "od": 31.8,
+   "wall": 0.6,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 800,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-DT-R-B",
+   "tube": "DT",
+   "discipline": "road",
+   "family": "Sample road B",
+   "material": "steel",
+   "od": 34.9,
+   "wall": 0.5,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 800,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-DT-M-A",
+   "tube": "DT",
+   "discipline": "mtb",
+   "family": "Sample mtb A",
+   "material": "steel",
+   "od": 34.9,
+   "wall": 0.8,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 750,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-DT-M-B",
+   "tube": "DT",
+   "discipline": "mtb",
+   "family": "Sample mtb B",
+   "material": "steel",
+   "od": 38.1,
+   "wall": 0.7,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 750,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-DT-U-A",
+   "tube": "DT",
+   "discipline": null,
+   "family": "Sample unclassified A",
+   "material": "steel",
+   "od": 35,
+   "wall": 0.6,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 750,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-ST-R-A",
+   "tube": "ST",
+   "discipline": "road",
+   "family": "Sample road A",
+   "material": "steel",
+   "od": 28.6,
+   "wall": 0.6,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 750,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-ST-R-B",
+   "tube": "ST",
+   "discipline": "road",
+   "family": "Sample road B",
+   "material": "steel",
+   "od": 28.6,
+   "wall": 0.5,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 800,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-ST-M-A",
+   "tube": "ST",
+   "discipline": "mtb",
+   "family": "Sample mtb A",
+   "material": "steel",
+   "od": 28.6,
+   "wall": 0.8,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 700,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-ST-M-B",
+   "tube": "ST",
+   "discipline": "mtb",
+   "family": "Sample mtb B",
+   "material": "steel",
+   "od": 31.8,
+   "wall": 0.7,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 750,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-HT-R-A",
+   "tube": "HT",
+   "discipline": "road",
+   "family": "Sample road A",
+   "material": "steel",
+   "od": 36,
+   "wall": 1,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 700,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-HT-R-B",
+   "tube": "HT",
+   "discipline": "road",
+   "family": "Sample road B",
+   "material": "steel",
+   "od": 34,
+   "wall": 1.1,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 700,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-HT-M-A",
+   "tube": "HT",
+   "discipline": "mtb",
+   "family": "Sample mtb A",
+   "material": "steel",
+   "od": 44,
+   "wall": 1.2,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 700,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-HT-M-B",
+   "tube": "HT",
+   "discipline": "mtb",
+   "family": "Sample mtb B",
+   "material": "steel",
+   "od": 44,
+   "wall": 1.5,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 650,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-CS-R-A",
+   "tube": "CS",
+   "discipline": "road",
+   "family": "Sample road A",
+   "material": "steel",
+   "od": 22.2,
+   "wall": 0.7,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 750,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-CS-R-B",
+   "tube": "CS",
+   "discipline": "road",
+   "family": "Sample road B",
+   "material": "steel",
+   "od": 19,
+   "wall": 0.8,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 750,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-CS-M-A",
+   "tube": "CS",
+   "discipline": "mtb",
+   "family": "Sample mtb A",
+   "material": "steel",
+   "od": 22.2,
+   "wall": 0.9,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 700,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-CS-M-B",
+   "tube": "CS",
+   "discipline": "mtb",
+   "family": "Sample mtb B",
+   "material": "steel",
+   "od": 25.4,
+   "wall": 0.8,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 700,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-SS-R-A",
+   "tube": "SS",
+   "discipline": "road",
+   "family": "Sample road A",
+   "material": "steel",
+   "od": 16,
+   "wall": 0.7,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 750,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-SS-R-B",
+   "tube": "SS",
+   "discipline": "road",
+   "family": "Sample road B",
+   "material": "steel",
+   "od": 14,
+   "wall": 0.8,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 750,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-SS-M-A",
+   "tube": "SS",
+   "discipline": "mtb",
+   "family": "Sample mtb A",
+   "material": "steel",
+   "od": 16,
+   "wall": 0.9,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 700,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  },
+  {
+   "id": "SAMPLE-SS-M-B",
+   "tube": "SS",
+   "discipline": "mtb",
+   "family": "Sample mtb B",
+   "material": "steel",
+   "od": 19,
+   "wall": 0.8,
+   "E": 210000,
+   "G": 81000,
+   "density": 0.00785,
+   "yield": 700,
+   "provenance": {
+    "status": "assumed",
+    "confidence": "low",
+    "ids": [],
+    "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
+   }
+  }
+ ],
+ "benchmarksSkipped": []
+}

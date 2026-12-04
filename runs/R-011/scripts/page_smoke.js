@@ -1,0 +1,221 @@
+// Smoke test for app/index.html without a browser: a minimal mock DOM, enough to run the
+// inline script end to end (load bundle, storage fallback and a mock db, edit, save, delete,
+// import, compare). Catches runtime errors; it does NOT check layout or rendering.
+// Usage: node runs/R-011/scripts/page_smoke.js
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const APP = path.join(__dirname, "..", "..", "..", "app");
+const html = fs.readFileSync(path.join(APP, "index.html"), "utf8");
+const inline = html.match(/<script>\n([\s\S]*?)<\/script>/)[1];
+const engineSrc = fs.readFileSync(path.join(APP, "engine.js"), "utf8");
+
+class Node {}
+class Text extends Node { constructor(t) { super(); this.data = String(t); this.parentNode = null; } get textContent() { return this.data; } }
+class ClassList {
+  constructor(e) { this.e = e; this.s = new Set(); }
+  add(...c) { c.forEach((x) => this.s.add(x)); } remove(...c) { c.forEach((x) => this.s.delete(x)); }
+  contains(c) { return this.s.has(c); }
+}
+let active = null;
+class Element extends Node {
+  constructor(tag) {
+    super(); this.tagName = tag.toUpperCase(); this.children = []; this.childNodes = []; this.attrs = {};
+    this.classList = new ClassList(this); this.style = {}; this.listeners = {}; this.parentNode = null;
+    this.value = ""; this.checked = false; this.disabled = false; this.files = null;
+  }
+  set className(v) { this.classList.s = new Set(String(v).split(/\s+/).filter(Boolean)); }
+  get className() { return [...this.classList.s].join(" "); }
+  get firstChild() { return this.childNodes[0] || null; }
+  append(...ns) { for (const n of ns) { const x = typeof n === "string" ? new Text(n) : n; x.parentNode = this; this.childNodes.push(x); if (x instanceof Element) this.children.push(x); } }
+  removeChild(n) { this.childNodes = this.childNodes.filter((x) => x !== n); this.children = this.children.filter((x) => x !== n); n.parentNode = null; return n; }
+  setAttribute(k, v) {
+    this.attrs[k] = String(v);
+    if (k === "id") ids.set(String(v), this);
+    if (k === "value") this.value = String(v);
+    if (k === "checked") this.checked = true;
+    if (k === "disabled") this.disabled = true;
+    if (k === "selected" && this.parentNode) this.parentNode.value = this.attrs.value;
+  }
+  getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
+  removeAttribute(k) { delete this.attrs[k]; }
+  addEventListener(t, f) { (this.listeners[t] = this.listeners[t] || []).push(f); }
+  dispatch(t, extra) { const ev = Object.assign({ target: this, clientX: 0, pointerType: "touch" }, extra || {}); let n = this; while (n) { (n.listeners && n.listeners[t] || []).forEach((f) => f(ev)); n = n.parentNode; } }
+  click() { if (!this.disabled) this.dispatch("click"); }
+  set textContent(v) { this.childNodes = []; this.children = []; if (v !== "") this.append(new Text(v)); }
+  get textContent() { return this.childNodes.map((c) => c.textContent).join(""); }
+  get placeholder() { return this.attrs.placeholder; } set placeholder(v) { this.attrs.placeholder = v; }
+  getBoundingClientRect() { return { left: 0, width: 600, top: 0, height: 20 }; }
+  focus() { active = this; } select() {}
+  closest(sel) { let n = this; while (n) { if (n.tagName === "BUTTON" && n.attrs["data-act"]) return n; n = n.parentNode; } return null; }
+  all() { const out = []; const walk = (e) => { for (const c of e.children) { out.push(c); walk(c); } }; walk(this); return out; }
+  querySelector(sel) {
+    const m = sel.match(/data-act="([^"]+)"\]\[data-i="([^"]+)"\]/);
+    if (!m) return null;
+    return this.all().find((e) => e.attrs["data-act"] === m[1] && e.attrs["data-i"] === m[2] && !e.disabled) || null;
+  }
+}
+const ids = new Map();
+// Pre-create every element that has an id in the static HTML.
+for (const m of html.matchAll(/<(\w+)[^>]*\sid="([^"]+)"[^>]*>/g)) {
+  const e = new Element(m[1]); e.attrs.id = m[2]; ids.set(m[2], e);
+  const cls = m[0].match(/class="([^"]+)"/); if (cls) e.className = cls[1];
+}
+const document = {
+  getElementById: (id) => ids.get(id) || null,
+  createElement: (t) => new Element(t),
+  createElementNS: (ns, t) => new Element(t),
+  createTextNode: (t) => new Text(t),
+  get activeElement() { return active; }
+};
+function mkFetch(useSample) {
+  return async (url) => {
+    const p = path.join(APP, url);
+    if (useSample && /bundle\.json$/.test(url)) return { ok: false, status: 404, json: async () => { throw new Error("404"); } };
+    if (!fs.existsSync(p)) return { ok: false, status: 404, json: async () => { throw new Error("404"); } };
+    return { ok: true, status: 200, json: async () => JSON.parse(fs.readFileSync(p, "utf8")) };
+  };
+}
+function mkLocalStorage() { const m = {}; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, _m: m }; }
+function mkDb() {
+  // Mirrors the real db path grammar: collection paths have an odd number of segments,
+  // document paths an even number; a wrong parity throws TypeError like the platform.
+  const docs = {}; const log = [];
+  const segs = (p) => p.split("/").length;
+  const mkCol = (p) => {
+    if (segs(p) % 2 !== 1) throw new TypeError("collection path needs an odd segment count: " + p);
+    log.push("collection " + p);
+    return {
+      get: async () => ({ docs: Object.keys(docs).map((id) => ({ id, data: () => JSON.parse(JSON.stringify(docs[id])) })) }),
+      doc: (id) => ({ set: async (d) => { log.push("set " + id); docs[id] = d; }, delete: async () => { log.push("delete " + id); delete docs[id]; } })
+    };
+  };
+  return { docs, log,
+    collection: mkCol,
+    doc(p) {
+      if (segs(p) % 2 !== 0) throw new TypeError("document path needs an even segment count: " + p);
+      return { collection: (sub) => mkCol(p + "/" + sub) };
+    } };
+}
+
+async function run(label, withDb, useSample) {
+  const errors = [];
+  const ls = mkLocalStorage();
+  const db = withDb ? mkDb() : null;
+  const win = {
+    addEventListener() {}, fetch: mkFetch(useSample), localStorage: ls,
+    navigator: { clipboard: { writeText: async () => {} } },
+    claude: withDb ? { use: async (n) => (n === "db" ? db : { id: async () => "user123" }) } : undefined
+  };
+  const ctx = vm.createContext({
+    window: win, document, fetch: win.fetch, localStorage: ls, navigator: win.navigator, Node, Intl, console,
+    setTimeout, clearTimeout, Promise, AbortController, FileReader: class {}, JSON, Math, Date, Object, Array, String, Number, Set, Map, RegExp, Error, isFinite
+  });
+  ctx.globalThis = ctx; win.LayupEngine = undefined;
+  vm.runInContext(engineSrc, ctx);
+  win.LayupEngine = ctx.LayupEngine;
+  process.on("unhandledRejection", (e) => errors.push(e));
+  vm.runInContext(inline, ctx);
+  await new Promise((r) => setTimeout(r, 50));
+  const $ = (id) => ids.get(id);
+  const check = (name, cond) => { if (!cond) errors.push(new Error(label + ": " + name)); };
+  check("app shown", !$("app").classList.contains("hidden"));
+  check("no load error", $("load-error").classList.contains("hidden"));
+  check("sample notice " + (useSample ? "shown" : "hidden"), $("data-notice").classList.contains("hidden") === !useSample);
+  check("hollow pointer shown (other condition)", !ids.get("metric-EI").all().find((e) => e.classList.contains("other")).classList.contains("hidden"));
+  check("legend names other condition", /hot day/.test($("legend-ptr2").textContent));
+  check("detail mentions Hot day", /Hot day: /.test(ids.get("metric-Mcap").children[3].textContent));
+  check("knock-down field filled", $("damage-knockdown").value == 1);
+  check("no result error", $("result-error").classList.contains("hidden"));
+  check("7 metric rows", $("scales").children.length === 7);
+  check("summary has OD", /OD /.test($("sum-line1").textContent));
+  check("example tag", /example/.test($("sum-line1").textContent));
+  check("basis mentions yield + factor", /yield/.test($("basis").textContent) && /design factor 1.5/.test($("basis").textContent));
+  console.log(label, "basis:", $("basis").textContent);
+  console.log(label, "pc note:", $("pc-note").textContent);
+  console.log(label, "summary:", $("sum-line1").textContent, "|", $("sum-line2").textContent);
+  console.log(label, "EI detail:", ids.get("metric-EI").children[3].textContent);
+  console.log(label, "M detail:", ids.get("metric-Mcap").children[3].textContent);
+  // Edit: stepper, add preset, move, duplicate, delete ply, angle input
+  const od0 = Number($("mandrel-od").value);
+  $("od-plus").click();
+  check("OD stepped +0.5", Math.abs(Number($("mandrel-od").value) - od0 - 0.5) < 1e-9);
+  $("preset-ud90").click();
+  const nPlies = () => $("ply-list").children.length;
+  check("preset added ply (7)", nPlies() === 7);
+  const btn = (act, i) => $("ply-list").all().find((e) => e.attrs["data-act"] === act && e.attrs["data-i"] === String(i));
+  btn("dup", 0).click(); check("dup -> 8", nPlies() === 8);
+  btn("del", 0).click(); check("del -> 7", nPlies() === 7);
+  btn("up", 6).click();
+  const ang = $("ply-ang-1"); ang.value = "30"; ang.dispatch("input");
+  check("notation shows 30", /30/.test($("notation").textContent));
+  ang.value = "200"; ang.dispatch("input"); check("invalid angle flagged", ang.attrs["aria-invalid"] === "true");
+  // Condition HOT, then PC40 (no hot-day data): condition falls back to RT, HOT disabled, other pointer hidden.
+  ids.get("condition-HOT").checked = true; ids.get("condition-HOT").dispatch("change");
+  check("basis says hot day", /tube on a hot day \(/.test($("basis").textContent));
+  check("no error on HOT", $("result-error").classList.contains("hidden"));
+  ids.get("postcure-PC40").checked = true; ids.get("postcure-PC40").dispatch("change");
+  check("basis shows 40", /40 °C post-cure/.test($("basis").textContent));
+  check("PC40 forced room", /tube at room temperature \(/.test($("basis").textContent));
+  check("HOT disabled after PC40", ids.get("condition-HOT").disabled === true);
+  check("PC40: hollow pointer hidden", ids.get("metric-EI").all().find((e) => e.classList.contains("other")).classList.contains("hidden"));
+  check("PC40: detail says not available", /not available/.test(ids.get("metric-EI").children[3].textContent));
+  check("RT-only disabled", ids.get("postcure-RT-ONLY").disabled === true);
+  ids.get("postcure-PC80").checked = true; ids.get("postcure-PC80").dispatch("change");
+  check("HOT enabled again", ids.get("condition-HOT").disabled === false);
+  const kd = $("damage-knockdown"); const m0 = ids.get("metric-Mcap").children[0].textContent;
+  kd.value = "0.6"; kd.dispatch("input");
+  check("knock-down changes strength readout", ids.get("metric-Mcap").children[0].textContent !== m0 && /0.6 for hidden damage/.test($("basis").textContent));
+  kd.value = "1.4"; kd.dispatch("input"); check("knock-down > 1 flagged", kd.attrs["aria-invalid"] === "true");
+  // Save, save as, switch tube, delete
+  $("design-name").value = "My TT"; $("design-name").dispatch("input");
+  $("save-btn").click(); await new Promise((r) => setTimeout(r, 20));
+  check("save status", /Saved/.test($("save-status").textContent));
+  check("TT count 1", /1 saved/.test(ids.get("tube-TT").textContent));
+  $("save-as-btn").click(); await new Promise((r) => setTimeout(r, 20));
+  check("TT count 2", /2 saved/.test(ids.get("tube-TT").textContent));
+  check("compare table rows", $("cmp-table").children.length === 11);
+  ids.get("tube-DT").click();
+  check("DT title", $("tube-title").textContent === "Down tube");
+  check("DT computes", $("result-error").classList.contains("hidden"));
+  ids.get("tube-TT").click();
+  $("delete-btn").click(); check("delete armed", /again/.test($("delete-btn").textContent));
+  $("delete-btn").click(); await new Promise((r) => setTimeout(r, 20));
+  check("TT count back to 1", /1 saved/.test(ids.get("tube-TT").textContent));
+  // Import
+  $("import-text").value = JSON.stringify({ designs: [{ id: "imp1", tube: "SS", name: "<b>x</b>", mandrelOD: 14, plies: [{ material: "UD", angle: 0 }] }, { tube: "ZZ" }] });
+  $("import-btn").click(); await new Promise((r) => setTimeout(r, 20));
+  check("import status", /Imported 1 design, skipped 1/.test($("transfer-status").textContent));
+  check("SS count 1", /1 saved/.test(ids.get("tube-SS").textContent));
+  $("copy-json").click(); await new Promise((r) => setTimeout(r, 20));
+  check("copy status", /Copied 2 designs/.test($("transfer-status").textContent));
+  if (withDb) {
+    check("db path", db.log[0] === "collection data/users/user123/tube-designer/designs");
+    check("db has 2 docs", Object.keys(db.docs).length === 2);
+    check("no local notice", $("store-notice").classList.contains("hidden"));
+    console.log(label, "db log:", db.log.join("; "));
+  } else {
+    check("local notice", /this browser only/.test($("store-notice").textContent));
+    check("localStorage has 2", Object.keys(JSON.parse(ls._m["tube-layup-designer/designs/v1"])).length === 2);
+  }
+  return errors;
+}
+
+(async () => {
+  const reset = () => {
+    ids.clear();
+    for (const m of html.matchAll(/<(\w+)[^>]*\sid="([^"]+)"[^>]*>/g)) {
+      const e = new Element(m[1]); e.attrs.id = m[2]; ids.set(m[2], e);
+      const cls = m[0].match(/class="([^"]+)"/); if (cls) e.className = cls[1];
+    }
+  };
+  let errs = await run("[real bundle, local]", false, false);
+  reset();
+  errs = errs.concat(await run("[real bundle, db]", true, false));
+  reset();
+  errs = errs.concat(await run("[sample bundle, local]", false, true));
+
+  if (errs.length) { errs.forEach((e) => console.log("FAIL", e && e.stack ? e.stack.split("\n").slice(0, 3).join(" | ") : e)); process.exit(1); }
+  console.log("page smoke: all checks passed");
+})();
