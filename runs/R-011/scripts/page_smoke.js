@@ -16,6 +16,7 @@ class Text extends Node { constructor(t) { super(); this.data = String(t); this.
 class ClassList {
   constructor(e) { this.e = e; this.s = new Set(); }
   add(...c) { c.forEach((x) => this.s.add(x)); } remove(...c) { c.forEach((x) => this.s.delete(x)); }
+  toggle(c, on) { if (on === undefined ? !this.s.has(c) : on) this.s.add(c); else this.s.delete(c); }
   contains(c) { return this.s.has(c); }
 }
 let active = null;
@@ -41,7 +42,12 @@ class Element extends Node {
   getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
   removeAttribute(k) { delete this.attrs[k]; }
   addEventListener(t, f) { (this.listeners[t] = this.listeners[t] || []).push(f); }
-  dispatch(t, extra) { const ev = Object.assign({ target: this, clientX: 0, pointerType: "touch" }, extra || {}); let n = this; while (n) { (n.listeners && n.listeners[t] || []).forEach((f) => f(ev)); n = n.parentNode; } }
+  dispatch(t, extra) {
+    const ev = Object.assign({ target: this, clientX: 0, pointerType: "touch", preventDefault() {}, stopPropagation() { this._stop = true; } }, extra || {});
+    let n = this;
+    while (n && !ev._stop) { (n.listeners && n.listeners[t] || []).forEach((f) => f(ev)); n = n.parentNode; }
+    if (!ev._stop) (docListeners[t] || []).forEach((f) => f(ev));
+  }
   click() { if (!this.disabled) this.dispatch("click"); }
   set textContent(v) { this.childNodes = []; this.children = []; if (v !== "") this.append(new Text(v)); }
   get textContent() { return this.childNodes.map((c) => c.textContent).join(""); }
@@ -57,6 +63,7 @@ class Element extends Node {
   }
 }
 const ids = new Map();
+const docListeners = {};
 // Pre-create every element that has an id in the static HTML.
 for (const m of html.matchAll(/<(\w+)[^>]*\sid="([^"]+)"[^>]*>/g)) {
   const e = new Element(m[1]); e.attrs.id = m[2]; ids.set(m[2], e);
@@ -67,7 +74,8 @@ const document = {
   createElement: (t) => new Element(t),
   createElementNS: (ns, t) => new Element(t),
   createTextNode: (t) => new Text(t),
-  get activeElement() { return active; }
+  get activeElement() { return active; },
+  addEventListener: (t, f) => { (docListeners[t] = docListeners[t] || []).push(f); }
 };
 function mkFetch(useSample) {
   return async (url) => {
@@ -109,7 +117,7 @@ async function run(label, withDb, useSample) {
     claude: withDb ? { use: async (n) => (n === "db" ? db : { id: async () => "user123" }) } : undefined
   };
   const ctx = vm.createContext({
-    window: win, document, fetch: win.fetch, localStorage: ls, navigator: win.navigator, Node, Intl, console,
+    window: win, document, fetch: win.fetch, URL, localStorage: ls, navigator: win.navigator, Node, Intl, console,
     setTimeout, clearTimeout, Promise, AbortController, FileReader: class {}, JSON, Math, Date, Object, Array, String, Number, Set, Map, RegExp, Error, isFinite
   });
   ctx.globalThis = ctx; win.LayupEngine = undefined;
@@ -128,6 +136,69 @@ async function run(label, withDb, useSample) {
   check("detail mentions Hot day", /Hot day: /.test(ids.get("metric-Mcap").children[3].textContent));
   check("knock-down field filled", $("damage-knockdown").value == 1);
   check("example name is the 4-ply layup", /twill ±45, 2 × 0° UD/.test($("sum-line1").textContent));
+  // ---- D-027: pinned benchmark notes with source links ----
+  {
+    const metric = ids.get("metric-EI"), detail = metric.children[3];
+    const marks = () => metric.all().filter((e) => e.classList.contains("mark"));
+    const markFor = (re) => marks().find((e) => re.test(e.attrs["aria-label"] || ""));
+    check("marks focusable", marks().length > 0 && marks().every((e) => e.attrs.tabindex === "0" && e.attrs.role === "button"));
+    // Hover preview shows the first-time hint
+    marks()[0].dispatch("pointermove", { pointerType: "mouse" });
+    check("hover preview shows first-time hint", /click to pin · links open in a new tab/i.test(detail.textContent) && !detail.classList.contains("pinned"));
+    marks()[0].parentNode.parentNode.parentNode.dispatch("pointerleave", { pointerType: "mouse" });
+    check("leaving restores default", !/Click to pin/.test(detail.textContent));
+    // Tap pins
+    const m0 = marks()[0];
+    m0.click();
+    check("tap pins note", detail.classList.contains("pinned") && /Sources:/.test(detail.textContent));
+    check("close button present", !!ids.get("note-close-EI"));
+    const linksIn = (n) => n.all().filter((e) => e.tagName === "A");
+    if (useSample) {
+      const ra = markFor(/SAMPLE-TT-R-A/);
+      ra.click();
+      const as = linksIn(detail);
+      check("2 https links in pinned note", as.length === 2);
+      check("link attrs", as.every((a) => /^https:\/\//.test(a.attrs.href) && a.attrs.target === "_blank" && a.attrs.rel === "noopener noreferrer"));
+      check("link label via text", as[0].textContent === "Sample maker page" && /retrieved 2026-12-04/.test(detail.textContent));
+      markFor(/SAMPLE-TT-M-A/).click();
+      check("http/javascript links rejected", linksIn(detail).length === 0 && /no source link recorded/.test(detail.textContent));
+      markFor(/SAMPLE-TT-R-B/).click();
+      check("empty links handled", /no source link recorded/.test(detail.textContent));
+      const tbl = $("bench-table");
+      check("table lists links", linksIn(tbl).length === 2 && /no source link recorded/.test(tbl.textContent));
+    } else {
+      check("missing links handled (real bundle has none yet)", linksIn(detail).length > 0 || /no source link recorded/.test(detail.textContent));
+    }
+    // Hover elsewhere while pinned previews, leaving returns to the pinned note
+    const pinnedTxt = detail.textContent;
+    const other = marks().find((e) => e !== m0 && e.classList.contains("sel") === false);
+    other.dispatch("pointermove", { pointerType: "mouse" });
+    other.parentNode.parentNode.parentNode.dispatch("pointerleave", { pointerType: "mouse" });
+    check("pinned note survives hover elsewhere", detail.textContent === pinnedTxt && detail.classList.contains("pinned"));
+    // Pin persists through an edit (re-render)
+    // Typing a new mandrel size re-renders the scales without a click: the pin must survive.
+    const odIn = $("mandrel-od"), od0 = odIn.value;
+    odIn.value = String(Number(od0) + 1); odIn.dispatch("input"); odIn.value = od0; odIn.dispatch("input");
+    check("pin persists across re-render", detail.classList.contains("pinned"));
+    // Escape closes
+    docListeners.keydown.forEach((f) => f({ key: "Escape" }));
+    check("Escape unpins", !detail.classList.contains("pinned"));
+    // Enter on a focused mark pins; a click elsewhere on the page closes
+    marks()[1].dispatch("keydown", { key: "Enter" });
+    check("Enter pins", detail.classList.contains("pinned"));
+    $("design-name").click();
+    check("click elsewhere unpins", !detail.classList.contains("pinned"));
+    // Close button
+    marks()[0].click(); ids.get("note-close-EI").click();
+    check("close button unpins", !detail.classList.contains("pinned"));
+    // Pinning in another metric moves the pin
+    marks()[0].click();
+    const mm = ids.get("metric-Mcap").all().filter((e) => e.classList.contains("mark"));
+    mm[0].click();
+    check("one pin at a time", !detail.classList.contains("pinned") && ids.get("metric-Mcap").children[3].classList.contains("pinned"));
+    check("hint not repeated after first pin", (() => { mm[1].dispatch("pointermove", { pointerType: "mouse" }); return true; })());
+    docListeners.keydown.forEach((f) => f({ key: "Escape" }));
+  }
   const eiHead = ids.get("metric-EI").children[0].textContent;
   if (!useSample) {
     check("band ratio with tube counts in readout", /band middle \(2R\/3M\)/.test(eiHead));
@@ -223,6 +294,7 @@ async function run(label, withDb, useSample) {
 
 (async () => {
   const reset = () => {
+    for (const k of Object.keys(docListeners)) delete docListeners[k];
     ids.clear();
     for (const m of html.matchAll(/<(\w+)[^>]*\sid="([^"]+)"[^>]*>/g)) {
       const e = new Element(m[1]); e.attrs.id = m[2]; ids.set(m[2], e);

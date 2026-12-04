@@ -827,7 +827,18 @@
     "confidence": "low",
     "ids": [],
     "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
-   }
+   },
+   "links": [
+    {
+     "label": "Sample maker page",
+     "url": "https://example.com/sample-tt-r-a",
+     "retrieved": "2026-12-04"
+    },
+    {
+     "label": "Sample retailer listing",
+     "url": "https://example.com/shop/tt-r-a"
+    }
+   ]
   },
   {
    "id": "SAMPLE-TT-R-B",
@@ -853,7 +864,8 @@
     "confidence": "low",
     "ids": [],
     "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
-   }
+   },
+   "links": []
   },
   {
    "id": "SAMPLE-TT-R-C",
@@ -905,7 +917,17 @@
     "confidence": "low",
     "ids": [],
     "source": "SAMPLE: runs/R-011/scripts/make_sample_bundle.js (invented values, not a design input)"
-   }
+   },
+   "links": [
+    {
+     "label": "Insecure link (must be hidden)",
+     "url": "http://example.com/tt-m-a"
+    },
+    {
+     "label": "Script link (must be hidden)",
+     "url": "javascript:alert(1)"
+    }
+   ]
   },
   {
    "id": "SAMPLE-TT-M-B",
