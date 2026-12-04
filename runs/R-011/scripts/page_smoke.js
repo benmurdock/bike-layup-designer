@@ -89,31 +89,38 @@ function mkLocalStorage() { const m = {}; return { getItem: (k) => (k in m ? m[k
 function mkDb() {
   // Mirrors the real db path grammar: collection paths have an odd number of segments,
   // document paths an even number; a wrong parity throws TypeError like the platform.
-  const docs = {}; const log = [];
+  // Documents are stored per collection path.
+  const store = {}; const log = [];
   const segs = (p) => p.split("/").length;
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+  const mkDoc = (colPath, id) => ({
+    get: async () => { const d = (store[colPath] || {})[id]; return d === undefined ? { exists: false, data: () => undefined } : { exists: true, id, data: () => clone(d) }; },
+    set: async (d) => { log.push("set " + colPath + "/" + id); (store[colPath] = store[colPath] || {})[id] = clone(d); },
+    delete: async () => { log.push("delete " + id); delete (store[colPath] || {})[id]; },
+    collection: (sub) => mkCol(colPath + "/" + id + "/" + sub)
+  });
   const mkCol = (p) => {
     if (segs(p) % 2 !== 1) throw new TypeError("collection path needs an odd segment count: " + p);
     log.push("collection " + p);
     return {
-      get: async () => ({ docs: Object.keys(docs).map((id) => ({ id, data: () => JSON.parse(JSON.stringify(docs[id])) })) }),
-      doc: (id) => ({ set: async (d) => { log.push("set " + id); docs[id] = d; }, delete: async () => { log.push("delete " + id); delete docs[id]; } })
+      get: async () => ({ docs: Object.keys(store[p] || {}).map((id) => ({ id, data: () => clone(store[p][id]) })) }),
+      doc: (id) => mkDoc(p, id)
     };
   };
-  return { docs, log,
+  return { store, log,
     collection: mkCol,
     doc(p) {
       if (segs(p) % 2 !== 0) throw new TypeError("document path needs an even segment count: " + p);
-      return { collection: (sub) => mkCol(p + "/" + sub) };
+      const i = p.lastIndexOf("/");
+      return mkDoc(p.slice(0, i), p.slice(i + 1));
     } };
 }
 
-async function run(label, withDb, useSample) {
-  const errors = [];
-  const ls = mkLocalStorage();
-  const db = withDb ? mkDb() : null;
+let lastClip = null;
+async function boot(withDb, useSample, ls, db, errors) {
   const win = {
     addEventListener() {}, fetch: mkFetch(useSample), localStorage: ls,
-    navigator: { clipboard: { writeText: async () => {} } },
+    navigator: { clipboard: { writeText: async (t) => { lastClip = t; } } },
     claude: withDb ? { use: async (n) => (n === "db" ? db : { id: async () => "user123" }) } : undefined
   };
   const ctx = vm.createContext({
@@ -126,6 +133,13 @@ async function run(label, withDb, useSample) {
   process.on("unhandledRejection", (e) => errors.push(e));
   vm.runInContext(inline, ctx);
   await new Promise((r) => setTimeout(r, 50));
+  return ctx;
+}
+async function run(label, withDb, useSample) {
+  const errors = [];
+  const ls = mkLocalStorage();
+  const db = withDb ? mkDb() : null;
+  const ctx = await boot(withDb, useSample, ls, db, errors);
   const $ = (id) => ids.get(id);
   const check = (name, cond) => { if (!cond) errors.push(new Error(label + ": " + name)); };
   check("app shown", !$("app").classList.contains("hidden"));
@@ -280,15 +294,86 @@ async function run(label, withDb, useSample) {
   check("SS count 1", /1 saved/.test(ids.get("tube-SS").textContent));
   $("copy-json").click(); await new Promise((r) => setTimeout(r, 20));
   check("copy status", /Copied 2 designs/.test($("transfer-status").textContent));
+  // ---- D-028: Frame summary ----
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const E = ctx.LayupEngine, bundle = JSON.parse(fs.readFileSync(path.join(APP, "data", useSample ? "bundle.sample.json" : "bundle.json"), "utf8"));
+  const nf3 = new Intl.NumberFormat("en", { maximumSignificantDigits: 3 });
+  const fmtT = (v) => (Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("en") : nf3.format(v));
+  const saved = () => JSON.parse(lastClip).designs;
+  ids.get("tube-FRAME").click();
+  check("frame view shown", !$("frame-view").classList.contains("hidden") && $("result").classList.contains("hidden") && $("editor").classList.contains("hidden"));
+  check("frame title", $("tube-title").textContent === "Frame summary");
+  check("scope line", /id="frame-scope">Tubes only — excludes BB shell, head-tube cups, dropouts, joints and paint\.</.test(html));
+  check("six rows", ["TT", "DT", "ST", "HT", "CS", "SS"].every((t) => !!ids.get("frame-row-" + t)));
+  check("CS/SS count default 2, TT 1", $("frame-count-CS").value == 2 && $("frame-count-SS").value == 2 && $("frame-count-TT").value == 1);
+  check("length placeholder = typical", $("frame-length-TT").placeholder === String(bundle.tubes.find((t) => t.id === "TT").typicalLength));
+  const all = saved();
+  const tt = all.find((d) => d.tube === "TT"), ss = all.find((d) => d.tube === "SS");
+  const sel = (t, id) => { const e = $("frame-design-" + t); e.value = id; e.dispatch("change"); };
+  sel("TT", tt.id); sel("SS", ss.id);
+  const setNum = (id, v) => { const e = $(id); e.value = String(v); e.dispatch("input"); };
+  setNum("frame-length-TT", 500);
+  const ssLen = bundle.tubes.find((t) => t.id === "SS").typicalLength;
+  const mpm = (d) => E.analyzeDesign(d, bundle).mass.massPerMetre;
+  const expTT = mpm(tt) * 0.5, expSS = mpm(ss) * ssLen / 1000 * 2;
+  check("TT row weight", $("frame-out-TT").textContent.includes(fmtT(expTT) + " g"));
+  check("SS row weight ×2", $("frame-out-SS").textContent.includes(fmtT(expSS) + " g") && /2 tubes/.test($("frame-out-SS").textContent));
+  check("total = TT + 2×SS", $("frame-total").textContent === fmtT(expTT + expSS) + " g");
+  const bm = (t) => E.bandFor(bundle, t, "massPerMetre");
+  const steelMid = bm("TT").middle * 0.5 + bm("SS").middle * ssLen / 1000 * 2;
+  const steelRoad = bm("TT").roadMedian * 0.5 + bm("SS").roadMedian * ssLen / 1000 * 2;
+  check("steel band-middle total", $("frame-steel-line").textContent.includes(fmtT(steelMid) + " g"));
+  check("steel road total", $("frame-steel-line").textContent.includes("road " + fmtT(steelRoad) + " g"));
+  check("breakdown bars", $("frame-bars").children.length === 2 && /Carbon/.test($("frame-bars").textContent));
+  if (!useSample) check("HT row shows thin band", /thin band/.test($("frame-steel-HT").textContent));
+  setNum("frame-count-TT", 3); check("count 3 rejected", $("frame-count-TT").attrs["aria-invalid"] === "true");
+  setNum("frame-count-TT", 0); check("count 0 drops TT from total", $("frame-total").textContent === fmtT(expSS) + " g");
+  setNum("frame-count-TT", 1);
+  console.log(label, "frame:", $("frame-total").textContent, "|", $("frame-steel-line").textContent);
+  await wait(500);
+  const frameDoc = () => withDb ? (db.store["data/users/user123/tube-designer/frames"] || {}).default
+    : JSON.parse(ls._m["tube-layup-designer/frames/default/v1"] || "null");
+  check("frame saved (" + (withDb ? "db frames/default" : "localStorage") + ")", frameDoc() && frameDoc().rows.TT.designId === tt.id && frameDoc().rows.TT.length === 500);
+  check("frame status", /Frame summary saved/.test($("frame-status").textContent));
+  // Deleted design shows as missing
+  ids.get("tube-TT").click();
+  ids.get("load-" + tt.id).click();
+  $("delete-btn").click(); $("delete-btn").click(); await wait(20);
+  ids.get("tube-FRAME").click();
+  check("deleted design shown as missing", /Missing/.test($("frame-out-TT").textContent) &&
+    $("frame-design-TT").children.some((o) => /missing design/.test(o.textContent)));
+  check("total without missing design", $("frame-total").textContent === fmtT(expSS) + " g");
+  // Copy includes the frame; import restores a frame
+  $("copy-json").click(); await wait(20);
+  check("copy includes frame", JSON.parse(lastClip).frame && JSON.parse(lastClip).frame.rows.SS.designId === ss.id);
+  $("import-text").value = JSON.stringify({ designs: [], frame: { rows: { TT: { designId: null, length: 600, count: 1 }, SS: { designId: ss.id, length: 480, count: 2 } } } });
+  $("import-btn").click(); await wait(500);
+  check("import frame", /frame summary/.test($("transfer-status").textContent) && $("frame-length-SS").value == 480);
+  check("imported frame saved", frameDoc() && frameDoc().rows.SS.length === 480);
+  ids.get("tube-TT").click();
+  check("back to tube view", !$("result").classList.contains("hidden") && $("frame-view").classList.contains("hidden"));
   if (withDb) {
     check("db path", db.log[0] === "collection data/users/user123/tube-designer/designs");
-    check("db has 2 docs", Object.keys(db.docs).length === 2);
+    check("db frame path", db.log.includes("collection data/users/user123/tube-designer/frames"));
+    check("db has 1 design left", Object.keys(db.store["data/users/user123/tube-designer/designs"] || {}).length === 1);
     check("no local notice", $("store-notice").classList.contains("hidden"));
     console.log(label, "db log:", db.log.join("; "));
   } else {
     check("local notice", /this browser only/.test($("store-notice").textContent));
-    check("localStorage has 2", Object.keys(JSON.parse(ls._m["tube-layup-designer/designs/v1"])).length === 2);
+    check("localStorage has 1 design left", Object.keys(JSON.parse(ls._m["tube-layup-designer/designs/v1"])).length === 1);
   }
+  return { errors, db, ls, ssId: ss.id };
+}
+// Reload the page on the same storage: the frame summary must come back.
+async function reloadCheck(label, withDb, useSample, db, ls, ssId) {
+  const errors = [];
+  await boot(withDb, useSample, ls, db, errors);
+  const check = (name, cond) => { if (!cond) errors.push(new Error(label + ": " + name)); };
+  ids.get("tube-FRAME").click();
+  const selOpt = ids.get("frame-design-SS").children.find((o) => "selected" in o.attrs);
+  check("frame restored after reload: SS design", selOpt && selOpt.attrs.value === ssId);
+  check("frame restored after reload: SS length", ids.get("frame-length-SS").value == 480);
+  check("frame restored after reload: total shown", / g$/.test(ids.get("frame-total").textContent));
   return errors;
 }
 
@@ -301,11 +386,14 @@ async function run(label, withDb, useSample) {
       const cls = m[0].match(/class="([^"]+)"/); if (cls) e.className = cls[1];
     }
   };
-  let errs = await run("[real bundle, local]", false, false);
-  reset();
-  errs = errs.concat(await run("[real bundle, db]", true, false));
-  reset();
-  errs = errs.concat(await run("[sample bundle, local]", false, true));
+  let errs = [];
+  for (const [label, withDb, useSample] of [["[real bundle, local]", false, false], ["[real bundle, db]", true, false], ["[sample bundle, local]", false, true]]) {
+    reset();
+    const r = await run(label, withDb, useSample);
+    errs = errs.concat(r.errors);
+    reset();
+    errs = errs.concat(await reloadCheck(label + " reload", withDb, useSample, r.db, r.ls, r.ssId));
+  }
 
   if (errs.length) { errs.forEach((e) => console.log("FAIL", e && e.stack ? e.stack.split("\n").slice(0, 3).join(" | ") : e)); process.exit(1); }
   console.log("page smoke: all checks passed");

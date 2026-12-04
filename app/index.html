@@ -217,6 +217,34 @@ td.num, th.num{ text-align: right; }
   section.panel{ padding: 12px 10px; }
   .acts{ margin-left: 2.4em; }
 }
+/* Frame summary view (D-028) */
+#tube-picker{ grid-template-columns: repeat(7, 1fr); }
+#tube-picker button.frame-tab{ border-style: dashed; }
+.frame-sticky{ position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 0 8px; margin-bottom: 8px; }
+.ft-label{ font-size: 13px; color: var(--muted); }
+.ft-big{ font-size: 40px; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+.ft-sub{ font-size: 14px; color: var(--muted); }
+.ft-sub b{ color: var(--ink); font-weight: 500; }
+.fbars{ margin: 10px 0 6px; }
+.fbar-row{ display: grid; grid-template-columns: 6.5em 1fr; gap: 8px; align-items: center; margin: 4px 0; font-size: 13px; }
+.fbar{ display: flex; height: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.fseg{ height: 100%; display: flex; align-items: center; justify-content: center; font-size: 11px; white-space: nowrap; overflow: hidden; border-right: 1px solid var(--bg); }
+.fseg.c{ background: var(--ink); color: var(--bg); }
+.fseg.s{ background: var(--track); color: var(--bg); }
+.fseg.c:nth-child(even){ opacity: .78; } .fseg.s:nth-child(even){ opacity: .78; }
+.frow{ display: grid; grid-template-columns: 7.5em minmax(10em, 1.3fr) 7em 6em; gap: 6px 10px; align-items: end; padding: 10px 0; border-top: 1px solid var(--line); }
+.frow .fname{ font-weight: 500; align-self: center; }
+.frow label{ display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--muted); }
+.frow select, .frow input{ width: 100%; color: var(--ink); }
+.frow .fout{ grid-column: 1 / -1; font-size: 14px; }
+.frow .fout .missing{ color: var(--warn); font-weight: 500; }
+.frow .fsteel{ grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+@media (max-width: 599px){
+  #tube-picker{ grid-template-columns: repeat(4, 1fr); }
+  .frow{ grid-template-columns: 1fr 1fr; }
+  .frow .fname, .frow .fdesign{ grid-column: 1 / -1; }
+  .ft-big{ font-size: 32px; }
+}
 footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
 </style>
 </head>
@@ -240,6 +268,19 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
       <div id="sum-line1"></div>
       <div id="sum-line2"></div>
     </div>
+
+    <section id="frame-view" class="hidden" aria-label="Frame summary">
+      <div class="frame-sticky" aria-live="polite">
+        <div class="ft-label">Frame tubes, carbon (saved designs below)</div>
+        <div id="frame-total" class="ft-big">—</div>
+        <div id="frame-steel-line" class="ft-sub"></div>
+      </div>
+      <p class="note" id="frame-scope">Tubes only — excludes BB shell, head-tube cups, dropouts, joints and paint.</p>
+      <div id="frame-bars" class="fbars"></div>
+      <div id="frame-rows"></div>
+      <p id="frame-note" class="note"></p>
+      <p id="frame-status" class="note" role="status"></p>
+    </section>
 
     <section id="result" aria-label="Result">
       <p id="basis"></p>
@@ -391,7 +432,8 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
   let B = null;                 // bundle, as loaded (passed to the engine unchanged)
   let U = null;                 // UI view of the bundle (B.ui)
   let store = null;             // storage adapter
-  const S = { tube: "TT", work: {}, saved: [], cmpA: "", cmpB: "", lastResult: null };
+  const S = { tube: "TT", view: "tube", work: {}, saved: [], cmpA: "", cmpB: "", lastResult: null, frame: null };
+  const FRAME_LS_KEY = "tube-layup-designer/frames/default/v1";
 
   // ---------- DOM helpers (all data goes in via textContent or attributes) ----------
   function el(tag, attrs, ...kids) {
@@ -571,10 +613,26 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
     else if (typeof res === "object") Object.keys(res).forEach((k) => take(res[k], k));
     return out;
   }
-  function remoteStore(col) {
+  // Read one document from the db, tolerating the shapes a get() may return.
+  function docData(r) {
+    if (!r) return null;
+    if (r.exists === false) return null;
+    if (typeof r.data === "function") return r.data() || null;
+    if (r.data && typeof r.data === "object" && !r.rows) return r.data;
+    return typeof r === "object" ? r : null;
+  }
+  function remoteStore(col, frameRef) {
     const ref = (id) => (typeof col.doc === "function" ? col.doc(id) : null);
     return {
       kind: "db",
+      async frameGet() {
+        if (!frameRef || typeof frameRef.get !== "function") return null;
+        return docData(await withTimeout(frameRef.get(), 10000, "Loading frame summary"));
+      },
+      async frameSet(data) {
+        if (!frameRef || typeof frameRef.set !== "function") throw new Error("This database has no frame document");
+        return withTimeout(frameRef.set(data), 10000, "Saving frame summary");
+      },
       async list() {
         let res, err;
         if (typeof col.get === "function") {
@@ -623,7 +681,16 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
       kind: "local", get persistent() { return ok; },
       async list() { const all = read(); return Object.keys(all).map((k) => Object.assign({}, all[k], { id: k })); },
       async write(id, data) { const all = read(); all[id] = data; save(all); },
-      async remove(id) { const all = read(); delete all[id]; save(all); }
+      async remove(id) { const all = read(); delete all[id]; save(all); },
+      async frameGet() {
+        if (!ok) return mem.__frame || null;
+        try { return JSON.parse(localStorage.getItem(FRAME_LS_KEY) || "null"); } catch (e) { return null; }
+      },
+      async frameSet(data) {
+        mem.__frame = data;
+        if (!ok) return;
+        try { localStorage.setItem(FRAME_LS_KEY, JSON.stringify(data)); } catch (e) { /* memory only */ }
+      }
     };
   }
   async function makeStore() {
@@ -635,7 +702,10 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
           const user = await withTimeout(cl.use("user"), 10000, "User");
           const uid = user && typeof user.id === "function" ? await withTimeout(user.id(), 10000, "User id") : null;
           if (uid !== null && uid !== undefined && String(uid).length) {
-            return remoteStore(db.doc("data/users/" + String(uid) + "/tube-designer").collection("designs"));
+            const base = db.doc("data/users/" + String(uid) + "/tube-designer");
+            const designs = base.collection("designs");
+            const frames = base.collection("frames");
+            return remoteStore(designs, frames && typeof frames.doc === "function" ? frames.doc("default") : null);
           }
         }
       } catch (e) { /* fall back to this browser */ }
@@ -688,10 +758,20 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
         onclick: () => selectTube(t.id)
       }, el("span", { text: t.id }), el("span", { cls: "n", text: n + " saved" })));
     }
-    $("tube-title").textContent = tubeDef(S.tube).name;
+    nav.append(el("button", {
+      type: "button", role: "tab", id: "tube-FRAME", cls: "frame-tab", "aria-selected": S.view === "frame" ? "true" : "false",
+      title: "Frame summary: total tube weight", "aria-label": "Frame summary", onclick: () => selectFrame()
+    }, el("span", { text: "Frame" }), el("span", { cls: "n", text: "total" })));
+    if (S.view === "frame") for (const b of nav.children) if (b.id !== "tube-FRAME") b.setAttribute("aria-selected", "false");
+    $("tube-title").textContent = S.view === "frame" ? "Frame summary" : tubeDef(S.tube).name;
     $("saved-title").textContent = "Saved " + tubeDef(S.tube).name.toLowerCase() + " designs";
   }
+  function selectFrame() {
+    S.view = "frame";
+    renderAll();
+  }
   function selectTube(id) {
+    S.view = "tube";
     S.tube = id;
     if (!S.work[id]) {
       const list = savedFor(id);
@@ -1360,13 +1440,14 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
   function wireTransfer() {
     $("copy-json").addEventListener("click", async () => {
       const text = JSON.stringify({ schema: "tube-designs/1", exported: new Date().toISOString(),
-        designs: S.saved.map((s) => Object.assign({}, s)) }, null, 1);
+        designs: S.saved.map((s) => Object.assign({}, s)),
+        frame: S.frame ? { schema: "tube-frame/1", id: "default", rows: S.frame.rows, updated: S.frame.updated } : null }, null, 1);
       const ta = $("export-text");
       try {
         if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("no clipboard");
         await navigator.clipboard.writeText(text);
         ta.classList.add("hidden");
-        tstatus("Copied " + S.saved.length + " designs to the clipboard.");
+        tstatus("Copied " + S.saved.length + " designs" + (S.frame ? " and the frame summary" : "") + " to the clipboard.");
       } catch (e) {
         ta.value = text; ta.classList.remove("hidden"); ta.focus(); ta.select();
         tstatus("The clipboard is not available here. The text is selected below; copy it by hand.");
@@ -1376,21 +1457,23 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
       let data;
       try { data = JSON.parse(text); } catch (e) { tstatus("That is not valid JSON: " + e.message); return; }
       const arr = Array.isArray(data) ? data : data && Array.isArray(data.designs) ? data.designs : data && data.plies ? [data] : null;
-      if (!arr) { tstatus("No designs found. Expected a list of designs or {\"designs\": [...]}."); return; }
+      const frameIn = data && !Array.isArray(data) && data.frame ? cleanFrame(data.frame) : null;
+      if (!arr && !frameIn) { tstatus("No designs found. Expected a list of designs or {\"designs\": [...]}."); return; }
       let ok = 0, bad = 0;
       const writes = [];
-      for (const raw of arr.slice(0, 500)) {
+      for (const raw of (arr || []).slice(0, 500)) {
         const d = cleanDesign(raw);
         if (!d) { bad++; continue; }
         const i = S.saved.findIndex((x) => x.id === d.id);
         if (i >= 0) S.saved[i] = d; else S.saved.push(d);
         writes.push(persist(d)); ok++;
       }
+      if (frameIn) { S.frame = frameIn; writes.push(saveFrame()); }
       renderAll();
       tstatus("Importing " + ok + " designs…");
       const results = await Promise.allSettled(writes);
       const failed = results.filter((r) => r.status === "rejected").length;
-      tstatus("Imported " + ok + " design" + (ok === 1 ? "" : "s") + (bad ? ", skipped " + bad + " that were not valid" : "") +
+      tstatus("Imported " + ok + " design" + (ok === 1 ? "" : "s") + (frameIn ? " and the frame summary" : "") + (bad ? ", skipped " + bad + " that were not valid" : "") +
         (failed ? ". " + failed + " could not be saved." : "."));
     };
     $("import-btn").addEventListener("click", () => importText($("import-text").value));
@@ -1409,9 +1492,179 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
   // ---------- All ----------
   function renderAll() {
     renderPicker();
+    const frame = S.view === "frame";
+    for (const id of ["summary", "result", "editor", "saved", "compare"]) $(id).classList.toggle("hidden", frame);
+    $("frame-view").classList.toggle("hidden", !frame);
+    if (frame) { renderFrame(); return; }
     renderEditor();
     renderResult();
     renderSaved();
+  }
+
+  // ---------- Frame summary (D-028) ----------
+  const FRAME_TUBES = ["TT", "DT", "ST", "HT", "CS", "SS"];
+  const PAIRED = { CS: 2, SS: 2 };
+  function defaultFrame() {
+    const rows = {};
+    for (const t of U.tubes.map((x) => x.id)) {
+      const latest = savedFor(t)[0];
+      rows[t] = { designId: latest ? latest.id : null, length: null, count: PAIRED[t] || 1 };
+    }
+    return { schema: "tube-frame/1", id: "default", rows, updated: null };
+  }
+  // Validate a frame document from storage or import; unknown tubes are dropped.
+  function cleanFrame(f) {
+    if (!f || typeof f !== "object" || !f.rows || typeof f.rows !== "object") return null;
+    const out = defaultFrame();
+    for (const t of Object.keys(out.rows)) {
+      const r = f.rows[t];
+      if (!r || typeof r !== "object") continue;
+      const id = r.designId === null || r.designId === undefined || r.designId === "" ? null
+        : (typeof r.designId === "string" && ID_RE.test(r.designId) ? r.designId : null);
+      const len = r.length === null || r.length === undefined || r.length === "" ? null : +r.length;
+      const cnt = Math.round(+r.count);
+      out.rows[t] = { designId: id, length: len >= 10 && len <= 3000 ? len : null, count: cnt >= 0 && cnt <= 2 ? cnt : (PAIRED[t] || 1) };
+    }
+    out.updated = typeof f.updated === "string" ? f.updated.slice(0, 40) : null;
+    return out;
+  }
+  let frameTimer = null;
+  function frameChanged() {
+    clearTimeout(frameTimer);
+    frameTimer = setTimeout(saveFrame, 400);
+  }
+  async function saveFrame() {
+    const doc = { schema: "tube-frame/1", id: "default", rows: S.frame.rows, updated: new Date().toISOString() };
+    const json = JSON.stringify(doc.rows);
+    try {
+      await queue("__frame/default", async () => {
+        if (lastJson.get("__frame/default") === json) return;
+        await store.frameSet(JSON.parse(JSON.stringify(doc)));
+        lastJson.set("__frame/default", json);
+      });
+      S.frame.updated = doc.updated;
+      $("frame-status").textContent = "Frame summary saved" + (store.kind === "db" ? "." : " on this browser.");
+    } catch (e) { $("frame-status").textContent = "Could not save the frame summary: " + (e.message || e); }
+  }
+  // One row's numbers: carbon from the saved design's own settings; steel from the bundle band.
+  function frameRow(t) {
+    const r = S.frame.rows[t] || { designId: null, length: null, count: 1 };
+    const td = tubeDef(t);
+    const length = r.length !== null ? r.length : (isFinite(td.typicalLength) ? td.typicalLength : null);
+    const out = { tube: t, name: td.name, length, count: r.count, designId: r.designId, design: null, missing: false, error: null, carbon: null, band: null };
+    if (r.designId) {
+      out.design = S.saved.find((x) => x.id === r.designId && x.tube === t) || null;
+      if (!out.design) out.missing = true;
+    }
+    if (out.design) {
+      try {
+        const c = Eng.analyzeDesign(Object.assign({}, out.design, { length: length }), B);
+        out.carbon = { t: c.laminate.t, OD: c.section.OD, mpm: c.mass.massPerMetre };
+        out.carbon.weight = length !== null ? c.mass.massPerMetre * length / 1000 * r.count : null;
+      } catch (e) { out.error = e.message || String(e); }
+    }
+    const bi = Eng.bandFor(B, t, "massPerMetre");
+    if (bi && bi.available !== false && isFinite(bi.middle) && length !== null) {
+      const k = length / 1000 * r.count;
+      out.band = { middle: bi.middle * k, road: bi.roadMedian * k, mtb: bi.mtbMedian * k, nRoad: bi.nRoad, nMtb: bi.nMtb,
+                   thin: Math.min(bi.nRoad || 0, bi.nMtb || 0) <= 1 };
+    } else out.band = { unavailable: true, nRoad: bi ? bi.nRoad || 0 : 0, nMtb: bi ? bi.nMtb || 0 : 0 };
+    return out;
+  }
+  function frameTotals(rows) {
+    const inc = rows.filter((x) => x.count > 0 && x.carbon && isFinite(x.carbon.weight));
+    const withBand = inc.filter((x) => !x.band.unavailable);
+    const sum = (arr, f) => arr.reduce((a, x) => a + f(x), 0);
+    return {
+      included: inc, carbon: sum(inc, (x) => x.carbon.weight),
+      steelRows: withBand, noBand: inc.filter((x) => x.band.unavailable),
+      steelMiddle: sum(withBand, (x) => x.band.middle), steelRoad: sum(withBand, (x) => x.band.road), steelMtb: sum(withBand, (x) => x.band.mtb),
+      carbonSameRows: sum(withBand, (x) => x.carbon.weight)
+    };
+  }
+  function renderFrame() {
+    const host = $("frame-rows");
+    clear(host);
+    const tubes = U.tubes.map((x) => x.id);
+    const rows = tubes.map(frameRow);
+    for (const row of rows) {
+      const t = row.tube, rr = S.frame.rows[t];
+      const sel = el("select", { id: "frame-design-" + t, "aria-label": row.name + " design" });
+      sel.append(el("option", { value: "", text: "none", selected: !rr.designId }));
+      if (row.missing) sel.append(el("option", { value: rr.designId, text: "missing design (deleted)", selected: true }));
+      for (const d of savedFor(t)) sel.append(el("option", { value: d.id, text: d.name, selected: d.id === rr.designId }));
+      sel.addEventListener("change", () => { rr.designId = sel.value || null; renderFrame(); frameChanged(); });
+      const len = el("input", { type: "number", id: "frame-length-" + t, inputmode: "decimal", min: "10", max: "3000", step: "5",
+        value: rr.length === null ? "" : rr.length, placeholder: isFinite(tubeDef(t).typicalLength) ? String(tubeDef(t).typicalLength) : "" });
+      len.addEventListener("input", () => {
+        if (len.value === "") { len.removeAttribute("aria-invalid"); rr.length = null; updateFrameNumbers(); frameChanged(); return; }
+        numInput(len, 10, 3000, (v) => { rr.length = v; updateFrameNumbers(); frameChanged(); });
+      });
+      const cnt = el("input", { type: "number", id: "frame-count-" + t, inputmode: "numeric", min: "0", max: "2", step: "1", value: rr.count });
+      cnt.addEventListener("input", () => numInput(cnt, 0, 2, (v) => {
+        if (v !== Math.round(v)) { cnt.setAttribute("aria-invalid", "true"); return; }
+        rr.count = v; updateFrameNumbers(); frameChanged();
+      }));
+      host.append(el("div", { cls: "frow", id: "frame-row-" + t },
+        el("span", { cls: "fname", text: t + " · " + row.name }),
+        el("label", { cls: "fdesign" }, "Saved design", sel),
+        el("label", null, "Length, mm", len),
+        el("label", null, "Count", cnt),
+        el("div", { cls: "fout", id: "frame-out-" + t }),
+        el("div", { cls: "fsteel", id: "frame-steel-" + t })));
+    }
+    updateFrameNumbers();
+  }
+  // Update numbers only (keeps focus in the length/count inputs while typing).
+  function updateFrameNumbers() {
+    const rows = U.tubes.map((x) => x.id).map(frameRow);
+    const T = frameTotals(rows);
+    for (const row of rows) {
+      const o = $("frame-out-" + row.tube), st = $("frame-steel-" + row.tube);
+      if (!o) continue;
+      clear(o); clear(st);
+      if (row.missing) o.append(el("span", { cls: "missing", text: "Missing: the saved design was deleted. Choose another design." }));
+      else if (!row.designId) o.append(el("span", { cls: "muted", text: "No design chosen; not in the total." }));
+      else if (row.error) o.append(el("span", { cls: "missing", text: "Cannot compute this design: " + row.error }));
+      else if (row.carbon) {
+        o.append("Wall " + fmtMm(row.carbon.t) + " mm · OD " + fmtMm(row.carbon.OD) + " mm · " + fmt(row.carbon.mpm) + " g/m · ",
+          el("b", { text: row.carbon.weight !== null ? fmt(row.carbon.weight) + " g" : "—" }),
+          row.count === 0 ? " (count 0: not in the total)" : row.count > 1 ? " (" + row.count + " tubes)" : "");
+      }
+      if (row.band.unavailable) st.textContent = "Steel: no road–MTB band (" + row.band.nRoad + " road / " + row.band.nMtb + " MTB current tubes).";
+      else st.textContent = "Steel, same length × count: band middle " + fmt(row.band.middle) + " g (road median " + fmt(row.band.road) +
+        " g, MTB median " + fmt(row.band.mtb) + " g; " + row.band.nRoad + " road / " + row.band.nMtb + " MTB tubes" + (row.band.thin ? ", thin band" : "") + ").";
+    }
+    // Total (the picture of this view)
+    $("frame-total").textContent = T.included.length ? fmt(T.carbon) + " g" : "—";
+    const sl = $("frame-steel-line");
+    clear(sl);
+    if (!T.included.length) sl.textContent = "Choose a saved design for at least one tube.";
+    else if (T.steelRows.length) {
+      const ratio = T.steelMiddle ? T.carbonSameRows / T.steelMiddle : null;
+      sl.append("Steel tubeset, same tubes: ", el("b", { text: fmt(T.steelMiddle) + " g" }), " band middle (road " + fmt(T.steelRoad) + " g, MTB " + fmt(T.steelMtb) + " g)" +
+        (ratio !== null ? " · carbon " + nf2.format(ratio) + "× steel" : "") +
+        (T.noBand.length ? " · steel excludes " + T.noBand.map((x) => x.tube).join(", ") + " (no band)" : ""));
+    } else sl.textContent = "No road–MTB band for the chosen tubes, so no steel comparison.";
+    const thin = T.steelRows.filter((x) => x.band.thin).map((x) => x.tube);
+    $("frame-note").textContent = "Each design uses its own saved settings (post-cure, condition, property set, design factor, knock-down); only the length is set here. " +
+      "Steel weights are the bundle's road–MTB band for weight per metre × your length × count." +
+      (thin.length ? " Thin bands (one tube at one end): " + thin.join(", ") + "." : "");
+    // Breakdown bars on one scale
+    const bars = $("frame-bars");
+    clear(bars);
+    if (!T.included.length) return;
+    const max = Math.max(T.carbon, T.steelMiddle, 1);
+    const bar = (label, items, cls, total) => {
+      const b = el("div", { cls: "fbar", role: "img", "aria-label": label + ": " + items.map((x) => x.tube + " " + fmt(x.w) + " g").join(", ") });
+      for (const it of items) {
+        const w = it.w / max * 100;
+        b.append(el("div", { cls: "fseg " + cls, style: "width:" + w.toFixed(2) + "%", title: it.tube + " " + fmt(it.w) + " g", text: w > 9 ? it.tube + " " + fmt(it.w) : "" }));
+      }
+      bars.append(el("div", { cls: "fbar-row" }, el("span", { text: label + " " + fmt(total) + " g" }), b));
+    };
+    bar("Carbon", T.included.map((x) => ({ tube: x.tube, w: x.carbon.weight })), "c", T.carbon);
+    if (T.steelRows.length) bar("Steel", T.steelRows.map((x) => ({ tube: x.tube, w: x.band.middle })), "s", T.steelMiddle);
   }
 
   async function start() {
@@ -1446,6 +1699,14 @@ footer{ font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
       n.classList.remove("hidden");
     }
     if (!$("store-notice").textContent) storeNotice();
+    try {
+      const f = cleanFrame(await store.frameGet());
+      S.frame = f || defaultFrame();
+      if (f) lastJson.set("__frame/default", JSON.stringify(f.rows));
+    } catch (e) {
+      S.frame = defaultFrame();
+      $("frame-status").textContent = "The saved frame summary could not be loaded (" + (e.message || e) + ").";
+    }
     // Open in a working state: top tube, latest saved design or the example.
     S.tube = U.tubes.some((t) => t.id === "TT") ? "TT" : U.tubes[0].id;
     const tt = savedFor(S.tube);
