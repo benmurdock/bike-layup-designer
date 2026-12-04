@@ -7,4 +7,5 @@ launched: 2026-12-03T09:55-05:00
 completed: 2026-12-03T10:50-05:00
 status: complete
 result_commit: 3cff44c
-verification: rework-1 4000c6e complete; pending owner cost acceptance + safety review
+verification: none — archived unmerged (D-022, ovens out of scope)
+status_note: archived 2026-12-03 (D-022)

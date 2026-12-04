@@ -1,0 +1,7 @@
+run: R-008
+role: tube-analyst
+gate: G2
+branch: run/R-008-tube-analyst (based on run/R-007 @ a37abd0)
+worktree: /home/claude/worktrees/R-008
+launched: 2026-12-03T21:20-05:00
+status: running
